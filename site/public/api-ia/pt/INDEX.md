@@ -6,7 +6,7 @@ Como usar (para IA):
 3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).
 4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.
 
-123 páginas, 2196 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
+123 páginas, 2199 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
 
 ## Módulos
 
@@ -14,7 +14,7 @@ Como usar (para IA):
 - [Range.constraints](paginas/Range.constraints.md) - A Bullet Physics cuida da detecção de colisão e da dinâmica de corpos rígidos da game engine. (52 itens)
 - [Range.events](paginas/Range.events.md) - Este módulo guarda as constantes de teclas usadas pelo SCA_KeyboardSensor. (135 itens)
 - [Range.imgui](paginas/Range.imgui.md) - Módulo `Range.imgui` da Anastacio Engine. Também acessível como `bge.imgui`. (42 itens)
-- [Range.logic](paginas/Range.logic.md) - Módulo com as funções de lógica do jogo, importado automaticamente no namespace dos controladores Python. (355 itens; partes: props, funcs, consts)
+- [Range.logic](paginas/Range.logic.md) - Módulo com as funções de lógica do jogo, importado automaticamente no namespace dos controladores Python. (357 itens; partes: props, funcs, consts)
 - [Range.network](paginas/Range.network.md) - Módulo `Range.network` da Anastacio Engine. Também acessível como `bge.network`. (36 itens)
 - [Range.network.steam](paginas/Range.network.steam.md) - Módulo `Range.network.steam` da Anastacio Engine. Também acessível como `bge.network.steam`. (8 itens)
 - [Range.render](paginas/Range.render.md) - Exemplo usando um `Range.types.SCA_MouseSensor` e dois `Range.types.KX_ObjectActuator` para fazer o mouse look: (69 itens)
@@ -95,7 +95,7 @@ Como usar (para IA):
 - [KX_Scene](paginas/KX_Scene.md) - Uma cena ativa, que dá acesso a objetos, câmeras, luzes e atributos da cena. (43 itens)
 - [KX_SceneActuator](paginas/KX_SceneActuator.md) - Logic brick do atuador Scene. (4 itens)
 - [KX_SoundActuator](paginas/KX_SoundActuator.md) - Atuador Sound. (17 itens)
-- [KX_Speaker](paginas/KX_Speaker.md) - Classe `Range.types.KX_Speaker`. (41 itens)
+- [KX_Speaker](paginas/KX_Speaker.md) - Classe `Range.types.KX_Speaker`. (42 itens)
 - [KX_StateActuator](paginas/KX_StateActuator.md) - O atuador State muda a máscara de estado do objeto pai. (2 itens)
 - [KX_SteeringActuator](paginas/KX_SteeringActuator.md) - Atuador Steering para navegação. (14 itens)
 - [KX_TextureRenderer](paginas/KX_TextureRenderer.md) - API Python para objetos que fazem um render guardado numa textura. (8 itens)

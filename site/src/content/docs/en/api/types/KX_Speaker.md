@@ -281,6 +281,10 @@ Current sound (`aud.Sound`), or `None`.
 
 Current sound position, in seconds. Can be changed to seek.
 
+### use_reverb_area
+
+<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+
 ### volume
 
  <small>attribute</small>

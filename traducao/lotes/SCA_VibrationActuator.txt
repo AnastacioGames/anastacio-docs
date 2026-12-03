@@ -1,10 +1,1 @@
-Atuador Vibration.
-Índice do joystick.
-Força do motor de baixa frequência do joystick (em geral fica à esquerda).
-Força do motor de alta frequência do joystick (em geral fica à direita).
-Duração da vibração em milissegundos.
-Verifica o status da vibração do joystick
-Verifica se o joystick suporta vibração
-Começa a vibração.
-None
-Para a vibração.
+Na exportação Web e no APK Android, o joystick 0 também vibra o próprio celular, mesmo sem controle conectado. Celulares ignoram a força (acima de zero vibra) e o navegador só permite depois que o jogador tocar na tela uma vez. Navegadores do iPhone não suportam.

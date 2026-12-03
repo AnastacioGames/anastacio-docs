@@ -61,6 +61,18 @@ In the **Scene** tab, under **Game Settings > Physics**, **Culling** box, below 
 The game always follows the scene's logic FPS (**Scene > Game Settings > Physics > Steps & Timing > FPS**, 60 by default). Unchecking **Use Frame Rate** (Render tab, **System**) does not uncap it: that option only chooses how physics steps. To compare two versions by frame time, raise the logic FPS in a copy of the test scene (for example, 1000) and read the work time in the Performance Report.
 :::
 
+## Depth Pre-Pass
+
+In the **Scene** tab, under **Game Settings**, in the **Level of Detail** box, **Depth Pre-Pass** draws only the depth of solid objects first, so the GPU does not light what would be hidden. It is **off** by default: it helps scenes with lots of overlap (grass, foliage, interiors) and may not help others, so measure. On a grass scene opaque drawing dropped about 25%. Alpha Clip and Alpha to Coverage materials are left out.
+
+## Draw Call Debugger
+
+In the HUD (**FPS Counter / Profile**), the **Draw Call Debugger** box opens an in-game window with a **Draw up to** slider, the last draw and the 5 most expensive on the GPU, with object, material, type and triangles. Use it to find the heavy object. From Python: `Range.logic.setDrawDebugger(True)` and `Range.logic.getDrawCalls()`. It measures only the main pass and shows no timings on the Web.
+
+## Simple material profile
+
+In **Material > Options > Simple Profile**, the material skips the most expensive effects (PCSS and cascaded sun on Principled, per-pixel Probe Volume and legacy SSS). Use it on secondary objects and weak PCs, and compare the look.
+
 ## Faster scripts
 
 Measured in RolimaRacer with 20 drivers. Every API call costs 0.2 to 0.6 µs just to go from Python to C++, and a per-object loop multiplies that by the number of objects every frame.

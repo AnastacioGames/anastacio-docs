@@ -9,6 +9,8 @@ Classe base: [`SCA_IActuator`](../sca_iactuator/)
 
 Atuador Vibration.
 
+Na exportação Web e no APK Android, o joystick 0 também vibra o próprio celular, mesmo sem controle conectado. Celulares ignoram a força (acima de zero vibra) e o navegador só permite depois que o jogador tocar na tela uma vez. Navegadores do iPhone não suportam.
+
 ```python
 # Vibra o primeiro controle ao levar um golpe.
 import Range

@@ -413,6 +413,10 @@ Taxa de atualização das animações (vezes por segundo).
 
 **Retorna:** `float`
 
+## getDrawCalls()
+
+*(novo na Anastacio)* `função`
+
 ## getGraphicsCardRenderer()
 
  `função`
@@ -498,6 +502,10 @@ Converte uma cena com antecedência, no fim deste frame (shaders e texturas incl
  `função`
 
 Muda a taxa de atualização das animações.
+
+## setDrawDebugger()
+
+*(novo na Anastacio)* `função`
 
 ## setNeedsParents(count)
 

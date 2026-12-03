@@ -42,6 +42,10 @@ Com a interface em português, os nomes aparecem traduzidos, como no print. Nest
 
 O APK só pede a permissão `RECORD_AUDIO` quando o pacote Web foi exportado com microfone (opção **Microphone** do painel Web). Veja o [guia de Microfone](../../guias/microfone/).
 
+### Vibração
+
+O atuador **Vibration** e `startVibration()` do joystick 0 vibram o próprio celular, sem controle conectado. O celular ignora a força, o jogador precisa ter tocado na tela uma vez e o iPhone não suporta. No modo Silencioso o Android pode não vibrar. Em Python, `joysticks[0]` só existe com controle ou gamepad virtual. Chega na versão seguinte à 0.7.2.
+
 ## 4. Build
 
 - **Build type**:

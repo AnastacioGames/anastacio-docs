@@ -12,7 +12,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `Range.constraints` | 52 | 51 | 0 |  |
 | `Range.events` | 135 | 135 | 0 |  |
 | `Range.imgui` | 42 | 42 | 0 | 6 |
-| `Range.logic` | 354 | 348 | 0 | 6 |
+| `Range.logic` | 356 | 348 | 2 | 8 |
 | `Range.network` | 36 | 36 | 0 | 36 |
 | `Range.network.steam` | 8 | 8 | 0 | 8 |
 | `Range.render` | 69 | 68 | 0 | 6 |
@@ -88,7 +88,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_Scene` | 43 | 43 | 0 | 3 |
 | `KX_SceneActuator` | 4 | 4 | 0 |  |
 | `KX_SoundActuator` | 17 | 17 | 0 |  |
-| `KX_Speaker` | 41 | 41 | 0 |  |
+| `KX_Speaker` | 42 | 41 | 1 | 1 |
 | `KX_StateActuator` | 2 | 2 | 0 |  |
 | `KX_SteeringActuator` | 14 | 14 | 0 |  |
 | `KX_TextureRenderer` | 8 | 8 | 0 |  |

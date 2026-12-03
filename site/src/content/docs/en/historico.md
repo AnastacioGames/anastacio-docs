@@ -159,4 +159,34 @@ sidebar:
 <p class="ae-h-rel">Versions 0.7.0 to 0.7.2 · Export to Desktop and Box Impostor ship next</p>
 </section>
 
+<section class="ae-h-month">
+<header><span class="ae-h-num">12</span><div><h2>December</h2><p>Large scenes, color and physics</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Performance</h3><ul>
+<li>Less CPU per object in large scenes.</li>
+<li>Optional Depth Pre-Pass.</li>
+<li>Draw Call Debugger: find the heavy object.</li>
+<li>Closing scenes with thousands of objects no longer hangs.</li>
+</ul></article>
+<article><h3>Graphics</h3><ul>
+<li>Color Grading panel.</li>
+<li>One-click static grass.</li>
+<li>Simple material profile for weak PCs.</li>
+<li>Interior Mapping and Texture Array in GLSL nodes.</li>
+</ul></article>
+<article><h3>Physics</h3><ul>
+<li>Force fields in the game: wind, vortex and turbulence.</li>
+<li>Pinned cloth and a joints panel.</li>
+<li>Continuous collision (CCD) in the panel.</li>
+</ul></article>
+<article><h3>Game and editor</h3><ul>
+<li>“Please Wait” loading screen.</li>
+<li>Phone vibration on Web and APK.</li>
+<li>Change a component script without removing it.</li>
+<li>Settings folder separate from Range.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Already in the code; arrives in the next published release</p>
+</section>
+
 <p class="ae-h-foot">Want the detail on something? The full log lives in the engine repository, in <code>docs/changelog.md</code>. What is still missing is in <code>docs/roadmap.md</code>.</p>

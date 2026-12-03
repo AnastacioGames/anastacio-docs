@@ -1885,6 +1885,10 @@ Animation update rate (times per second).
 
 **Returns:** `float`
 
+### getDrawCalls()
+
+<span class="ae-badge novo">new in Anastacio</span> <small>function</small>
+
 ### getGraphicsCardRenderer()
 
  <small>function</small>
@@ -1970,6 +1974,10 @@ Converts a scene ahead of time, at the end of this frame (shaders and textures i
  <small>function</small>
 
 Changes the animation update rate.
+
+### setDrawDebugger()
+
+<span class="ae-badge novo">new in Anastacio</span> <small>function</small>
 
 ### setNeedsParents(count)
 

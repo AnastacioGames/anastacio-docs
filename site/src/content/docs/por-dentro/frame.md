@@ -11,7 +11,7 @@ fontes:
   - source/source/gameengine/Launcher/LA_Launcher.cpp
   - source/source/gameengine/Ketsji/KX_Scene.cpp
   - source/source/gameengine/Ketsji/KX_SceneCutscene.cpp
-conferido: ff0eda7b
+conferido: 1cf8de73
 ---
 
 <div class="ae-x">
@@ -40,7 +40,7 @@ conferido: ff0eda7b
 <li>Lógica: sensores e controladores</li>
 <li>Atuadores</li>
 <li>Animações e deformação<small>depois da lógica, como na BGE/UPBGE</small></li>
-<li>Terremoto e física Bullet</li>
+<li>Terremoto e física Bullet<small>campos de força marcados com Enabled in Game</small></li>
 <li class="novo">Trilho do Game Trace, LOD/HLOD, sol automático</li>
 <li>Hierarquia e Game FX da câmera</li>
 <li class="novo">Partículas GPU, chuva, raios, flicker das luzes</li>
@@ -55,8 +55,8 @@ conferido: ff0eda7b
 <li>Começa o frame</li>
 <li>Sombras<small>KX_ShadowRenderer</small></li>
 <li>Render-to-texture e probes<small>cube maps e Light Probe Volume; etapa render.probes no relatório</small></li>
-<li>Cada câmera: culling, LOD/HLOD, céu e desenho<small>Static Batch junta malhas</small></li>
-<li>Chuva e filtros 2D da cena<small>superfícies molhadas, Tonemap, TAA (com upscaling), FXAA, lente, customizados</small></li>
+<li>Cada câmera: culling, LOD/HLOD, céu e desenho<small>Static Batch junta malhas; Depth Pre-Pass opcional; nuvens antes dos transparentes</small></li>
+<li>Chuva e filtros 2D da cena<small>superfícies molhadas, Color Grading, TAA (com upscaling), FXAA, lente, customizados</small></li>
 <li class="opt novo">Cenas de HUD por cima da imagem já ampliada<small>só com TAA Upscaling</small></li>
 <li>post_draw do Python, ImGui, debug e troca de buffers<small>bgl/blf desenham sem luz</small></li>
 </ol>
@@ -79,8 +79,11 @@ conferido: ff0eda7b
 - **ESC na Web.** No navegador o ESC sai da tela cheia, então não encerra o jogo; outra tecla de saída escolhida pelo jogo encerra. Qualquer fim do laço avisa a página (antes a tela congelava no último quadro).
 - **Cena rodando sem aparecer.** Com `KX_Scene.visible = False` a cena continua simulando, mas sai do render; o céu passa para a próxima cena.
 - **Static Batch automático.** Em cenas novas o Auto Static Batch já vem ligado e junta as malhas estáticas no desenho.
+- **Tela de carregamento.** O player mostra "Please Wait" com barra de progresso enquanto converte a cena inicial.
+- **Cena que entra escondida.** `addScene(..., visible=False)` evita que o céu da cena apareça no primeiro quadro.
+- **Web: ritmo tolerante.** No navegador o passo fixo aceita 2 ms de folga, para o jitter do `requestAnimationFrame` não alternar 0 e 2 passos.
 - **A hierarquia é atualizada várias vezes:** depois da lógica, dos atuadores e da física. A trilha B resume isso numa etapa.
 - **Oclusão que se desliga sozinha.** Com **Automatic Occluders**, a cada 30 quadros a câmera ativa roda o outro modo só para contar os objetos visíveis; em campo aberto, onde a oclusão esconde pouco, ela fica desligada e não gasta CPU.
-- **Medir cada etapa:** o menu Performance mostra o tempo de cada trecho do frame. A física mostra também quantos substeps rodou no frame. Veja [Performance](/anastacio-docs/guias/performance/).
+- **Medir cada etapa:** o menu Performance mostra o tempo de cada trecho do frame, e o Draw Call Debugger mostra o custo de GPU de cada draw do passe principal. A física mostra também quantos substeps rodou no frame. Veja [Performance](/anastacio-docs/guias/performance/).
 
 <div><a class="ae-x ae-x-next" href="/anastacio-docs/por-dentro/plataformas/"><div><span class="ae-x-eyebrow">Última parada</span><strong>5 · Plataformas</strong></div><span class="ae-x-go">abrir →</span></a></div>

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 <div class="ae-h-hero">
-<span class="ae-h-eyebrow">Diário de bordo · ago → nov 2026</span>
+<span class="ae-h-eyebrow">Diário de bordo · ago → dez 2026</span>
 <p class="ae-h-lead">Cada linha abaixo saiu do diário técnico da engine. Aqui está a versão curta: o que mudou para quem faz jogos.</p>
 <dl class="ae-h-odo">
 <div><dt>entradas no diário</dt><dd>984</dd></div>
@@ -157,6 +157,36 @@ sidebar:
 </ul></article>
 </div>
 <p class="ae-h-rel">Versões 0.7.0 a 0.7.2 · Export to Desktop e Impostor de Caixa vêm na próxima</p>
+</section>
+
+<section class="ae-h-month">
+<header><span class="ae-h-num">12</span><div><h2>Dezembro</h2><p>Cenas grandes, cor e física</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Desempenho</h3><ul>
+<li>Menos processador por objeto em cenas grandes.</li>
+<li>Depth Pre-Pass opcional.</li>
+<li>Draw Call Debugger: acha o objeto que pesa.</li>
+<li>Fechar cenas com milhares de objetos não trava mais.</li>
+</ul></article>
+<article><h3>Gráficos</h3><ul>
+<li>Painel Color Grading.</li>
+<li>Grama estática com um botão.</li>
+<li>Perfil de material simples para PCs fracos.</li>
+<li>Interior Mapping e Texture Array nos nós GLSL.</li>
+</ul></article>
+<article><h3>Física</h3><ul>
+<li>Campos de força no jogo: vento, redemoinho e turbulência.</li>
+<li>Tecido preso por vértices e painel de juntas.</li>
+<li>Colisão contínua (CCD) no painel.</li>
+</ul></article>
+<article><h3>Jogo e editor</h3><ul>
+<li>Tela “Please Wait” no carregamento.</li>
+<li>Celular vibra na Web e no APK.</li>
+<li>Trocar o script de um componente sem removê-lo.</li>
+<li>Pasta de configuração separada da Range.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Já está no código; chega na próxima versão publicada</p>
 </section>
 
 <p class="ae-h-foot">Quer o detalhe de alguma coisa? O diário completo fica no repositório da engine, em <code>docs/changelog.md</code>. O que ainda falta está no <code>docs/roadmap.md</code>.</p>

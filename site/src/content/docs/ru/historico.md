@@ -159,4 +159,34 @@ sidebar:
 <p class="ae-h-rel">0.7.0 – 0.7.2 · Export to Desktop и Box Impostor — в следующей версии</p>
 </section>
 
+<section class="ae-h-month">
+<header><span class="ae-h-num">12</span><div><h2>Декабрь</h2><p>Большие сцены, цвет и физика</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Производительность</h3><ul>
+<li>Меньше нагрузки на процессор на объект в больших сценах.</li>
+<li>Опциональный Depth Pre-Pass.</li>
+<li>Draw Call Debugger: находит тяжёлый объект.</li>
+<li>Закрытие сцен с тысячами объектов больше не зависает.</li>
+</ul></article>
+<article><h3>Графика</h3><ul>
+<li>Панель Color Grading.</li>
+<li>Статичная трава одной кнопкой.</li>
+<li>Простой профиль материала для слабых ПК.</li>
+<li>Interior Mapping и Texture Array в узлах GLSL.</li>
+</ul></article>
+<article><h3>Физика</h3><ul>
+<li>Силовые поля в игре: ветер, вихрь и турбулентность.</li>
+<li>Закреплённая ткань и панель шарниров.</li>
+<li>Непрерывные столкновения (CCD) в панели.</li>
+</ul></article>
+<article><h3>Игра и редактор</h3><ul>
+<li>Экран загрузки “Please Wait”.</li>
+<li>Вибрация телефона в Web и APK.</li>
+<li>Смена скрипта компонента без его удаления.</li>
+<li>Папка настроек отдельно от Range.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Уже в коде; выйдет в следующем релизе</p>
+</section>
+
 <p class="ae-h-foot">Нужны подробности? Полный журнал лежит в репозитории движка: <code>docs/changelog.md</code>. Что ещё впереди — в <code>docs/roadmap.md</code>.</p>

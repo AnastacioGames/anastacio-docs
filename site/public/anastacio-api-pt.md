@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio.
 
-123 páginas, 2196 itens (funções, propriedades e constantes).
+123 páginas, 2199 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -3758,6 +3758,10 @@ Taxa de atualização das animações (vezes por segundo).
 
 **Retorna:** `float`
 
+#### getDrawCalls()
+
+*(novo na Anastacio)* `função`
+
 #### getGraphicsCardRenderer()
 
  `função`
@@ -3843,6 +3847,10 @@ Converte uma cena com antecedência, no fim deste frame (shaders e texturas incl
  `função`
 
 Muda a taxa de atualização das animações.
+
+#### setDrawDebugger()
+
+*(novo na Anastacio)* `função`
 
 #### setNeedsParents(count)
 
@@ -15327,19 +15335,19 @@ Para a vibração.
 
 #### strengthLeft
 
-Força do motor de baixa frequência do joystick (em geral fica à esquerda).
+Força do motor de baixa frequência do joystick (em geral o da esquerda). Padrão: 0.4.
 
 **Tipo:** float (0.0 to 1.0)
 
 #### strengthRight
 
-Força do motor de alta frequência do joystick (em geral fica à direita).
+Força do motor de alta frequência do joystick (em geral o da direita). Padrão: 0.4.
 
 **Tipo:** float (0.0 to 1.0)
 
 #### duration
 
-Duração da vibração em milissegundos.
+Duração da vibração em milissegundos. Padrão: 500.
 
 **Tipo:** integer (0 to infinite)
 
@@ -16785,6 +16793,10 @@ Som atual (`aud.Sound`), ou `None`.
  `atributo`
 
 Posição atual do som, em segundos. Pode ser mudada para pular.
+
+#### use_reverb_area
+
+*(novo na Anastacio)* `atributo`
 
 #### volume
 
@@ -19480,6 +19492,8 @@ A semente do gerador de números aleatórios.
 Classe base: [`SCA_IActuator`](#sca_iactuator)
 
 Atuador Vibration.
+
+Na exportação Web e no APK Android, o joystick 0 também vibra o próprio celular, mesmo sem controle conectado. Celulares ignoram a força (acima de zero vibra) e o navegador só permite depois que o jogador tocar na tela uma vez. Navegadores do iPhone não suportam.
 
 ```python
 # Vibra o primeiro controle ao levar um golpe.

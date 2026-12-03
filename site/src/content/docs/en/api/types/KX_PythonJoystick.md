@@ -120,19 +120,19 @@ Stops the vibration.
 
 ### strengthLeft
 
-Strength of the Low frequency joystick's motor (placed at left position usually).
+Strength of the Low frequency joystick's motor (placed at left position usually). Default: 0.4.
 
 **Type:** float (0.0 to 1.0)
 
 ### strengthRight
 
-Strength of the High frequency joystick's motor (placed at right position usually).
+Strength of the High frequency joystick's motor (placed at right position usually). Default: 0.4.
 
 **Type:** float (0.0 to 1.0)
 
 ### duration
 
-Duration of the vibration in milliseconds.
+Duration of the vibration in milliseconds. Default: 500.
 
 **Type:** integer (0 to infinite)
 

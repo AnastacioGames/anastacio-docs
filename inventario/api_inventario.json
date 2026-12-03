@@ -5759,6 +5759,14 @@
      "origem": "snapshot",
      "commit": "287753696"
     },
+    "use_reverb_area": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "novo",
+     "origem": "anastacio",
+     "commit": "10b4f6862",
+     "data": "2026-11-28"
+    },
     "volume_maximum": {
      "tipo": "atributo",
      "so_leitura": false,
@@ -9323,6 +9331,20 @@
     "getRenderStats": {
      "tipo": "funcao",
      "status": "documentado"
+    },
+    "setDrawDebugger": {
+     "tipo": "funcao",
+     "status": "novo",
+     "origem": "anastacio",
+     "commit": "b0835a103",
+     "data": "2026-12-02"
+    },
+    "getDrawCalls": {
+     "tipo": "funcao",
+     "status": "novo",
+     "origem": "anastacio",
+     "commit": "b0835a103",
+     "data": "2026-12-02"
     },
     "LibLoad": {
      "tipo": "funcao",

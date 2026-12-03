@@ -61,6 +61,18 @@ En la pestaña **Scene**, en **Game Settings > Physics**, recuadro **Culling**, 
 El juego siempre sigue los FPS de lógica de la escena (**Scene > Game Settings > Physics > Steps & Timing > FPS**, 60 por defecto). Desmarcar **Use Frame Rate** (pestaña Render, **System**) no quita el límite: esa opción solo elige cómo avanza la física. Para comparar dos versiones por tiempo de fotograma, sube los FPS de lógica en una copia de la escena de prueba (por ejemplo, a 1000) y lee el tiempo de trabajo en el Performance Report.
 :::
 
+## Depth Pre-Pass
+
+En la pestaña **Scene**, en **Game Settings**, en la caja **Level of Detail**, **Depth Pre-Pass** dibuja primero solo la profundidad de los objetos sólidos, y la GPU no ilumina lo que quedaría oculto. Viene **desactivado**: ayuda en escenas con mucho solapamiento (hierba, follaje, interiores) y puede no ayudar en otras, así que mide. En una escena de hierba el dibujo opaco bajó cerca del 25%. Los materiales Alpha Clip y Alpha to Coverage quedan fuera.
+
+## Draw Call Debugger
+
+En el HUD (**FPS Counter / Profile**), la casilla **Draw Call Debugger** abre en el juego una ventana con el control **Draw up to**, el último draw y los 5 más caros en la GPU, con objeto, material, tipo y triángulos. Sirve para encontrar el objeto pesado. En Python: `Range.logic.setDrawDebugger(True)` y `Range.logic.getDrawCalls()`. Mide solo el pase principal y no muestra tiempos en la Web.
+
+## Perfil de material simple
+
+En **Material > Options > Simple Profile**, el material deja de calcular los efectos más caros (PCSS y sol en cascada en Principled, Probe Volume por píxel y SSS antiguo). Úsalo en objetos secundarios y PCs débiles, y compara el aspecto.
+
 ## Scripts más rápidos
 
 Medido en RolimaRacer con 20 pilotos. Cada llamada a la API cuesta de 0,2 a 0,6 µs solo por pasar de Python a C++, y un bucle por objeto multiplica eso por el número de objetos en cada fotograma.

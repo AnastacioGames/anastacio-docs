@@ -111,19 +111,19 @@ Para a vibração.
 
 ### strengthLeft
 
-Força do motor de baixa frequência do joystick (em geral fica à esquerda).
+Força do motor de baixa frequência do joystick (em geral o da esquerda). Padrão: 0.4.
 
 **Tipo:** float (0.0 to 1.0)
 
 ### strengthRight
 
-Força do motor de alta frequência do joystick (em geral fica à direita).
+Força do motor de alta frequência do joystick (em geral o da direita). Padrão: 0.4.
 
 **Tipo:** float (0.0 to 1.0)
 
 ### duration
 
-Duração da vibração em milissegundos.
+Duração da vibração em milissegundos. Padrão: 500.
 
 **Tipo:** integer (0 to infinite)
 

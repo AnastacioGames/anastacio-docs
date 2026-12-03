@@ -61,6 +61,18 @@ Na aba **Scene**, em **Game Settings > Physics**, caixa **Culling**, embaixo de 
 O jogo sempre segue o FPS de lógica da cena (**Scene > Game Settings > Physics > Steps & Timing > FPS**, 60 por padrão). Desmarcar **Use Frame Rate** (aba Render, **System**) não solta o FPS: essa opção só escolhe como a física avança. Para comparar duas versões pelo tempo de quadro, suba o FPS de lógica numa cópia da cena de teste (por exemplo, 1000) e olhe o tempo de trabalho no Performance Report.
 :::
 
+## Depth Pre-Pass
+
+Na aba **Scene**, em **Game Settings**, na caixa **Level of Detail**, a opção **Depth Pre-Pass** desenha primeiro só a profundidade dos objetos sólidos, e a GPU deixa de iluminar o que ficaria escondido. Vem **desligada**: ajuda em cenas com muita sobreposição (grama, folhagem, interiores) e pode não ajudar nas outras, então meça. Numa cena de grama o desenho opaco caiu cerca de 25%. Materiais Alpha Clip e Alpha to Coverage ficam de fora.
+
+## Draw Call Debugger
+
+No HUD (**FPS Counter / Profile**), a caixa **Draw Call Debugger** abre no jogo uma janela com um controle **Draw up to**, o último draw desenhado e os 5 mais caros na GPU, com objeto, material, tipo e triângulos. Serve para achar o objeto que pesa. Em Python: `Range.logic.setDrawDebugger(True)` e `Range.logic.getDrawCalls()`. Mede só o passe principal, e não mostra tempos na Web.
+
+## Perfil de material simples
+
+Em **Material > Options > Simple Profile**, o material deixa de calcular os efeitos mais caros (PCSS e sol em cascata no Principled, Probe Volume por pixel e SSS antigo). Use em objetos secundários e PCs fracos, e compare o visual.
+
 ## Scripts mais rápidos
 
 Medido no RolimaRacer com 20 pilotos. Cada chamada da API custa de 0,2 a 0,6 µs só para ir do Python ao C++, e um laço por objeto multiplica isso pelo número de objetos a cada quadro.

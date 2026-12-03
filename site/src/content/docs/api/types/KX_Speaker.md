@@ -281,6 +281,10 @@ Som atual (`aud.Sound`), ou `None`.
 
 Posição atual do som, em segundos. Pode ser mudada para pular.
 
+### use_reverb_area
+
+<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+
 ### volume
 
  <small>atributo</small>

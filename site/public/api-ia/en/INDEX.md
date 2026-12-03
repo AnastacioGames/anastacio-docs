@@ -6,7 +6,7 @@ How to use (for AI):
 3. Large pages have an overview file plus parts: `--props` (attributes), `--funcs` (methods and functions), `--consts` (constants).
 4. Do not invent functions: if a name is not on these pages, it does not exist in the API.
 
-123 pages, 2196 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
+123 pages, 2199 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
 
 ## Modules
 
@@ -14,7 +14,7 @@ How to use (for AI):
 - [Range.constraints](paginas/Range.constraints.md) - Bullet Physics provides collision detection and rigid body dynamics for the Blender Game Engine. (52 items)
 - [Range.events](paginas/Range.events.md) - This module holds key constants for the SCA_KeyboardSensor. (135 items)
 - [Range.imgui](paginas/Range.imgui.md) - Anastacio Engine module `Range.imgui`. Also available as `bge.imgui`. (42 items)
-- [Range.logic](paginas/Range.logic.md) - Module to access logic functions, imported automatically into the python controllers namespace. (355 items; parts: props, funcs, consts)
+- [Range.logic](paginas/Range.logic.md) - Module to access logic functions, imported automatically into the python controllers namespace. (357 items; parts: props, funcs, consts)
 - [Range.network](paginas/Range.network.md) - Anastacio Engine module `Range.network`. Also available as `bge.network`. (36 items)
 - [Range.network.steam](paginas/Range.network.steam.md) - Anastacio Engine module `Range.network.steam`. Also available as `bge.network.steam`. (8 items)
 - [Range.render](paginas/Range.render.md) - Example of using a `Range.types.SCA_MouseSensor`, and two `Range.types.KX_ObjectActuator` to implement MouseLook: (69 items)
@@ -95,7 +95,7 @@ How to use (for AI):
 - [KX_Scene](paginas/KX_Scene.md) - An active scene that gives access to objects, cameras, lights and scene attributes. (43 items)
 - [KX_SceneActuator](paginas/KX_SceneActuator.md) - Scene Actuator logic brick. (4 items)
 - [KX_SoundActuator](paginas/KX_SoundActuator.md) - Sound Actuator. (17 items)
-- [KX_Speaker](paginas/KX_Speaker.md) - Class `Range.types.KX_Speaker`. (41 items)
+- [KX_Speaker](paginas/KX_Speaker.md) - Class `Range.types.KX_Speaker`. (42 items)
 - [KX_StateActuator](paginas/KX_StateActuator.md) - State actuator changes the state mask of parent object. (2 items)
 - [KX_SteeringActuator](paginas/KX_SteeringActuator.md) - Steering Actuator for navigation. (14 items)
 - [KX_TextureRenderer](paginas/KX_TextureRenderer.md) - Python API for object doing a render stored in a texture. (8 items)

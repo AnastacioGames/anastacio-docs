@@ -453,6 +453,10 @@ Animation update rate (times per second).
 
 **Returns:** `float`
 
+## getDrawCalls()
+
+*(new in Anastacio)* `function`
+
 ## getGraphicsCardRenderer()
 
  `function`
@@ -538,6 +542,10 @@ Converts a scene ahead of time, at the end of this frame (shaders and textures i
  `function`
 
 Changes the animation update rate.
+
+## setDrawDebugger()
+
+*(new in Anastacio)* `function`
 
 ## setNeedsParents(count)
 

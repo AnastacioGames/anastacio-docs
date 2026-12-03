@@ -2,7 +2,7 @@
 
 Single-file version of the API reference, for search and local AI (RAG). Each function and property has its own heading.
 
-123 pages, 2196 entries (functions, properties and constants).
+123 pages, 2199 entries (functions, properties and constants).
 
 ## Contents
 
@@ -3817,6 +3817,10 @@ Animation update rate (times per second).
 
 **Returns:** `float`
 
+#### getDrawCalls()
+
+*(new in Anastacio)* `function`
+
 #### getGraphicsCardRenderer()
 
  `function`
@@ -3902,6 +3906,10 @@ Converts a scene ahead of time, at the end of this frame (shaders and textures i
  `function`
 
 Changes the animation update rate.
+
+#### setDrawDebugger()
+
+*(new in Anastacio)* `function`
 
 #### setNeedsParents(count)
 
@@ -15702,19 +15710,19 @@ Stops the vibration.
 
 #### strengthLeft
 
-Strength of the Low frequency joystick's motor (placed at left position usually).
+Strength of the Low frequency joystick's motor (placed at left position usually). Default: 0.4.
 
 **Type:** float (0.0 to 1.0)
 
 #### strengthRight
 
-Strength of the High frequency joystick's motor (placed at right position usually).
+Strength of the High frequency joystick's motor (placed at right position usually). Default: 0.4.
 
 **Type:** float (0.0 to 1.0)
 
 #### duration
 
-Duration of the vibration in milliseconds.
+Duration of the vibration in milliseconds. Default: 500.
 
 **Type:** integer (0 to infinite)
 
@@ -17179,6 +17187,10 @@ Current sound (`aud.Sound`), or `None`.
  `attribute`
 
 Current sound position, in seconds. Can be changed to seek.
+
+#### use_reverb_area
+
+*(new in Anastacio)* `attribute`
 
 #### volume
 
@@ -19938,6 +19950,10 @@ The seed of the random number generator.
 Base class: [`SCA_IActuator`](#sca_iactuator)
 
 Vibration Actuator.
+
+In the Web export and the Android APK, joystick 0 also vibrates the phone itself, even with no
+controller connected. Phones ignore the strength (above zero vibrates) and the browser only
+allows it after the player has touched the screen once. iPhone browsers do not support it.
 
 ```python
 # Vibrate the first controller when hit.

@@ -4512,6 +4512,14 @@
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
+"nome": "getDrawCalls",
+"assinatura": "getDrawCalls()",
+"pagina": "Range.logic",
+"tipo": "function",
+"resumo": "",
+"arquivo": "paginas/Range.logic--funcs.md"
+},
+{
 "nome": "getGraphicsCardRenderer",
 "assinatura": "getGraphicsCardRenderer()",
 "pagina": "Range.logic",
@@ -4597,6 +4605,14 @@
 "pagina": "Range.logic",
 "tipo": "function",
 "resumo": "Muda a taxa de atualização das animações.",
+"arquivo": "paginas/Range.logic--funcs.md"
+},
+{
+"nome": "setDrawDebugger",
+"assinatura": "setDrawDebugger()",
+"pagina": "Range.logic",
+"tipo": "function",
+"resumo": "",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -14100,7 +14116,7 @@
 "assinatura": "strengthLeft",
 "pagina": "KX_PythonJoystick",
 "tipo": "attribute",
-"resumo": "Força do motor de baixa frequência do joystick (em geral fica à esquerda).",
+"resumo": "Força do motor de baixa frequência do joystick (em geral o da esquerda). Padrão: 0.4.",
 "arquivo": "paginas/KX_PythonJoystick.md"
 },
 {
@@ -14108,7 +14124,7 @@
 "assinatura": "strengthRight",
 "pagina": "KX_PythonJoystick",
 "tipo": "attribute",
-"resumo": "Força do motor de alta frequência do joystick (em geral fica à direita).",
+"resumo": "Força do motor de alta frequência do joystick (em geral o da direita). Padrão: 0.4.",
 "arquivo": "paginas/KX_PythonJoystick.md"
 },
 {
@@ -14116,7 +14132,7 @@
 "assinatura": "duration",
 "pagina": "KX_PythonJoystick",
 "tipo": "attribute",
-"resumo": "Duração da vibração em milissegundos.",
+"resumo": "Duração da vibração em milissegundos. Padrão: 500.",
 "arquivo": "paginas/KX_PythonJoystick.md"
 },
 {
@@ -15397,6 +15413,14 @@
 "pagina": "KX_Speaker",
 "tipo": "attribute",
 "resumo": "Posição atual do som, em segundos. Pode ser mudada para pular.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "use_reverb_area",
+"assinatura": "use_reverb_area",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {

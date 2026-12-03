@@ -40,6 +40,10 @@ The engine finds Android Studio by itself (it also checks `JAVA_HOME` and `ANDRO
 
 The APK only asks for the `RECORD_AUDIO` permission when the Web package was exported with microphone (the **Microphone** option in the Web panel). See the [Microphone guide](../../guias/microfone/).
 
+### Vibration
+
+The **Vibration** actuator and `startVibration()` on joystick 0 vibrate the phone itself, with no controller connected. Phones ignore the strength, the player must have touched the screen once, and iPhone does not support it. In Silent mode Android may not vibrate. In Python, `joysticks[0]` only exists with a controller or the virtual gamepad. Arrives in the release after 0.7.2.
+
 ## 4. Build
 
 - **Build type**:

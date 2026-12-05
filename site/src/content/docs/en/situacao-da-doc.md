@@ -12,10 +12,10 @@ Generated from the engine inventory. **Pending** items exist in the code but hav
 | `Range.constraints` | 52 | 51 | 0 |  |
 | `Range.events` | 135 | 135 | 0 |  |
 | `Range.imgui` | 42 | 42 | 0 | 6 |
-| `Range.logic` | 356 | 348 | 2 | 8 |
+| `Range.logic` | 357 | 349 | 2 | 8 |
 | `Range.network` | 36 | 36 | 0 | 36 |
 | `Range.network.steam` | 8 | 8 | 0 | 8 |
-| `Range.render` | 69 | 68 | 0 | 6 |
+| `Range.render` | 70 | 69 | 0 | 6 |
 | `Range.texture` | 36 | 4 | 0 |  |
 | `Range.track` | 4 | 4 | 0 |  |
 | `BL_ActionActuator` | 12 | 12 | 0 |  |
@@ -31,7 +31,7 @@ Generated from the engine inventory. **Pending** items exist in the code but hav
 | `EXP_PyObjectPlus` | 1 | 1 | 0 |  |
 | `EXP_Value` | 1 | 1 | 0 |  |
 | `KX_2DFilter` | 12 | 12 | 0 | 4 |
-| `KX_2DFilterManager` | 23 | 23 | 0 | 11 |
+| `KX_2DFilterManager` | 24 | 23 | 1 | 11 |
 | `KX_2DFilterOffScreen` | 4 | 4 | 0 |  |
 | `KX_AddObjectActuator` | 6 | 6 | 0 |  |
 | `KX_AnimationEvent` | 2 | 2 | 0 |  |

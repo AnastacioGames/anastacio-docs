@@ -325,6 +325,29 @@ from `getSceneList`
 - **`asynchronous`**: Compile the scene shaders a few per frame (budget of `setLibLoadFrameBudget`) before the scene joins `getSceneList`, so a loading screen keeps drawing; its logic starts only then.
   - type: boolean
 
+### transitionScene(name, effect='FADE', duration=1.0, color=(0.0, 0.0, 0.0))
+
+Replaces the current scene with a screen effect over the whole frame, HUD included.
+The old scene keeps running one more frame, then its last picture mixes into the new scene.
+
+:::note
+Only replacement. With stereo rendering, or a duration of 0, the scene is replaced without effect.
+Another replacement or removal of the current scene in the same frame wins over the transition.
+:::
+
+- **`name`**: The name of the new scene
+  - type: string
+- **`effect`**: `'FADE'` (through a color), `'CROSSFADE'`, `'WIPE'`, `'SLIDE'`, `'CIRCLE'`, `'BLINDS'`, `'PIXELIZE'`, `'DISSOLVE'`, `'SWIRL'`, `'CLOCK'`, `'ZOOM'`, `'GLITCH'`, or the name of a Text of the file that defines the GLSL function `vec4 transition(vec2 uv)`
+  - type: string
+- **`duration`**: Duration in seconds
+  - type: float
+- **`color`**: Color of `'FADE'`
+  - type: tuple of 3 floats
+
+**Returns:** False if the scene does not exist or the effect is unknown.
+
+**Return type:** boolean
+
 ### sendMessage(subject, body="", to="", message_from="")
 
 Sends a message to sensors in any active scene.

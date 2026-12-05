@@ -6,7 +6,7 @@ How to use (for AI):
 3. Large pages have an overview file plus parts: `--props` (attributes), `--funcs` (methods and functions), `--consts` (constants).
 4. Do not invent functions: if a name is not on these pages, it does not exist in the API.
 
-123 pages, 2199 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
+123 pages, 2202 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
 
 ## Modules
 
@@ -14,10 +14,10 @@ How to use (for AI):
 - [Range.constraints](paginas/Range.constraints.md) - Bullet Physics provides collision detection and rigid body dynamics for the Blender Game Engine. (52 items)
 - [Range.events](paginas/Range.events.md) - This module holds key constants for the SCA_KeyboardSensor. (135 items)
 - [Range.imgui](paginas/Range.imgui.md) - Anastacio Engine module `Range.imgui`. Also available as `bge.imgui`. (42 items)
-- [Range.logic](paginas/Range.logic.md) - Module to access logic functions, imported automatically into the python controllers namespace. (357 items; parts: props, funcs, consts)
+- [Range.logic](paginas/Range.logic.md) - Module to access logic functions, imported automatically into the python controllers namespace. (358 items; parts: props, funcs, consts)
 - [Range.network](paginas/Range.network.md) - Anastacio Engine module `Range.network`. Also available as `bge.network`. (36 items)
 - [Range.network.steam](paginas/Range.network.steam.md) - Anastacio Engine module `Range.network.steam`. Also available as `bge.network.steam`. (8 items)
-- [Range.render](paginas/Range.render.md) - Example of using a `Range.types.SCA_MouseSensor`, and two `Range.types.KX_ObjectActuator` to implement MouseLook: (69 items)
+- [Range.render](paginas/Range.render.md) - Example of using a `Range.types.SCA_MouseSensor`, and two `Range.types.KX_ObjectActuator` to implement MouseLook: (70 items)
 - [Range.texture](paginas/Range.texture.md) - The `Range.texture` module allows you to manipulate textures during the game. Several sources for texture are possible: video files, image files, video capture, memory buffer, came (162 items; parts: props, funcs, consts)
 - [Range.track](paginas/Range.track.md) - Baked track data of the Track Tool (`Range.track`, alias `bge.track`). (19 items)
 
@@ -38,7 +38,7 @@ How to use (for AI):
 - [EXP_PyObjectPlus](paginas/EXP_PyObjectPlus.md) - EXP_PyObjectPlus base class of most other types in the Game Engine. (1 items)
 - [EXP_Value](paginas/EXP_Value.md) - This class is a basis for other classes. (1 items)
 - [KX_2DFilter](paginas/KX_2DFilter.md) - 2D filter shader object. Can be alterated with `BL_Shader`'s functions. (12 items)
-- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - 2D filter manager used to add, remove and find filters in a scene. (23 items)
+- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - 2D filter manager used to add, remove and find filters in a scene. (24 items)
 - [KX_2DFilterOffScreen](paginas/KX_2DFilterOffScreen.md) - 2D filter custom off screen. (4 items)
 - [KX_AddObjectActuator](paginas/KX_AddObjectActuator.md) - Edit Object Actuator (in Add Object Mode) (6 items)
 - [KX_AnimationEvent](paginas/KX_AnimationEvent.md) - Class `Range.types.KX_AnimationEvent`. (2 items)

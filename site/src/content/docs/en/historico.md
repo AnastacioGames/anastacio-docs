@@ -170,6 +170,7 @@ sidebar:
 </ul></article>
 <article><h3>Graphics</h3><ul>
 <li>Color Grading panel.</li>
+<li>Scene transitions: 12 effects and your own shader.</li>
 <li>One-click static grass.</li>
 <li>Simple material profile for weak PCs.</li>
 <li>Interior Mapping and Texture Array in GLSL nodes.</li>

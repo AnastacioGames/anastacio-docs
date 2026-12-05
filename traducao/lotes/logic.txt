@@ -1,3 +1,7 @@
-Escolhe se as ações seguem o `setTimeScale`. Com `False` o relógio das animações avança pelo passo de lógica sem escala, então as ações tocam em velocidade normal enquanto física, timers e lógica continuam escalados. Padrão `True`.
-`True` para escalar as animações, `False` para mantê-las em velocidade normal.
-`True` se as ações seguem a escala de tempo.
+Troca a cena atual com um efeito sobre o quadro inteiro, HUD incluído. A cena antiga roda mais um quadro e depois a última imagem dela se mistura à cena nova.
+Só para substituição. Com renderização estéreo, ou duração 0, a cena é trocada sem efeito. Outra substituição ou remoção da cena atual no mesmo quadro tem prioridade sobre a transição.
+Nome da nova cena
+`'FADE'` (passando por uma cor), `'CROSSFADE'`, `'WIPE'`, `'SLIDE'`, `'CIRCLE'`, `'BLINDS'`, `'PIXELIZE'`, `'DISSOLVE'`, `'SWIRL'`, `'CLOCK'`, `'ZOOM'`, `'GLITCH'`, ou o nome de um Text do arquivo que define a função GLSL `vec4 transition(vec2 uv)`
+Duração em segundos
+Cor do `'FADE'`
+False se a cena não existe ou o efeito é desconhecido.

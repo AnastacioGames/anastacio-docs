@@ -304,6 +304,14 @@ Get the material mode to use for OpenGL rendering.
 
 **Return type:** KX_TEXFACE_MATERIAL, KX_BLENDER_MULTITEX_MATERIAL, KX_BLENDER_GLSL_MATERIAL
 
+### setDepthPrepass(enable)
+
+Turn the depth prepass on or off in every running scene, overriding the scene option.
+Provided for Range 1.8 compatibility.
+
+- **`enable`**: True to enable.
+  - type: boolean
+
 ### setGLSLMaterialSetting(setting, enable)
 
 Enables or disables a GLSL material setting.

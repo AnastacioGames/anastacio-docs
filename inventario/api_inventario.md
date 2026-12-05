@@ -2,7 +2,7 @@
 
 Gerado por `tools/docs/api_inventario.py`. Módulos expostos como `Range.<módulo>` e `bge.<módulo>`.
 
-**Total:** 109 classes, 10 módulos | documentados 1066 · sem doc 248 · novos 640 · só no rst 111
+**Total:** 109 classes, 10 módulos | documentados 1068 · sem doc 248 · novos 641 · só no rst 111
 
 Legenda: **novo** = existe no C++ e não está no rst (provável função da Anastacio); **sem doc** = está no rst sem descrição; **só no rst** = documentado mas não achado no C++ (removido, herdado de classe base ou definido de outro jeito).
 
@@ -10,11 +10,11 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 
 | Nome | Itens | Documentados | Sem doc | Novos | Só no rst | rst? |
 |---|---:|---:|---:|---:|---:|:---:|
-| `Range.logic` | 358 | 151 | 137 | 64 | 6 | sim |
+| `Range.logic` | 359 | 152 | 137 | 64 | 6 | sim |
 | `Range.imgui` | 42 | 0 | 0 | 42 | 0 | **não** |
 | `Range.network` | 41 | 0 | 0 | 41 | 0 | **não** |
 | `Range.audio` | 37 | 0 | 0 | 37 | 0 | **não** |
-| `Range.render` | 69 | 47 | 0 | 21 | 1 | sim |
+| `Range.render` | 70 | 48 | 0 | 21 | 1 | sim |
 | `Range.events` | 135 | 9 | 111 | 15 | 0 | sim |
 | `Range.network.steam` | 9 | 0 | 0 | 9 | 0 | **não** |
 | `Range.constraints` | 52 | 43 | 0 | 8 | 1 | sim |
@@ -29,7 +29,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_Camera` | 81 | 32 | 0 | 49 | 0 | sim |
 | `KX_Speaker` | 42 | 0 | 0 | 42 | 0 | **não** |
 | `KX_ParticleSystem` | 36 | 0 | 0 | 36 | 0 | **não** |
-| `KX_2DFilterManager` | 23 | 4 | 0 | 19 | 0 | sim |
+| `KX_2DFilterManager` | 24 | 4 | 0 | 20 | 0 | sim |
 | `KX_WorldInfo` | 36 | 19 | 0 | 17 | 0 | sim |
 | `KX_VehicleWrapper` | 32 | 16 | 0 | 16 | 0 | sim |
 | `KX_MeshBuilderSlot` | 15 | 0 | 0 | 15 | 0 | **não** |
@@ -152,7 +152,7 @@ Origem pelo git: **326** adicionados depois de 15/09/2026 (Anastacio, marcados c
 - **EXP_BaseListValue** (source/source/gameengine/Expressions/intern/BaseListValue.cpp): `append`, `reverse`, `index`, `count`, `get`, `filter`, `from_id`
 - **EXP_BaseListWrapper** (source/source/gameengine/Expressions/intern/BaseListWrapper.cpp): `get`
 - **KX_2DFilter** (source/source/gameengine/Ketsji/KX_2DFilter.cpp): `recompile`, `setUniform`, `compileLog` (só leitura) ✦2026-10-10, `sourceName` (só leitura) ✦2026-10-10, `sourcePath` (só leitura) ✦2026-10-10, `activeUniforms` (só leitura) ✦2026-10-10
-- **KX_2DFilterManager** (source/source/gameengine/Ketsji/KX_2DFilterManager.cpp): `changeFxaaValues`, `changeTonemapValues`, `changeBloomValues`, `changeGrainValues`, `changeLightScatterValues`, `changeSSRValues`, `changeSSAOValues`, `changeSSGIValues`, `fxaaEnabled` ✦2026-10-09, `fxaaEdgeThreshold` ✦2026-10-09, `fxaaEdgeThresholdMin` ✦2026-10-09, `fxaaSubpix` ✦2026-10-09, `fxaaSearchSteps` ✦2026-10-09, `taaEnabled` ✦2026-11-01, `taaSharpen` ✦2026-11-01, `taaUpscale` ✦2026-11-11, `grainEnabled` ✦2026-10-09, `grainStrength` ✦2026-10-09, `compositor` (só leitura) ✦2026-10-26
+- **KX_2DFilterManager** (source/source/gameengine/Ketsji/KX_2DFilterManager.cpp): `changeFxaaValues`, `changeTonemapValues`, `changeBloomValues`, `changeGrainValues`, `changeLightScatterValues`, `changeSSRValues`, `changeSSAOValues`, `changeSSGIValues`, `changeGlobalIlluminationValues`, `fxaaEnabled` ✦2026-10-09, `fxaaEdgeThreshold` ✦2026-10-09, `fxaaEdgeThresholdMin` ✦2026-10-09, `fxaaSubpix` ✦2026-10-09, `fxaaSearchSteps` ✦2026-10-09, `taaEnabled` ✦2026-11-01, `taaSharpen` ✦2026-11-01, `taaUpscale` ✦2026-11-11, `grainEnabled` ✦2026-10-09, `grainStrength` ✦2026-10-09, `compositor` (só leitura) ✦2026-10-26
 - **KX_AnimationEvent** (source/source/gameengine/Ketsji/KX_AnimationEvent.cpp): `getFireCount`, `triggers` (só leitura)
 - **KX_AnimationEventManager** (source/source/gameengine/Ketsji/KX_AnimationEventManager.cpp): `events` (só leitura)
 - **KX_BlenderMaterial** (source/source/gameengine/Ketsji/KX_BlenderMaterial.cpp): `passIndex`

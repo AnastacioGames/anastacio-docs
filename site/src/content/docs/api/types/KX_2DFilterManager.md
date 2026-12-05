@@ -123,6 +123,10 @@ Liga/desliga o Bloom da cena e muda intensidade e limiar de brilho.
 
 Liga ou desliga o FXAA (anti-serrilhado) da cena.
 
+### changeGlobalIlluminationValues()
+
+<span class="ae-badge pendente">sem documentação</span> <small>método</small>
+
 ### changeGrainValues(enabled, strength)
 
  <small>método</small>

@@ -2,7 +2,7 @@
 
 Single-file version of the API reference, for search and local AI (RAG). Each function and property has its own heading.
 
-123 pages, 2199 entries (functions, properties and constants).
+123 pages, 2202 entries (functions, properties and constants).
 
 ## Contents
 
@@ -2261,6 +2261,28 @@ from `getSceneList`
   - type: integer
 - **`asynchronous`**: Compile the scene shaders a few per frame (budget of `setLibLoadFrameBudget`) before the scene joins `getSceneList`, so a loading screen keeps drawing; its logic starts only then.
   - type: boolean
+
+#### transitionScene(name, effect='FADE', duration=1.0, color=(0.0, 0.0, 0.0))
+
+Replaces the current scene with a screen effect over the whole frame, HUD included.
+The old scene keeps running one more frame, then its last picture mixes into the new scene.
+
+> **Note:**
+Only replacement. With stereo rendering, or a duration of 0, the scene is replaced without effect.
+Another replacement or removal of the current scene in the same frame wins over the transition.
+
+- **`name`**: The name of the new scene
+  - type: string
+- **`effect`**: `'FADE'` (through a color), `'CROSSFADE'`, `'WIPE'`, `'SLIDE'`, `'CIRCLE'`, `'BLINDS'`, `'PIXELIZE'`, `'DISSOLVE'`, `'SWIRL'`, `'CLOCK'`, `'ZOOM'`, `'GLITCH'`, or the name of a Text of the file that defines the GLSL function `vec4 transition(vec2 uv)`
+  - type: string
+- **`duration`**: Duration in seconds
+  - type: float
+- **`color`**: Color of `'FADE'`
+  - type: tuple of 3 floats
+
+**Returns:** False if the scene does not exist or the effect is unknown.
+
+**Return type:** boolean
 
 #### sendMessage(subject, body="", to="", message_from="")
 
@@ -4931,6 +4953,14 @@ Deprecated and no longer functional.
 Get the material mode to use for OpenGL rendering.
 
 **Return type:** KX_TEXFACE_MATERIAL, KX_BLENDER_MULTITEX_MATERIAL, KX_BLENDER_GLSL_MATERIAL
+
+#### setDepthPrepass(enable)
+
+Turn the depth prepass on or off in every running scene, overriding the scene option.
+Provided for Range 1.8 compatibility.
+
+- **`enable`**: True to enable.
+  - type: boolean
 
 #### setGLSLMaterialSetting(setting, enable)
 
@@ -8707,6 +8737,10 @@ Turns the scene Bloom on/off and changes intensity and brightness threshold.
  `method`
 
 Turns the scene FXAA (anti-aliasing) on or off.
+
+#### changeGlobalIlluminationValues()
+
+*(undocumented)* `method`
 
 #### changeGrainValues(enabled, strength)
 

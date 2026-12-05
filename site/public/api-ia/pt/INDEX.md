@@ -6,7 +6,7 @@ Como usar (para IA):
 3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).
 4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.
 
-123 páginas, 2199 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
+123 páginas, 2202 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
 
 ## Módulos
 
@@ -14,10 +14,10 @@ Como usar (para IA):
 - [Range.constraints](paginas/Range.constraints.md) - A Bullet Physics cuida da detecção de colisão e da dinâmica de corpos rígidos da game engine. (52 itens)
 - [Range.events](paginas/Range.events.md) - Este módulo guarda as constantes de teclas usadas pelo SCA_KeyboardSensor. (135 itens)
 - [Range.imgui](paginas/Range.imgui.md) - Módulo `Range.imgui` da Anastacio Engine. Também acessível como `bge.imgui`. (42 itens)
-- [Range.logic](paginas/Range.logic.md) - Módulo com as funções de lógica do jogo, importado automaticamente no namespace dos controladores Python. (357 itens; partes: props, funcs, consts)
+- [Range.logic](paginas/Range.logic.md) - Módulo com as funções de lógica do jogo, importado automaticamente no namespace dos controladores Python. (358 itens; partes: props, funcs, consts)
 - [Range.network](paginas/Range.network.md) - Módulo `Range.network` da Anastacio Engine. Também acessível como `bge.network`. (36 itens)
 - [Range.network.steam](paginas/Range.network.steam.md) - Módulo `Range.network.steam` da Anastacio Engine. Também acessível como `bge.network.steam`. (8 itens)
-- [Range.render](paginas/Range.render.md) - Exemplo usando um `Range.types.SCA_MouseSensor` e dois `Range.types.KX_ObjectActuator` para fazer o mouse look: (69 itens)
+- [Range.render](paginas/Range.render.md) - Exemplo usando um `Range.types.SCA_MouseSensor` e dois `Range.types.KX_ObjectActuator` para fazer o mouse look: (70 itens)
 - [Range.texture](paginas/Range.texture.md) - O módulo `Range.texture` permite manipular texturas durante o jogo. A textura pode vir de várias fontes: arquivos de vídeo, arquivos de imagem, captura de vídeo, buffer de memória, (162 itens; partes: props, funcs, consts)
 - [Range.track](paginas/Range.track.md) - Dados de pista gravados pelo Track Tool (`Range.track`; `bge.track` também funciona). (19 itens)
 
@@ -38,7 +38,7 @@ Como usar (para IA):
 - [EXP_PyObjectPlus](paginas/EXP_PyObjectPlus.md) - EXP_PyObjectPlus é a classe base da maioria dos outros tipos da Game Engine. (1 itens)
 - [EXP_Value](paginas/EXP_Value.md) - Esta classe é a base de outras classes. (1 itens)
 - [KX_2DFilter](paginas/KX_2DFilter.md) - Objeto de shader de filtro 2D. Pode ser alterado com as funções de `BL_Shader`. (12 itens)
-- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - Gerenciador de filtros 2D, usado para adicionar, remover e achar filtros numa cena. (23 itens)
+- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - Gerenciador de filtros 2D, usado para adicionar, remover e achar filtros numa cena. (24 itens)
 - [KX_2DFilterOffScreen](paginas/KX_2DFilterOffScreen.md) - Off screen personalizado de filtro 2D. (4 itens)
 - [KX_AddObjectActuator](paginas/KX_AddObjectActuator.md) - Atuador Edit Object (no modo Add Object) (6 itens)
 - [KX_AnimationEvent](paginas/KX_AnimationEvent.md) - Classe `Range.types.KX_AnimationEvent`. (2 itens)

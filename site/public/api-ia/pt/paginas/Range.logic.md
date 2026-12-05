@@ -235,5 +235,5 @@ Veja `Range.types.KX_StateActuator`
 Visão geral. Os itens estão nas partes abaixo:
 
 - [atributos](Range.logic--props.md) (6 itens)
-- [métodos e funções](Range.logic--funcs.md) (68 itens)
+- [métodos e funções](Range.logic--funcs.md) (69 itens)
 - [constantes](Range.logic--consts.md) (283 itens)

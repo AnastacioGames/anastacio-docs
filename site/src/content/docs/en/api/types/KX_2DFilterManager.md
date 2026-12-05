@@ -123,6 +123,10 @@ Turns the scene Bloom on/off and changes intensity and brightness threshold.
 
 Turns the scene FXAA (anti-aliasing) on or off.
 
+### changeGlobalIlluminationValues()
+
+<span class="ae-badge pendente">undocumented</span> <small>method</small>
+
 ### changeGrainValues(enabled, strength)
 
  <small>method</small>

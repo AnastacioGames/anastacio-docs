@@ -170,6 +170,7 @@ sidebar:
 </ul></article>
 <article><h3>Графика</h3><ul>
 <li>Панель Color Grading.</li>
+<li>Переходы между сценами: 12 эффектов и свой шейдер.</li>
 <li>Статичная трава одной кнопкой.</li>
 <li>Простой профиль материала для слабых ПК.</li>
 <li>Interior Mapping и Texture Array в узлах GLSL.</li>

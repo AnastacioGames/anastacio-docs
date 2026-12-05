@@ -871,6 +871,11 @@
      "status": "novo",
      "origem": "desconhecida"
     },
+    "changeGlobalIlluminationValues": {
+     "tipo": "metodo",
+     "status": "novo",
+     "origem": "desconhecida"
+    },
     "fxaaEnabled": {
      "tipo": "atributo",
      "so_leitura": false,
@@ -9131,6 +9136,10 @@
      "commit": "19c205482",
      "data": "2026-10-09"
     },
+    "transitionScene": {
+     "tipo": "funcao",
+     "status": "documentado"
+    },
     "getRandomFloat": {
      "tipo": "funcao",
      "status": "documentado"
@@ -11074,6 +11083,10 @@
      "status": "documentado"
     },
     "getGLSLMaterialSetting": {
+     "tipo": "funcao",
+     "status": "documentado"
+    },
+    "setDepthPrepass": {
      "tipo": "funcao",
      "status": "documentado"
     },

@@ -2296,6 +2296,14 @@
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
+"nome": "transitionScene",
+"assinatura": "transitionScene(name, effect='FADE', duration=1.0, color=(0.0, 0.0, 0.0))",
+"pagina": "Range.logic",
+"tipo": "function",
+"resumo": "Replaces the current scene with a screen effect over the whole frame, HUD included.",
+"arquivo": "paginas/Range.logic--funcs.md"
+},
+{
 "nome": "sendMessage",
 "assinatura": "sendMessage(subject, body=\"\", to=\"\", message_from=\"\")",
 "pagina": "Range.logic",
@@ -5544,6 +5552,14 @@
 "arquivo": "paginas/Range.render.md"
 },
 {
+"nome": "setDepthPrepass",
+"assinatura": "setDepthPrepass(enable)",
+"pagina": "Range.render",
+"tipo": "function",
+"resumo": "Turn the depth prepass on or off in every running scene, overriding the scene option.",
+"arquivo": "paginas/Range.render.md"
+},
+{
 "nome": "setGLSLMaterialSetting",
 "assinatura": "setGLSLMaterialSetting(setting, enable)",
 "pagina": "Range.render",
@@ -8669,6 +8685,14 @@
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
 "resumo": "Turns the scene FXAA (anti-aliasing) on or off.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeGlobalIlluminationValues",
+"assinatura": "changeGlobalIlluminationValues()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {

@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio.
 
-123 páginas, 2199 itens (funções, propriedades e constantes).
+123 páginas, 2202 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -2241,6 +2241,26 @@ Esta função não tem efeito na hora: a cena entra na fila e é adicionada no p
   - tipo: integer
 - **`asynchronous`**: Compila os shaders da cena aos poucos a cada frame (limite de `setLibLoadFrameBudget`) antes de a cena entrar em `getSceneList`, para a tela de carregamento continuar desenhando; a lógica da cena só começa depois disso.
   - tipo: boolean
+
+#### transitionScene(name, effect='FADE', duration=1.0, color=(0.0, 0.0, 0.0))
+
+Troca a cena atual com um efeito sobre o quadro inteiro, HUD incluído. A cena antiga roda mais um quadro e depois a última imagem dela se mistura à cena nova.
+
+> **Note:**
+Só para substituição. Com renderização estéreo, ou duração 0, a cena é trocada sem efeito. Outra substituição ou remoção da cena atual no mesmo quadro tem prioridade sobre a transição.
+
+- **`name`**: Nome da nova cena
+  - tipo: string
+- **`effect`**: `'FADE'` (passando por uma cor), `'CROSSFADE'`, `'WIPE'`, `'SLIDE'`, `'CIRCLE'`, `'BLINDS'`, `'PIXELIZE'`, `'DISSOLVE'`, `'SWIRL'`, `'CLOCK'`, `'ZOOM'`, `'GLITCH'`, ou o nome de um Text do arquivo que define a função GLSL `vec4 transition(vec2 uv)`
+  - tipo: string
+- **`duration`**: Duração em segundos
+  - tipo: float
+- **`color`**: Cor do `'FADE'`
+  - tipo: tuple of 3 floats
+
+**Retorna:** False se a cena não existe ou o efeito é desconhecido.
+
+**Tipo do retorno:** boolean
 
 #### sendMessage(subject, body="", to="", message_from="")
 
@@ -4852,6 +4872,13 @@ Obsoleto e não funciona mais.
 Pega o modo de material usado no render OpenGL.
 
 **Tipo do retorno:** KX_TEXFACE_MATERIAL, KX_BLENDER_MULTITEX_MATERIAL, KX_BLENDER_GLSL_MATERIAL
+
+#### setDepthPrepass(enable)
+
+Liga ou desliga o depth prepass em todas as cenas em execução, passando por cima da opção da cena. Existe por compatibilidade com a Range 1.8.
+
+- **`enable`**: True para ligar.
+  - tipo: boolean
 
 #### setGLSLMaterialSetting(setting, enable)
 
@@ -8454,6 +8481,10 @@ Liga/desliga o Bloom da cena e muda intensidade e limiar de brilho.
  `método`
 
 Liga ou desliga o FXAA (anti-serrilhado) da cena.
+
+#### changeGlobalIlluminationValues()
+
+*(sem documentação)* `método`
 
 #### changeGrainValues(enabled, strength)
 

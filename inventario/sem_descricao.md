@@ -1,6 +1,6 @@
 # Itens sem descrição em texto corrido
 
-17 de 2199 itens não têm uma frase de descrição (só assinatura, tipo ou parâmetros). A IA acerta menos nesses. Escreva a descrição em `conteudo/descricoes.json` ou na docstring do C++. Gerado por `tools/gerar_api_ia.py`.
+18 de 2202 itens não têm uma frase de descrição (só assinatura, tipo ou parâmetros). A IA acerta menos nesses. Escreva a descrição em `conteudo/descricoes.json` ou na docstring do C++. Gerado por `tools/gerar_api_ia.py`.
 
 
 ## Range.logic (3)
@@ -41,6 +41,10 @@
 ## Range.texture (1)
 
 - `refresh()`
+
+## KX_2DFilterManager (1)
+
+- `changeGlobalIlluminationValues()`
 
 ## KX_Speaker (1)
 

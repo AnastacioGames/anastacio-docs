@@ -2296,6 +2296,14 @@
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
+"nome": "transitionScene",
+"assinatura": "transitionScene(name, effect='FADE', duration=1.0, color=(0.0, 0.0, 0.0))",
+"pagina": "Range.logic",
+"tipo": "function",
+"resumo": "Troca a cena atual com um efeito sobre o quadro inteiro, HUD incluído. A cena antiga roda mais um quadro e depois a última imagem dela se mistura à cena nova.",
+"arquivo": "paginas/Range.logic--funcs.md"
+},
+{
 "nome": "sendMessage",
 "assinatura": "sendMessage(subject, body=\"\", to=\"\", message_from=\"\")",
 "pagina": "Range.logic",
@@ -5544,6 +5552,14 @@
 "arquivo": "paginas/Range.render.md"
 },
 {
+"nome": "setDepthPrepass",
+"assinatura": "setDepthPrepass(enable)",
+"pagina": "Range.render",
+"tipo": "function",
+"resumo": "Liga ou desliga o depth prepass em todas as cenas em execução, passando por cima da opção da cena. Existe por compatibilidade com a Range 1.8.",
+"arquivo": "paginas/Range.render.md"
+},
+{
 "nome": "setGLSLMaterialSetting",
 "assinatura": "setGLSLMaterialSetting(setting, enable)",
 "pagina": "Range.render",
@@ -8669,6 +8685,14 @@
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
 "resumo": "Liga ou desliga o FXAA (anti-serrilhado) da cena.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeGlobalIlluminationValues",
+"assinatura": "changeGlobalIlluminationValues()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {

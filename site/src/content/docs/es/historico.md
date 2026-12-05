@@ -170,6 +170,7 @@ sidebar:
 </ul></article>
 <article><h3>Gráficos</h3><ul>
 <li>Panel Color Grading.</li>
+<li>Transiciones de escena: 12 efectos y shader propio.</li>
 <li>Hierba estática con un botón.</li>
 <li>Perfil de material simple para PCs débiles.</li>
 <li>Interior Mapping y Texture Array en nodos GLSL.</li>

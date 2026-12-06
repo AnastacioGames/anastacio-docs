@@ -1,4 +1,4 @@
-"""Junta as páginas da API num único Markdown para baixar (uso em IA local/RAG).
+"""Junta as páginas da API e os guias de programação num único Markdown para baixar (uso em IA local/RAG).
 
 Lê as páginas já geradas por gerar_paginas.py e grava:
   site/public/anastacio-api-en.md  (inglês)
@@ -13,14 +13,21 @@ AQUI = Path(__file__).resolve().parents[1]
 DOCS = AQUI / "site" / "src" / "content" / "docs"
 PUBLICO = AQUI / "site" / "public"
 
+# Guias de programação anexados ao fim do arquivo: cobrem o que é Python puro
+# (Range.locale, Range.args...) e não aparece na referência gerada do C++.
+GUIAS = ["primeiro-script", "range-e-bge", "receitas", "smart-components", "idiomas",
+         "transicoes", "camera-fx", "clima", "veiculos", "multiplayer", "ui-tree",
+         "minimap", "load-mode", "microfone", "rec-play"]
+ROTULO_GUIAS = {"en": "Programming guides", "pt": "Guias de programação"}
+
 IDIOMAS = {
     "en": (DOCS / "en" / "api", "Anastacio Engine - Python API reference",
            "Single-file version of the API reference, for search and local AI (RAG). "
-           "Each function and property has its own heading.", "Contents", "Modules", "Types",
+           "Each function and property has its own heading. Programming guides are at the end.", "Contents", "Modules", "Types",
            "{} pages, {} entries (functions, properties and constants)."),
     "pt": (DOCS / "api", "Anastacio Engine - Referência da API Python",
            "Versão em arquivo único da referência da API, para busca e IA local (RAG). "
-           "Cada função e propriedade tem um título próprio.", "Índice", "Módulos", "Tipos",
+           "Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.", "Índice", "Módulos", "Tipos",
            "{} páginas, {} itens (funções, propriedades e constantes)."),
 }
 
@@ -70,7 +77,7 @@ def limpar(texto, titulos, link=None):
         linha = re.sub(r"</?(span|small)[^>]*>", "", linha)
         # links entre páginas -> âncoras deste arquivo
         def troca(mm):
-            alvo = mm.group(2).rstrip("/").split("/")[-1].split("#")[0].lower()
+            alvo = mm.group(2).split("#")[0].rstrip("/").split("/")[-1].lower()
             return f"[{mm.group(1)}]({link(titulos[alvo])})" if alvo in titulos else mm.group(1)
         linha = re.sub(r"\[([^\]]*)\]\(((?:\.\./)+[^)]*)\)", troca, linha)
         # títulos descem dois níveis: página = ##, seções = ###, membros = ####
@@ -100,6 +107,17 @@ def gerar(lang):
         corpo.append(f"## {tit}\n\n{conteudo}")
         indice.append(f"- [{tit}](#{ancora(tit)})")
     total = sum(len(re.findall(r"^#### ", c, re.M)) for c in corpo)
+    # guias depois da contagem: os títulos deles não são itens da API
+    pasta_guias = pasta.parent / "guias"
+    guias = [(n,) + ler_pagina(pasta_guias / f"{n}.md") for n in GUIAS]
+    titulos.update({n: ancora(t) for n, t, _ in guias})
+    corpo.append(f"# {ROTULO_GUIAS[lang]}")
+    indice.append(f"\n**{ROTULO_GUIAS[lang]}**\n")
+    for _, tit, texto in guias:
+        # imagens e lembretes de print não servem num arquivo de texto
+        texto = re.sub(r"<!--.*?-->|!\[[^\]]*\]\([^)]*\)", "", texto, flags=re.S)
+        corpo.append(f"## {tit}\n\n{limpar(texto, titulos)}")
+        indice.append(f"- [{tit}](#{ancora(tit)})")
     cab = f"# {titulo}\n\n{intro}\n\n{resumo.format(len(paginas), total)}\n\n## {rot_ind}\n"
     texto = cab + "\n".join(indice) + "\n\n---\n\n" + "\n\n---\n\n".join(corpo) + "\n"
     PUBLICO.mkdir(exist_ok=True)

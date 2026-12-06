@@ -1,6 +1,6 @@
 # Anastacio Engine - Referência da API Python
 
-Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio.
+Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.
 
 123 páginas, 2202 itens (funções, propriedades e constantes).
 
@@ -134,6 +134,24 @@ Versão em arquivo único da referência da API, para busca e IA local (RAG). Ca
 - [SCA_XORController](#sca_xorcontroller)
 - [Texture](#texture)
 - [TrackLine](#trackline)
+
+**Guias de programação**
+
+- [Primeiro script](#primeiro-script)
+- [Range e bge](#range-e-bge)
+- [Receitas rápidas](#receitas-rápidas)
+- [Smart Components (Range.args e classe Editor)](#smart-components-rangeargs-e-classe-editor)
+- [Idiomas do jogo (Range.locale)](#idiomas-do-jogo-rangelocale)
+- [Transições de cena](#transições-de-cena)
+- [Câmera do jogo (foco, efeitos e tremor)](#câmera-do-jogo-foco-efeitos-e-tremor)
+- [Clima (chuva, raios, nuvens e neblina)](#clima-chuva-raios-nuvens-e-neblina)
+- [Veículos](#veículos)
+- [Multiplayer](#multiplayer)
+- [UI Tree (menus e HUD no Node Editor)](#ui-tree-menus-e-hud-no-node-editor)
+- [Minimap](#minimap)
+- [Carregamento rápido (Load Mode e Cook)](#carregamento-rápido-load-mode-e-cook)
+- [Microfone e gravação de voz](#microfone-e-gravação-de-voz)
+- [Rec Play (grave cenas jogando)](#rec-play-grave-cenas-jogando)
 
 ---
 
@@ -19824,3 +19842,1133 @@ Guarda um valor por ponto com o nome `name` (curvatura, velocidade segura, qualq
 Valor do perfil `name` interpolado em `s` metros.
 
 **Tipo do retorno:** float
+
+---
+
+# Guias de programação
+
+---
+
+## Primeiro script
+
+1. Selecione um objeto na cena e adicione um sensor **Always** (com *True Level Triggering* ligado) ligado a um controlador **Python**.
+2. Crie um texto chamado `mover.py` no editor de texto e escolha-o no controlador.
+3. Cole o código e aperte **P** para jogar.
+
+```python
+import Range
+from Range import logic, events
+
+cont = logic.getCurrentController()
+own = cont.owner
+teclado = logic.keyboard
+
+if teclado.inputs[events.WKEY].active:
+    own.applyMovement((0, 0.1, 0), True)   # anda para a frente
+if teclado.inputs[events.SKEY].active:
+    own.applyMovement((0, -0.1, 0), True)
+```
+
+- `logic.getCurrentController()` devolve o controlador que está rodando o script.
+- `own` é o objeto dono do controlador, um [`KX_GameObject`](#kx_gameobject).
+- `applyMovement(vetor, local)` move o objeto; `True` usa os eixos do próprio objeto.
+
+### O mesmo com um componente
+
+Um componente faz o mesmo trabalho sem precisar de logic bricks. Ele é uma classe Python ligada ao objeto, e você pode mudar os parâmetros dela no painel, sem mexer no código.
+
+1. Crie um texto chamado `mover_componente.py` no editor de texto (o nome precisa terminar em `.py`) e cole o código abaixo.
+2. Selecione o objeto e abra a aba de componentes (ícone do Python) nas propriedades. Em **Existing Components**, escolha **In .Range File** em *Modules*, depois a classe **Mover** em *Classes*, e clique em **Register**. Se a classe não aparecer, clique no botão de atualizar no canto do painel.
+3. O componente aparece em **Object's Components**, com o campo **Velocidade**. Ajuste se quiser e aperte **P** para jogar.
+
+```python
+import Range
+from Range import logic, events
+from collections import OrderedDict
+
+class Mover(Range.types.KX_PythonComponent):
+    # parâmetros que aparecem no painel Components
+    args = OrderedDict([
+        ("Velocidade", 0.1),
+    ])
+
+    def start(self, args):
+        # roda uma vez, quando o jogo começa
+        self.velocidade = args["Velocidade"]
+
+    def update(self):
+        # roda a cada frame
+        teclado = logic.keyboard
+        if teclado.inputs[events.WKEY].active:
+            self.object.applyMovement((0, self.velocidade, 0), True)   # anda para a frente
+        if teclado.inputs[events.SKEY].active:
+            self.object.applyMovement((0, -self.velocidade, 0), True)
+```
+
+- A classe herda de [`KX_PythonComponent`](#kx_pythoncomponent).
+- `args` define os parâmetros do painel. A ordem do `OrderedDict` é a ordem em que eles aparecem.
+- `start(args)` recebe os valores do painel; `update()` roda a cada frame, antes dos logic bricks.
+- `self.object` é o objeto dono do componente, no lugar do `cont.owner` do script.
+
+**Script ou componente?** Use script com logic bricks para ligar sensores e atuadores visualmente. Use componente quando a lógica é toda em Python e você quer reaproveitar a mesma classe em vários objetos, cada um com seus próprios valores.
+
+---
+
+## Range e bge
+
+A API da engine fica no módulo **`Range`**, com **R maiúsculo**. A Range Engine escolheu a maiúscula para não confundir com a função `range()` do Python.
+
+```python
+import Range
+from Range import logic, events
+```
+
+O nome antigo **`bge`** também funciona. A engine registra cada submódulo nos dois nomes, então `Range.logic` e `bge.logic` são o mesmo objeto:
+
+```python
+import bge
+from bge import logic
+```
+
+Esta documentação usa `Range` em todos os exemplos.
+
+| Range | bge | Para que serve |
+|---|---|---|
+| `Range.logic` | `bge.logic` | Cena, objetos, tempo, propriedades globais e carregamento de arquivos |
+| `Range.types` | `bge.types` | Classes dos objetos do jogo: objetos, câmeras, luzes, sensores, atuadores |
+| `Range.render` | `bge.render` | Janela, resolução, VSync, cursor do mouse e desenho de debug |
+| `Range.events` | `bge.events` | Constantes de teclas, botões do mouse e estados de entrada |
+| `Range.constraints` | `bge.constraints` | Juntas físicas, veículos e configurações do motor de física |
+| `Range.application` | `bge.application` | Informações da aplicação, como versão e plataforma |
+| `Range.texture` | `bge.texture` | Texturas dinâmicas: vídeo, imagem, câmera e render para textura |
+| `Range.imgui` | `bge.imgui` | Janelas e controles de interface para depuração |
+| `Range.network` | `bge.network` | Multiplayer: conexão, mensagens e replicação de objetos |
+| `Range.track` | `bge.track` | Dados da pista do Track Tool: posição na pista, bordas e linha de corrida |
+
+> **Exportação para Web:**
+O validador Web avisa `WEB-PY-001` quando encontra `import bge` e sugere trocar por `import Range`.
+
+---
+
+## Receitas rápidas
+
+Trechos prontos para copiar. Todos supõem que estão dentro de um componente (`self.object` é o objeto dono) e que o arquivo começa com:
+
+```python
+import Range
+from Range import logic, events
+```
+
+### Objetos ([`KX_GameObject`](#kx_gameobject))
+
+**Mover e girar** (o `True` usa os eixos do próprio objeto):
+
+```python
+self.object.applyMovement((0.0, 0.1, 0.0), True)
+self.object.applyRotation((0.0, 0.0, 0.05), True)
+```
+
+**Distância até outro objeto:**
+
+```python
+alvo = self.object.scene.objects["Jogador"]
+if self.object.getDistanceTo(alvo) < 5.0:
+    print("perto")
+```
+
+**Olhar para um objeto** (eixo Y aponta para o alvo):
+
+```python
+vetor = self.object.getVectTo(alvo)[1]
+self.object.alignAxisToVect(vetor, 1, 0.1)
+```
+
+**Propriedade de jogo:**
+
+```python
+self.object["vida"] = self.object.get("vida", 100) - 10
+```
+
+**Raio à frente** (o que está até 10 m na frente):
+
+```python
+frente = self.object.worldPosition + self.object.worldOrientation.col[1] * 10.0
+atingido = self.object.rayCastTo(frente, 10.0)
+if atingido:
+    print("bateu em", atingido.name)
+```
+
+**Remover** (vale no fim do quadro):
+
+```python
+self.object.endObject()
+```
+
+### Cena ([`KX_Scene`](#kx_scene))
+
+**Criar um objeto de uma camada inativa** na posição de outro, por 120 quadros (0 = para sempre):
+
+```python
+cena = self.object.scene
+tiro = cena.addObject("Tiro", self.object, 120)
+```
+
+**Achar objetos pela propriedade:**
+
+```python
+inimigos = [o for o in self.object.scene.objects if "inimigo" in o]
+```
+
+**Trocar de cena e reiniciar:**
+
+```python
+self.object.scene.replace("Fase2")
+self.object.scene.restart()
+```
+
+### Tempo e teclado ([`Range.logic`](#rangelogic))
+
+**Tecla apertada agora / segurada:**
+
+```python
+teclas = logic.keyboard.inputs
+if teclas[events.SPACEKEY].activated:
+    print("pulou")
+if teclas[events.WKEY].active:
+    print("andando")
+```
+
+**Clique do mouse e posição:**
+
+```python
+mouse = logic.mouse
+if mouse.inputs[events.LEFTMOUSE].activated:
+    print("clicou em", mouse.position)
+```
+
+**Tempo:** movimento independente do FPS.
+
+```python
+dt = 1.0 / max(logic.getAverageFrameRate(), 1.0)
+self.object.applyMovement((0.0, 2.0 * dt, 0.0), True)
+```
+
+**Guardar dados entre cenas:**
+
+```python
+logic.globalDict["pontos"] = logic.globalDict.get("pontos", 0) + 1
+```
+
+---
+
+## Smart Components (Range.args e classe Editor)
+
+Um componente Python comum tem `args` e o código do jogo. O **Smart Component** é o mesmo componente com dois recursos a mais, os dois opcionais:
+
+1. **Campos melhores** com `Range.args`: slider com limite, dica ao passar o mouse, seções, lista em ordem e escolha de objeto ou cena com o mouse.
+2. **Uma classe `Editor`** que roda só no editor: arruma o objeto ao adicionar, mostra avisos nos campos, cria botões e desenha guias na viewport.
+
+O jogo não muda: `args["Velocidade"]` continua sendo um `float`, e o jogo exportado roda sem `bpy`. Componentes antigos funcionam igual.
+
+> **Exemplo pronto:**
+No Text Editor, **Templates > Components > 04 Smart Component** abre um perseguidor completo com tudo deste guia.
+
+### 1. Campos com Range.args
+
+```python
+from collections import OrderedDict
+from Range import types
+from Range.args import Float, Int, Bool, Text, Choice, Object, Scene, Color, Header
+
+class Perseguidor(types.KX_PythonComponent):
+    args = OrderedDict([
+        Header("Alvo", icon="OBJECT_DATA"),
+        ("Alvo", Object(tip="Objeto que ele persegue")),
+        ("Distancia de parada", Float(1.5, min=0, max=10, tip="Para a essa distância")),
+
+        Header("Movimento", icon="AUTO"),
+        ("Velocidade", Float(3.0, min=0, max=20, tip="Metros por segundo")),
+        ("Modo", Choice("Andar", "Andar", "Correr", "Pular")),
+        ("Olhar para o alvo", Bool(True, tip="Gira o corpo na direção do alvo")),
+        ("Cena ao pegar", Scene(tip="Cena que entra por cima ao pegar o jogador")),
+        ("Cor de alerta", Color(1.0, 0.1, 0.1, 1.0, tip="Cor ao piscar")),
+    ])
+
+    def start(self, args):
+        self.alvo = args["Alvo"]            # KX_GameObject ou None
+        self.velocidade = args["Velocidade"]
+```
+
+| Campo | No editor | No jogo chega como |
+|---|---|---|
+| `Float(valor, min, max, tip)` | número; slider quando tem `min` e `max` | `float` |
+| `Int(valor, min, max, tip)` | inteiro; slider quando tem `min` e `max` | `int` |
+| `Bool(valor, tip)` | caixa de marcar | `bool` |
+| `Text(valor, tip)` | campo de texto | `str` |
+| `Choice(padrao, item1, item2, ..., tip)` | lista na ordem escrita | `str` |
+| `Object(tip)` | escolher um objeto da cena | `KX_GameObject`, ou `None` |
+| `Scene(tip)` | escolher uma cena do arquivo | `str` com o nome (`""` se vazio), pronto para `logic.addScene` |
+| `Color(r, g, b[, a], tip)` | cor com seletor (3 ou 4 valores) | `Color` (use 4 valores para `obj.color`) |
+| `Header(nome, icon, open)` | título de seção que abre e fecha | (não é campo) |
+
+O valor fora do limite é cortado: digitar 50 num `Float(max=20)` vira 20. O formato antigo (`("Nome", 1.0)`) continua valendo na mesma lista, só sem dica. Renomear o objeto ou a cena escolhidos atualiza o campo sozinho.
+
+### 2. Pedir coisas ao adicionar: `requires`
+
+```python
+class Perseguidor(types.KX_PythonComponent):
+    requires = {"physics": "NO_COLLISION", "components": ["vida.Vida"]}
+```
+
+Ao adicionar o componente, o editor ajusta o tipo de física do objeto e adiciona os outros componentes da lista.
+
+### 3. A classe Editor
+
+Fica dentro do componente. O jogo nunca roda essa classe. Ela pode usar `bpy`, mas importe só dentro dos métodos. Lá dentro, `self.object` é o objeto e `self.args["Campo"]` lê e grava os campos.
+
+```python
+class Perseguidor(types.KX_PythonComponent):
+    # ... args, start, update ...
+
+    class Editor:
+        buttons = [
+            ("Colocar no chão", "colocar_no_chao", "TRIA_DOWN_BAR"),
+        ]
+
+        def on_attach(self, obj):
+            # uma vez, logo que o componente entra no objeto
+            self.args["Nome"] = obj.name
+
+        def on_change(self, obj, nome, valor):
+            # roda para cada campo quando algo muda e ao abrir o arquivo;
+            # devolver um texto mostra um aviso embaixo do campo
+            if nome == "Velocidade" and valor > 15:
+                return "Muito rápido: pode atravessar paredes"
+            if nome == "Alvo" and valor is None:
+                return "Sem alvo: ele vai ficar parado"
+
+        def colocar_no_chao(self, obj, context):
+            context.scene.update()
+            menor_z = min((obj.matrix_world * v.co).z for v in obj.data.vertices)
+            obj.location.z -= menor_z
+
+        def draw_gizmo(self, obj, args, g, selected):
+            # desenho na viewport, não aparece no jogo
+            pos = obj.matrix_world.translation
+            g.circle(pos, args["Distancia de parada"], "GREEN")
+            if args["Alvo"] is not None:
+                g.arrow(pos, args["Alvo"].matrix_world.translation, "YELLOW", width=2)
+```
+
+| Item | Quando roda |
+|---|---|
+| `on_attach(self, obj)` | Uma vez, quando o componente é adicionado. |
+| `on_change(self, obj, nome, valor)` | Quando um campo muda e ao abrir o arquivo. O texto devolvido vira aviso. |
+| `buttons = [(texto, metodo, icone)]` | Botões no fim da caixa do componente; o método recebe `(obj, context)` e tem undo. |
+| `draw_gizmo(self, obj, args, g, selected)` | A cada redesenho da viewport. `g` tem `line`, `path`, `circle`, `sphere`, `box`, `arrow` e `text`; cores por nome (`"RED"`) ou `(r, g, b)`, posições no mundo. |
+
+Por padrão os gizmos só aparecem com o objeto selecionado. A opção **Overlay > Component Gizmos** muda isso.
+
+Erro no código do `Editor` aparece em vermelho na caixa do componente e não afeta o jogo.
+
+### 4. Interface própria: `draw_ui`
+
+Para desenhar a caixa do componente do seu jeito, crie `draw_ui(self, layout, obj, comp)` na classe `Editor`. `layout` é o mesmo do Blender (`row()`, `column()`, `prop()`, `operator()`, `label()`). O desenho entra depois dos campos e antes dos botões.
+
+```python
+class VideoPlayer(types.KX_PythonComponent):
+    # ... args, start, update ...
+
+    class Editor:
+        fields = False          # esconde a lista padrão de campos
+
+        def draw_ui(self, layout, obj, comp):
+            # layout é o layout do Blender
+            layout.prop(obj, "name")
+            layout.label("Arquivo: %s" % comp.args["File"])
+```
+
+Com `fields = False`, só o seu `draw_ui` aparece. O **Video Player** e o **Rigid Body Joint** da engine já são feitos assim. Se o `draw_ui` der erro, aparece um aviso vermelho e o resto da caixa continua.
+
+---
+
+## Idiomas do jogo (Range.locale)
+
+A Anastacio traduz os textos do jogo sem precisar de código. As traduções ficam numa tabela, `locale/translations.csv`, ao lado do `.range`. Ela abre no Excel, no LibreOffice ou no Google Sheets.
+
+### 1. Prepare no editor
+
+1. **Salve o `.range`.** A pasta `locale/` é criada ao lado dele.
+2. Abra **Properties > Scene > Game Languages** e clique em **Enable Languages**. Escolha em que idioma os textos estão escritos e qual é a primeira tradução. Todos os textos da cena já entram na tabela.
+3. **Escreva as traduções.** **Open Table** abre a tabela no Text Editor (Alt+S salva). Se preferir, abra `locale/translations.csv` numa planilha. Cada linha é um texto e cada coluna é um idioma. Célula vazia mostra o idioma original. O painel mostra quantos textos faltam em cada idioma.
+4. **Confira na viewport.** **Preview Language** mostra os textos no idioma escolhido. O arquivo sempre guarda o original.
+5. **Menu de idioma.** Selecione um texto e clique em **Make it a Language Button** (aba do texto > **Translation**). No jogo, cada clique nele passa para o próximo idioma, e o texto mostra o nome do idioma ("Português (Brasil)").
+
+A escolha do jogador fica salva. Na primeira vez, o jogo usa o idioma do sistema operacional.
+
+#### Mais coisas no painel
+
+- **Texto novo:** clique em **Translate All Texts** de novo. O painel avisa quando há textos fora da tabela.
+- **Mais idiomas:** **Add Language**. O `X` ao lado de um idioma remove a coluna.
+- **Letras que a fonte não tem (russo, japonês…):** **Generate Atlases** grava as letras de cada idioma. Para usar outra fonte num idioma, preencha `font` no `locale.json` (botão **Config**).
+- **Language Button:** em **Game > Components** dá para escolher a ação (Next, Previous ou Set num idioma), uma tecla e se o texto mostra o nome do idioma.
+
+### 2. Os arquivos
+
+`locale/translations.csv`: primeira coluna é a chave, as outras são os idiomas (códigos como `en`, `pt-BR`, `es`, `ru`). Colunas `context`, `note` ou que começam com `_` são ignoradas, então servem para anotações.
+
+```
+key,pt-BR,en,ru
+menu.play,Jogar,Play,Играть
+hud.lap,Volta {lap} de {total},Lap {lap} of {total},Круг {lap} из {total}
+```
+
+`locale/locale.json` (opcional): idioma base, nomes e fonte/atlas por idioma.
+
+```json
+{
+  "base": "pt-BR",
+  "languages": {
+    "ru": { "font": "Roboto-Regular", "atlas": "LocaleAtlas_ru" }
+  }
+}
+```
+
+Quando falta a tradução, a engine tenta nesta ordem: `pt-BR` → `pt` → idioma base → a própria chave.
+
+### 3. Em scripts (opcional)
+
+```python
+import Range
+
+Range.locale.language = "pt-BR"              # troca todos os textos na hora
+Range.locale.tr("hud.lap", lap=2, total=3)   # "Volta 2 de 3"
+Range.locale.next()                          # próximo idioma da tabela
+Range.locale.languages                       # ['pt-BR', 'en', 'ru']
+Range.locale.name()                          # 'Português (Brasil)'
+```
+
+| Item | O que faz |
+|---|---|
+| `language` | Código do idioma atual. Mudar atualiza todos os textos traduzidos e salva a escolha. |
+| `languages` | Idiomas da tabela, na ordem das colunas. |
+| `baseLanguage` | Idioma base (do `locale.json` ou a primeira coluna). |
+| `systemLanguage` | Idioma do sistema operacional, ou `""`. |
+| `keys` | Todas as chaves da tabela. |
+| `tr(key, **valores)` | Texto da chave no idioma atual, com `{campos}` preenchidos. `get` é o mesmo. |
+| `has(key)` | `True` se a chave existe na tabela. |
+| `set_language(code, save=True)` | Igual a mudar `language`; com `save=False` não salva a escolha. |
+| `next()` / `previous()` / `step(n)` | Anda pela lista de idiomas e devolve o novo código. |
+| `name(code=None)` | Nome do idioma na própria língua ("Русский"). |
+| `reload()` | Lê a tabela e o `locale.json` de novo. |
+| `onChange` | Lista de funções `f(codigo)` chamadas depois de trocar o idioma. |
+
+```python
+import Range
+
+def atualizar_hud(codigo):
+    print("idioma agora é", Range.locale.name(codigo))
+
+Range.locale.onChange.append(atualizar_hud)
+```
+
+#### Com logic bricks
+
+Sensores **Mouse Over** + **Left Button** → controlador **Python** em modo **Module** com `range_locale.next` (ou `range_locale.previous`). Não precisa de script.
+
+### 4. Textos pelo Python
+
+Cada texto ([`KX_FontObject`](#kx_fontobject)) tem:
+
+- `translationKey`: chave da tabela. Com ela, o texto troca sozinho quando o idioma muda.
+- `useLanguageFont`: usa a fonte e o atlas do idioma atual.
+- `font` e `atlas`: trocam a fonte ou o Bitmap Atlas na hora.
+
+```python
+import Range
+
+texto = Range.logic.getCurrentScene().objects["Titulo"]
+texto.translationKey = "menu.play"
+texto.useLanguageFont = True
+```
+
+---
+
+## Transições de cena
+
+> **Note:**
+Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+
+A troca de cena pode acontecer com um efeito sobre a tela inteira, HUD incluído.
+
+### Com logic bricks
+
+1. No atuador **Scene**, escolha o modo **Set Scene** e a cena de destino.
+2. Em **Transition**, escolha o efeito (**None** troca na hora).
+3. Ajuste **Duration**, em segundos. **Color** vale para o Fade e também é enviada aos efeitos Custom.
+4. Use **Preview** para ver o efeito sobre a 3D View com duas imagens de exemplo; Esc ou um clique para.
+
+Efeitos prontos: `FADE`, `CROSSFADE`, `WIPE`, `SLIDE`, `CIRCLE`, `BLINDS`, `PIXELIZE`, `DISSOLVE`, `SWIRL`, `CLOCK`, `ZOOM`, `GLITCH`.
+
+### Com Python
+
+O nome do efeito vai em `effect`. A função devolve `False` se a cena ou o efeito não existir.
+
+```python
+import Range
+
+Range.logic.transitionScene("Fase2", effect="CIRCLE", duration=1.5)
+```
+
+### Efeito próprio (Custom)
+
+Escolha **Custom** e aponte um Text do arquivo (o botão **+** cria um modelo). O texto define `vec4 transition(vec2 uv)`, como no gl-transitions, com `progress` de 0 a 1, `ratio`, `transition_color`, `getFromColor(uv)` e `getToColor(uv)`. Escreva números com ponto (`1.0`, não `1`), porque a versão Web exige. Em Python, passe o nome do Text em `effect`. Não dê ao Text o nome de um efeito pronto (como `FADE`): o efeito pronto tem prioridade.
+
+```glsl
+vec4 transition(vec2 uv)
+{
+	return mix(getFromColor(uv), getToColor(uv), progress);
+}
+```
+
+### Limites
+
+- Só vale para substituir a cena atual.
+- Com estéreo ou duração 0, ou se o Custom tiver erro de compilação, a cena troca sem efeito. O erro aparece no console na prévia.
+- Testado no Windows e, os doze efeitos prontos, na Web. No celular ainda não foi testado.
+
+---
+
+## Câmera do jogo (foco, efeitos e tremor)
+
+A câmera da Anastacio tem efeitos nativos: foco que acompanha um objeto, rastreio (a câmera gira para seguir o alvo), DOF, desfoque de velocidade, aberração, vinheta e tremor. Tudo é configurado nas propriedades da câmera e pode ser mudado pelo Python em [`KX_Camera`](#kx_camera).
+
+Tudo vem desligado. Só a câmera ativa da cena é atualizada.
+
+### 1. Foco e rastreio no editor
+
+Selecione a câmera e abra **Properties > Camera** (com o motor Range Game).
+
+No painel **Focus & Tracking**:
+
+1. Em **Focus**, escolha **Object** e coloque o objeto que a câmera deve seguir (o carro, o jogador).
+2. Em **Tracking**, escolha **Look At**. A câmera continua no lugar, mas gira suavemente para manter o alvo na tela.
+3. **Track Smooth** controla a suavidade (em segundos). **Framing Offset** com Y negativo deixa o alvo um pouco abaixo do centro.
+
+### 2. Efeitos
+
+No painel **Camera Effects**:
+
+- **DOF**: desfoca o que está fora da distância de foco. Funciona junto com o foco do passo anterior.
+- **Speed Blur**: borrão radial que cresce com a velocidade da câmera. **Full Speed** é a velocidade (m/s) em que o efeito chega ao máximo.
+- **Protect Focus**: deixa o alvo em foco fora do borrão (o carro continua nítido).
+- **Vignette / Fisheye**: cantos escuros e distorção de lente.
+
+Cada efeito só custa desempenho enquanto estiver ligado.
+
+### 3. Tremor por script
+
+`shake(trauma, duration)` treme a câmera. `trauma` vai de 0 a 1 e vários tremores somam. Exemplo: tremer quando apertar Espaço, como numa explosão.
+
+```python
+import Range
+from Range import events, logic
+
+class TremerNoEspaco(Range.types.KX_PythonComponent):
+    args = {}
+
+    def start(self, args):
+        pass
+
+    def update(self):
+        teclado = logic.keyboard.inputs[events.SPACEKEY]
+        if teclado.activated:
+            camera = self.object.scene.active_camera
+            camera.shake(0.8, 0.6)
+```
+
+Anexe em qualquer objeto da cena. A força e a frequência do tremor ficam no painel **Camera Shake** da câmera (ou em `shakeAmplitude` e `shakeFrequency`).
+
+### 4. Ligar efeitos pelo menu do jogo
+
+Um menu de opções pode ligar ou desligar efeitos durante o jogo:
+
+```python
+camera = Range.logic.getCurrentScene().active_camera
+camera.useSpeedBlur = True
+camera.speedBlurStrength = 0.5
+camera.useDof = False
+```
+
+### Grão de filme
+
+O grão fica na cena, não na câmera: **Render > Post Processing Shaders**, opção Film Grain. No jogo:
+
+```python
+cena = Range.logic.getCurrentScene()
+cena.filterManager.changeGrainValues(True, 0.3)
+```
+
+---
+
+## Clima (chuva, raios, nuvens e neblina)
+
+O clima da Anastacio fica no **World**: chuva, respingos, poças, raios, nuvens, Sky Layers, nuvens volumétricas e neblina volumétrica. Você deixa tudo pronto no editor e muda os valores durante o jogo pelo Python, com [`setWeather`](#kx_worldinfo).
+
+### 1. Prepare no editor
+
+1. Abra a aba **World** nas propriedades.
+2. No painel **Weather**, ligue **Rain** e ajuste a intensidade até gostar do resultado na viewport.
+3. Se for usar nuvens, ligue **Clouds** (ou Sky Layers / Volumetric Clouds) já no editor.
+
+> **Caution:**
+As nuvens precisam de um passe criado no carregamento. Se nenhuma delas estiver ligada no World quando o jogo abre, `setWeather("clouds", True)` não tem onde desenhar. Ligue no editor e, se quiser começar sem nuvens, zere a cobertura pelo script.
+
+### 2. Mude o clima pelo script
+
+Crie `clima.py` no Text Editor, anexe como componente em qualquer objeto da cena (por exemplo o Cubo) e registre como no guia [Primeiro script](#primeiro-script).
+
+```python
+import Range
+from collections import OrderedDict
+
+class Clima(Range.types.KX_PythonComponent):
+    args = OrderedDict([
+        ("Segundos ate a tempestade", 5.0),
+    ])
+
+    def start(self, args):
+        self.espera = args["Segundos ate a tempestade"]
+        self.tempo = 0.0
+        self.tempestade = False
+        mundo = self.object.scene.world
+        mundo.setWeather("rain", True)
+        mundo.setWeather("rain_intensity", 0.2)
+
+    def update(self):
+        self.tempo += 1.0 / Range.logic.getAverageFrameRate()
+        if not self.tempestade and self.tempo >= self.espera:
+            self.tempestade = True
+            mundo = self.object.scene.world
+            mundo.setWeather("rain_intensity", 1.0)
+            mundo.setWeather("puddles", True)
+            mundo.setWeather("lightning", True)
+            mundo.strikeLightning()
+```
+
+O que acontece:
+
+- no começo cai uma chuva fraca;
+- depois de 5 segundos a chuva engrossa, aparecem poças e cai um raio na hora; os raios automáticos continuam a cada intervalo.
+
+### Nomes que você pode mudar
+
+Os nomes aceitam o prefixo `weather.` (opcional). Alguns dos mais usados:
+
+| Nome | Tipo | O que faz |
+|---|---|---|
+| `rain` | bool | Liga a chuva |
+| `rain_intensity` | float | Quanto chove |
+| `rain_wind` | float | Inclinação da chuva pelo vento |
+| `puddles` | bool | Poças no chão |
+| `wet` | bool | Superfícies molhadas: escurecem e brilham enquanto chove e secam depois |
+| `lightning` | bool | Raios automáticos |
+| `clouds` | bool | Nuvens (precisa do passe, veja o aviso acima) |
+| `cloud_coverage` | float | Quanto do céu fica coberto |
+| `vfog` | bool | Neblina volumétrica |
+| `vfog_density` | float | Densidade da neblina |
+
+A lista completa está em [`KX_WorldInfo.setWeather`](#kx_worldinfo). Um nome errado gera erro, o que ajuda a achar erros de digitação.
+
+### Sem script: Logic Bricks
+
+O atuador **Weather Effects** faz as mesmas mudanças sem Python. Ligue um sensor (Keyboard, Delay, Property) a ele e escolha o que mudar.
+
+---
+
+## Veículos
+
+A Anastacio cria o veículo sozinha a partir do painel **Physics > Vehicle**. Você só configura as rodas e anexa um controle.
+
+### 1. Monte o carro
+
+Você precisa de um chassi (a carroceria) e um objeto para cada roda.
+
+1. Selecione o chassi. Em **Properties > Physics**, use **Rigid Body** e ligue o veículo no painel **Vehicle**.
+2. Na lista de rodas, adicione uma entrada para cada roda e escolha o objeto dela.
+3. Em cada roda, ajuste **raio**, **suspensão**, se ela **esterça** (as da frente) e se ela **traciona**.
+
+> **Tip:**
+O demo **Vehicle** que vem com a engine (pasta `demos/Vehicle`) já traz um carro montado. Abra para ver valores que funcionam.
+
+### 2. Dirija com o componente pronto
+
+Anexe o componente `VehiclePlayerComponent` (arquivo `vehicle_player_component.py` do demo) no chassi.
+
+- **W** acelera, **S** dá ré, **A/D** esterçam;
+- **Espaço** freia, **Shift esquerdo** é o freio de mão;
+- com marchas cadastradas no painel Vehicle, o câmbio troca sozinho (ou com E/Q no manual).
+
+O componente publica as propriedades `vehicle_speed_kmh`, `vehicle_rpm` e `vehicle_gear` no chassi, úteis para um velocímetro.
+
+> **Tip:**
+Pela convenção do projeto, a frente do chassi aponta para **+Y**. Se o carro andar de ré ao apertar W, ligue **Invert Direction** nas propriedades do `VehiclePlayerComponent`.
+
+### 3. Ou controle pelo Python
+
+`getVehicle()` devolve o veículo do chassi ([`KX_VehicleWrapper`](#kx_vehiclewrapper)). Um controle mínimo:
+
+```python
+import Range
+from Range import events, logic
+
+class DirigirSimples(Range.types.KX_PythonComponent):
+    args = {}
+
+    def start(self, args):
+        self.carro = self.object.getVehicle()
+
+    def update(self):
+        if self.carro is None:
+            return
+        tecla = logic.keyboard.inputs
+        forca = 0.0
+        if tecla[events.WKEY].active:
+            forca = -1500.0
+        elif tecla[events.SKEY].active:
+            forca = 800.0
+        volante = 0.0
+        if tecla[events.AKEY].active:
+            volante = 0.4
+        elif tecla[events.DKEY].active:
+            volante = -0.4
+
+        for roda in range(self.carro.getNumWheels()):
+            self.carro.applyEngineForce(forca, roda)
+            self.carro.applyBraking(0.0, roda)
+        self.carro.setSteeringValue(volante, 0)
+        self.carro.setSteeringValue(volante, 1)
+```
+
+Anexe no chassi. As rodas 0 e 1 são as duas primeiras da lista do painel (as que esterçam).
+
+> **Note:**
+O sinal da força depende de para onde o chassi aponta. Se o carro andar de ré com W, troque os sinais.
+
+### Salvar o acerto do carro
+
+`vehicle.savePreset("//acerto.json")` grava massa, suspensão, atrito e rodas num arquivo. `vehicle.loadPreset(...)` reaplica o acerto no mesmo carro, por exemplo para trocar entre "asfalto" e "terra".
+
+---
+
+## Multiplayer
+
+O multiplayer da Anastacio é servidor e clientes: quem cria a sala (o **host**) roda a simulação e os outros jogadores recebem o estado dela. Funciona em rede local, por IP e, com o complemento Steam, pela Steam.
+
+O módulo é [`Range.network`](#rangenetwork).
+
+### 1. Menu de sala pronto
+
+Anexe o componente `anastacio_network.component.AnastacioNetworkComponent` num objeto que fique na cena o tempo todo (uma câmera ou um Empty).
+
+Ele mostra uma janela com **Criar sala**, **Procurar salas** (rede local), **Entrar por IP**, lista de jogadores, "pronto" e chat. O host aperta **Iniciar** quando todos estiverem prontos.
+
+Opções do componente:
+
+- **default_port**: porta da sala (padrão 7777);
+- **max_players**: quantas pessoas cabem;
+- **game_id**: identifica o seu jogo, para não aparecer sala de outro jogo na busca.
+
+### 2. Sincronizar um objeto
+
+Selecione o objeto e abra **Properties > Physics**, painel **Network**:
+
+1. Ligue **Replicate**.
+2. Marque o que sincronizar: posição (**Sync Transform**), velocidade, rotação.
+3. Para enviar uma propriedade de jogo também (vida, pontos), ligue o botão **Rep** ao lado dela na lista de propriedades.
+
+Objetos replicados são do host: ele move, os outros veem.
+
+### 3. Um jogador para cada pessoa
+
+Deixe um objeto `Jogador` com **Replicate** numa **camada inativa**. O host cria uma cópia quando alguém entra:
+
+```python
+import Range
+from Range import network
+
+class Partida(Range.types.KX_PythonComponent):
+    args = {}
+
+    def start(self, args):
+        self.jogadores = {}
+        network.on_player_join(self.entrou)
+        network.on_player_leave(self.saiu)
+
+    def entrou(self, cliente, nome):
+        jogador = network.spawn("Jogador", owner=cliente, position=(cliente * 2.0, 0.0, 1.0))
+        self.jogadores[cliente] = jogador
+
+    def saiu(self, cliente):
+        jogador = self.jogadores.pop(cliente, None)
+        if jogador is not None:
+            network.despawn(jogador)
+
+    def update(self):
+        pass
+```
+
+`on_player_join` e `on_player_leave` só são chamados no host. `owner=cliente` diz de quem é aquele boneco.
+
+### 4. Mandar os comandos de cada jogador
+
+Cada jogador envia o próprio input, e o host aplica no boneco dele. O input é um `bytes` de até 57 bytes:
+
+```python
+import struct
+import Range
+from Range import events, logic, network
+
+class InputDoJogador(Range.types.KX_PythonComponent):
+    args = {}
+
+    def start(self, args):
+        pass
+
+    def update(self):
+        t = logic.keyboard.inputs
+        frente = int(t[events.WKEY].active) - int(t[events.SKEY].active)
+        lado = int(t[events.DKEY].active) - int(t[events.AKEY].active)
+        network.set_input(struct.pack("bb", frente, lado))
+```
+
+Este componente fica num objeto fixo da cena (todos os jogadores rodam). No host, quem move os bonecos lê o input de cada dono:
+
+```python
+    # dentro da classe Partida
+    def update(self):
+        for cliente, jogador in self.jogadores.items():
+            dados = network.input(cliente)
+            if dados:
+                frente, lado = struct.unpack("bb", dados[:2])
+                jogador.applyMovement((lado * 0.1, frente * 0.1, 0.0), True)
+```
+
+(lembre de `import struct` no começo do arquivo da Partida)
+
+### Jogar pelo navegador e no Android
+
+Jogadores na versão Web e no APK Android entram pela sala usando WebSocket. A sala precisa ser aberta por um jogo de PC ou por um servidor `--server`, com a porta WebSocket ligada.
+
+1. Em **Properties > Export Game > Network**, confira **WebSocket Port** (padrão `7778`; `0` desliga).
+2. No jogo Web, entre usando essa porta: `network.join("192.168.0.10:7778")`.
+3. Se o jogo estiver numa página `https://`, o navegador exige `wss://`. O servidor da engine só fala `ws://`, então coloque um proxy TLS na frente e use a URL completa: `network.join("wss://game.exemplo.com/ws")`.
+
+Numa página `http://` ou em `localhost`, o endereço normal basta. Não há partida entre jogadores da Web e salas da Steam.
+
+### Testar na mesma máquina
+
+Abra o jogo duas vezes. Em uma, **Criar sala**; na outra, **Entrar por IP** com `127.0.0.1`.
+
+`network.set_simulation(120, 20, 2)` simula 120 ms de atraso, 20 ms de variação e 2% de perda, para ver como o jogo se comporta numa internet ruim.
+
+---
+
+## UI Tree (menus e HUD no Node Editor)
+
+O **UI Tree** é um tipo de árvore do Node Editor para montar a interface 2D do jogo: menu principal, opções, pausa e HUD. Tudo é desenhado por cima do jogo e funciona no desktop, na Web e no Android.
+
+### Começo rápido
+
+1. No Node Editor, troque o tipo para **UI Tree** e clique em **New**.
+2. No painel **UI Tree** (tecla N ou aba na prateleira T), clique em **+ Menu** e/ou **+ HUD**.
+   - **Menu**: telas `Menu` (Jogar, Opções, Sair) e `Opcoes` (Som, Volume, Voltar).
+   - **HUD**: barra e texto de vida no canto de cima, velocímetro no canto de baixo, botão **II** (pausa) embaixo no meio e botões **A** e **B** embaixo à esquerda, bons para toque no celular.
+3. Clique em **Setup Game Logic**. Ele liga na câmera da cena um sensor Always (pulso) com o controlador Python Module `range_ui_runtime.main` e cria as propriedades `ui_screen`, `ui_hud`, `som`, `volume`, `vida`, `velocidade`, `botao_a` e `botao_b`. Rodar de novo não duplica nada.
+4. Aperte **P**. O Bake é automático ao jogar e ao salvar.
+
+No template, **Jogar** esconde o menu e liga o HUD; **Som** e **Volume** mandam no volume geral do jogo.
+
+### Peças
+
+- **Screen**: Frame marcado como tela (**Add > Widgets > Screen**). Tem Fade, sons padrão de hover e clique, Scale Mode (**Stretch** ou **Keep Aspect**) e imagem de fundo só para o editor (**Capture Camera**).
+- **HUD Screen**: fica sempre por baixo do menu. Com o campo **Camera** preenchido, desenha só no viewport daquela câmera (útil em split screen).
+- **Widgets**: Button, Toggle, Slider, Panel e Image. No HUD: Progress Bar, Label (com formatação, ex.: `{vida:.0f}`) e Gauge. Cada widget pode ler as propriedades de outro objeto pelo campo **Object**.
+- **Eventos do Button**: On Enter, On Exit, On Over, On Press, On Release e On Click. Toggle e Slider têm **On Change**.
+- **Ações**: Print, Send Message, Go To Screen, Change Scene, Quit Game, Play Sound, Set/Add/Toggle Property e Run Python (`modulo.funcao(ui)`).
+- **Estados**: **Enabled If** e **Selected If** ligam o botão a uma propriedade bool.
+- **Âncora**: em Keep Aspect, cada widget segue um dos 9 pontos da tela (escolhido no painel UI Tree).
+
+### Controle pelo jogo
+
+- Propriedade `ui_screen` do dono do script: nome da tela a mostrar; `""` esconde o menu.
+- Propriedade `ui_hud` (bool): mostra ou esconde o HUD.
+- Logic Bricks: atuador Property em `ui_screen`, ou Send Message + sensor Message.
+- Teclado e controle: setas ou analógico mudam o foco; Enter, Espaço ou A apertam; esquerda e direita mexem o Slider.
+
+Pelo Python:
+
+```python
+import range_ui_runtime
+
+range_ui_runtime.show("Menu")   # mostra uma tela
+range_ui_runtime.hide()         # esconde o menu
+range_ui_runtime.set_hud(True)  # liga o HUD
+tela = range_ui_runtime.get()   # tela atual
+```
+
+Uma ação **Run Python** chama uma função sua recebendo o objeto `ui`:
+
+```python
+# meu_menu.py (ação Run Python: meu_menu.ao_jogar)
+def ao_jogar(ui):
+    print("Jogar clicado")
+```
+
+> **Tip:**
+O HUD lê as propriedades do jogo a cada frame. Para a barra de vida, basta mudar a propriedade `vida` no seu script ou num atuador Property.
+
+### Velocímetro e botões do HUD
+
+- **Velocímetro sem script**: preencha o campo **Object** do Gauge (ou Label/Progress Bar) com o nome do carro ou personagem. O HUD mede quanto o objeto andou a cada frame e entrega em km/h como `velocidade` (e `speed`). Funciona com física, Motion e pulo. Se o objeto tiver uma propriedade própria `velocidade`, ela é usada.
+- **II**: pausa o jogo voltando ao menu e escondendo o HUD.
+- **A** e **B**: enquanto apertados, `botao_a` e `botao_b` ficam `True` na câmera. Leia no seu script:
+
+```python
+cam = own.scene.active_camera
+if cam["botao_a"]:
+    own.applyForce((0, 0, 300))  # pulo, por exemplo
+```
+
+Os botões do HUD respondem ao toque e ao mouse quando nenhum menu está aberto. Na Web e no Android o toque é lido como um dedo só.
+
+---
+
+## Minimap
+
+O **Minimap** é um nó do HUD na [UI Tree](#ui-tree-menus-e-hud-no-node-editor). Ele não redesenha a cena: mostra uma imagem do mapa, por isso custa pouco.
+
+### Criar com um comando
+
+1. Salve o `.range`. **Add > Minimap** com Bake e **Bake Map Image** recusam cena nunca salva.
+2. Na 3D View, selecione o jogador e use **Add > Minimap**.
+3. Escolha o estilo: **Radar** (círculo que gira), **Whole Map** (quadrado parado) ou **GPS 3D** (retângulo inclinado).
+
+O comando cria o HUD, o nó que segue o objeto, a foto do mapa e a lógica da UI.
+
+### Marcar objetos
+
+Selecione o objeto e abra a aba **Object**, painel **Minimap**. Ligue **Show on Minimap**. **Own Color** dá uma cor própria; sem ela, vale a cor **Markers** do nó.
+
+Por script, a cor fica em `minimap_color`, no formato `#rrggbb`:
+
+```python
+own["minimap_color"] = "#ff3030"
+```
+
+Sem o painel, use a propriedade de jogo `minimap` ou o **Marker Prefix** no nome do objeto. Marcadores fora da área ficam presos na borda.
+
+### Ajustes do nó
+
+| Opção | O que faz |
+|---|---|
+| **World Min / Max** | Área do mundo coberta pela imagem. **Fit to Scene** mede sozinho. |
+| **Zoom Radius** | `0` mostra o mapa inteiro parado; maior que 0 segue o jogador. |
+| **Rotate with Player** | Gira o mapa com o jogador. |
+| **Camera Tilt** | Inclina a vista de 0 a 60°, como um GPS 3D. |
+| **Shape** | Circle, Square, Rectangle ou Ellipse. |
+| **Border Style** | None, Solid ou Soft. |
+
+**Bake Map Image** tira uma foto de cima das malhas visíveis, salva `<arquivo>_minimap.png` ao lado do `.range` e acerta World Min/Max.
+
+---
+
+## Carregamento rápido (Load Mode e Cook)
+
+Uma cena grande demora para abrir porque a engine converte todos os objetos antes do primeiro quadro. A Anastacio tem duas ferramentas para isso:
+
+- **Load Mode**: escolhe quais objetos entram no carregamento e quais ficam para depois.
+- **Cook**: guarda num arquivo `.cooked` o que a conversão calcula (física, malhas, shaders), para não calcular de novo.
+
+### Load Mode
+
+Selecione um objeto e abra **Properties > Object**, painel **Load Object with Scene**. São três modos:
+
+| Modo | O que acontece |
+|---|---|
+| **With Scene** | Padrão. O objeto é criado junto com a cena. |
+| **On Demand** | Fica de fora no carregamento. É criado quando um script pede ou quando um Add Object o usa pela primeira vez. |
+| **Editor Only** | Nunca vai para o jogo. Bom para objetos de referência, câmeras de trabalho, blocagem. |
+
+O modo vale para os objetos selecionados e seus filhos.
+
+#### Criar um objeto On Demand pelo script
+
+```python
+import Range
+
+cena = Range.logic.getCurrentScene()
+chefe = cena.convertObject("Chefe")
+```
+
+Se `Chefe` estiver numa camada ativa, ele aparece na cena. Se estiver numa camada inativa, vai para `objectsInactive` e fica pronto para `addObject`:
+
+```python
+cena.convertObject("Tiro")
+tiro = cena.addObject("Tiro", cena.objects["Arma"], 120)
+```
+
+`cena.unconvertedObjects` lista os nomes que ainda podem ser criados assim.
+
+#### Com Logic Bricks
+
+O atuador **Add Object** já entende On Demand: o objeto é criado na primeira vez que o atuador dispara, e as vezes seguintes só fazem cópias. Não precisa de script.
+
+### Cook
+
+O botão **Cook** fica no painel Render e ao lado do Play no cabeçalho. Ele roda a cena uma vez e grava, ao lado do `.range`, um arquivo `.cooked` com:
+
+- formas de colisão (Convex Hull e Triangle Mesh) já calculadas;
+- buffers de malha, normais e tangentes;
+- shaders compilados para a sua placa de vídeo.
+
+Na próxima abertura, a engine lê o arquivo em vez de calcular. Em testes, carregar uma cena caiu de cerca de 2,4 s para menos de 0,5 s.
+
+- O `.range` precisa estar salvo (sem arquivo salvo o botão fica apagado).
+- **Clear Cooked** apaga o cache. Se mudar uma malha, não precisa limpar: a parte mudada é recalculada.
+- No jogo exportado, o `.cooked` vai junto. Os shaders são guardados no computador do jogador na primeira abertura, que mostra uma tela de preparação.
+
+### Medir
+
+`Range.logic.getLoadLog()` mostra quanto tempo cada etapa da carga levou. Use antes e depois do Cook para ver o ganho.
+
+```python
+import Range
+
+for etapa in Range.logic.getLoadLog():
+    print(etapa)
+```
+
+---
+
+## Microfone e gravação de voz
+
+A engine grava voz no editor e ouve o microfone durante o jogo. Funciona em desktop, Web e Android.
+
+### Gravar no editor
+
+O botão **Record** fica na barra superior. Um clique grava direto para o Sequencer. Enquanto grava, ele fica vermelho e mostra o tempo e o volume.
+
+As opções ao lado do botão são:
+
+- **Record New Sound**: grava um som novo, sem colocá-lo no Sequencer.
+- **Select Microphone**: escolhe o microfone.
+- **Adjust Sound**: corte, fades, normalizar e efeitos de voz, salvos num WAV novo.
+- **Open Video Sequencer Window**: abre o Sequencer numa janela separada.
+
+Também há botão de gravar onde o som é usado: na fala da cutscene, no nó Sound da Logic Tree e nos strips de som do Sequencer.
+
+### Usar no jogo sem código
+
+**Sensor Microphone**
+
+| Modo | Quando dispara |
+|---|---|
+| **Talking** | Enquanto a voz está acima do limite. Continua ligado por **Hold** segundos. |
+| **Shout / Clap** | Um pulso quando um som forte passa do limite (palma, grito, sopro). |
+| **Silence** | Depois de **Hold** segundos abaixo do limite. |
+
+**Atuador Voice**
+
+| Modo | O que faz |
+|---|---|
+| **Record** | Grava enquanto o sensor está ligado, ou até **Max Seconds**. |
+| **Play Recording** | Toca a gravação com efeito. |
+| **Live** | Faz ouvir o microfone com efeito enquanto o sensor está ligado. |
+| **Stop** | Para a voz ao vivo. |
+| **Save WAV** | Salva a gravação como `<nome>.wav` na pasta do jogo. |
+
+Na Logic Tree, use os nós **When Talking** e **Voice**. Na UI Tree, há **Microphone Meter** e **Enable Microphone**.
+
+### Efeitos de voz
+
+`NONE`, `CHIPMUNK` (aguda), `GIANT` (grave), `ROBOT`, `RADIO`, `ECHO`, `CAVE` e `REVERSE` (só em gravações).
+
+> **Caution:**
+No modo ao vivo, use fones: caixas de som realimentam o microfone.
+
+### Usar por Python
+
+```python
+import Range
+
+# Liga o microfone (na Web, depois de um clique ou toque).
+if Range.audio.microphoneState() == "closed":
+    Range.audio.microphoneStart()
+
+# Abre a boca do personagem conforme o volume da voz.
+own["mouth"] = Range.audio.microphoneLevel()
+
+# Grava, para e toca com efeito.
+Range.audio.microphoneRecordStart()
+Range.audio.microphoneRecordStop("taunt")
+Range.audio.playVoice("taunt", effect="ROBOT", reverb=True)
+```
+
+No exemplo, `own` é o objeto do seu script. A lista completa está em [`Range.audio`](#rangeaudio), [`KX_MicrophoneSensor`](#kx_microphonesensor) e [`KX_VoiceActuator`](#kx_voiceactuator).
+
+### Web e Android
+
+No painel de export Web, a opção **Microphone** tem **Auto**, **On** e **Off**. Em **Auto**, ela liga quando o jogo usa o microfone.
+
+- **Web:** o navegador pede permissão ao jogador. O microfone começa depois do primeiro toque ou clique e precisa de `https` (ou `localhost`).
+- **Android:** o APK só pede `RECORD_AUDIO` quando o pacote foi exportado com microfone.
+
+---
+
+## Rec Play (grave cenas jogando)
+
+O **Rec Play** grava o que acontece enquanto você joga. Cada gravação vira um **Take**, com a pose de cada ator. Depois, o Take pode virar vídeo, entrar numa cutscene ou tocar por script.
+
+### Gravar no Rec Studio
+
+1. Abra **Window > Rec Studio**. Se você não tem biblioteca própria, ele abre num kit com 3 personagens, 6 ações e 4 cenários.
+2. Em **Scenery**, arraste um cenário para a cena.
+3. Em **Characters**, arraste um personagem. Ele já vira ator.
+4. Em **Actions**, arraste uma ação sobre o ator.
+5. Clique em **Record**, mova o ator e pare com **F10**. O Take aparece na lista.
+
+### Botões
+
+| Botão | O que faz |
+|---|---|
+| **Watch** | Toca todos os Takes no jogo, sem gravar. |
+| **Rerecord** | Grava de novo os atores do Take selecionado e o substitui. |
+| **Undo** | Desfaz a última gravação. |
+| **Movie** | Toca os Takes e salva o vídeo com som na pasta do arquivo. |
+
+### Gravar em camadas
+
+Ao gravar, quem não está marcado repete o Take mais recente dele. Assim, dá para gravar um ator de cada vez. **Play Other Takes** liga essa repetição, e **Collide on Replay** define se os atores repetidos colidem.
+
+### Levar para a cutscene
+
+1. Na aba **Render**, abra **Motion Recording (Experimental)**.
+2. Selecione o Take e clique em **Add to Cutscene**. A gravação não cria o evento sozinha.
+3. Em **Cutscene Sequences**, aparece um evento Play Take. Renomear o Take atualiza o evento.
+
+### Tocar por Python
+
+```python
+import Range
+
+scene = Range.logic.getCurrentScene()
+door = scene.objects["Door"]
+if not door.is_playing_take():
+    door.play_take("Take 1")
+```
+
+`scene.takes` lista os nomes, `scene.play_take(nome)` toca todos os atores, e `obj.stop_take()` para no ponto atual. Enquanto toca, o ator fica sem lógica e sem física; as duas voltam no fim. Veja [`KX_Scene`](#kx_scene) / [`KX_GameObject`](#kx_gameobject).
+
+> **Note:**
+A pose por osso ainda não é gravada, então IK e scripts que mexem em ossos não entram no Take. O corpo e as Actions entram.

@@ -7,7 +7,8 @@ Aqui a mesma referência sai em pedaços pequenos, mais um índice curto e um í
   site/public/api-ia/<lang>/paginas/<Nome>.md  uma página por classe/módulo
   site/public/api-ia/<lang>/paginas/<Nome>--props|funcs|consts.md
                                                partes de páginas grandes (KX_GameObject, Range.logic...)
-  site/public/api-ia/<lang>/busca.json         um registro por item (nome, tipo, resumo, arquivo)
+  site/public/api-ia/<lang>/guias/<nome>.md    guias de programação (lista GUIAS de gerar_md_unico.py)
+  site/public/api-ia/<lang>/busca.json         um registro por item e por guia (nome, tipo, resumo, arquivo)
   site/public/api-ia/<lang>/GUIA.md            regras e armadilhas (copiado de conteudo/guia-ia-<lang>.md)
 
 Uso: python tools/gerar_api_ia.py   (rode depois de gerar_paginas.py, junto com gerar_md_unico.py)
@@ -17,7 +18,8 @@ import re
 import shutil
 from pathlib import Path
 
-from gerar_md_unico import AQUI, DOCS, IDIOMAS, PUBLICO, ler_pagina, limpar
+from gerar_md_unico import (AQUI, DOCS, GUIAS, IDIOMAS, PUBLICO, ROTULO_GUIAS,
+                            ler_guia, ler_pagina, limpar)
 
 SAIDA = PUBLICO / "api-ia"
 CONTEUDO = AQUI / "conteudo"
@@ -29,7 +31,7 @@ TEXTOS = {
         "como": [
             "Como usar (para IA):",
             "1. Leia **GUIA.md** uma vez: regras da engine e armadilhas comuns.",
-            "2. Ache a classe ou módulo abaixo e abra só essa página (ou use `busca.json` / a ferramenta `api_buscar`).",
+            "2. Ache a classe ou módulo abaixo e abra só essa página (ou use `busca.json` / a ferramenta `api_buscar`). Para saber como montar um recurso inteiro (idiomas, Smart Components, multiplayer...), abra o guia em **guias/**.",
             "3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).",
             "4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.",
         ],
@@ -45,7 +47,7 @@ TEXTOS = {
         "como": [
             "How to use (for AI):",
             "1. Read **GUIDE.md** once: engine rules and common pitfalls.",
-            "2. Find the class or module below and open only that page (or use `busca.json` / the `api_buscar` tool).",
+            "2. Find the class or module below and open only that page (or use `busca.json` / the `api_buscar` tool). To learn how to build a whole feature (languages, Smart Components, multiplayer...), open its guide in **guias/**.",
             "3. Large pages have an overview file plus parts: `--props` (attributes), `--funcs` (methods and functions), `--consts` (constants).",
             "4. Do not invent functions: if a name is not on these pages, it does not exist in the API.",
         ],
@@ -137,6 +139,7 @@ def gerar(lang):
               (T["tipos"], False, sorted((pasta / "types").glob("*.md"), key=lambda p: p.name.lower()))]
     paginas = [(g, mod, a) + ler_pagina(a) for g, mod, arqs in grupos for a in arqs]
     titulos = {a.stem.lower(): t for _, _, a, t, _ in paginas}
+    titulos.update({n: f"guia:{n}" for n in GUIAS})
     destino = SAIDA / lang
     if destino.exists():
         shutil.rmtree(destino)
@@ -144,7 +147,7 @@ def gerar(lang):
 
     busca, indice, grupo_atual, n_itens = [], [], None, 0
     for grupo, modulo, arq, tit, texto in paginas:
-        corpo = limpar(texto, titulos, link=lambda t: f"{t}.md")
+        corpo = limpar(texto, titulos, link=lambda t: f"../guias/{t[5:]}.md" if t.startswith("guia:") else f"{t}.md")
         bl = blocos(corpo)
         itens = [(t, c) for tp, t, c in bl if tp == "item"]
         n_itens += len(itens)
@@ -197,6 +200,21 @@ def gerar(lang):
         indice.append(f"- [{tit}](paginas/{arquivo_pag}) - {resumo or T['sem_resumo']} "
                       f"({len(itens)} {T['itens']}{extra})")
 
+    (destino / "guias").mkdir()
+    indice.append(f"\n## {ROTULO_GUIAS[lang]}\n")
+    for nome in GUIAS:
+        tit, texto = ler_guia(pasta, nome)
+        desc = re.search(r'^description:\s*"?(.*?)"?\s*$',
+                         (pasta.parent / "guias" / f"{nome}.md").read_text(encoding="utf-8"), re.M)
+        desc = desc.group(1) if desc else ""
+        corpo = limpar(texto, titulos, link=lambda t: f"{t[5:]}.md" if t.startswith("guia:")
+                       else f"../paginas/{t}.md")
+        (destino / "guias" / f"{nome}.md").write_text(
+            descer(f"## {tit}\n\n{corpo}").replace("## ", "# ", 1) + "\n", encoding="utf-8")
+        busca.append({"nome": nome, "assinatura": tit, "pagina": nome, "tipo": "guide",
+                      "resumo": f"{tit}. {desc}", "arquivo": f"guias/{nome}.md"})
+        indice.append(f"- [{tit}](guias/{nome}.md) - {desc}")
+
     guia_src = CONTEUDO / f"guia-ia-{lang}.md"
     guia = NOME_GUIA[lang]
     if guia_src.exists():
@@ -208,11 +226,11 @@ def gerar(lang):
     (destino / "busca.json").write_text(
         json.dumps(busca, ensure_ascii=False, indent=0), encoding="utf-8")
     if lang == "pt":
-        vazios = [i for i in busca if not i["resumo"]]
+        vazios = [i for i in busca if not i["resumo"]]  # guias sempre têm resumo
         por_pagina = {}
         for i in vazios:
             por_pagina.setdefault(i["pagina"], []).append(i["assinatura"])
-        linhas = [f"# Itens sem descrição em texto corrido\n\n{len(vazios)} de {len(busca)} itens não têm "
+        linhas = [f"# Itens sem descrição em texto corrido\n\n{len(vazios)} de {n_itens} itens não têm "
                   "uma frase de descrição (só assinatura, tipo ou parâmetros). A IA acerta menos nesses. "
                   "Escreva a descrição em `conteudo/descricoes.json` ou na docstring do C++. "
                   "Gerado por `tools/gerar_api_ia.py`.\n"]

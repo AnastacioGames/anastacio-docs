@@ -10420,7 +10420,7 @@
 "assinatura": "translationKey",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Key in the language table (`locale/translations.csv`). With a key, the text shows the translation for the current `Range.locale` language and updates by itself …",
+"resumo": "Key in the language table (`locale/translations.csv`). With a key, the text shows the translation for the current [`Range.locale`](../guias/idiomas.md) language…",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -17614,5 +17614,125 @@
 "tipo": "method",
 "resumo": "Value of the profile `name` interpolated at `s` meters.",
 "arquivo": "paginas/TrackLine.md"
+},
+{
+"nome": "primeiro-script",
+"assinatura": "First script",
+"pagina": "primeiro-script",
+"tipo": "guide",
+"resumo": "First script. A Python script that moves an object when you press a key.",
+"arquivo": "guias/primeiro-script.md"
+},
+{
+"nome": "range-e-bge",
+"assinatura": "Range and bge",
+"pagina": "range-e-bge",
+"tipo": "guide",
+"resumo": "Range and bge. The two names of the main module and why Range has a capital R.",
+"arquivo": "guias/range-e-bge.md"
+},
+{
+"nome": "receitas",
+"assinatura": "Quick recipes",
+"pagina": "receitas",
+"tipo": "guide",
+"resumo": "Quick recipes. Short snippets for the most common tasks with objects, scene, time and keyboard.",
+"arquivo": "guias/receitas.md"
+},
+{
+"nome": "smart-components",
+"assinatura": "Smart Components (Range.args and the Editor class)",
+"pagina": "smart-components",
+"tipo": "guide",
+"resumo": "Smart Components (Range.args and the Editor class). Fields with sliders, tooltips and object pickers, warnings and buttons in the editor, with no change to the game.",
+"arquivo": "guias/smart-components.md"
+},
+{
+"nome": "idiomas",
+"assinatura": "Game languages (Range.locale)",
+"pagina": "idiomas",
+"tipo": "guide",
+"resumo": "Game languages (Range.locale). Translate the game's texts with a table, switch language on the fly and use a different font per language.",
+"arquivo": "guias/idiomas.md"
+},
+{
+"nome": "transicoes",
+"assinatura": "Scene transitions",
+"pagina": "transicoes",
+"tipo": "guide",
+"resumo": "Scene transitions. Change scenes with a screen effect, from a logic brick or Python.",
+"arquivo": "guias/transicoes.md"
+},
+{
+"nome": "camera-fx",
+"assinatura": "Game camera (focus, effects and shake)",
+"pagina": "camera-fx",
+"tipo": "guide",
+"resumo": "Game camera (focus, effects and shake). Automatic focus, a camera that follows the target, speed blur, DOF and shake, without Python filters.",
+"arquivo": "guias/camera-fx.md"
+},
+{
+"nome": "clima",
+"assinatura": "Weather (rain, lightning, clouds and fog)",
+"pagina": "clima",
+"tipo": "guide",
+"resumo": "Weather (rain, lightning, clouds and fog). Turn on and change the World weather during the game with setWeather and strikeLightning.",
+"arquivo": "guias/clima.md"
+},
+{
+"nome": "veiculos",
+"assinatura": "Vehicles",
+"pagina": "veiculos",
+"tipo": "guide",
+"resumo": "Vehicles. Build a car with the Vehicle panel and drive it with the ready-made component or from Python.",
+"arquivo": "guias/veiculos.md"
+},
+{
+"nome": "multiplayer",
+"assinatura": "Multiplayer",
+"pagina": "multiplayer",
+"tipo": "guide",
+"resumo": "Multiplayer. Create and join a room with the ready-made menu, replicate objects and spawn a player for each person.",
+"arquivo": "guias/multiplayer.md"
+},
+{
+"nome": "ui-tree",
+"assinatura": "UI Tree (menus and HUD in the Node Editor)",
+"pagina": "ui-tree",
+"tipo": "guide",
+"resumo": "UI Tree (menus and HUD in the Node Editor). Build 2D game menus and HUD with nodes, no code required. Works on desktop, Web and Android.",
+"arquivo": "guias/ui-tree.md"
+},
+{
+"nome": "minimap",
+"assinatura": "Minimap",
+"pagina": "minimap",
+"tipo": "guide",
+"resumo": "Minimap. Create a HUD minimap with one command, as radar, whole map or 3D GPS, and mark players and items.",
+"arquivo": "guias/minimap.md"
+},
+{
+"nome": "load-mode",
+"assinatura": "Fast loading (Load Mode and Cook)",
+"pagina": "load-mode",
+"tipo": "guide",
+"resumo": "Fast loading (Load Mode and Cook). Leave objects out of loading, create them only when needed and cook the scene so it opens faster.",
+"arquivo": "guias/load-mode.md"
+},
+{
+"nome": "microfone",
+"assinatura": "Microphone and voice recording",
+"pagina": "microfone",
+"tipo": "guide",
+"resumo": "Microphone and voice recording. Record sounds in the editor and use the player's microphone in the game, with voice effects, on desktop, Web and Android.",
+"arquivo": "guias/microfone.md"
+},
+{
+"nome": "rec-play",
+"assinatura": "Rec Play (record scenes while playing)",
+"pagina": "rec-play",
+"tipo": "guide",
+"resumo": "Rec Play (record scenes while playing). Record actors into Takes while you play, in layers, and use them in cutscenes, video or Python.",
+"arquivo": "guias/rec-play.md"
 }
 ]

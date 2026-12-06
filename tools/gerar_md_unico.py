@@ -90,6 +90,12 @@ def limpar(texto, titulos, link=None):
     return corpo
 
 
+def ler_guia(pasta_api, nome):
+    """(título, texto) de um guia, sem imagens nem lembretes de print."""
+    titulo, texto = ler_pagina(pasta_api.parent / "guias" / f"{nome}.md")
+    return titulo, re.sub(r"<!--.*?-->|!\[[^\]]*\]\([^)]*\)", "", texto, flags=re.S)
+
+
 def gerar(lang):
     pasta, titulo, intro, rot_ind, rot_mod, rot_tip, resumo = IDIOMAS[lang]
     grupos = [(rot_mod, sorted((pasta / "modulos").glob("*.md"), key=lambda p: p.name.lower())),
@@ -108,14 +114,11 @@ def gerar(lang):
         indice.append(f"- [{tit}](#{ancora(tit)})")
     total = sum(len(re.findall(r"^#### ", c, re.M)) for c in corpo)
     # guias depois da contagem: os títulos deles não são itens da API
-    pasta_guias = pasta.parent / "guias"
-    guias = [(n,) + ler_pagina(pasta_guias / f"{n}.md") for n in GUIAS]
+    guias = [(n,) + ler_guia(pasta, n) for n in GUIAS]
     titulos.update({n: ancora(t) for n, t, _ in guias})
     corpo.append(f"# {ROTULO_GUIAS[lang]}")
     indice.append(f"\n**{ROTULO_GUIAS[lang]}**\n")
     for _, tit, texto in guias:
-        # imagens e lembretes de print não servem num arquivo de texto
-        texto = re.sub(r"<!--.*?-->|!\[[^\]]*\]\([^)]*\)", "", texto, flags=re.S)
         corpo.append(f"## {tit}\n\n{limpar(texto, titulos)}")
         indice.append(f"- [{tit}](#{ancora(tit)})")
     cab = f"# {titulo}\n\n{intro}\n\n{resumo.format(len(paginas), total)}\n\n## {rot_ind}\n"

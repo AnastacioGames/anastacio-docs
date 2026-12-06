@@ -10420,7 +10420,7 @@
 "assinatura": "translationKey",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de `Range.locale` e troca sozinho quando o idioma m…",
+"resumo": "Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de [`Range.locale`](../guias/idiomas.md) e troca so…",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -17614,5 +17614,125 @@
 "tipo": "method",
 "resumo": "Valor do perfil `name` interpolado em `s` metros.",
 "arquivo": "paginas/TrackLine.md"
+},
+{
+"nome": "primeiro-script",
+"assinatura": "Primeiro script",
+"pagina": "primeiro-script",
+"tipo": "guide",
+"resumo": "Primeiro script. Um script Python que move um objeto quando você aperta uma tecla.",
+"arquivo": "guias/primeiro-script.md"
+},
+{
+"nome": "range-e-bge",
+"assinatura": "Range e bge",
+"pagina": "range-e-bge",
+"tipo": "guide",
+"resumo": "Range e bge. Os dois nomes do módulo principal e por que Range tem R maiúsculo.",
+"arquivo": "guias/range-e-bge.md"
+},
+{
+"nome": "receitas",
+"assinatura": "Receitas rápidas",
+"pagina": "receitas",
+"tipo": "guide",
+"resumo": "Receitas rápidas. Trechos curtos para as tarefas mais comuns com objetos, cena, tempo e teclado.",
+"arquivo": "guias/receitas.md"
+},
+{
+"nome": "smart-components",
+"assinatura": "Smart Components (Range.args e classe Editor)",
+"pagina": "smart-components",
+"tipo": "guide",
+"resumo": "Smart Components (Range.args e classe Editor). Campos com slider, dica e seletor de objeto, avisos e botões no editor, sem mudar nada no jogo.",
+"arquivo": "guias/smart-components.md"
+},
+{
+"nome": "idiomas",
+"assinatura": "Idiomas do jogo (Range.locale)",
+"pagina": "idiomas",
+"tipo": "guide",
+"resumo": "Idiomas do jogo (Range.locale). Traduzir os textos do jogo com uma tabela, trocar o idioma na hora e usar outra fonte por idioma.",
+"arquivo": "guias/idiomas.md"
+},
+{
+"nome": "transicoes",
+"assinatura": "Transições de cena",
+"pagina": "transicoes",
+"tipo": "guide",
+"resumo": "Transições de cena. Troque de cena com efeito de tela, por logic brick ou Python.",
+"arquivo": "guias/transicoes.md"
+},
+{
+"nome": "camera-fx",
+"assinatura": "Câmera do jogo (foco, efeitos e tremor)",
+"pagina": "camera-fx",
+"tipo": "guide",
+"resumo": "Câmera do jogo (foco, efeitos e tremor). Foco automático, câmera que segue o alvo, desfoque de velocidade, DOF e tremor, sem filtros em Python.",
+"arquivo": "guias/camera-fx.md"
+},
+{
+"nome": "clima",
+"assinatura": "Clima (chuva, raios, nuvens e neblina)",
+"pagina": "clima",
+"tipo": "guide",
+"resumo": "Clima (chuva, raios, nuvens e neblina). Ligar e mudar o clima do World durante o jogo com setWeather e strikeLightning.",
+"arquivo": "guias/clima.md"
+},
+{
+"nome": "veiculos",
+"assinatura": "Veículos",
+"pagina": "veiculos",
+"tipo": "guide",
+"resumo": "Veículos. Montar um carro com o painel Vehicle e dirigir com o componente pronto ou pelo Python.",
+"arquivo": "guias/veiculos.md"
+},
+{
+"nome": "multiplayer",
+"assinatura": "Multiplayer",
+"pagina": "multiplayer",
+"tipo": "guide",
+"resumo": "Multiplayer. Criar e entrar numa sala com o menu pronto, sincronizar objetos e criar um jogador para cada pessoa.",
+"arquivo": "guias/multiplayer.md"
+},
+{
+"nome": "ui-tree",
+"assinatura": "UI Tree (menus e HUD no Node Editor)",
+"pagina": "ui-tree",
+"tipo": "guide",
+"resumo": "UI Tree (menus e HUD no Node Editor). Monte menus e HUD 2D do jogo com nós, sem escrever código. Funciona no desktop, na Web e no Android.",
+"arquivo": "guias/ui-tree.md"
+},
+{
+"nome": "minimap",
+"assinatura": "Minimap",
+"pagina": "minimap",
+"tipo": "guide",
+"resumo": "Minimap. Crie um minimapa no HUD com um comando, com radar, mapa inteiro ou GPS 3D, e marque jogadores e itens.",
+"arquivo": "guias/minimap.md"
+},
+{
+"nome": "load-mode",
+"assinatura": "Carregamento rápido (Load Mode e Cook)",
+"pagina": "load-mode",
+"tipo": "guide",
+"resumo": "Carregamento rápido (Load Mode e Cook). Deixar objetos de fora do carregamento, criá-los só quando precisar e cozinhar a cena para abrir mais rápido.",
+"arquivo": "guias/load-mode.md"
+},
+{
+"nome": "microfone",
+"assinatura": "Microfone e gravação de voz",
+"pagina": "microfone",
+"tipo": "guide",
+"resumo": "Microfone e gravação de voz. Grave sons no editor e use o microfone do jogador no jogo, com efeitos de voz, em desktop, Web e Android.",
+"arquivo": "guias/microfone.md"
+},
+{
+"nome": "rec-play",
+"assinatura": "Rec Play (grave cenas jogando)",
+"pagina": "rec-play",
+"tipo": "guide",
+"resumo": "Rec Play (grave cenas jogando). Grave atores em Takes enquanto joga, em camadas, e use o resultado em cutscenes, vídeo ou Python.",
+"arquivo": "guias/rec-play.md"
 }
 ]

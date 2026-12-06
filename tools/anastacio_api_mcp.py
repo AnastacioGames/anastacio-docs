@@ -81,7 +81,14 @@ def api_buscar(consulta, limite=10):
     termos = [t for t in re.split(r"[\s.,()]+", consulta.lower()) if t]
     if not termos:
         return "Consulta vazia."
-    achados = sorted(((pontuar(i, termos), i) for i in busca_json()), key=lambda x: -x[0])
+    frase = consulta.strip().lower()
+
+    def nota(i):
+        # guia que cita o texto exato (ex.: Range.locale) vem antes de itens que só batem em "range"
+        extra = 200 if i["tipo"] == "guide" and frase in i["resumo"].lower() else 0
+        return pontuar(i, termos) + extra
+
+    achados = sorted(((nota(i), i) for i in busca_json()), key=lambda x: -x[0])
     achados = [i for p, i in achados if p > 0][: max(1, min(int(limite), 30))]
     if not achados:
         return f"Nada encontrado para '{consulta}'. Esse nome provavelmente não existe na API."
@@ -95,6 +102,9 @@ def api_pagina(nome, parte=""):
     if not alvo:
         sug = sorted(p for p in paginas if nome.lower() in p.lower())[:10]
         return f"Página '{nome}' não existe." + (f" Parecidas: {', '.join(sug)}" if sug else "")
+    guia = next((i["arquivo"] for i in busca_json() if i["pagina"] == alvo and i["tipo"] == "guide"), None)
+    if guia:
+        return ler(guia)
     arq = f"paginas/{alvo}--{parte}.md" if parte in ("props", "funcs", "consts") else f"paginas/{alvo}.md"
     try:
         return ler(arq)
@@ -110,6 +120,9 @@ def api_item(nome, pagina=""):
     saida = []
     for i in itens[:5]:
         texto = ler(i["arquivo"])
+        if i["tipo"] == "guide":
+            saida.append(texto)
+            continue
         m = re.search(r"^#{1,3} " + re.escape(i["assinatura"]) + r"\s*\n(.*?)(?=^#{1,3} |\Z)",
                       texto, re.S | re.M)
         corpo = m.group(1).strip() if m else i["resumo"]
@@ -121,10 +134,10 @@ FERRAMENTAS = {
     "api_guia": ("Regras da Anastacio Engine e armadilhas comuns. Leia antes de escrever código.",
                  {}, lambda a: ler(GUIA)),
     "api_indice": ("Índice: uma linha por classe/módulo da API Python.", {}, lambda a: ler("INDEX.md")),
-    "api_buscar": ("Busca itens da API por nome ou descrição. Se nada for achado, o nome não existe.",
+    "api_buscar": ("Busca itens da API e guias de programação por nome ou descrição. Se nada for achado, o nome não existe.",
                    {"consulta": ("string", True), "limite": ("integer", False)},
                    lambda a: api_buscar(a["consulta"], a.get("limite", 10))),
-    "api_pagina": ("Página de uma classe ou módulo (ex.: KX_GameObject, Range.logic). "
+    "api_pagina": ("Página de uma classe ou módulo (ex.: KX_GameObject, Range.logic) ou um guia (ex.: idiomas). "
                    "Páginas grandes têm parte: props, funcs ou consts.",
                    {"nome": ("string", True), "parte": ("string", False)},
                    lambda a: api_pagina(a["nome"], a.get("parte", ""))),

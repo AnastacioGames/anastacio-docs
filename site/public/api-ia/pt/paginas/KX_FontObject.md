@@ -153,7 +153,7 @@ Tamanho `(largura, altura)` da caixa de texto. O texto quebra as linhas e se div
 
 *(novo na Anastacio)* `atributo`
 
-Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de `Range.locale` e troca sozinho quando o idioma muda. `""` desliga.
+Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de [`Range.locale`](../guias/idiomas.md) e troca sozinho quando o idioma muda. `""` desliga.
 
 ### useLanguageFont
 

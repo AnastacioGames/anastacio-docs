@@ -153,7 +153,7 @@ Size `(width, height)` of the text box. The text wraps and splits into pages to 
 
 *(new in Anastacio)* `attribute`
 
-Key in the language table (`locale/translations.csv`). With a key, the text shows the translation for the current `Range.locale` language and updates by itself when the language changes. `""` turns it off.
+Key in the language table (`locale/translations.csv`). With a key, the text shows the translation for the current [`Range.locale`](../guias/idiomas.md) language and updates by itself when the language changes. `""` turns it off.
 
 ### useLanguageFont
 

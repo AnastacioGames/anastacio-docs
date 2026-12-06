@@ -2,7 +2,7 @@
 
 Como usar (para IA):
 1. Leia **GUIA.md** uma vez: regras da engine e armadilhas comuns.
-2. Ache a classe ou módulo abaixo e abra só essa página (ou use `busca.json` / a ferramenta `api_buscar`).
+2. Ache a classe ou módulo abaixo e abra só essa página (ou use `busca.json` / a ferramenta `api_buscar`). Para saber como montar um recurso inteiro (idiomas, Smart Components, multiplayer...), abra o guia em **guias/**.
 3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).
 4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.
 
@@ -136,3 +136,21 @@ Como usar (para IA):
 - [SCA_XORController](paginas/SCA_XORController.md) - Um controlador XOR ativa quando as entradas estão misturadas, mas não quando todas estão ligadas ou desligadas. (0 itens)
 - [Texture](paginas/Texture.md) - Classe `Range.types.Texture`. (5 itens)
 - [TrackLine](paginas/TrackLine.md) - Polilinha fechada para IA de corrida, calculada em C++. Diz quanto da pista o carro já percorreu, dá o ponto e o lado da pista a uma distância e guarda perfis por ponto (curvatura, (6 itens)
+
+## Guias de programação
+
+- [Primeiro script](guias/primeiro-script.md) - Um script Python que move um objeto quando você aperta uma tecla.
+- [Range e bge](guias/range-e-bge.md) - Os dois nomes do módulo principal e por que Range tem R maiúsculo.
+- [Receitas rápidas](guias/receitas.md) - Trechos curtos para as tarefas mais comuns com objetos, cena, tempo e teclado.
+- [Smart Components (Range.args e classe Editor)](guias/smart-components.md) - Campos com slider, dica e seletor de objeto, avisos e botões no editor, sem mudar nada no jogo.
+- [Idiomas do jogo (Range.locale)](guias/idiomas.md) - Traduzir os textos do jogo com uma tabela, trocar o idioma na hora e usar outra fonte por idioma.
+- [Transições de cena](guias/transicoes.md) - Troque de cena com efeito de tela, por logic brick ou Python.
+- [Câmera do jogo (foco, efeitos e tremor)](guias/camera-fx.md) - Foco automático, câmera que segue o alvo, desfoque de velocidade, DOF e tremor, sem filtros em Python.
+- [Clima (chuva, raios, nuvens e neblina)](guias/clima.md) - Ligar e mudar o clima do World durante o jogo com setWeather e strikeLightning.
+- [Veículos](guias/veiculos.md) - Montar um carro com o painel Vehicle e dirigir com o componente pronto ou pelo Python.
+- [Multiplayer](guias/multiplayer.md) - Criar e entrar numa sala com o menu pronto, sincronizar objetos e criar um jogador para cada pessoa.
+- [UI Tree (menus e HUD no Node Editor)](guias/ui-tree.md) - Monte menus e HUD 2D do jogo com nós, sem escrever código. Funciona no desktop, na Web e no Android.
+- [Minimap](guias/minimap.md) - Crie um minimapa no HUD com um comando, com radar, mapa inteiro ou GPS 3D, e marque jogadores e itens.
+- [Carregamento rápido (Load Mode e Cook)](guias/load-mode.md) - Deixar objetos de fora do carregamento, criá-los só quando precisar e cozinhar a cena para abrir mais rápido.
+- [Microfone e gravação de voz](guias/microfone.md) - Grave sons no editor e use o microfone do jogador no jogo, com efeitos de voz, em desktop, Web e Android.
+- [Rec Play (grave cenas jogando)](guias/rec-play.md) - Grave atores em Takes enquanto joga, em camadas, e use o resultado em cutscenes, vídeo ou Python.

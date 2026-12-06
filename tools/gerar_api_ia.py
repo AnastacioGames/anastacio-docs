@@ -16,6 +16,7 @@ Uso: python tools/gerar_api_ia.py   (rode depois de gerar_paginas.py, junto com 
 import json
 import re
 import shutil
+import zipfile
 from pathlib import Path
 
 from gerar_md_unico import (AQUI, DOCS, GUIAS, IDIOMAS, PUBLICO, ROTULO_GUIAS,
@@ -132,6 +133,36 @@ def resumo_da_pagina(pre):
     return ""
 
 
+LEIAME = {
+    "pt": ("LEIAME.md", """# API da Anastacio Engine
+
+- **fatiada/** - use esta com IA (gasta muito menos tokens). Peça à IA para ler `fatiada/INDEX.md` e abrir só o que precisar.
+- **anastacio-api-pt.md** - tudo num arquivo só (cerca de 135 mil tokens): para ler, buscar com Ctrl+F ou indexar em RAG.
+"""),
+    "en": ("README.md", """# Anastacio Engine API
+
+- **fatiada/** - use this one with AI (far fewer tokens). Ask the AI to read `fatiada/INDEX.md` and open only what it needs.
+- **anastacio-api-en.md** - everything in one file (about 125k tokens): for reading, Ctrl+F search or RAG indexing.
+"""),
+}
+
+
+def compactar(destino, lang):
+    """ZIP do botão de download: arquivo único + versão fatiada. Data fixa: sem mudança, sai igual."""
+    raiz = f"anastacio-api-{lang}"
+    nome_leiame, leiame = LEIAME[lang]
+    arquivos = [(nome_leiame, leiame.encode("utf-8")),
+                (f"{raiz}.md", (PUBLICO / f"{raiz}.md").read_bytes())]
+    arquivos += [(f"fatiada/{a.relative_to(destino).as_posix()}", a.read_bytes())
+                 for a in sorted(destino.rglob("*"), key=lambda p: p.as_posix()) if a.is_file()]
+    with zipfile.ZipFile(PUBLICO / f"{raiz}.zip", "w") as z:
+        for nome, dados in arquivos:
+            info = zipfile.ZipInfo(f"{raiz}/{nome}", (2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            # sem normalizar o fim de linha, o ZIP mudaria entre Windows e Linux
+            z.writestr(info, dados.replace(b"\r\n", b"\n"))
+
+
 def gerar(lang):
     pasta, *_ = IDIOMAS[lang]
     T = TEXTOS[lang]
@@ -237,6 +268,7 @@ def gerar(lang):
         for pag, nomes in sorted(por_pagina.items(), key=lambda x: -len(x[1])):
             linhas.append(f"\n## {pag} ({len(nomes)})\n\n" + "\n".join(f"- `{n}`" for n in nomes))
         (AQUI / "inventario" / "sem_descricao.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    compactar(destino, lang)
     tam = max(p.stat().st_size for p in (destino / "paginas").glob("*.md")) // 1024
     print(f"api-ia/{lang}: {len(paginas)} páginas, {n_itens} itens, "
           f"{len(list((destino / 'paginas').glob('*.md')))} arquivos, maior {tam} KB")

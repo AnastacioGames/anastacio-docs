@@ -203,3 +203,6 @@ html[lang='en'] .sidebar-content a[data-desc-en]::after {
 	.expressive-code.ae-oculto { display: block; }
 	.expressive-code .frame.ae-recolhido::after, .ae-mostrar-codigo { display: none; }
 }
+
+/* Prints das janelas de export: menores que a coluna inteira */
+.sl-markdown-content img[src*="/export_"] { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 8px; }

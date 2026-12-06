@@ -9,11 +9,38 @@ description: Пошаговая сборка WebGL 2-версии игры, пр
 Web-рантайм уже входит в zip движка, в папке `web/` рядом с `AnastacioEngine.exe` (или `AnastacioEngine` в Linux). Больше ничего скачивать не нужно.
 :::
 
-## 1. Откройте панель
+## 1. Откройте окно
 
-**Properties > Export Game > Web**. Панель изначально свёрнута; нажмите на её заголовок, чтобы открыть.
+Открыть можно двумя способами:
 
-![Панель Web](../../../../assets/exportar/web_en.png)
+- **File > Export Game To Web...**, или
+- **Properties > Export Game > Web**, панель **Export Window**, кнопка **Export to Web...**
+
+Окно проводит через пять шагов, они показаны сверху: **Game → Controls → Options → Export → Test**. Кнопки **PT / EN / ES** меняют язык окна; **Esc** или **X** закрывают его. Прежняя панель остаётся ниже, в **Classic Menu**, с теми же параметрами: что вы меняете в одном месте, меняется и в другом.
+
+![1. Game](../../../../assets/exportar/export_web_game_en.png)
+
+1. Game: заголовок и экран загрузки, папка вывода и стартовая сцена (раздел 2).
+
+![2. Controls](../../../../assets/exportar/export_web_controls_en.png)
+
+2. Controls: экранное управление на телефоне с нарисованным предпросмотром и микрофон (раздел 3).
+
+![3. Options](../../../../assets/exportar/export_web_options_en.png)
+
+3. Options: ZIP, preflight, подготовленные текстуры и runtime (раздел 5).
+
+![4. Export](../../../../assets/exportar/export_web_export_en.png)
+
+4. Export: сводка, **Validate Web** и **Save and export** (разделы 4 и 5).
+
+![5. Test](../../../../assets/exportar/export_web_testar_en.png)
+
+5. Test: открыть в браузере, проверить на телефоне по Wi-Fi или проверить пакет (раздел 6).
+
+![Когда экспорт завершён, шаг Test показывает, где лежит пакет, с кнопками **Open folder** и **Test the game**.](../../../../assets/exportar/export_web_pronto_en.png)
+
+Когда экспорт завершён, шаг Test показывает, где лежит пакет, с кнопками **Open folder** и **Test the game**.
 
 ## 2. Пакет
 

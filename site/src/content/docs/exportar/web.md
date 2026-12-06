@@ -9,13 +9,40 @@ O export Web gera uma pasta que roda o jogo **dentro do navegador** (Chrome, Edg
 O runtime Web já vem no zip da engine, na pasta `web/` ao lado do `AnastacioEngine.exe` (ou do `AnastacioEngine` no Linux). Não precisa baixar mais nada.
 :::
 
-## 1. Abrir o painel
+## 1. Abrir a janela
 
-**Propriedades > Export Game > Web**. O painel vem fechado; clique no título para abrir.
+Há duas formas de abrir:
 
-![Painel web](../../../assets/exportar/web_pt.png)
+- **File > Export Game To Web...**, ou
+- **Propriedades > Export Game > Web**, painel **Export Window**, botão **Export to Web...**
 
-Com a interface em português, os nomes aparecem traduzidos, como no print. Neste guia eles estão em inglês, o idioma padrão da engine.
+A janela leva você por cinco passos, mostrados no topo: **Game → Controls → Options → Export → Test**. Os botões **PT / EN / ES** trocam o idioma da janela; **Esc** ou o **X** fecham. O painel de antes continua logo abaixo, em **Classic Menu**, com as mesmas opções: o que você muda numa tela vale na outra.
+
+![1. Game](../../../assets/exportar/export_web_game_pt.png)
+
+1. Game: título e tela de carregamento, pasta de saída e cena de entrada (seção 2).
+
+![2. Controls](../../../assets/exportar/export_web_controls_pt.png)
+
+2. Controls: o controle na tela do celular, com prévia desenhada, e o microfone (seção 3).
+
+![3. Options](../../../assets/exportar/export_web_options_pt.png)
+
+3. Options: ZIP, pré-voo, texturas preparadas e o runtime (seção 5).
+
+![4. Export](../../../assets/exportar/export_web_export_pt.png)
+
+4. Export: resumo, **Validate Web** e **Save and export** (seções 4 e 5).
+
+![5. Test](../../../assets/exportar/export_web_testar_pt.png)
+
+5. Test: abrir no navegador, testar no celular pelo Wi-Fi ou conferir o pacote (seção 6).
+
+![Quando o export termina, o passo Test mostra onde o pacote ficou, com **Open folder** e **Test the game**.](../../../assets/exportar/export_web_pronto_pt.png)
+
+Quando o export termina, o passo Test mostra onde o pacote ficou, com **Open folder** e **Test the game**.
+
+Neste guia os nomes dos campos aparecem em inglês, o idioma padrão da engine; com a interface em português eles saem traduzidos.
 
 ## 2. Package (pacote)
 

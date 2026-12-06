@@ -15,11 +15,42 @@ El motor **no** incluye las herramientas de Android. Instálalas una vez:
 
 El motor encuentra Android Studio por sí solo (también revisa `JAVA_HOME` y `ANDROID_HOME`). Si está en otro lugar, indica las carpetas en **Tools > JDK** y **Android SDK** en el panel.
 
-## 2. Abrir el panel
+## 2. Abrir la ventana
 
-**Properties > Export Game > Android (Web)**.
+Hay dos formas de abrirla:
 
-![Panel android](../../../../assets/exportar/android_en.png)
+- **File > Export Game To Android...**, o
+- **Properties > Export Game > Android (Web)**, panel **Export Window**, botón **Export to Android...**
+
+La ventana te guía por cinco pasos: **App → Build → Signing → Tools → Install**. Los botones **PT / EN / ES** cambian el idioma; **Esc** o la **X** la cierran. El panel de antes sigue en **Classic Menu**, con las mismas opciones.
+
+![1. App](../../../../assets/exportar/export_android_app_en.png)
+
+1. App: ID, nombre, versión, icono y orientación de pantalla (sección 3).
+
+![2. Build](../../../../assets/exportar/export_android_build_en.png)
+
+2. Build: tipo de build, carpeta de salida y controles táctiles (sección 4).
+
+![3. Signing](../../../../assets/exportar/export_android_signing_en.png)
+
+3. Signing: la clave solo se pide en Release (sección 5).
+
+![4. Tools](../../../../assets/exportar/export_android_tools_en.png)
+
+4. Tools: JDK y Android SDK, encontrados solos cuando Android Studio está instalado.
+
+![5. Install](../../../../assets/exportar/export_android_install_en.png)
+
+5. Install: resumen, **Build APK** e **Install on phone** (secciones 6 y 7).
+
+![Durante el build, la ventana muestra las etapas](../../../../assets/exportar/export_android_gerando_en.png)
+
+Durante el build, la ventana muestra las etapas: paquete Web, proyecto Android, Gradle y APK.
+
+![Listo](../../../../assets/exportar/export_android_pronto_en.png)
+
+Listo: la ruta del APK, su tamaño y el App ID, con **Open folder** e **Install on phone**.
 
 ## 3. App
 

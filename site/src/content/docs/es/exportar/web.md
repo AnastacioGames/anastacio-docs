@@ -9,11 +9,38 @@ La exportación Web crea una carpeta que ejecuta el juego **dentro del navegador
 El runtime Web ya viene en el zip del motor, en la carpeta `web/` junto a `AnastacioEngine.exe` (o `AnastacioEngine` en Linux). No hace falta descargar nada más.
 :::
 
-## 1. Abrir el panel
+## 1. Abrir la ventana
 
-**Properties > Export Game > Web**. El panel empieza contraído; haz clic en su título para abrirlo.
+Hay dos formas de abrirla:
 
-![Panel web](../../../../assets/exportar/web_en.png)
+- **File > Export Game To Web...**, o
+- **Properties > Export Game > Web**, panel **Export Window**, botón **Export to Web...**
+
+La ventana te guía por cinco pasos, que se ven arriba: **Game → Controls → Options → Export → Test**. Los botones **PT / EN / ES** cambian el idioma de la ventana; **Esc** o la **X** la cierran. El panel de antes sigue justo debajo, en **Classic Menu**, con las mismas opciones: lo que cambias en uno vale en el otro.
+
+![1. Game](../../../../assets/exportar/export_web_game_en.png)
+
+1. Game: título y pantalla de carga, carpeta de salida y escena de entrada (sección 2).
+
+![2. Controls](../../../../assets/exportar/export_web_controls_en.png)
+
+2. Controls: el control en pantalla del celular, con vista previa dibujada, y el micrófono (sección 3).
+
+![3. Options](../../../../assets/exportar/export_web_options_en.png)
+
+3. Options: ZIP, preflight, texturas preparadas y el runtime (sección 5).
+
+![4. Export](../../../../assets/exportar/export_web_export_en.png)
+
+4. Export: resumen, **Validate Web** y **Save and export** (secciones 4 y 5).
+
+![5. Test](../../../../assets/exportar/export_web_testar_en.png)
+
+5. Test: abrir en el navegador, probar en el celular por Wi-Fi o revisar el paquete (sección 6).
+
+![Cuando termina la exportación, el paso Test muestra dónde quedó el paquete, con **Open folder** y **Test the game**.](../../../../assets/exportar/export_web_pronto_en.png)
+
+Cuando termina la exportación, el paso Test muestra dónde quedó el paquete, con **Open folder** y **Test the game**.
 
 ## 2. Paquete
 

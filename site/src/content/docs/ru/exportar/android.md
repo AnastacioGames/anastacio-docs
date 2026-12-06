@@ -15,11 +15,42 @@ description: Пошагово — сборка APK, установка на те
 
 Движок сам находит Android Studio (он также проверяет `JAVA_HOME` и `ANDROID_HOME`). Если он установлен в другом месте, укажите папки в **Tools > JDK** и **Android SDK** в панели.
 
-## 2. Откройте панель
+## 2. Откройте окно
 
-**Properties > Export Game > Android (Web)**.
+Открыть можно двумя способами:
 
-![Панель Android](../../../../assets/exportar/android_en.png)
+- **File > Export Game To Android...**, или
+- **Properties > Export Game > Android (Web)**, панель **Export Window**, кнопка **Export to Android...**
+
+Окно проводит через пять шагов: **App → Build → Signing → Tools → Install**. Кнопки **PT / EN / ES** меняют язык; **Esc** или **X** закрывают окно. Прежняя панель остаётся в **Classic Menu**, с теми же параметрами.
+
+![1. App](../../../../assets/exportar/export_android_app_en.png)
+
+1. App: ID, название, версия, значок и ориентация экрана (раздел 3).
+
+![2. Build](../../../../assets/exportar/export_android_build_en.png)
+
+2. Build: тип сборки, папка вывода и сенсорное управление (раздел 4).
+
+![3. Signing](../../../../assets/exportar/export_android_signing_en.png)
+
+3. Signing: ключ нужен только для Release (раздел 5).
+
+![4. Tools](../../../../assets/exportar/export_android_tools_en.png)
+
+4. Tools: JDK и Android SDK, находятся сами, если установлена Android Studio.
+
+![5. Install](../../../../assets/exportar/export_android_install_en.png)
+
+5. Install: сводка, **Build APK** и **Install on phone** (разделы 6 и 7).
+
+![Во время сборки окно показывает этапы](../../../../assets/exportar/export_android_gerando_en.png)
+
+Во время сборки окно показывает этапы: Web-пакет, проект Android, Gradle и APK.
+
+![Готово](../../../../assets/exportar/export_android_pronto_en.png)
+
+Готово: путь к APK, размер и App ID, с кнопками **Open folder** и **Install on phone**.
 
 ## 3. Приложение
 

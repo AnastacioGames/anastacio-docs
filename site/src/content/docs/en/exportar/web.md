@@ -9,11 +9,38 @@ Web export creates a folder that runs the game **inside the browser** (Chrome, E
 The Web runtime already ships in the engine zip, in the `web/` folder next to `AnastacioEngine.exe` (or `AnastacioEngine` on Linux). Nothing else to download.
 :::
 
-## 1. Open the panel
+## 1. Open the window
 
-**Properties > Export Game > Web**. The panel starts collapsed; click its title to open it.
+There are two ways to open it:
 
-![Panel web](../../../../assets/exportar/web_en.png)
+- **File > Export Game To Web...**, or
+- **Properties > Export Game > Web**, **Export Window** panel, **Export to Web...** button
+
+The window takes you through five steps, shown at the top: **Game → Controls → Options → Export → Test**. The **PT / EN / ES** buttons switch the window language; **Esc** or the **X** close it. The earlier panel is still right below, under **Classic Menu**, with the same options: what you change in one is changed in the other.
+
+![1. Game](../../../../assets/exportar/export_web_game_en.png)
+
+1. Game: title and loading screen, output folder and entry scene (section 2).
+
+![2. Controls](../../../../assets/exportar/export_web_controls_en.png)
+
+2. Controls: the on-screen phone controls, with a drawn preview, and the microphone (section 3).
+
+![3. Options](../../../../assets/exportar/export_web_options_en.png)
+
+3. Options: ZIP, preflight, prepared textures and the runtime (section 5).
+
+![4. Export](../../../../assets/exportar/export_web_export_en.png)
+
+4. Export: summary, **Validate Web** and **Save and export** (sections 4 and 5).
+
+![5. Test](../../../../assets/exportar/export_web_testar_en.png)
+
+5. Test: open in the browser, test on the phone over Wi-Fi or check the package (section 6).
+
+![When the export finishes, the Test step shows where the package is, with **Open folder** and **Test the game**.](../../../../assets/exportar/export_web_pronto_en.png)
+
+When the export finishes, the Test step shows where the package is, with **Open folder** and **Test the game**.
 
 ## 2. Package
 

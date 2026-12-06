@@ -15,11 +15,42 @@ The engine does **not** ship the Android tools. Install them once:
 
 The engine finds Android Studio by itself (it also checks `JAVA_HOME` and `ANDROID_HOME`). If it's somewhere else, point to the folders in **Tools > JDK** and **Android SDK** in the panel.
 
-## 2. Open the panel
+## 2. Open the window
 
-**Properties > Export Game > Android (Web)**.
+There are two ways to open it:
 
-![Panel android](../../../../assets/exportar/android_en.png)
+- **File > Export Game To Android...**, or
+- **Properties > Export Game > Android (Web)**, **Export Window** panel, **Export to Android...** button
+
+The window takes you through five steps: **App → Build → Signing → Tools → Install**. The **PT / EN / ES** buttons switch the language; **Esc** or the **X** close it. The earlier panel is still under **Classic Menu**, with the same options.
+
+![1. App](../../../../assets/exportar/export_android_app_en.png)
+
+1. App: ID, name, version, icon and screen orientation (section 3).
+
+![2. Build](../../../../assets/exportar/export_android_build_en.png)
+
+2. Build: build type, output folder and touch controls (section 4).
+
+![3. Signing](../../../../assets/exportar/export_android_signing_en.png)
+
+3. Signing: the key is only asked for on Release (section 5).
+
+![4. Tools](../../../../assets/exportar/export_android_tools_en.png)
+
+4. Tools: JDK and Android SDK, found automatically when Android Studio is installed.
+
+![5. Install](../../../../assets/exportar/export_android_install_en.png)
+
+5. Install: summary, **Build APK** and **Install on phone** (sections 6 and 7).
+
+![While it builds, the window shows the stages](../../../../assets/exportar/export_android_gerando_en.png)
+
+While it builds, the window shows the stages: Web package, Android project, Gradle and APK.
+
+![Done](../../../../assets/exportar/export_android_pronto_en.png)
+
+Done: the APK path, its size and the App ID, with **Open folder** and **Install on phone**.
 
 ## 3. App
 

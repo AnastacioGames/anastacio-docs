@@ -15,13 +15,44 @@ A engine **não** traz as ferramentas do Android. Instale uma vez:
 
 A engine acha o Android Studio sozinha (também procura em `JAVA_HOME` e `ANDROID_HOME`). Se ele estiver num lugar diferente, aponte as pastas em **Tools > JDK** e **Android SDK** no painel.
 
-## 2. Abrir o painel
+## 2. Abrir a janela
 
-**Propriedades > Export Game > Android (Web)**.
+Há duas formas de abrir:
 
-![Painel android](../../../assets/exportar/android_pt.png)
+- **File > Export Game To Android...**, ou
+- **Propriedades > Export Game > Android (Web)**, painel **Export Window**, botão **Export to Android...**
 
-Com a interface em português, os nomes aparecem traduzidos, como no print. Neste guia eles estão em inglês, o idioma padrão da engine.
+A janela leva você por cinco passos: **App → Build → Signing → Tools → Install**. Os botões **PT / EN / ES** trocam o idioma; **Esc** ou o **X** fecham. O painel de antes continua em **Classic Menu**, com as mesmas opções.
+
+![1. App](../../../assets/exportar/export_android_app_pt.png)
+
+1. App: ID, nome, versão, ícone e orientação da tela (seção 3).
+
+![2. Build](../../../assets/exportar/export_android_build_pt.png)
+
+2. Build: tipo de build, pasta de saída e controle na tela (seção 4).
+
+![3. Signing](../../../assets/exportar/export_android_signing_pt.png)
+
+3. Signing: a chave só é pedida no Release (seção 5).
+
+![4. Tools](../../../assets/exportar/export_android_tools_pt.png)
+
+4. Tools: JDK e Android SDK, achados sozinhos quando o Android Studio está instalado.
+
+![5. Install](../../../assets/exportar/export_android_install_pt.png)
+
+5. Install: resumo, **Build APK** e **Install on phone** (seções 6 e 7).
+
+![Durante o build, a janela mostra as etapas](../../../assets/exportar/export_android_gerando_pt.png)
+
+Durante o build, a janela mostra as etapas: pacote Web, projeto Android, Gradle e APK.
+
+![Pronto](../../../assets/exportar/export_android_pronto_pt.png)
+
+Pronto: o caminho do APK, o tamanho e o App ID, com **Open folder** e **Install on phone**.
+
+Neste guia os nomes dos campos aparecem em inglês, o idioma padrão da engine.
 
 ## 3. App
 

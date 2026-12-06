@@ -3,7 +3,7 @@ title: Exportar tu juego
 description: Cómo convertir tu .range en un juego que otras personas puedan jugar, en PC, en el navegador o en el teléfono.
 ---
 
-Todas las opciones de exportación están en la misma pestaña: **Properties > Export Game** (el icono de caja en la columna de pestañas a la derecha). Tiene tres paneles, uno por destino.
+Todas las opciones de exportación están en la misma pestaña: **Properties > Export Game** (el icono de caja en la columna de pestañas a la derecha). Tiene tres paneles, uno por destino. Los tres destinos también tienen una **ventana paso a paso** (Desktop, Web y Android), que se abre desde el menú **File > Export Game To...** o desde el botón del panel. Web y Android aún tienen el **Classic Menu**, con las mismas opciones.
 
 | Destino | Panel | Salida | Cuándo usarlo |
 |---|---|---|---|

@@ -3,7 +3,7 @@ title: Exporting your game
 description: How to turn your .range into a game other people can play, on PC, in the browser or on a phone.
 ---
 
-All export options live in the same tab: **Properties > Export Game** (the box icon in the tab column on the right). It has three panels, one per target.
+All export options live in the same tab: **Properties > Export Game** (the box icon in the tab column on the right). It has three panels, one per target. All three targets also have a **step-by-step window** (Desktop, Web and Android), opened from the **File > Export Game To...** menu or from the panel button. Web and Android still have the **Classic Menu**, with the same options.
 
 | Target | Panel | Output | When to use |
 |---|---|---|---|

@@ -152,5 +152,6 @@ How to use (for AI):
 - [UI Tree (menus and HUD in the Node Editor)](guias/ui-tree.md) - Build 2D game menus and HUD with nodes, no code required. Works on desktop, Web and Android.
 - [Minimap](guias/minimap.md) - Create a HUD minimap with one command, as radar, whole map or 3D GPS, and mark players and items.
 - [Fast loading (Load Mode and Cook)](guias/load-mode.md) - Leave objects out of loading, create them only when needed and cook the scene so it opens faster.
+- [Game Library (objects for the whole game)](guias/game-library.md) - Load the objects used in several scenes once, when the game starts, and create them with Add Object in any scene, even after a scene change.
 - [Microphone and voice recording](guias/microfone.md) - Record sounds in the editor and use the player's microphone in the game, with voice effects, on desktop, Web and Android.
 - [Rec Play (record scenes while playing)](guias/rec-play.md) - Record actors into Takes while you play, in layers, and use them in cutscenes, video or Python.

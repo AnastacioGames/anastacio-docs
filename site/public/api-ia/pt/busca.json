@@ -17720,6 +17720,14 @@
 "arquivo": "guias/load-mode.md"
 },
 {
+"nome": "game-library",
+"assinatura": "Game Library (objetos para o jogo todo)",
+"pagina": "game-library",
+"tipo": "guide",
+"resumo": "Game Library (objetos para o jogo todo). Carregar uma vez, na abertura do jogo, os objetos usados em várias cenas e criá-los com Add Object em qualquer cena, mesmo depois de trocar de cena.",
+"arquivo": "guias/game-library.md"
+},
+{
 "nome": "microfone",
 "assinatura": "Microfone e gravação de voz",
 "pagina": "microfone",

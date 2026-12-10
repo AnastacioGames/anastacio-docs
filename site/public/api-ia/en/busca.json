@@ -17720,6 +17720,14 @@
 "arquivo": "guias/load-mode.md"
 },
 {
+"nome": "game-library",
+"assinatura": "Game Library (objects for the whole game)",
+"pagina": "game-library",
+"tipo": "guide",
+"resumo": "Game Library (objects for the whole game). Load the objects used in several scenes once, when the game starts, and create them with Add Object in any scene, even after a scene change.",
+"arquivo": "guias/game-library.md"
+},
+{
 "nome": "microfone",
 "assinatura": "Microphone and voice recording",
 "pagina": "microfone",

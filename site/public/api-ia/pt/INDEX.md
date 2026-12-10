@@ -152,5 +152,6 @@ Como usar (para IA):
 - [UI Tree (menus e HUD no Node Editor)](guias/ui-tree.md) - Monte menus e HUD 2D do jogo com nós, sem escrever código. Funciona no desktop, na Web e no Android.
 - [Minimap](guias/minimap.md) - Crie um minimapa no HUD com um comando, com radar, mapa inteiro ou GPS 3D, e marque jogadores e itens.
 - [Carregamento rápido (Load Mode e Cook)](guias/load-mode.md) - Deixar objetos de fora do carregamento, criá-los só quando precisar e cozinhar a cena para abrir mais rápido.
+- [Game Library (objetos para o jogo todo)](guias/game-library.md) - Carregar uma vez, na abertura do jogo, os objetos usados em várias cenas e criá-los com Add Object em qualquer cena, mesmo depois de trocar de cena.
 - [Microfone e gravação de voz](guias/microfone.md) - Grave sons no editor e use o microfone do jogador no jogo, com efeitos de voz, em desktop, Web e Android.
 - [Rec Play (grave cenas jogando)](guias/rec-play.md) - Grave atores em Takes enquanto joga, em camadas, e use o resultado em cutscenes, vídeo ou Python.

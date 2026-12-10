@@ -17,6 +17,9 @@ Select an object and open **Properties > Object**, panel **Load Object with Scen
 
 The mode applies to the selected objects and their children.
 
+> **Game Library:**
+Load Mode has a fourth mode, **Game Library**: the object is loaded once when the game starts and Add Object in any scene finds it, even after a scene change. See the [Game Library](game-library.md) guide.
+
 ### Creating an On Demand object from a script
 
 (`cena` = scene, `chefe` = boss, `tiro` = shot, `arma` = weapon: the code is the one tested on the Portuguese page.)

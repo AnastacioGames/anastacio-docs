@@ -20,6 +20,10 @@ Selecciona un objeto y abre **Properties > Object**, panel **Load Object with Sc
 
 El modo se aplica a los objetos seleccionados y a sus hijos.
 
+:::tip[Game Library]
+El Load Mode tiene un cuarto modo, **Game Library**: el objeto se carga una vez al abrir el juego y el Add Object de cualquier escena lo encuentra, incluso después de cambiar de escena. Mira la guía [Game Library](../game-library/).
+:::
+
 ### Crear un objeto On Demand desde un script
 
 (`cena` = escena, `chefe` = jefe, `tiro` = disparo, `arma` = arma: el código es el probado en la página en portugués.)

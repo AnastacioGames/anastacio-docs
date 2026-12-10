@@ -20,6 +20,10 @@ Selecione um objeto e abra **Properties > Object**, painel **Load Object with Sc
 
 O modo vale para os objetos selecionados e seus filhos.
 
+:::tip[Game Library]
+O Load Mode tem um quarto modo, **Game Library**: o objeto é carregado uma vez na abertura do jogo e o Add Object de qualquer cena o acha, mesmo depois de trocar de cena. Veja o guia [Game Library](../game-library/).
+:::
+
 <!-- PRINT: painel Load Object with Scene com On Demand selecionado -->
 
 ### Criar um objeto On Demand pelo script

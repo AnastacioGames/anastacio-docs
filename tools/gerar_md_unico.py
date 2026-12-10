@@ -17,7 +17,7 @@ PUBLICO = AQUI / "site" / "public"
 # (Range.locale, Range.args...) e não aparece na referência gerada do C++.
 GUIAS = ["primeiro-script", "range-e-bge", "receitas", "smart-components", "idiomas",
          "transicoes", "camera-fx", "clima", "veiculos", "multiplayer", "ui-tree",
-         "minimap", "load-mode", "microfone", "rec-play"]
+         "minimap", "load-mode", "game-library", "microfone", "rec-play"]
 ROTULO_GUIAS = {"en": "Programming guides", "pt": "Guias de programação"}
 
 IDIOMAS = {

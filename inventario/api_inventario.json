@@ -1198,6 +1198,16 @@
      "so_leitura": false,
      "status": "documentado"
     },
+    "retroreflection": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "retroreflectionAngle": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
     "passIndex": {
      "tipo": "atributo",
      "so_leitura": false,
@@ -6678,6 +6688,11 @@
      "status": "documentado"
     },
     "mistEnable": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "mistColorAuto": {
      "tipo": "atributo",
      "so_leitura": false,
      "status": "documentado"

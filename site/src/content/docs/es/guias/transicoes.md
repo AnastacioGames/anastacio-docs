@@ -4,7 +4,7 @@ description: "Cambia de escena con un efecto de pantalla, con un logic brick o P
 ---
 
 :::note
-Esta función llegó después de la versión 0.7.2 y saldrá en la próxima versión publicada.
+Esta función llegó en la versión 0.7.3.
 :::
 
 El cambio de escena puede mostrar un efecto sobre toda la pantalla, HUD incluido.

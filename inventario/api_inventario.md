@@ -2,7 +2,7 @@
 
 Gerado por `tools/docs/api_inventario.py`. Módulos expostos como `Range.<módulo>` e `bge.<módulo>`.
 
-**Total:** 109 classes, 10 módulos | documentados 1068 · sem doc 248 · novos 641 · só no rst 111
+**Total:** 109 classes, 10 módulos | documentados 1071 · sem doc 248 · novos 641 · só no rst 111
 
 Legenda: **novo** = existe no C++ e não está no rst (provável função da Anastacio); **sem doc** = está no rst sem descrição; **só no rst** = documentado mas não achado no C++ (removido, herdado de classe base ou definido de outro jeito).
 
@@ -30,7 +30,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_Speaker` | 42 | 0 | 0 | 42 | 0 | **não** |
 | `KX_ParticleSystem` | 36 | 0 | 0 | 36 | 0 | **não** |
 | `KX_2DFilterManager` | 24 | 4 | 0 | 20 | 0 | sim |
-| `KX_WorldInfo` | 36 | 19 | 0 | 17 | 0 | sim |
+| `KX_WorldInfo` | 37 | 20 | 0 | 17 | 0 | sim |
 | `KX_VehicleWrapper` | 32 | 16 | 0 | 16 | 0 | sim |
 | `KX_MeshBuilderSlot` | 15 | 0 | 0 | 15 | 0 | **não** |
 | `KX_Scene` | 43 | 28 | 0 | 15 | 0 | sim |
@@ -59,7 +59,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_PythonMouse` | 8 | 6 | 0 | 2 | 0 | sim |
 | `EXP_BaseListWrapper` | 1 | 0 | 0 | 1 | 0 | **não** |
 | `KX_AnimationEventManager` | 1 | 0 | 0 | 1 | 0 | **não** |
-| `KX_BlenderMaterial` | 18 | 17 | 0 | 1 | 0 | sim |
+| `KX_BlenderMaterial` | 20 | 19 | 0 | 1 | 0 | sim |
 | `KX_BoundingBox` | 6 | 5 | 0 | 1 | 0 | sim |
 | `KX_LightObject` | 26 | 25 | 0 | 1 | 0 | sim |
 | `KX_LightningActuator` | 1 | 0 | 0 | 1 | 0 | **não** |

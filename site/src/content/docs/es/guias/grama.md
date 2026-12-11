@@ -4,7 +4,7 @@ description: "Reparte hierba sobre una malla en celdas estáticas, con viento y 
 ---
 
 :::note
-Esta función llegó después de la versión 0.7.2 y saldrá en la próxima versión publicada.
+Esta función llegó en la versión 0.7.3.
 :::
 
 El botón **Build Grass** reparte hierba sobre las caras de una malla, sin partículas.

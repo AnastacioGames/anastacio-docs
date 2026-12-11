@@ -156,7 +156,7 @@ sidebar:
 <li>Text Editor reloads scripts saved in VS Code and opens the file there.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Versions 0.7.0 to 0.7.2 · Export to Desktop and Box Impostor ship next</p>
+<p class="ae-h-rel">Versions 0.7.0 to 0.7.2 · Export to Desktop and Box Impostor shipped in 0.7.3</p>
 </section>
 
 <section class="ae-h-month">
@@ -174,6 +174,8 @@ sidebar:
 <li>One-click static grass.</li>
 <li>Simple material profile for weak PCs.</li>
 <li>Interior Mapping and Texture Array in GLSL nodes.</li>
+<li>Retroreflection for road signs, stickers and reflective fabric.</li>
+<li>Mist with a live color and Auto Color (follows the horizon).</li>
 </ul></article>
 <article><h3>Physics</h3><ul>
 <li>Force fields in the game: wind, vortex and turbulence.</li>
@@ -187,7 +189,7 @@ sidebar:
 <li>Settings folder separate from Range.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Already in the code; arrives in the next published release</p>
+<p class="ae-h-rel">Published in version 0.7.3 (Dec 11)</p>
 </section>
 
 <p class="ae-h-foot">Want the detail on something? The full log lives in the engine repository, in <code>docs/changelog.md</code>. What is still missing is in <code>docs/roadmap.md</code>.</p>

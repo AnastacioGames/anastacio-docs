@@ -4,7 +4,7 @@ description: "Scatter grass over a mesh in static cells, with wind and LOD."
 ---
 
 :::note
-This feature was added after version 0.7.2 and arrives in the next published release.
+This feature arrived in version 0.7.3.
 :::
 
 The **Build Grass** button scatters grass over the faces of a mesh, without particles.

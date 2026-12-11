@@ -4,7 +4,7 @@ description: "Change scenes with a screen effect, from a logic brick or Python."
 ---
 
 :::note
-This feature arrived after version 0.7.2 and ships in the next published version.
+This feature arrived in version 0.7.3.
 :::
 
 A scene change can play an effect over the whole screen, HUD included.

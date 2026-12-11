@@ -4,7 +4,7 @@ description: "Set the mood of the game image: temperature, saturation, contrast 
 ---
 
 :::note
-This feature was added after version 0.7.2 and arrives in the next published release.
+This feature arrived in version 0.7.3.
 :::
 
 In the **Render** tab, in the **Post Processing Shaders** panel, the **Color Grading** box (formerly Tonemap) changes the mood of the image. The result shows in the viewport and in the game.

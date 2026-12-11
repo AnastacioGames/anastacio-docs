@@ -1,7 +1,7 @@
 # Transições de cena
 
 > **Note:**
-Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+Este recurso chegou na versão 0.7.3.
 
 A troca de cena pode acontecer com um efeito sobre a tela inteira, HUD incluído.
 

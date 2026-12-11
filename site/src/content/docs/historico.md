@@ -156,7 +156,7 @@ sidebar:
 <li>Text Editor recarrega scripts salvos no VS Code e abre o arquivo nele.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Versões 0.7.0 a 0.7.2 · Export to Desktop e Impostor de Caixa vêm na próxima</p>
+<p class="ae-h-rel">Versões 0.7.0 a 0.7.2 · Export to Desktop e Impostor de Caixa saíram na 0.7.3</p>
 </section>
 
 <section class="ae-h-month">
@@ -174,6 +174,8 @@ sidebar:
 <li>Grama estática com um botão.</li>
 <li>Perfil de material simples para PCs fracos.</li>
 <li>Interior Mapping e Texture Array nos nós GLSL.</li>
+<li>Retrorreflexão para placas, adesivos e tecido refletivo.</li>
+<li>Névoa com cor ao vivo e Auto Color (segue o horizonte).</li>
 </ul></article>
 <article><h3>Física</h3><ul>
 <li>Campos de força no jogo: vento, redemoinho e turbulência.</li>
@@ -187,7 +189,7 @@ sidebar:
 <li>Pasta de configuração separada da Range.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Já está no código; chega na próxima versão publicada</p>
+<p class="ae-h-rel">Publicado na versão 0.7.3 (11/12)</p>
 </section>
 
 <p class="ae-h-foot">Quer o detalhe de alguma coisa? O diário completo fica no repositório da engine, em <code>docs/changelog.md</code>. O que ainda falta está no <code>docs/roadmap.md</code>.</p>

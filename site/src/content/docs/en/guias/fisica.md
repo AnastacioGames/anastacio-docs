@@ -4,7 +4,7 @@ description: "Wind, vortex and turbulence in the game, pinned cloth, joints and 
 ---
 
 :::note
-This feature was added after version 0.7.2 and arrives in the next published release.
+This feature arrived in version 0.7.3.
 :::
 
 Everything here is in the **Physics** tab.

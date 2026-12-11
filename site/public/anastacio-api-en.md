@@ -2,7 +2,7 @@
 
 Single-file version of the API reference, for search and local AI (RAG). Each function and property has its own heading. Programming guides are at the end.
 
-123 pages, 2202 entries (functions, properties and constants).
+123 pages, 2205 entries (functions, properties and constants).
 
 ## Contents
 
@@ -9297,6 +9297,19 @@ Alpha transparency for specular areas.
 
 **Type:** float between 0.0 and 1.0 inclusive (alpha must be < 1.0)
 
+#### retroreflection
+
+Strength of the returned light (road signs, reflective tape). Up to 1 it takes over the normal specular.
+A classic material only has the effect in game if it starts above zero.
+
+**Type:** float [0, 100]
+
+#### retroreflectionAngle
+
+Angle in degrees between the lamp and the eye where the returned light falls to half.
+
+**Type:** float [1, 80]
+
 #### specularIntensity
 
 How intense (bright) the material's specular reflection is.
@@ -18462,8 +18475,15 @@ The type of mist - must be KX_MIST_QUADRATIC, KX_MIST_LINEAR or KX_MIST_INV_QUAD
 
 The color of the mist. Black = [0.0, 0.0, 0.0], White = [1.0, 1.0, 1.0].
 Mist and background color sould always set to the same color.
+Setting it turns `mistColorAuto` off.
 
 **Type:** `mathutils.Color`
+
+#### mistColorAuto
+
+The mist color follows `horizonColor`. Starts as the World > Mist > Auto Color option (on by default).
+
+**Type:** boolean
 
 #### horizonColor
 
@@ -20771,7 +20791,7 @@ text.useLanguageFont = True
 ## Scene transitions
 
 > **Note:**
-This feature arrived after version 0.7.2 and ships in the next published version.
+This feature arrived in version 0.7.3.
 
 A scene change can play an effect over the whole screen, HUD included.
 

@@ -6,7 +6,7 @@ Como usar (para IA):
 3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).
 4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.
 
-123 páginas, 2202 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
+123 páginas, 2205 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
 
 ## Módulos
 
@@ -45,7 +45,7 @@ Como usar (para IA):
 - [KX_AnimationEventManager](paginas/KX_AnimationEventManager.md) - Classe `Range.types.KX_AnimationEventManager`. (1 itens)
 - [KX_ArmatureSensor](paginas/KX_ArmatureSensor.md) - O sensor de armature detecta condições em armatures. (3 itens)
 - [KX_BatchGroup](paginas/KX_BatchGroup.md) - O batch group é uma classe que contém uma malha resultante da junção das malhas usadas por objetos. As malhas são juntadas com a transformação dos objetos que as usam. Uma instânci (5 itens)
-- [KX_BlenderMaterial](paginas/KX_BlenderMaterial.md) - Esta é a interface para os materiais na game engine. (18 itens)
+- [KX_BlenderMaterial](paginas/KX_BlenderMaterial.md) - Esta é a interface para os materiais na game engine. (20 itens)
 - [KX_BoundingBox](paginas/KX_BoundingBox.md) - Uma caixa de volume de um game object. Usada para ler e alterar a caixa de volume ou AABB. (6 itens)
 - [KX_Camera](paginas/KX_Camera.md) - Um objeto de câmera. (81 itens)
 - [KX_CameraActuator](paginas/KX_CameraActuator.md) - Aplica mudanças a uma câmera. (6 itens)
@@ -106,7 +106,7 @@ Como usar (para IA):
 - [KX_VisibilityActuator](paginas/KX_VisibilityActuator.md) - Atuador Visibility. (3 itens)
 - [KX_VoiceActuator](paginas/KX_VoiceActuator.md) - Atuador Voice: grava, toca e salva a voz do jogador. (7 itens)
 - [KX_VRHeadSensor](paginas/KX_VRHeadSensor.md) - Classe `Range.types.KX_VRHeadSensor`. (6 itens)
-- [KX_WorldInfo](paginas/KX_WorldInfo.md) - Um objeto de mundo. (36 itens)
+- [KX_WorldInfo](paginas/KX_WorldInfo.md) - Um objeto de mundo. (37 itens)
 - [SCA_2DFilterActuator](paginas/SCA_2DFilterActuator.md) - Cria, liga e desliga filtros 2D. (5 itens)
 - [SCA_ActuatorSensor](paginas/SCA_ActuatorSensor.md) - O sensor Actuator detecta mudanças no estado de um atuador do objeto pai. Ele gera um pulso positivo quando o atuador é ativado e um pulso negativo quando é desativado. (2 itens)
 - [SCA_AlwaysSensor](paginas/SCA_AlwaysSensor.md) - Este sensor está sempre ativo. (0 itens)

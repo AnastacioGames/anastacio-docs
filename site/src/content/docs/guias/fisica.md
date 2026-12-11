@@ -4,7 +4,7 @@ description: "Vento, redemoinho e turbulência no jogo, pano preso por vértices
 ---
 
 :::note
-Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+Este recurso chegou na versão 0.7.3.
 :::
 
 Tudo aqui fica na aba **Physics**.

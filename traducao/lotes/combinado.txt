@@ -1,0 +1,6 @@
+===== KX_BlenderMaterial
+Intensidade da luz devolvida (placas de trânsito, fita refletiva). Até 1, ela assume o brilho especular normal. Um material clássico só tem o efeito no jogo se começar acima de zero.
+Ângulo, em graus, entre a lâmpada e o olho em que a luz devolvida cai para a metade.
+===== KX_WorldInfo
+A cor da névoa. Preto = [0.0, 0.0, 0.0], Branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem sempre ter a mesma cor. Definir esta cor desliga `mistColorAuto`.
+A cor da névoa segue `horizonColor`. Começa como a opção World > Mist > Auto Color (ligada por padrão).

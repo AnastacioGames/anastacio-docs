@@ -96,9 +96,15 @@ O tipo de névoa: deve ser KX_MIST_QUADRATIC, KX_MIST_LINEAR ou KX_MIST_INV_QUAD
 
 ### mistColor
 
-A cor da névoa. Preto = [0.0, 0.0, 0.0], branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem ter sempre a mesma cor.
+A cor da névoa. Preto = [0.0, 0.0, 0.0], Branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem sempre ter a mesma cor. Definir esta cor desliga `mistColorAuto`.
 
 **Tipo:** `mathutils.Color`
+
+### mistColorAuto
+
+A cor da névoa segue `horizonColor`. Começa como a opção World > Mist > Auto Color (ligada por padrão).
+
+**Tipo:** boolean
 
 ### horizonColor
 

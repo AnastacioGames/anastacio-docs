@@ -4,7 +4,7 @@ description: "Ajuste o clima da imagem do jogo: temperatura, saturação, contra
 ---
 
 :::note
-Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+Este recurso chegou na versão 0.7.3.
 :::
 
 Na aba **Render**, no painel **Post Processing Shaders**, a caixa **Color Grading** (antes chamada Tonemap) muda o clima da imagem. O resultado aparece na viewport e no jogo.

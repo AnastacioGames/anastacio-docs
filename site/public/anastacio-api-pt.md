@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.
 
-123 páginas, 2202 itens (funções, propriedades e constantes).
+123 páginas, 2205 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -9029,6 +9029,18 @@ Transparência alpha das áreas especulares.
 
 **Tipo:** float between 0.0 and 1.0 inclusive (alpha must be < 1.0)
 
+#### retroreflection
+
+Intensidade da luz devolvida (placas de trânsito, fita refletiva). Até 1, ela assume o brilho especular normal. Um material clássico só tem o efeito no jogo se começar acima de zero.
+
+**Tipo:** float [0, 100]
+
+#### retroreflectionAngle
+
+Ângulo, em graus, entre a lâmpada e o olho em que a luz devolvida cai para a metade.
+
+**Tipo:** float [1, 80]
+
 #### specularIntensity
 
 Quão intensa (brilhante) é a reflexão especular do material.
@@ -18054,9 +18066,15 @@ O tipo de névoa: deve ser KX_MIST_QUADRATIC, KX_MIST_LINEAR ou KX_MIST_INV_QUAD
 
 #### mistColor
 
-A cor da névoa. Preto = [0.0, 0.0, 0.0], branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem ter sempre a mesma cor.
+A cor da névoa. Preto = [0.0, 0.0, 0.0], Branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem sempre ter a mesma cor. Definir esta cor desliga `mistColorAuto`.
 
 **Tipo:** `mathutils.Color`
+
+#### mistColorAuto
+
+A cor da névoa segue `horizonColor`. Começa como a opção World > Mist > Auto Color (ligada por padrão).
+
+**Tipo:** boolean
 
 #### horizonColor
 
@@ -20298,7 +20316,7 @@ texto.useLanguageFont = True
 ## Transições de cena
 
 > **Note:**
-Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+Este recurso chegou na versão 0.7.3.
 
 A troca de cena pode acontecer com um efeito sobre a tela inteira, HUD incluído.
 

@@ -124,6 +124,18 @@ Transparência alpha das áreas especulares.
 
 **Tipo:** float between 0.0 and 1.0 inclusive (alpha must be < 1.0)
 
+### retroreflection
+
+Intensidade da luz devolvida (placas de trânsito, fita refletiva). Até 1, ela assume o brilho especular normal. Um material clássico só tem o efeito no jogo se começar acima de zero.
+
+**Tipo:** float [0, 100]
+
+### retroreflectionAngle
+
+Ângulo, em graus, entre a lâmpada e o olho em que a luz devolvida cai para a metade.
+
+**Tipo:** float [1, 80]
+
 ### specularIntensity
 
 Quão intensa (brilhante) é a reflexão especular do material.

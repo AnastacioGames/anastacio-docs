@@ -6,7 +6,7 @@ How to use (for AI):
 3. Large pages have an overview file plus parts: `--props` (attributes), `--funcs` (methods and functions), `--consts` (constants).
 4. Do not invent functions: if a name is not on these pages, it does not exist in the API.
 
-123 pages, 2202 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
+123 pages, 2205 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
 
 ## Modules
 
@@ -45,7 +45,7 @@ How to use (for AI):
 - [KX_AnimationEventManager](paginas/KX_AnimationEventManager.md) - Class `Range.types.KX_AnimationEventManager`. (1 items)
 - [KX_ArmatureSensor](paginas/KX_ArmatureSensor.md) - Armature sensor detect conditions on armatures. (3 items)
 - [KX_BatchGroup](paginas/KX_BatchGroup.md) - The batch group is class containing a mesh resulting of the merging of meshes used by objects. The meshes are merged with the transformation of the objects using it. An instance of (5 items)
-- [KX_BlenderMaterial](paginas/KX_BlenderMaterial.md) - This is the interface to materials in the game engine. (18 items)
+- [KX_BlenderMaterial](paginas/KX_BlenderMaterial.md) - This is the interface to materials in the game engine. (20 items)
 - [KX_BoundingBox](paginas/KX_BoundingBox.md) - A bounding volume box of a game object. Used to get and alterate the volume box or AABB. (6 items)
 - [KX_Camera](paginas/KX_Camera.md) - A Camera object. (81 items)
 - [KX_CameraActuator](paginas/KX_CameraActuator.md) - Applies changes to a camera. (6 items)
@@ -106,7 +106,7 @@ How to use (for AI):
 - [KX_VisibilityActuator](paginas/KX_VisibilityActuator.md) - Visibility Actuator. (3 items)
 - [KX_VoiceActuator](paginas/KX_VoiceActuator.md) - Class `Range.types.KX_VoiceActuator`. (7 items)
 - [KX_VRHeadSensor](paginas/KX_VRHeadSensor.md) - Class `Range.types.KX_VRHeadSensor`. (6 items)
-- [KX_WorldInfo](paginas/KX_WorldInfo.md) - A world object. (36 items)
+- [KX_WorldInfo](paginas/KX_WorldInfo.md) - A world object. (37 items)
 - [SCA_2DFilterActuator](paginas/SCA_2DFilterActuator.md) - Create, enable and disable 2D filters. (5 items)
 - [SCA_ActuatorSensor](paginas/SCA_ActuatorSensor.md) - Actuator sensor detect change in actuator state of the parent object. It generates a positive pulse if the corresponding actuator is activated and a negative pulse if the actuator  (2 items)
 - [SCA_AlwaysSensor](paginas/SCA_AlwaysSensor.md) - This sensor is always activated. (0 items)

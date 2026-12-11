@@ -4,7 +4,7 @@ description: "Espalhe grama sobre uma malha em células estáticas, com vento e 
 ---
 
 :::note
-Este recurso entrou depois da versão 0.7.2 e chega na próxima versão publicada.
+Este recurso chegou na versão 0.7.3.
 :::
 
 O botão **Build Grass** espalha grama sobre as faces de uma malha, sem partículas.

@@ -4,7 +4,7 @@ description: "Ajusta el ambiente de la imagen del juego: temperatura, saturació
 ---
 
 :::note
-Esta función llegó después de la versión 0.7.2 y saldrá en la próxima versión publicada.
+Esta función llegó en la versión 0.7.3.
 :::
 
 En la pestaña **Render**, en el panel **Post Processing Shaders**, la caja **Color Grading** (antes Tonemap) cambia el ambiente de la imagen. El resultado se ve en la vista 3D y en el juego.

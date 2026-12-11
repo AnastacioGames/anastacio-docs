@@ -98,8 +98,15 @@ The type of mist - must be KX_MIST_QUADRATIC, KX_MIST_LINEAR or KX_MIST_INV_QUAD
 
 The color of the mist. Black = [0.0, 0.0, 0.0], White = [1.0, 1.0, 1.0].
 Mist and background color sould always set to the same color.
+Setting it turns `mistColorAuto` off.
 
 **Type:** `mathutils.Color`
+
+### mistColorAuto
+
+The mist color follows `horizonColor`. Starts as the World > Mist > Auto Color option (on by default).
+
+**Type:** boolean
 
 ### horizonColor
 

@@ -156,7 +156,7 @@ sidebar:
 <li>El Text Editor recarga scripts guardados en VS Code y abre el archivo allí.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Versiones 0.7.0 a 0.7.2 · Export to Desktop e Impostor de Caja llegan en la próxima</p>
+<p class="ae-h-rel">Versiones 0.7.0 a 0.7.2 · Export to Desktop e Impostor de Caja salieron en la 0.7.3</p>
 </section>
 
 <section class="ae-h-month">
@@ -174,6 +174,8 @@ sidebar:
 <li>Hierba estática con un botón.</li>
 <li>Perfil de material simple para PCs débiles.</li>
 <li>Interior Mapping y Texture Array en nodos GLSL.</li>
+<li>Retrorreflexión para señales, adhesivos y tela reflectante.</li>
+<li>Niebla con color en vivo y Auto Color (sigue el horizonte).</li>
 </ul></article>
 <article><h3>Física</h3><ul>
 <li>Campos de fuerza en el juego: viento, remolino y turbulencia.</li>
@@ -187,7 +189,7 @@ sidebar:
 <li>Carpeta de configuración separada de Range.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Ya está en el código; llega en la próxima versión publicada</p>
+<p class="ae-h-rel">Publicado en la versión 0.7.3 (11/12)</p>
 </section>
 
 <p class="ae-h-foot">¿Quieres el detalle de algo? El diario completo está en el repositorio del motor, en <code>docs/changelog.md</code>. Lo que aún falta está en <code>docs/roadmap.md</code>.</p>

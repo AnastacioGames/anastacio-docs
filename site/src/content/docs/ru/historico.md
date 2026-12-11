@@ -156,7 +156,7 @@ sidebar:
 <li>Text Editor перечитывает скрипты, сохранённые в VS Code, и открывает файл в нём.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">0.7.0 – 0.7.2 · Export to Desktop и Box Impostor — в следующей версии</p>
+<p class="ae-h-rel">0.7.0 – 0.7.2 · Export to Desktop и Box Impostor вышли в 0.7.3</p>
 </section>
 
 <section class="ae-h-month">
@@ -174,6 +174,8 @@ sidebar:
 <li>Статичная трава одной кнопкой.</li>
 <li>Простой профиль материала для слабых ПК.</li>
 <li>Interior Mapping и Texture Array в узлах GLSL.</li>
+<li>Ретрорефлексия для знаков, наклеек и светоотражающей ткани.</li>
+<li>Туман с цветом вживую и Auto Color (следует за горизонтом).</li>
 </ul></article>
 <article><h3>Физика</h3><ul>
 <li>Силовые поля в игре: ветер, вихрь и турбулентность.</li>
@@ -187,7 +189,7 @@ sidebar:
 <li>Папка настроек отдельно от Range.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Уже в коде; выйдет в следующем релизе</p>
+<p class="ae-h-rel">Выпущено в версии 0.7.3 (11.12)</p>
 </section>
 
 <p class="ae-h-foot">Нужны подробности? Полный журнал лежит в репозитории движка: <code>docs/changelog.md</code>. Что ещё впереди — в <code>docs/roadmap.md</code>.</p>

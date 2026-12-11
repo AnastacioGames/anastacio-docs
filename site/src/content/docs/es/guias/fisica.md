@@ -4,7 +4,7 @@ description: "Viento, remolino y turbulencia en el juego, tela fijada por vérti
 ---
 
 :::note
-Esta función llegó después de la versión 0.7.2 y saldrá en la próxima versión publicada.
+Esta función llegó en la versión 0.7.3.
 :::
 
 Todo está en la pestaña **Physics**.

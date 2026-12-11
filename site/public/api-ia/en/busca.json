@@ -9072,6 +9072,22 @@
 "arquivo": "paginas/KX_BlenderMaterial.md"
 },
 {
+"nome": "retroreflection",
+"assinatura": "retroreflection",
+"pagina": "KX_BlenderMaterial",
+"tipo": "attribute",
+"resumo": "Strength of the returned light (road signs, reflective tape). Up to 1 it takes over the normal specular.",
+"arquivo": "paginas/KX_BlenderMaterial.md"
+},
+{
+"nome": "retroreflectionAngle",
+"assinatura": "retroreflectionAngle",
+"pagina": "KX_BlenderMaterial",
+"tipo": "attribute",
+"resumo": "Angle in degrees between the lamp and the eye where the returned light falls to half.",
+"arquivo": "paginas/KX_BlenderMaterial.md"
+},
+{
 "nome": "specularIntensity",
 "assinatura": "specularIntensity",
 "pagina": "KX_BlenderMaterial",
@@ -16413,6 +16429,14 @@
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
 "resumo": "The color of the mist. Black = [0.0, 0.0, 0.0], White = [1.0, 1.0, 1.0].",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "mistColorAuto",
+"assinatura": "mistColorAuto",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "The mist color follows `horizonColor`. Starts as the World > Mist > Auto Color option (on by default).",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {

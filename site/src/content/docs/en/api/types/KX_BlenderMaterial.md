@@ -134,6 +134,19 @@ Alpha transparency for specular areas.
 
 **Type:** float between 0.0 and 1.0 inclusive (alpha must be < 1.0)
 
+### retroreflection
+
+Strength of the returned light (road signs, reflective tape). Up to 1 it takes over the normal specular.
+A classic material only has the effect in game if it starts above zero.
+
+**Type:** float [0, 100]
+
+### retroreflectionAngle
+
+Angle in degrees between the lamp and the eye where the returned light falls to half.
+
+**Type:** float [1, 80]
+
 ### specularIntensity
 
 How intense (bright) the material's specular reflection is.

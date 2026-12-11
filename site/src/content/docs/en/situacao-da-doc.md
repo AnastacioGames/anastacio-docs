@@ -38,7 +38,7 @@ Generated from the engine inventory. **Pending** items exist in the code but hav
 | `KX_AnimationEventManager` | 1 | 1 | 0 |  |
 | `KX_ArmatureSensor` | 3 | 3 | 0 |  |
 | `KX_BatchGroup` | 5 | 5 | 0 |  |
-| `KX_BlenderMaterial` | 18 | 18 | 0 |  |
+| `KX_BlenderMaterial` | 20 | 20 | 0 |  |
 | `KX_BoundingBox` | 6 | 6 | 0 |  |
 | `KX_Camera` | 81 | 81 | 0 | 48 |
 | `KX_CameraActuator` | 6 | 6 | 0 |  |
@@ -99,7 +99,7 @@ Generated from the engine inventory. **Pending** items exist in the code but hav
 | `KX_VideoActuator` | 4 | 4 | 0 | 4 |
 | `KX_VisibilityActuator` | 3 | 3 | 0 |  |
 | `KX_VoiceActuator` | 7 | 7 | 0 | 7 |
-| `KX_WorldInfo` | 36 | 36 | 0 | 15 |
+| `KX_WorldInfo` | 37 | 37 | 0 | 15 |
 | `SCA_2DFilterActuator` | 5 | 5 | 0 |  |
 | `SCA_ANDController` | 0 | 0 | 0 |  |
 | `SCA_ActuatorSensor` | 2 | 2 | 0 | 1 |

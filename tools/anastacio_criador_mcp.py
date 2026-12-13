@@ -185,8 +185,18 @@ def tela_temp(prefixo):
     return str(PASTA / f"{prefixo}_{int(time.time() * 1000)}.png")
 
 
+def editor_libera_py():
+    """O usuário pode liberar o Python nas preferências do complemento; só vale para o editor que ele ligou."""
+    if E.editor is None and not (SESSAO_USUARIO.exists() and sessoes.ler(SESSAO_USUARIO)):
+        return False
+    try:
+        return bool(editor().pedir("ping").get("py_liberado"))
+    except (OSError, ConnectionError, RuntimeError, ValueError):
+        return False
+
+
 def exigir_py(onde):
-    if not PY_LIBERADO:
+    if not PY_LIBERADO and not (onde == "editor" and editor_libera_py()):
         raise PermissionError(f"{onde}_py está desligado. Para liberar código livre, inicie o MCP com ANASTACIO_CRIADOR_PY=1")
 
 

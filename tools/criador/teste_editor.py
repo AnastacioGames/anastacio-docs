@@ -33,16 +33,46 @@ BOOT = TMP / 'boot.py'
 BOOT.write_text(f'''
 import bpy, addon_utils, os
 n = [0]
+
+class Clique(bpy.types.Operator):
+    """Aciona Desfazer IA de dentro do tratamento de eventos, como um clique."""
+    bl_idname = 'wm.teste_clique'
+    bl_label = 'clique de teste'
+    def invoke(self, context, event):
+        self.t = context.window_manager.event_timer_add(0.1, context.window)
+        context.window_manager.modal_handler_add(self)
+        return {{'RUNNING_MODAL'}}
+    def modal(self, context, event):
+        f = {str(TMP)!r} + '/desfazer.flag'
+        if event.type == 'TIMER' and os.path.exists(f):
+            os.remove(f)
+            bpy.ops.wm.anastacio_ia_desfazer()
+        return {{'PASS_THROUGH'}}
+
+bpy.utils.register_class(Clique)
 def f(_c):
     n[0] += 1
     if n[0] == 3:
-        addon_utils.enable('anastacio_controle_ia')
+        addon_utils.enable('anastacio_controle_ia', default_set=True)
         bpy.ops.wm.anastacio_ia_ligar()
     for nome, perm in (('permitir', True), ('negar', False)):
         f = {str(TMP)!r} + '/' + nome + '.flag'
         if n[0] > 3 and os.path.exists(f):
             os.remove(f)
             bpy.ops.wm.anastacio_ia_responder(permitir=perm)
+    if n[0] == 4:
+        bpy.ops.wm.teste_clique({{'window': bpy.context.window_manager.windows[0]}}, 'INVOKE_DEFAULT')
+    for nome in ('com_py', 'liberado'):
+        f = {str(TMP)!r} + '/' + nome + '.flag'
+        if n[0] > 3 and os.path.exists(f):
+            os.remove(f)
+            prefs = bpy.context.user_preferences.addons['anastacio_controle_ia'].preferences
+            if nome == 'com_py':
+                prefs.permitir_python = True
+            else:
+                prefs.comecar_liberado = True
+                bpy.ops.wm.anastacio_ia_ligar()  # desliga
+                bpy.ops.wm.anastacio_ia_ligar()
     if n[0] > 3 and os.path.exists({str(FLAG)!r}):
         os.remove({str(FLAG)!r})
         bpy.ops.wm.anastacio_ia_liberar()
@@ -150,6 +180,31 @@ try:
     copia = TMP / 'copia.range'
     c.pedir('copia_para_jogo', arquivo=str(copia))
     ok(copia.exists() and copia.stat().st_size > 0, 'copia_para_jogo grava a cena atual sem trocar o arquivo aberto')
+
+    # desfazer: um clique por ação da IA
+    quadro = lambda: c.pedir('ler', caminho='bpy.context.scene.frame_current')
+    c.pedir('definir', caminho='bpy.context.scene.frame_current', valor=11)
+    c.pedir('definir', caminho='bpy.context.scene.frame_current', valor=22)
+    for esperado in (11, 7):
+        (TMP / 'desfazer.flag').write_text('1')
+        ok(esperar(lambda: quadro() == esperado, 10, 'desfazer'), 'Desfazer IA volta para %d' % esperado)
+
+    # backup antes da primeira alteração num projeto salvo
+    projeto = TMP / 'projeto.range'
+    (TMP / 'com_py.flag').write_text('1')
+    ok(esperar(lambda: c.pedir('ping')['py_liberado'], 10, 'py'), 'a opção das preferências libera o Python')
+    ok(c.pedir('py', codigo='resultado = 1') == 1, 'py roda com a opção marcada')
+    c.pedir('py', codigo='bpy.ops.wm.save_as_mainfile(filepath=%r)' % str(projeto))
+    ok(esperar(lambda: c.pedir('ping')['arquivo'], 10, 'salvo'), 'projeto salvo pelo teste')
+    c.pedir('definir', caminho='bpy.context.scene.frame_current', valor=5)
+    copias = list((TMP / 'projeto.backups').glob('*.range'))
+    ok(len(copias) == 1, 'primeira alteração do projeto salvo grava uma cópia')
+    c.pedir('definir', caminho='bpy.context.scene.frame_current', valor=6)
+    ok(len(list((TMP / 'projeto.backups').glob('*.range'))) == 1, 'a segunda não repete a cópia')
+    (TMP / 'liberado.flag').write_text('1')
+    time.sleep(3)
+    c = m.Conexao(arq)
+    ok(c.pedir('ping')['modo'] == 'controle', '"já começar liberado" liga podendo editar')
 
     # cliente que pede e some sem ler
     info = json.loads(arq.read_text())

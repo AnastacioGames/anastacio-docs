@@ -73,9 +73,9 @@ def passo_op(p):
     if modulo in MODULOS_FORA_DO_LOTE or modulo.startswith(('export_', 'import_')):
         raise PermissionError('%s (módulo %s) mexe com arquivos, janelas ou preferências: não cabe num lote; '
                               'faça ao vivo no editor' % (p['nome'], modulo))
-    if nucleo.grava_arquivo(p['nome']) and not nucleo.PY_LIBERADO:
+    if nucleo.grava_arquivo(p['nome']) and not nucleo.py_liberado():
         raise PermissionError('%s grava arquivos em caminhos livres: só com ANASTACIO_CRIADOR_PY=1' % p['nome'])
-    if p['nome'] in nucleo.OPS_DE_CODIGO and not nucleo.PY_LIBERADO:
+    if p['nome'] in nucleo.OPS_DE_CODIGO and not nucleo.py_liberado():
         raise PermissionError('%s executa código: só com ANASTACIO_CRIADOR_PY=1' % p['nome'])
     if p['nome'] in nucleo.CARREGAM_ARQUIVO:
         raise PermissionError('%s troca o arquivo aberto: não cabe num lote' % p['nome'])

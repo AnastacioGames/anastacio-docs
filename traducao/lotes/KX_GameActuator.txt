@@ -1,3 +1,2 @@
-O atuador de jogo carrega um novo arquivo .blend, reinicia o .blend atual ou fecha o jogo.
-o novo arquivo .blend a carregar.
-O modo deste atuador. Pode ser uma `destas constantes`
+Extensão usada pelos modos Save Game e Load Game, no máximo 100 caracteres.
+Local usado pelos modos Save Game e Load Game, no máximo 100 caracteres.

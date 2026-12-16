@@ -75,19 +75,15 @@ The visibility of the mouse cursor.
 
 **Type:** boolean
 
-## Not in the Range documentation
+### deltaPosition
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+How much the cursor moved since the last frame, normalized like `position`. (read-only).
+
+**Type:** tuple (x, y)
 
 ### reCenter()
 
- <small>method</small>
+Moves the cursor back to the center of the window and resets the reference of `deltaPosition` to that center.
 
-Puts the cursor back in the window center (useful for first-person cameras).
-
-### deltaPosition
-
- <small>attribute · read-only</small>
-
-How much the mouse moved since the last frame, `(x, y)`.
+**Returns:** None
 

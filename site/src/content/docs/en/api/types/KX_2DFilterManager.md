@@ -107,125 +107,180 @@ Return filter to the pass index `index`.
 
 **Return type:** `KX_2DFilter` or None
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### changeBloomValues(enabled, intensity, threshold)
-
- <small>method</small>
-
-Turns the scene Bloom on/off and changes intensity and brightness threshold.
-
 ### changeFxaaValues(enabled)
 
- <small>method</small>
+Enables or disables FXAA.
 
-Turns the scene FXAA (anti-aliasing) on or off.
-
-### changeGlobalIlluminationValues()
-
-<span class="ae-badge pendente">undocumented</span> <small>method</small>
-
-### changeGrainValues(enabled, strength)
-
- <small>method</small>
-
-Turns film grain on/off and changes its strength.
-
-### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
-
- <small>method</small>
-
-Turns light scattering (light rays) on/off and changes steps, step size, threshold and intensity.
-
-### changeSSAOValues(enabled, samples, strength, distance, attenuation)
-
- <small>method</small>
-
-Turns ambient occlusion (SSAO) on/off and changes samples, strength, distance and attenuation.
-
-### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
-
- <small>method</small>
-
-Turns screen-space global illumination (SSGI) on/off and changes its parameters. `divisor` 1, 2 or 4 changes the tracing resolution; 0 keeps it. SSGI must be enabled in the scene before Play.
-
-### changeSSRValues(enabled, step_max, bias, max_distance)
-
- <small>method</small>
-
-Turns screen-space reflections (SSR) on/off and changes steps, bias and maximum distance.
+- **`enabled`**: value
+  - type: boolean
 
 ### changeTonemapValues(enabled, exposure, gamma)
 
- <small>method</small>
+Changes the tonemap.
 
-Turns tonemapping on/off and changes exposure and gamma.
+- **`enabled`**: value
+  - type: boolean
+- **`exposure`**: optional
+  - type: float
+- **`gamma`**: optional
+  - type: float
+
+### changeGrainValues(enabled, strength)
+
+Changes the film grain.
+
+- **`enabled`**: value
+  - type: boolean
+- **`strength`**: value
+  - type: float
+
+### changeBloomValues(enabled, intensity, threshold)
+
+Changes the bloom.
+
+- **`enabled`**: value
+  - type: boolean
+- **`intensity`**: value
+  - type: float
+- **`threshold`**: value
+  - type: float
+
+### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
+
+Changes the light scattering.
+
+- **`enabled`**: value
+  - type: boolean
+- **`step_max`**: value
+  - type: int
+- **`step_size`**: value
+  - type: float
+- **`threshold`**: value
+  - type: float
+- **`intensity`**: value
+  - type: float
+
+### changeSSRValues(enabled, step_max, bias, max_distance)
+
+Changes the screen space reflections.
+
+- **`enabled`**: value
+  - type: boolean
+- **`step_max`**: value
+  - type: int
+- **`bias`**: value
+  - type: float
+- **`max_distance`**: value
+  - type: float
+
+### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
+
+Changes the screen space global illumination. A divisor of 1, 2 or 4 changes the trace resolution; 0 keeps it. SSGI must be enabled in the Scene before Play.
+
+- **`enabled`**: value
+  - type: boolean
+- **`radius`**: value
+  - type: float
+- **`strength`**: value
+  - type: float
+- **`rays`**: value
+  - type: int
+- **`steps`**: value
+  - type: int
+- **`thickness`**: value
+  - type: float
+- **`divisor`**: value
+  - type: int
+
+### changeGlobalIlluminationValues(enabled, lod=0, precision=0)
+
+Toggles the scene's Range probe bakes and SSGI.
+
+- **`enabled`**: value
+  - type: boolean
+- **`lod`**: value
+  - type: int
+- **`precision`**: value
+  - type: int
+
+### changeSSAOValues(enabled, samples, strength, distance, attenuation)
+
+Changes the screen space ambient occlusion.
+
+- **`enabled`**: value
+  - type: boolean
+- **`samples`**: value
+  - type: int
+- **`strength`**: value
+  - type: float
+- **`distance`**: value
+  - type: float
+- **`attenuation`**: value
+  - type: float
 
 ### compositor
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+The compositor filter pass, or None when there is none (read-only).
 
-Filter generated from the scene's Compositor tree (Use Nodes). Value and RGB nodes change live with `compositor.setUniform()`. Read-only.
-
-### fxaaEdgeThreshold
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Minimum relative contrast for an edge to get FXAA, from 0.0 to 1.0. Lower values smooth more edges.
-
-### fxaaEdgeThresholdMin
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Minimum absolute contrast for FXAA to act, from 0.0 to 1.0. Avoids processing dark areas.
+**Type:** KX_2DFilter or None (read only)
 
 ### fxaaEnabled
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+FXAA on or off (Scene > Post-process).
 
-Turns the scene FXAA on or off (Scene > Post-process). `True` or `False`.
+**Type:** boolean
 
-### fxaaSearchSteps
+### fxaaEdgeThreshold
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+FXAA edge threshold. Clamped to 0.0 .. 1.0, the range of the panel.
 
-Number of FXAA edge search steps (integer, 2 or more). More steps catch longer edges and cost more.
+**Type:** float
+
+### fxaaEdgeThresholdMin
+
+FXAA minimum edge threshold. Clamped to 0.0 .. 1.0, the range of the panel.
+
+**Type:** float
 
 ### fxaaSubpix
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+FXAA sub-pixel quality. Clamped to 0.0 .. 1.0, the range of the panel.
 
-How much FXAA smooths details smaller than a pixel, from 0.0 to 1.0.
-
-### grainEnabled
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Turns the scene film grain on or off.
+**Type:** float
 
 ### grainStrength
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Film grain strength. Clamped to 0.0 .. 1.0, the range of the panel.
 
-Film grain strength, from 0.0 to 1.0.
-
-### taaEnabled
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Turns the scene TAA (temporal anti-aliasing) on or off (Render > TAA). `True` or `False`. Smooths edges by blending frames with a slightly shifted camera. In split screen and stereo only the sharpening runs.
+**Type:** float
 
 ### taaSharpen
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+TAA sharpening. Clamped to 0.0 .. 1.0, the range of the panel.
 
-Sharpening applied after TAA, from 0.0 to 1.0 (default 0.25). Makes up for the slight blur of frame blending.
+**Type:** float
+
+### fxaaSearchSteps
+
+Number of FXAA search steps, from 2 up to the panel's maximum.
+
+**Type:** int
+
+### grainEnabled
+
+Film grain on or off.
+
+**Type:** boolean
+
+### taaEnabled
+
+Temporal anti-aliasing on or off.
+
+**Type:** boolean
 
 ### taaUpscale
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+TAA upscale mode: 0 Off, 1 Quality, 2 Balanced, 3 Performance.
 
-TAA temporal upscaling (Scene > TAA > Upscaling): `0` Off, `1` Quality, `2` Balanced, `3` Performance. The scene renders smaller and TAA scales it up to the window size; overlay (HUD) scenes draw at window size. Other values raise `ValueError`.
+**Type:** int
 

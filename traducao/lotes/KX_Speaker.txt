@@ -1,1 +1,36 @@
-Classe `Range.types.KX_Speaker`.
+Um objeto speaker que toca um som na cena. Tem todos os atributos e métodos de `KX_GameObject`.
+Inicia o som. Se está pausado, retoma; se já está tocando, nada acontece.
+Volta à posição inicial quando está tocando; retoma quando pausado; senão inicia o som.
+Para o som. Um `Play` posterior o inicia de novo.
+Muda o som do speaker e para o que estava tocando.
+o novo som.
+quando True o som fica em cache na memória.
+Aplica um efeito de som (e opcionalmente um filtro) ao som que está tocando. Daí em diante o script é dono do efeito e as áreas de reverb não mudam mais este speaker.
+tipo de efeito (os mesmos números devolvidos por `GetActiveEffect`).
+tipo de filtro (os números devolvidos por `GetActiveEffectFilter`).
+Remove o efeito e o filtro. Não tem efeito antes de o som ter começado.
+Devolve o tipo do efeito ativo.
+o tipo do efeito ativo (0 quando não há).
+Devolve o tipo do filtro ativo.
+o tipo do filtro ativo (0 quando não há).
+O som do speaker, ou None.
+O gerenciador de reprodução que toca este speaker, ou None.
+Chave da categoria de reprodução, ou None quando não há.
+True quando o speaker tem posicionamento 3D (somente leitura).
+O que acontece quando o som termina. Faixa 1 a 3: 1 - tocar uma vez, 2 - repetir, 3 - repetir indo e voltando.
+Volume do speaker.
+Pitch do speaker.
+Posição de reprodução em segundos. 0.0 quando o som não está tocando.
+Volume máximo (som 3D).
+Volume mínimo (som 3D).
+Distância em que o volume é o volume cheio (som 3D).
+Distância a partir da qual o volume não cai mais (som 3D).
+Quão rápido o volume cai com a distância (som 3D).
+Ângulo interno do cone de som (som 3D).
+Ângulo externo do cone de som (som 3D).
+Volume fora do cone externo (som 3D).
+Quando True o speaker usa o reverb da área de reverb em que está.
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+Ganho geral do filtro do speaker.
+Ganho do filtro do speaker para baixas frequências.
+Ganho do filtro do speaker para altas frequências.

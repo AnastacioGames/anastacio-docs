@@ -3,7 +3,11 @@ title: "KX_LightningActuator"
 description: "Referência da classe Range.types.KX_LightningActuator"
 ---
 
-Classe `Range.types.KX_LightningActuator`.
+Classe base: [`SCA_IActuator`](../sca_iactuator/)
+
+
+
+Faz um raio cair no objeto dono, através da cena. Eventos negativos não fazem nada.
 
 ```python
 # Dispara um clarão com o raio visível.
@@ -16,15 +20,9 @@ act.bolt = True
 cont.activate(act)
 ```
 
-
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### bolt
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Passado à cena quando o raio cai (a opção `bolt` do atuador).
 
-Liga o raio visível do relâmpago, além do clarão.
+**Tipo:** boolean
 

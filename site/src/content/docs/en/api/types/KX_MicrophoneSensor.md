@@ -3,7 +3,11 @@ title: "KX_MicrophoneSensor"
 description: "Range.types.KX_MicrophoneSensor class reference"
 ---
 
-Class `Range.types.KX_MicrophoneSensor`.
+Base class: [`SCA_ISensor`](../sca_isensor/)
+
+
+
+Reacts to the level of the microphone. The first evaluation turns the microphone on; it is released when the sensor is deleted. Levels are in the range 0.0 to 1.0.
 
 ```python
 # Open the mouth of the character while the player talks.
@@ -14,45 +18,43 @@ sensor = cont.sensors["Microphone"]
 cont.owner["mouth"] = sensor.level
 ```
 
-
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### hold
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Seconds, 0 to 60: how long talking stays positive, or how much silence is needed.
-
-### level
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
-
-Voice level now (read-only).
-
 ### mode
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+What makes the sensor positive. Range 0 to 2:
 
-Mode: `0` talking (level above `threshold`), `1` peak (one pulse, like a clap or blow), `2` silence (after `hold` seconds below `threshold`).
+* 0 - talking: the level is above `threshold` (and stays positive for `hold` seconds after it drops);
+* 1 - peak: a single pulse when the peak passes `threshold` (a clap or a blow); it arms again when the peak falls under 70% of the threshold;
+* 2 - silence: the level stayed under `threshold` for `hold` seconds.
 
-### peak
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
-
-Voice peak (read-only).
-
-### propName
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Name of the object property tied to the sensor.
+**Type:** integer
 
 ### threshold
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Level that separates sound from silence. Range 0.0 to 1.0.
 
-Voice level that triggers the sensor, 0 to 1.
+**Type:** float
+
+### hold
+
+Time in seconds used by the talking and silence modes. Range 0.0 to 60.0.
+
+**Type:** float
+
+### propName
+
+Name of a float property of the owner object that receives the current `level` every evaluation. Empty to disable (up to 64 characters).
+
+**Type:** string
+
+### level
+
+Current microphone level, 0.0 to 1.0 (read-only).
+
+**Type:** float
+
+### peak
+
+Current microphone peak, 0.0 to 1.0 (read-only).
+
+**Type:** float
 

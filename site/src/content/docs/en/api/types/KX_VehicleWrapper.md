@@ -221,115 +221,132 @@ Set ray cast mask.
 
 **Type:** bitfield
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### getCoordinateSystem()
-
- <small>method</small>
-
-Vehicle axes `(right, up, forward)` (0=X, 1=Y, 2=Z).
-
-**Returns:** `tuple`
-
 ### getCurrentSpeedKmh()
-
- <small>method</small>
 
 Current speed in km/h.
 
-**Returns:** `float`
+**Return type:** float
 
 ### getCurrentSpeedMps()
 
- <small>method</small>
+Current speed in m/s.
 
-Current speed in meters per second.
-
-**Returns:** `float`
+**Return type:** float
 
 ### getForwardVector()
 
- <small>method</small>
+The forward direction of the vehicle.
 
-Vehicle forward direction, in world space.
+**Return type:** `mathutils.Vector`
 
-**Returns:** `Vector`
+### getCoordinateSystem()
 
-### getWheelConfig(wheelIndex)
+The (right, up, forward) axis indices of the chassis.
 
- <small>method</small>
+**Return type:** tuple of 3 ints
 
-Wheel configuration: `connectionPoint`, `downDirection`, `axleDirection`, `suspensionRestLength`, `wheelRadius`, `hasSteering` and `isDriveWheel`.
+### setCoordinateSystem(rightIndex, upIndex, forwardIndex)
 
-**Returns:** `dict`
+Sets the chassis axes. The three indices must be a permutation of (0, 1, 2).
 
-### getWheelState(wheelIndex)
+- **`rightIndex`**: axis index
+  - type: int
+- **`upIndex`**: axis index
+  - type: int
+- **`forwardIndex`**: axis index
+  - type: int
 
- <small>method</small>
-
-Wheel state this tick: world position and orientation, `rotation`, `isInContact`, contact point and normal, `suspensionForce` and more.
-
-**Returns:** `dict`
-
-### loadPreset(path)
-
- <small>method</small>
-
-Loads a vehicle preset (file) and applies it to this vehicle.
-
-### rebuildPreset(path, wheelObjects)
-
- <small>method</small>
-
-Rebuilds the wheels from the preset, using the given objects (one per wheel). Use Empties with **No Collision** physics as wheels.
+**Raises:** when they are not a permutation of (0, 1, 2)
 
 ### resetSuspension()
 
- <small>method</small>
+Resets the suspension of the vehicle.
 
-Puts the suspension back at rest (useful after teleporting the car).
+### getWheelConfig(wheelIndex)
 
-### savePreset(path)
+The configuration of a wheel.
 
- <small>method</small>
+- **`wheelIndex`**: index of the wheel
+  - type: int
 
-Saves the current vehicle setup to a preset file.
+**Return type:** dict
 
-### setCoordinateSystem(right, up, forward)
+**Returns:** a dict with index, connectionPoint, downDirection, axleDirection, suspensionRestLength, wheelRadius, hasSteering and isDriveWheel
 
- <small>method</small>
+### getWheelState(wheelIndex)
 
-Sets which axes (0=X, 1=Y, 2=Z) are right, up and forward. All three axes must be used without repeating.
+The state of a wheel from the last physics tick.
 
-### setSuspensionRestLength(value, wheelIndex)
+- **`wheelIndex`**: index of the wheel
+  - type: int
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+**Return type:** dict
 
-Changes a wheel's suspension rest length (positive value). Applied on the next physics step.
+**Returns:** a dict with index, physicsTick, worldPosition, worldOrientation, rotation, isInContact, contactNormal, contactPoint, suspensionForce and hardPointWorld
 
 ### setWheelIsDriveWheel(wheelIndex, isDriveWheel)
 
- <small>method</small>
+Marks a wheel as a drive wheel or not.
 
-Sets whether the wheel gets engine traction.
+- **`wheelIndex`**: index of the wheel
+  - type: int
+- **`isDriveWheel`**: True for a drive wheel
+  - type: boolean
+
+### setSuspensionRestLength(value, wheelIndex)
+
+Queues a new suspension rest length for a wheel. The value must be a positive number.
+
+- **`value`**: length
+  - type: float
+- **`wheelIndex`**: index of the wheel
+  - type: int
 
 ### setWheelRadius(value, wheelIndex)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+Queues a new radius for a wheel. The value must be a positive number.
 
-Changes a wheel's radius (positive value). Applied on the next physics step.
+- **`value`**: radius
+  - type: float
+- **`wheelIndex`**: index of the wheel
+  - type: int
+
+### savePreset(path)
+
+Saves the vehicle settings to a preset file.
+
+- **`path`**: file path
+  - type: string
+
+### loadPreset(path)
+
+Loads the vehicle settings from a preset file.
+
+- **`path`**: file path
+  - type: string
+
+### rebuildPreset(path, wheelObjects)
+
+Builds a replacement vehicle from a preset file. The preset and the wheel objects must have the same number of wheels, and the wheel objects must be different objects without an active physics or collision controller.
+
+- **`path`**: preset file path
+  - type: string
+- **`wheelObjects`**: one object per wheel
+  - type: sequence of KX_GameObject
+
+**Raises:** when the preset or the wheel objects are not valid
+
+**Raises:** when the replacement vehicle cannot be created or validated
 
 ### constraint_id
 
- <small>attribute · read-only</small>
+Id of the vehicle constraint (read-only).
 
-Id of the vehicle physics constraint.
+**Type:** int (read only)
 
 ### constraint_type
 
- <small>attribute · read-only</small>
+Constraint type, always the vehicle constraint (read-only).
 
-Type of the vehicle physics constraint.
+**Type:** int (read only)
 

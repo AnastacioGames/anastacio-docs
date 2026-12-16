@@ -3,11 +3,24 @@ title: "KX_InputSystem"
 description: "Range.types.KX_InputSystem class reference"
 ---
 
+Base class: [`EXP_PyObjectPlus`](../exp_pyobjectplus/)
+
 :::tip[See also]
 [`KX_InputTable`](../../types/kx_inputtable/), [`KX_PythonKeyboard`](../../types/kx_pythonkeyboard/), [`KX_PythonJoystick`](../../types/kx_pythonjoystick/)
 :::
 
-Class `Range.types.KX_InputSystem`.
+
+
+The input maps of the game, available as `Range.logic.inputSystem`. Each map is a JSON file of the `KeyMapping` folder, next to the game file, and holds input tables (actions) with their bindings.
+
+```python
+
+from Range import logic
+
+jump = logic.inputSystem.inputMaps["Player"]["Jump"]
+if jump.activated:
+    print("jump")
+```
 
 ```python
 # List the maps and the actions that were loaded.
@@ -37,39 +50,56 @@ if system.changeKeyMap("Player", "Jump", "keyboard", "BUTTON", Range.events.SPAC
     system.reloadInputMaps()
 ```
 
+### reloadInputMaps()
 
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### changeJoystickIndex(inputMap, inputTable, name, value)
-
- <small>method</small>
-
-Changes which gamepad (joystick index) an action uses.
+Loads the JSON files of the maps again, so the changes made with `changeKeyMap`, `changeSensitivity` and `changeJoystickIndex` take effect. It is slow (the engine logs a warning), so do not call it every frame.
 
 ### changeKeyMap(inputMap, inputTable, name, keyType, value)
 
- <small>method</small>
+Changes the key of a binding **in the JSON file** of the map (the file is rewritten). Logs an error and returns False when the map, the table, the binding or `keyType` is not found, or the file cannot be written.
 
-Changes the key or button bound to an action. Use it for "rebind controls" menus.
+- **`inputMap`**: name of the map (the file name without `.json`).
+  - type: string
+- **`inputTable`**: name of the input table.
+  - type: string
+- **`name`**: name of the binding.
+  - type: string
+- **`keyType`**: name of the field of the binding that holds the key.
+  - type: string
+- **`value`**: the new key code.
+  - type: integer
+
+**Returns:** True when the file was saved.
+
+**Return type:** boolean
 
 ### changeSensitivity(inputMap, inputTable, name, value)
 
- <small>method</small>
+Changes the sensitivity of a binding in the JSON file of the map. Same errors and return value as `changeKeyMap`.
 
-Changes an action sensitivity (e.g. mouse or analog stick).
+  - type: string
+  - type: string
+  - type: string
+- **`value`**: the new sensitivity.
+  - type: float
 
-### reloadInputMaps()
+**Return type:** boolean
 
- <small>method</small>
+### changeJoystickIndex(inputMap, inputTable, name, value)
 
-Reloads the input maps from the file. It is slow; avoid calling it repeatedly.
+Changes the joystick index of a binding in the JSON file of the map. Same errors and return value as `changeKeyMap`.
+
+  - type: string
+  - type: string
+  - type: string
+- **`value`**: the new joystick index.
+  - type: integer
+
+**Return type:** boolean
 
 ### inputMaps
 
- <small>attribute · read-only</small>
+The loaded maps (read-only). A dictionary of `{map name: {table name: KX_InputTable}}`.
 
-Dictionary `{map: {table: KX_InputTable}}` with all loaded input maps.
+**Type:** dict
 

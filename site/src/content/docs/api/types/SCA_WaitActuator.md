@@ -3,7 +3,11 @@ title: "SCA_WaitActuator"
 description: "Referência da classe Range.types.SCA_WaitActuator"
 ---
 
-Classe `Range.types.SCA_WaitActuator`.
+Classe base: [`SCA_IActuator`](../sca_iactuator/)
+
+
+
+Espera `duration` segundos depois de um evento positivo e então termina. Pulsos negativos não iniciam nem param a espera.
 
 ```python
 # Espera três segundos.
@@ -27,33 +31,27 @@ if act.waiting:
     print(act.duration - act.elapsed)
 ```
 
-
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### duration
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Tempo de espera, em segundos. Faixa 0.0 a 100000.0.
 
-Tempo de espera em segundos (0 a 100000). Ao receber pulso positivo o actuator começa a contar; quando o tempo passa, ele termina e um sensor **Actuator** em modo Finished dispara.
-
-### elapsed
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
-
-Segundos já passados desde o início da espera atual.
+**Tipo:** float
 
 ### useRestart
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Quando True, um novo evento positivo durante a espera reinicia a contagem.
 
-Se `True`, um novo pulso positivo durante a espera reinicia a contagem do zero.
+**Tipo:** boolean
 
 ### waiting
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+True enquanto a espera está em andamento (somente leitura).
 
-`True` enquanto o actuator está contando.
+**Tipo:** boolean
+
+### elapsed
+
+Segundos desde que a espera começou; 0.0 quando não está esperando (somente leitura).
+
+**Tipo:** float
 

@@ -1,1 +1,4 @@
-Classe `Range.types.KX_AnimationEvent`.
+Um evento de animação de um objeto: dispara em quadros-gatilho de uma ação e pode chamar uma função Python (`module.function`). Obtenha em `KX_AnimationEventManager.events`.
+Número de vezes que um gatilho disparou.
+índice do gatilho em `triggers`; -1 conta todos os gatilhos juntos.
+O quadro de cada gatilho do evento (somente leitura).

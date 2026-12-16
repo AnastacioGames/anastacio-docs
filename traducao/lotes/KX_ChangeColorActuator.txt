@@ -1,1 +1,4 @@
-Classe `Range.types.KX_ChangeColorActuator`.
+Muda a cor do objeto dono do atuador. Eventos negativos não fazem nada.
+A cor aplicada ao objeto (RGBA).
+Quando True, a cor do objeto vai em direção a `color` por `lerp` a cada execução do atuador, em vez de pular para ela.
+Fator de interpolação usado quando `useLerp` é True. Faixa 0.1 a 1.0.

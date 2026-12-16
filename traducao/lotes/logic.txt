@@ -1,7 +1,5 @@
-Troca a cena atual com um efeito sobre o quadro inteiro, HUD incluído. A cena antiga roda mais um quadro e depois a última imagem dela se mistura à cena nova.
-Só para substituição. Com renderização estéreo, ou duração 0, a cena é trocada sem efeito. Outra substituição ou remoção da cena atual no mesmo quadro tem prioridade sobre a transição.
-Nome da nova cena
-`'FADE'` (passando por uma cor), `'CROSSFADE'`, `'WIPE'`, `'SLIDE'`, `'CIRCLE'`, `'BLINDS'`, `'PIXELIZE'`, `'DISSOLVE'`, `'SWIRL'`, `'CLOCK'`, `'ZOOM'`, `'GLITCH'`, ou o nome de um Text do arquivo que define a função GLSL `vec4 transition(vec2 uv)`
-Duração em segundos
-Cor do `'FADE'`
-False se a cena não existe ou o efeito é desconhecido.
+O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
+O mouse atual, dentro de um objeto `KX_PythonMouse`.
+Lista de `KX_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick num slot, o slot fica como None.
+Veja `Range.types.KX_DynamicActuator`
+Veja `Range.types.KX_PythonKeyboard`, `Range.types.KX_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`

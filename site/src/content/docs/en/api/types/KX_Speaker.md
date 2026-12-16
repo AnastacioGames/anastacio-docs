@@ -3,11 +3,15 @@ title: "KX_Speaker"
 description: "Range.types.KX_Speaker class reference"
 ---
 
+Base class: [`KX_GameObject`](../kx_gameobject/)
+
 :::tip[See also]
 [`KX_SoundActuator`](../../types/kx_soundactuator/), [`KX_Scene`](../../types/kx_scene/)
 :::
 
-Class `Range.types.KX_Speaker`.
+
+
+A speaker object that plays a sound in the scene. It has all the attributes and methods of `KX_GameObject`.
 
 ```python
 # Control a speaker of the scene.
@@ -43,263 +47,253 @@ speaker.distance_maximum = 40.0
 speaker.attenuation = 1.0
 ```
 
-
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### GetActiveEffect()
-
- <small>method</small>
-
-Active sound effect: 0 none, 1 reverb.
-
-**Returns:** `int`
-
-### GetActiveEffectFilter()
-
- <small>method</small>
-
-Active filter: 0 none, 1 low-pass, 2 high-pass, 3 band-pass.
-
-**Returns:** `int`
-
-### Pause()
-
- <small>method</small>
-
-Pauses the sound.
-
 ### Play()
 
- <small>method</small>
-
-Plays the sound.
-
-### RemoveEffect()
-
- <small>method</small>
-
-Removes the sound effect.
+Starts the sound. If it is paused it resumes; if it is already playing nothing happens.
 
 ### Restart()
 
- <small>method</small>
+Goes back to the starting position when playing; resumes when paused; starts the sound otherwise.
 
-Plays the sound from the beginning.
+### Pause()
 
-### SetEffect(effectType, filterType=0)
-
- <small>method</small>
-
-Applies an effect: `effectType` 1 = reverb; `filterType` 0 none, 1 low-pass, 2 high-pass, 3 band-pass. After that, reverb areas leave this Speaker alone.
-
-### SetSound(sound, cache=False)
-
- <small>method</small>
-
-Changes the sound (an `aud.Sound`). With `cache=True`, keeps the decoded sound in memory.
+Pauses the sound.
 
 ### Stop()
 
- <small>method</small>
+Stops the sound. A later `Play` starts it again.
 
-Stops the sound.
+### SetSound(sound, cache=False)
 
-### attenuation
+Changes the sound of the speaker and stops the one that was playing.
 
- <small>attribute</small>
+- **`sound`**: the new sound.
+  - type: `aud.Sound`
+- **`cache`**: when True the sound is cached in memory.
+  - type: boolean
 
-How much the volume drops with distance (3D sound).
+### SetEffect(effectType, filterType=0)
 
-### catkey
+Applies a sound effect (and optionally a filter) to the playing sound. From then on the script owns the effect and reverb areas no longer change this speaker.
 
- <small>attribute</small>
+- **`effectType`**: effect type (the same numbers returned by `GetActiveEffect`).
+  - type: integer
+- **`filterType`**: filter type (the numbers returned by `GetActiveEffectFilter`).
+  - type: integer
 
-Sound category key in the playback manager, or `None`.
+### RemoveEffect()
 
-### cone_angle_inner
+Removes the effect and the filter. Has no effect before the sound has started.
 
- <small>attribute</small>
+### GetActiveEffect()
 
-Angle, in degrees, of the cone where the sound plays at full volume.
+Returns the type of the active effect.
 
-### cone_angle_outer
+**Returns:** the type of the active effect (0 when there is none).
 
- <small>attribute</small>
+**Return type:** integer
 
-Angle, in degrees, of the cone outside of which the volume is `cone_volume_outer`.
+### GetActiveEffectFilter()
 
-### cone_volume_outer
+Returns the type of the active filter.
 
- <small>attribute</small>
+**Returns:** the type of the active filter (0 when there is none).
 
-Volume outside the outer cone.
-
-### distance_maximum
-
- <small>attribute</small>
-
-Distance after which the volume stops dropping.
-
-### distance_reference
-
- <small>attribute</small>
-
-Distance at which the sound plays at normal volume.
-
-### filter_gain
-
- <small>attribute</small>
-
-Overall filter gain.
-
-### filter_gainhf
-
- <small>attribute</small>
-
-High frequency gain in the filter.
-
-### filter_gainlf
-
- <small>attribute</small>
-
-Low frequency gain in the filter.
-
-### is3D
-
- <small>attribute · read-only</small>
-
-`True` if the sound is positional (3D).
-
-### mode
-
- <small>attribute</small>
-
-Playback mode: 1 plays to the end, 2 loops, 3 ping-pong loop.
-
-### pitch
-
- <small>attribute</small>
-
-Sound pitch (speed). 1.0 is normal.
-
-### playbackManager
-
- <small>attribute</small>
-
-Playback manager (`aud.PlaybackManager`) used by the Speaker, or `None`.
-
-### reverb_air_absorption_gain_hf
-
- <small>attribute</small>
-
-Reverb: high frequency absorption by the air.
-
-### reverb_decay_hf_ratio
-
- <small>attribute</small>
-
-Reverb: how much faster high frequencies fade than low ones.
-
-### reverb_decay_limit_hf
-
- <small>attribute</small>
-
-Reverb: limits the high frequency decay.
-
-### reverb_decay_time
-
- <small>attribute</small>
-
-Reverb: time in seconds the echo takes to fade.
-
-### reverb_density
-
- <small>attribute</small>
-
-Reverb: echo density.
-
-### reverb_diffusion
-
- <small>attribute</small>
-
-Reverb: echo diffusion.
-
-### reverb_gain
-
- <small>attribute</small>
-
-Reverb: overall effect volume.
-
-### reverb_gain_hf
-
- <small>attribute</small>
-
-Reverb: high frequency volume.
-
-### reverb_late_reverb_delay
-
- <small>attribute</small>
-
-Reverb: delay of the echo tail.
-
-### reverb_late_reverb_gain
-
- <small>attribute</small>
-
-Reverb: volume of the echo tail.
-
-### reverb_reflections_delay
-
- <small>attribute</small>
-
-Reverb: delay of the early reflections.
-
-### reverb_reflections_gain
-
- <small>attribute</small>
-
-Reverb: volume of the early reflections.
-
-### reverb_room_rolloff_factor
-
- <small>attribute</small>
-
-Reverb: how much the effect drops with distance.
+**Return type:** integer
 
 ### sound
 
- <small>attribute</small>
+The sound of the speaker, or None.
 
-Current sound (`aud.Sound`), or `None`.
+**Type:** `aud.Sound` or None
 
-### time
+### playbackManager
 
- <small>attribute</small>
+The playback manager that plays this speaker, or None.
 
-Current sound position, in seconds. Can be changed to seek.
+### catkey
 
-### use_reverb_area
+Key of the playback category, or None when there is none.
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+**Type:** integer or None
+
+### is3D
+
+True when the speaker has 3D positioning (read-only).
+
+**Type:** boolean
+
+### mode
+
+What happens when the sound ends. Range 1 to 3: 1 - play once, 2 - loop, 3 - loop back and forth.
+
+**Type:** integer
 
 ### volume
 
- <small>attribute</small>
+Volume of the speaker.
 
-Sound volume.
+**Type:** float
+
+### pitch
+
+Pitch of the speaker.
+
+**Type:** float
+
+### time
+
+Playback position in seconds. 0.0 when the sound is not playing.
+
+**Type:** float
 
 ### volume_maximum
 
- <small>attribute</small>
+Maximum volume (3D sound).
 
-Maximum volume, even up close.
+**Type:** float
 
 ### volume_minimum
 
- <small>attribute</small>
+Minimum volume (3D sound).
 
-Minimum volume, even far away.
+**Type:** float
+
+### distance_reference
+
+Distance at which the volume is the full volume (3D sound).
+
+**Type:** float
+
+### distance_maximum
+
+Distance after which the volume no longer falls (3D sound).
+
+**Type:** float
+
+### attenuation
+
+How fast the volume falls with the distance (3D sound).
+
+**Type:** float
+
+### cone_angle_inner
+
+Inner angle of the sound cone (3D sound).
+
+**Type:** float
+
+### cone_angle_outer
+
+Outer angle of the sound cone (3D sound).
+
+**Type:** float
+
+### cone_volume_outer
+
+Volume outside the outer cone (3D sound).
+
+**Type:** float
+
+### use_reverb_area
+
+When True the speaker takes the reverb of the reverb area it is in.
+
+**Type:** boolean
+
+### reverb_density
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_diffusion
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_gain
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_gain_hf
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_decay_time
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_decay_hf_ratio
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_reflections_gain
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_reflections_delay
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_late_reverb_gain
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_late_reverb_delay
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_air_absorption_gain_hf
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_room_rolloff_factor
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### reverb_decay_limit_hf
+
+Parameter of the reverb effect of the speaker (the usual reverb parameter of the audio library).
+
+**Type:** float
+
+### filter_gain
+
+Overall gain of the filter of the speaker.
+
+**Type:** float
+
+### filter_gainlf
+
+Gain of the filter of the speaker for low frequencies.
+
+**Type:** float
+
+### filter_gainhf
+
+Gain of the filter of the speaker for high frequencies.
+
+**Type:** float
 

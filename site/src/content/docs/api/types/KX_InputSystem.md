@@ -3,11 +3,24 @@ title: "KX_InputSystem"
 description: "Referência da classe Range.types.KX_InputSystem"
 ---
 
+Classe base: [`EXP_PyObjectPlus`](../exp_pyobjectplus/)
+
 :::tip[Veja também]
 [`KX_InputTable`](../../types/kx_inputtable/), [`KX_PythonKeyboard`](../../types/kx_pythonkeyboard/), [`KX_PythonJoystick`](../../types/kx_pythonjoystick/)
 :::
 
-Classe `Range.types.KX_InputSystem`.
+
+
+Os mapas de entrada do jogo, disponíveis em `Range.logic.inputSystem`. Cada mapa é um arquivo JSON da pasta `KeyMapping`, ao lado do arquivo do jogo, e guarda tabelas de entrada (ações) com suas ligações.
+
+```python
+
+from Range import logic
+
+jump = logic.inputSystem.inputMaps["Player"]["Jump"]
+if jump.activated:
+    print("jump")
+```
 
 ```python
 # Lista os mapas e as ações carregados.
@@ -37,39 +50,56 @@ if system.changeKeyMap("Player", "Jump", "keyboard", "BUTTON", Range.events.SPAC
     system.reloadInputMaps()
 ```
 
+### reloadInputMaps()
 
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### changeJoystickIndex(inputMap, inputTable, name, value)
-
- <small>método</small>
-
-Troca qual controle (índice do joystick) uma ação usa.
+Carrega de novo os arquivos JSON dos mapas, para que as mudanças feitas com `changeKeyMap`, `changeSensitivity` e `changeJoystickIndex` tenham efeito. É lento (a engine registra um aviso), então não chame a cada quadro.
 
 ### changeKeyMap(inputMap, inputTable, name, keyType, value)
 
- <small>método</small>
+Muda a tecla de uma ligação **no arquivo JSON** do mapa (o arquivo é reescrito). Registra um erro e devolve False quando o mapa, a tabela, a ligação ou `keyType` não é encontrado, ou o arquivo não pode ser escrito.
 
-Troca a tecla ou botão ligado a uma ação. Use para menus de "redefinir controles".
+- **`inputMap`**: nome do mapa (o nome do arquivo sem `.json`).
+  - tipo: string
+- **`inputTable`**: nome da tabela de entrada.
+  - tipo: string
+- **`name`**: nome da ligação.
+  - tipo: string
+- **`keyType`**: nome do campo da ligação que guarda a tecla.
+  - tipo: string
+- **`value`**: o novo código da tecla.
+  - tipo: integer
+
+**Retorna:** True quando o arquivo foi salvo.
+
+**Tipo do retorno:** boolean
 
 ### changeSensitivity(inputMap, inputTable, name, value)
 
- <small>método</small>
+Muda a sensibilidade de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
 
-Troca a sensibilidade de uma ação (ex.: do mouse ou do analógico).
+  - tipo: string
+  - tipo: string
+  - tipo: string
+- **`value`**: a nova sensibilidade.
+  - tipo: float
 
-### reloadInputMaps()
+**Tipo do retorno:** boolean
 
- <small>método</small>
+### changeJoystickIndex(inputMap, inputTable, name, value)
 
-Recarrega os mapas de entrada do arquivo. É lento; evite chamar várias vezes.
+Muda o índice do joystick de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
+
+  - tipo: string
+  - tipo: string
+  - tipo: string
+- **`value`**: o novo índice do joystick.
+  - tipo: integer
+
+**Tipo do retorno:** boolean
 
 ### inputMaps
 
- <small>atributo · só leitura</small>
+Os mapas carregados (somente leitura). Um dicionário `{nome do mapa: {nome da tabela: KX_InputTable}}`.
 
-Dicionário `{mapa: {tabela: KX_InputTable}}` com todos os mapas de entrada carregados.
+**Tipo:** dict
 

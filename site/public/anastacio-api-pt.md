@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.
 
-123 páginas, 2205 itens (funções, propriedades e constantes).
+124 páginas, 2205 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -32,6 +32,7 @@ Versão em arquivo único da referência da API, para busca e IA local (RAG). Ca
 - [EXP_BaseListValue](#exp_baselistvalue)
 - [EXP_BaseListWrapper](#exp_baselistwrapper)
 - [EXP_ListValue](#exp_listvalue)
+- [EXP_ListWrapper](#exp_listwrapper)
 - [EXP_PropValue](#exp_propvalue)
 - [EXP_PyObjectPlus](#exp_pyobjectplus)
 - [EXP_Value](#exp_value)
@@ -2076,10 +2077,10 @@ Veja a referência de cada atuador para os métodos disponíveis
 * `KX_NetworkMessageActuator`
 * `KX_ObjectActuator`
 * `KX_ParentActuator`
-* `KX_SCA_AddObjectActuator`
-* `KX_SCA_DynamicActuator`
-* `KX_SCA_EndObjectActuator`
-* `KX_SCA_ReplaceMeshActuator`
+* `KX_AddObjectActuator`
+* `KX_DynamicActuator`
+* `KX_EndObjectActuator`
+* `KX_ReplaceMeshActuator`
 * `KX_SceneActuator`
 * `KX_SoundActuator`
 * `KX_StateActuator`
@@ -2116,11 +2117,11 @@ só tipos nativos do Python, como int/string/bool/float/tuplas/listas, podem ser
 
 #### keyboard
 
-O teclado atual, dentro de um objeto `SCA_PythonKeyboard`.
+O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
 
 #### mouse
 
-O mouse atual, dentro de um objeto `SCA_PythonMouse`.
+O mouse atual, dentro de um objeto `KX_PythonMouse`.
 
 #### motion
 
@@ -2128,7 +2129,7 @@ Os sensores de movimento do aparelho (giroscópio, acelerômetro, inclinação),
 
 #### joysticks
 
-Lista dos `SCA_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick numa posição, ela vale None.
+Lista de `KX_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick num slot, o slot fica como None.
 
 #### inputSystem
 
@@ -2903,7 +2904,7 @@ Define o campo de força ao longo do eixo Z positivo
 
 ### Atuador dinâmico
 
-Veja `Range.types.KX_SCA_DynamicActuator`
+Veja `Range.types.KX_DynamicActuator`
 
 #### KX_DYN_RESTORE_DYNAMICS
 
@@ -3471,7 +3472,7 @@ Fator de mistura (blend) do material: zero (ignora a cor). Usado em setBlending(
 
 ### Estado da entrada
 
-Veja `Range.types.SCA_PythonKeyboard`, `Range.types.SCA_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
+Veja `Range.types.KX_PythonKeyboard`, `Range.types.KX_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
 
 #### KX_INPUT_NONE
 
@@ -6820,21 +6821,17 @@ O nome da propriedade que recebe o número do frame atual.
 
 **Tipo:** string
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### layer
 
- `atributo`
+Camada de ação em que este atuador toca, limitada a 0 .. MAX_ACTION_LAYERS - 1.
 
-Camada de animação (0 a 7) em que o atuador toca a ação. Camadas diferentes tocam ao mesmo tempo.
+**Tipo:** int
 
 #### layerWeight
 
- `atributo`
+Peso da camada, 0.0 .. 1.0.
 
-Peso da camada, de 0.0 a 1.0: quanto esta ação se mistura com as camadas de baixo.
+**Tipo:** float
 
 ---
 
@@ -7516,21 +7513,23 @@ Isto não é necessário se um KX_ArmatureActuator no modo run estiver ativo ou 
 
 Desenha linhas que representam a armature, para vê-la em tempo real.
 
-### Sem documentação da Range
+#### setBoneRotationOffset(bone, rotation)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Rotação extra de um osso por cima das ações em execução, no espaço local do osso. Permanece até `clearBoneRotationOffset`.
+
+- **`bone`**: nome do osso
+  - tipo: string
+- **`rotation`**: euler XYZ (3 floats, em radianos) ou quaternion (4 floats, w x y z)
+  - tipo: sequence of floats
+
+**Erro:** quando o osso não é encontrado ou a rotação tem outro tamanho
 
 #### clearBoneRotationOffset(bone=None)
 
- `método`
+Remove a rotação extra de um osso ou de todos os ossos.
 
-Remove a rotação extra de um osso, ou de todos quando `bone` é omitido.
-
-#### setBoneRotationOffset(bone, rotation)
-
- `método`
-
-Rotação extra num osso por cima das actions que estão tocando, no espaço local do osso. `rotation`: euler XYZ (3 valores, radianos) ou quaternion (4 valores, w x y z). Fica até `clearBoneRotationOffset()`.
+- **`bone`**: nome do osso, None para todos os ossos
+  - tipo: string or None
 
 ---
 
@@ -8181,11 +8180,28 @@ O id não pode ser guardado como inteiro em propriedades de game object, porque 
 
 ---
 
+## EXP_ListWrapper
+
+Classe base: [`EXP_Value`](#exp_value)
+
+Uma lista somente leitura que envolve uma sequência pertencente a um objeto, por exemplo `KX_MeshBuilderSlot.vertices` ou `KX_AnimationEventManager.events`. Suporta as operações usuais de sequência (indexação, `len()`, iteração); os itens são criados quando lidos. Ler depois que o dono foi liberado gera `SystemError`.
+
+#### get(key, default=None)
+
+Igual a `dict.get`: devolve o item cujo nome é `key`, ou `default` quando não há. Só funciona para listas cujos itens têm nome; senão gera `SystemError`.
+
+- **`key`**: nome do item.
+  - tipo: string
+
+**Retorna:** o item ou `default`.
+
+---
+
 ## EXP_PropValue
 
 Classe base: [`EXP_Value`](#exp_value)
 
-Esta classe não tem funções Python
+Classe base interna de `EXP_ListValue`. Não tem atributos nem métodos Python. Na engine em execução não é um tipo Python próprio: `EXP_ListValue` deriva direto de `EXP_Value`, então `isinstance(x, EXP_PropValue)` não está disponível. Fica aqui só para casar com a hierarquia de classes do C++.
 
 ```python
 # Esta é uma classe base interna e não está em Range.types. Confira a classe base pública.
@@ -8338,47 +8354,51 @@ Se o off screen é criado com tamanho dinâmico (`width` e `height` iguais a -1)
 
 Remove o registro do off screen personalizado em que o filtro renderiza.
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### recompile(fragmentProgram=None)
-
- `método`
-
-Compila um novo código GLSL. Sem argumento, relê o arquivo de texto externo (se o filtro veio de um) ou recompila o código atual. Retorna `True` se deu certo; senão veja `compileLog`.
-
-**Retorna:** `bool`
-
-#### setUniform(name, value)
-
- `método`
-
-Define um uniform do shader pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor continua valendo depois de um `recompile()`.
-
-#### activeUniforms
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Lista dos uniforms usados pelo shader, como tuplas `(nome, tipo, tamanho)`.
-
 #### compileLog
 
-*(novo na Anastacio)* `atributo · só leitura`
+Mensagens do compilador da última compilação (somente leitura).
 
-Mensagens da última compilação do shader (erros e avisos). Vazio quando compilou sem problemas.
+**Tipo:** string (read only)
 
 #### sourceName
 
-*(novo na Anastacio)* `atributo · só leitura`
+Nome da fonte do shader (somente leitura).
 
-Nome do texto ou arquivo de onde veio o código do filtro.
+**Tipo:** string (read only)
 
 #### sourcePath
 
-*(novo na Anastacio)* `atributo · só leitura`
+Caminho do arquivo de shader externo, vazio quando a fonte está embutida (somente leitura).
 
-Caminho do arquivo externo `.glsl` do filtro; vazio quando o código está dentro do `.range`.
+**Tipo:** string (read only)
+
+#### activeUniforms
+
+Os uniforms que o driver manteve, como tuplas (nome, tipo, tamanho) (somente leitura). O driver remove os uniforms não usados.
+
+**Tipo:** list of tuples (read only)
+
+#### recompile(fragmentProgram=None)
+
+Compila uma nova fonte de fragment. Sem argumento, lê o arquivo de texto externo de novo, ou recompila a fonte atual quando não há arquivo.
+
+- **`fragmentProgram`**: nova fonte GLSL de fragment
+  - tipo: string or None
+
+**Tipo do retorno:** boolean
+
+**Retorna:** True em caso de sucesso; senão veja `compileLog`
+
+#### setUniform(name, value)
+
+Define um uniform pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor é mantido depois de uma recompilação.
+
+- **`name`**: nome do uniform
+  - tipo: string
+- **`value`**: novo valor
+  - tipo: number, sequence or matrix
+
+**Erro:** quando não há uniform ativo com esse nome
 
 ---
 
@@ -8485,127 +8505,182 @@ Devolve o filtro do passe `index`.
 
 **Tipo do retorno:** `KX_2DFilter` or None
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### changeBloomValues(enabled, intensity, threshold)
-
- `método`
-
-Liga/desliga o Bloom da cena e muda intensidade e limiar de brilho.
-
 #### changeFxaaValues(enabled)
 
- `método`
+Liga ou desliga o FXAA.
 
-Liga ou desliga o FXAA (anti-serrilhado) da cena.
-
-#### changeGlobalIlluminationValues()
-
-*(sem documentação)* `método`
-
-#### changeGrainValues(enabled, strength)
-
- `método`
-
-Liga/desliga o grão de filme e muda a força.
-
-#### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
-
- `método`
-
-Liga/desliga os raios de luz (light scattering) e muda passos, tamanho do passo, limiar e intensidade.
-
-#### changeSSAOValues(enabled, samples, strength, distance, attenuation)
-
- `método`
-
-Liga/desliga a oclusão de ambiente (SSAO) e muda amostras, força, distância e atenuação.
-
-#### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
-
- `método`
-
-Liga/desliga a iluminação global em tela (SSGI) e muda seus parâmetros. `divisor` 1, 2 ou 4 muda a resolução do traçado; 0 mantém. O SSGI precisa estar ligado na cena antes do Play.
-
-#### changeSSRValues(enabled, step_max, bias, max_distance)
-
- `método`
-
-Liga/desliga os reflexos em tela (SSR) e muda passos, bias e distância máxima.
+- **`enabled`**: valor
+  - tipo: boolean
 
 #### changeTonemapValues(enabled, exposure, gamma)
 
- `método`
+Muda o tonemap.
 
-Liga/desliga o tonemap e muda exposição e gamma.
+- **`enabled`**: valor
+  - tipo: boolean
+- **`exposure`**: opcional
+  - tipo: float
+- **`gamma`**: opcional
+  - tipo: float
+
+#### changeGrainValues(enabled, strength)
+
+Muda o film grain.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`strength`**: valor
+  - tipo: float
+
+#### changeBloomValues(enabled, intensity, threshold)
+
+Muda o bloom.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`intensity`**: valor
+  - tipo: float
+- **`threshold`**: valor
+  - tipo: float
+
+#### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
+
+Muda o light scattering.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`step_max`**: valor
+  - tipo: int
+- **`step_size`**: valor
+  - tipo: float
+- **`threshold`**: valor
+  - tipo: float
+- **`intensity`**: valor
+  - tipo: float
+
+#### changeSSRValues(enabled, step_max, bias, max_distance)
+
+Muda as reflexões em espaço de tela.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`step_max`**: valor
+  - tipo: int
+- **`bias`**: valor
+  - tipo: float
+- **`max_distance`**: valor
+  - tipo: float
+
+#### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
+
+Muda a iluminação global em espaço de tela. Um divisor de 1, 2 ou 4 muda a resolução do trace; 0 mantém. O SSGI precisa estar ligado na Scene antes do Play.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`radius`**: valor
+  - tipo: float
+- **`strength`**: valor
+  - tipo: float
+- **`rays`**: valor
+  - tipo: int
+- **`steps`**: valor
+  - tipo: int
+- **`thickness`**: valor
+  - tipo: float
+- **`divisor`**: valor
+  - tipo: int
+
+#### changeGlobalIlluminationValues(enabled, lod=0, precision=0)
+
+Liga ou desliga os bakes de probes Range da cena e o SSGI.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`lod`**: valor
+  - tipo: int
+- **`precision`**: valor
+  - tipo: int
+
+#### changeSSAOValues(enabled, samples, strength, distance, attenuation)
+
+Muda a oclusão de ambiente em espaço de tela.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`samples`**: valor
+  - tipo: int
+- **`strength`**: valor
+  - tipo: float
+- **`distance`**: valor
+  - tipo: float
+- **`attenuation`**: valor
+  - tipo: float
 
 #### compositor
 
-*(novo na Anastacio)* `atributo · só leitura`
+O passe de filtro do compositor, ou None quando não há (somente leitura).
 
-Filtro gerado pela árvore do Compositor da cena (Use Nodes). Nós Value e RGB mudam ao vivo com `compositor.setUniform()`. Só leitura.
-
-#### fxaaEdgeThreshold
-
-*(novo na Anastacio)* `atributo`
-
-Contraste mínimo, relativo, para uma borda receber FXAA, de 0.0 a 1.0. Valores menores suavizam mais bordas.
-
-#### fxaaEdgeThresholdMin
-
-*(novo na Anastacio)* `atributo`
-
-Contraste mínimo absoluto para o FXAA agir, de 0.0 a 1.0. Evita processar áreas escuras.
+**Tipo:** KX_2DFilter or None (read only)
 
 #### fxaaEnabled
 
-*(novo na Anastacio)* `atributo`
+FXAA ligado ou desligado (Scene > Post-process).
 
-Liga ou desliga o FXAA da cena (Scene > Post-process). `True` ou `False`.
+**Tipo:** boolean
 
-#### fxaaSearchSteps
+#### fxaaEdgeThreshold
 
-*(novo na Anastacio)* `atributo`
+Limite de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
 
-Número de passos da busca de bordas do FXAA (inteiro, a partir de 2). Mais passos pegam bordas mais longas e custam mais.
+**Tipo:** float
+
+#### fxaaEdgeThresholdMin
+
+Limite mínimo de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
+
+**Tipo:** float
 
 #### fxaaSubpix
 
-*(novo na Anastacio)* `atributo`
+Qualidade de subpixel do FXAA. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Quanto o FXAA suaviza detalhes menores que um pixel, de 0.0 a 1.0.
-
-#### grainEnabled
-
-*(novo na Anastacio)* `atributo`
-
-Liga ou desliga o grão de filme da cena.
+**Tipo:** float
 
 #### grainStrength
 
-*(novo na Anastacio)* `atributo`
+Intensidade do film grain. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Força do grão de filme, de 0.0 a 1.0.
-
-#### taaEnabled
-
-*(novo na Anastacio)* `atributo`
-
-Liga ou desliga o TAA (anti-aliasing temporal) da cena (Render > TAA). `True` ou `False`. Suaviza bordas misturando quadros com a câmera levemente deslocada Em tela dividida e em estéreo só a nitidez é aplicada.
+**Tipo:** float
 
 #### taaSharpen
 
-*(novo na Anastacio)* `atributo`
+Nitidez do TAA. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Nitidez aplicada depois do TAA, de 0.0 a 1.0 (padrão 0.25). Compensa o leve desfoque da mistura de quadros.
+**Tipo:** float
+
+#### fxaaSearchSteps
+
+Número de passos de busca do FXAA, de 2 até o máximo do painel.
+
+**Tipo:** int
+
+#### grainEnabled
+
+Film grain ligado ou desligado.
+
+**Tipo:** boolean
+
+#### taaEnabled
+
+Anti-aliasing temporal ligado ou desligado.
+
+**Tipo:** boolean
 
 #### taaUpscale
 
-*(novo na Anastacio)* `atributo`
+Modo de upscale do TAA: 0 Off, 1 Quality, 2 Balanced, 3 Performance.
 
-Upscaling temporal do TAA (Scene > TAA > Upscaling): `0` Off, `1` Quality, `2` Balanced, `3` Performance. A cena é desenhada menor e o TAA amplia para o tamanho da janela; cenas de HUD por cima ficam no tamanho da janela. Outro valor dá `ValueError`.
+**Tipo:** int
 
 ---
 
@@ -8714,7 +8789,9 @@ Use objectLastCreated para pegar o objeto recém-criado.
 
 ## KX_AnimationEvent
 
-Classe `Range.types.KX_AnimationEvent`.
+Classe base: [`EXP_Value`](#exp_value)
+
+Um evento de animação de um objeto: dispara em quadros-gatilho de uma ação e pode chamar uma função Python (`module.function`). Obtenha em `KX_AnimationEventManager.events`.
 
 ```python
 # Mostra quantas vezes cada evento da animação disparou.
@@ -8726,32 +8803,31 @@ for event in own.animationEventManager.events:
     print(event.triggers, event.getFireCount())
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### getFireCount(index=-1)
 
- `método`
+Número de vezes que um gatilho disparou.
 
-Quantas vezes o gatilho de número `index` disparou. Com -1, soma todos os gatilhos.
+- **`index`**: índice do gatilho em `triggers`; -1 conta todos os gatilhos juntos.
+  - tipo: integer
 
-**Retorna:** `int`
+**Tipo do retorno:** integer
 
 #### triggers
 
- `atributo · só leitura`
+O quadro de cada gatilho do evento (somente leitura).
 
-Lista dos frames da animação em que o evento dispara.
+**Tipo:** list of integer
 
 ---
 
 ## KX_AnimationEventManager
 
+Classe base: [`EXP_Value`](#exp_value)
+
 > **Veja também:**
 [`KX_AnimationEvent`](#kx_animationevent), [`SCA_AnimationEventSensor`](#sca_animationeventsensor)
 
-Classe `Range.types.KX_AnimationEventManager`.
+Guarda os eventos de animação de um objeto. Obtenha em `KX_GameObject.animationEventManager`.
 
 ```python
 # Toca um som de passo nos quadros marcados na animação.
@@ -8767,15 +8843,11 @@ if fired != own.get("steps", 0):
     cont.activate("StepSound")
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### events
 
- `atributo · só leitura`
+Os eventos de animação do objeto (somente leitura).
 
-Lista dos eventos de animação (`KX_AnimationEvent`) do objeto.
+**Tipo:** `EXP_ListWrapper` of `KX_AnimationEvent`
 
 ---
 
@@ -9102,15 +9174,11 @@ Define as funções aritméticas de cor dos pixels.
 - **`dest`**: Define como os fatores de mistura de destino de vermelho, verde, azul e alpha são calculados; um destes... * `GL_ZERO` * `GL_ONE` * `GL_SRC_COLOR` * `GL_ONE_MINUS_SRC_COLOR` * `GL_DST_COLOR` * `GL_ONE_MINUS_DST_COLOR` * `GL_SRC_ALPHA` * `GL_ONE_MINUS_SRC_ALPHA` * `GL_DST_ALPHA` * `GL_ONE_MINUS_DST_ALPHA` * `GL_SRC_ALPHA_SATURATE`
   - tipo: int
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### passIndex
 
- `atributo`
+Índice de passe do material, 0..32767, enviado ao shader do material (começa como o índice do material).
 
-Pass Index do material, usado para separar materiais em filtros e efeitos.
+**Tipo:** int
 
 ---
 
@@ -9182,15 +9250,11 @@ Permite atualizar a bounding box se a malha for modificada.
 
 **Tipo:** boolean
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### volume
 
- `atributo · só leitura`
+Volume da caixa delimitadora (somente leitura).
 
-Volume da caixa delimitadora (largura × altura × profundidade).
+**Tipo:** float (read only)
 
 ---
 
@@ -9284,6 +9348,294 @@ O valor da lente da câmera.
 Fator que multiplica a distância até a câmera para ajustar os níveis de detalhe. Um valor < 1.0 faz a distância usada para calcular os níveis de detalhe diminuir.
 
 **Tipo:** float
+
+#### focusMode
+
+Onde a câmera foca: 0 Manual, 1 Object, 2 Property, 3 Auto (o objeto sob o ponto de mira, achado por um raio de física). Limitado a 0..3. Padrão 0.
+
+**Tipo:** int
+
+#### focusObject
+
+Alvo do modo de foco Object (o mesmo objeto do `dof_object` da câmera).
+
+**Tipo:** `KX_GameObject` or None
+
+#### focusProperty
+
+Nome da propriedade de jogo usada pelo modo de foco Property: o objeto mais próximo cuja propriedade é verdadeira (um bool true ou um número diferente de 0) é o alvo. No máximo 63 caracteres.
+
+**Tipo:** string
+
+#### focusTarget
+
+O objeto que está em foco neste quadro, ou None.
+
+**Tipo:** `KX_GameObject` or None (read only)
+
+#### focusPosition
+
+Posição no mundo do ponto de foco.
+
+**Tipo:** `mathutils.Vector` (read only)
+
+#### focusDistance
+
+Distância de foco suavizada em metros, medida ao longo do eixo da câmera.
+
+**Tipo:** float (read only)
+
+#### focusScreenPosition
+
+Ponto de foco na tela, 0..1 com Y a partir do topo (como `getScreenPosition`).
+
+**Tipo:** `mathutils.Vector` (read only)
+
+#### focusValid
+
+True quando há um alvo ou ponto de foco real, False quando a câmera volta para `focusManualDistance`.
+
+**Tipo:** bool (read only)
+
+#### focusManualDistance
+
+Distância de foco em metros usada pelo modo Manual e como reserva quando não há alvo. Mínimo 0. Começa com a Focus Distance da própria câmera.
+
+**Tipo:** float
+
+#### focusRange
+
+Profundidade em metros que fica nítida em volta do ponto de foco. Mínimo 0, padrão 2.
+
+**Tipo:** float
+
+#### focusSmooth
+
+Segundos que a distância de foco leva para chegar a um novo valor. Faixa 0..10, padrão 0.2.
+
+**Tipo:** float
+
+#### trackMode
+
+Rastreamento da câmera: 0 Off, 1 Look At (a câmera só gira em direção ao alvo, suavizado), 2 Drone (Look At mais flutuação e inclinação nas curvas). Precisa do modo de foco Object ou Property. Limitado a 0..2, padrão 0.
+
+**Tipo:** int
+
+#### trackSpeed
+
+Segundos (constante de tempo) que a rotação leva para seguir o alvo; a mesma velocidade em qualquer taxa de quadros. Faixa 0..10, padrão 0.25.
+
+**Tipo:** float
+
+#### trackLimit
+
+Ângulo máximo em radianos a partir da orientação própria da câmera. 0 significa sem limite. Faixa 0..3.1416.
+
+**Tipo:** float
+
+#### trackDeadzone
+
+Fração da tela em volta do centro dentro da qual a câmera não gira. Faixa 0..0.5, padrão 0.
+
+**Tipo:** float
+
+#### trackScreenOffset
+
+Onde o alvo fica na tela, sendo (0, 0) o centro; um Y negativo põe o alvo mais baixo. Cada valor em -0.5..0.5.
+
+**Tipo:** list of 2 floats
+
+#### droneAmplitude
+
+Intensidade do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+
+**Tipo:** float
+
+#### droneFrequency
+
+Frequência do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+
+**Tipo:** float
+
+#### trackBank
+
+Quanto a câmera inclina nas curvas no modo Drone. Faixa 0..5, padrão 0.3.
+
+**Tipo:** float
+
+#### trackOrientation
+
+A orientação que é desenhada: a orientação base mais o rastreamento mais o roll do tremor. `worldOrientation` não é alterada pelo rastreamento.
+
+**Tipo:** `mathutils.Matrix` (read only)
+
+#### gazeDirection
+
+Direção no mundo para onde a câmera olha, incluindo head tracking e rastreamento. Use com raios no estilo `getScreenRay` para mirar com o olhar.
+
+**Tipo:** `mathutils.Vector` (read only)
+
+#### useDof
+
+Liga o efeito Depth of Field (bokeh).
+
+**Tipo:** bool
+
+#### useSpeedBlur
+
+Liga o Speed Blur radial, que cresce com a velocidade da câmera.
+
+**Tipo:** bool
+
+#### useDirectionalBlur
+
+Liga o desfoque na direção em que a câmera gira.
+
+**Tipo:** bool
+
+#### useBlurProtect
+
+Mantém a faixa de foco (por exemplo o carro) fora do Speed Blur e do Directional Blur.
+
+**Tipo:** bool
+
+#### useCatEye
+
+Transforma o disco do bokeh em formato de olho de gato perto das bordas da tela (precisa de `useDof`).
+
+**Tipo:** bool
+
+#### useChromatic
+
+Liga a aberração cromática (franjas de cor nas bordas).
+
+**Tipo:** bool
+
+#### useChromaticSpeed
+
+Faz a aberração cromática crescer com a velocidade da câmera.
+
+**Tipo:** bool
+
+#### useVignette
+
+Liga a vinheta (cantos escuros) e a distorção olho de peixe.
+
+**Tipo:** bool
+
+#### useShakeRoll
+
+Faz o tremor também inclinar (roll) um pouco a câmera.
+
+**Tipo:** bool
+
+#### useTrackUpLock
+
+Keep Horizon: o rastreamento não inclina a câmera.
+
+**Tipo:** bool
+
+#### dofQuality
+
+Qualidade do Depth of Field: 0 Low (2 anéis), 1 Medium (3 anéis), 2 High (5 anéis). Limitado a 0..2, padrão 1.
+
+**Tipo:** int
+
+#### dofBlur
+
+Raio máximo do desfoque do Depth of Field em pixels. Faixa 0..32, padrão 6.
+
+**Tipo:** float
+
+#### speedBlurStrength
+
+Intensidade do Speed Blur. Faixa 0..2, padrão 0.5.
+
+**Tipo:** float
+
+#### speedBlurMaxSpeed
+
+Velocidade da câmera em m/s em que o Speed Blur chega à força total. Faixa 0.1..1000, padrão 40.
+
+**Tipo:** float
+
+#### speedOverride
+
+Um valor de 0 ou mais substitui `cameraSpeed` no Speed Blur e na aberração cromática; -1 volta à velocidade automática.
+
+**Tipo:** float
+
+#### cameraSpeed
+
+Velocidade em m/s da câmera desenhada, suavizada.
+
+**Tipo:** float (read only)
+
+#### directionalBlurStrength
+
+Intensidade do Directional Blur. Faixa 0..2, padrão 0.5.
+
+**Tipo:** float
+
+#### directionalBlurMax
+
+Comprimento máximo do Directional Blur. Faixa 0..0.2, padrão 0.05.
+
+**Tipo:** float
+
+#### catEyeStrength
+
+Intensidade do bokeh de olho de gato. Faixa 0..1, padrão 0.5.
+
+**Tipo:** float
+
+#### chromaticStrength
+
+Intensidade da aberração cromática. Faixa 0..5, padrão 0.5.
+
+**Tipo:** float
+
+#### vignetteStrength
+
+Intensidade da vinheta. Faixa 0..1, padrão 0.4.
+
+**Tipo:** float
+
+#### vignetteRadius
+
+Raio da vinheta. Faixa 0..2, padrão 0.75.
+
+**Tipo:** float
+
+#### fisheyeStrength
+
+Distorção olho de peixe: positivo é barril, negativo é almofada. Faixa -1..1, padrão 0.
+
+**Tipo:** float
+
+#### shakeAmplitude
+
+Deslocamento do tremor: o deslocamento da lente é trauma ao quadrado vezes esta amplitude. Faixa 0..0.5, padrão 0.02.
+
+**Tipo:** float
+
+#### shakeFrequency
+
+Frequência do ruído do tremor. Faixa 0..60, padrão 15.
+
+**Tipo:** float
+
+#### shakeDecay
+
+Trauma perdido por segundo quando `shake` foi chamado sem duração. Faixa 0..20, padrão 1.5.
+
+**Tipo:** float
+
+#### shakeTrauma
+
+Trauma atual do tremor, 0..1. Soma com o terremoto do World.
+
+**Tipo:** float (read only)
 
 #### fov
 
@@ -9613,303 +9965,14 @@ Olha na direção de uma coordenada de tela (x, y) e acha o primeiro objeto atin
 target = camera.getScreenRay(0.5, 0.5, 100, "wall")
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### shake(trauma, duration=0.0)
 
- `método`
-
-Treme a câmera. `trauma` vai de 0 a 1 e soma com o terremoto do World. Com `duration`, o tremor some nesse tempo; sem, diminui no ritmo de `shakeDecay` por segundo.
-
-#### cameraSpeed
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Velocidade atual da câmera (unidades por segundo), usada pelos efeitos ligados à velocidade.
-
-#### catEyeStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do bokeh "olho de gato" do desfoque (DOF), de 0.0 a 1.0: os círculos ficam achatados perto das bordas.
-
-#### chromaticStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força da aberração cromática, de 0.0 a 5.0.
-
-#### directionalBlurMax
-
-*(novo na Anastacio)* `atributo`
-
-Limite do desfoque direcional (rastro ao girar a câmera), de 0.0 a 0.2.
-
-#### directionalBlurStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do desfoque direcional, de 0.0 a 2.0.
-
-#### dofBlur
-
-*(novo na Anastacio)* `atributo`
-
-Tamanho máximo do desfoque de profundidade (DOF), de 0 a 32.
-
-#### dofQuality
-
-*(novo na Anastacio)* `atributo`
-
-Qualidade do DOF: 0 baixa, 1 média, 2 alta.
-
-#### droneAmplitude
-
-*(novo na Anastacio)* `atributo`
-
-Amplitude do balanço do modo de rastreio Drone (0 a 20).
-
-#### droneFrequency
-
-*(novo na Anastacio)* `atributo`
-
-Frequência do balanço do modo Drone (0 a 20).
-
-#### fisheyeStrength
-
-*(novo na Anastacio)* `atributo`
-
-Distorção olho de peixe, de -1.0 (almofada) a 1.0 (barril).
-
-#### focusDistance
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Distância de foco usada neste frame, depois de suavizada.
-
-#### focusManualDistance
-
-*(novo na Anastacio)* `atributo`
-
-Distância de foco quando `focusMode` é 0 (manual).
-
-#### focusMode
-
-*(novo na Anastacio)* `atributo`
-
-Como o foco é escolhido: 0 manual (`focusManualDistance`), 1 objeto (`focusObject`), 2 propriedade (`focusProperty`), 3 automático (raio no ponto da tela).
-
-#### focusObject
-
-*(novo na Anastacio)* `atributo`
-
-Objeto em foco quando `focusMode` é 1. `None` para nenhum.
-
-#### focusPosition
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Posição no mundo do ponto em foco, ou `None`.
-
-#### focusProperty
-
-*(novo na Anastacio)* `atributo`
-
-Nome da propriedade de jogo usada quando `focusMode` é 2: foca o objeto mais próximo que a tiver verdadeira.
-
-#### focusRange
-
-*(novo na Anastacio)* `atributo`
-
-Faixa de distância, em volta do foco, que continua nítida.
-
-#### focusScreenPosition
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Posição na tela (0 a 1) do ponto em foco.
-
-#### focusSmooth
-
-*(novo na Anastacio)* `atributo`
-
-Suavização da troca de foco, de 0 (instantânea) a 10.
-
-#### focusTarget
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Objeto que está em foco agora, ou `None`.
-
-#### focusValid
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-`True` quando o foco achou um alvo neste frame.
-
-#### gazeDirection
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Direção para onde a câmera está olhando, no mundo.
-
-#### shakeAmplitude
-
-*(novo na Anastacio)* `atributo`
-
-Amplitude máxima do tremor (0 a 0.5).
-
-#### shakeDecay
-
-*(novo na Anastacio)* `atributo`
-
-Quanto o tremor diminui por segundo (0 a 20).
-
-#### shakeFrequency
-
-*(novo na Anastacio)* `atributo`
-
-Frequência do tremor (0 a 60).
-
-#### shakeTrauma
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Trauma atual do tremor (0 a 1).
-
-#### speedBlurMaxSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade em que o desfoque de velocidade chega ao máximo.
-
-#### speedBlurStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do desfoque de velocidade, de 0.0 a 2.0.
-
-#### speedOverride
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade usada pelos efeitos no lugar da velocidade real. -1 desliga e volta a usar a real.
-
-#### trackBank
-
-*(novo na Anastacio)* `atributo`
-
-Inclinação lateral da câmera nas curvas do rastreio (0 a 5).
-
-#### trackDeadzone
-
-*(novo na Anastacio)* `atributo`
-
-Zona morta do rastreio: o alvo pode se mover nessa margem da tela sem a câmera virar (0 a 0.5).
-
-#### trackLimit
-
-*(novo na Anastacio)* `atributo`
-
-Ângulo máximo, em radianos, que o rastreio pode girar a câmera.
-
-#### trackMode
-
-*(novo na Anastacio)* `atributo`
-
-Modo de rastreio: 0 desligado, 1 olhar para o alvo, 2 drone.
-
-#### trackOrientation
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Orientação calculada pelo rastreio neste frame.
-
-#### trackScreenOffset
-
-*(novo na Anastacio)* `atributo`
-
-Deslocamento `[x, y]` do alvo na tela, de -0.5 a 0.5.
-
-#### trackSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade com que a câmera vira para o alvo (0 a 10).
-
-#### useBlurProtect
-
-*(novo na Anastacio)* `atributo`
-
-Protege o centro da tela dos desfoques.
-
-#### useCatEye
-
-*(novo na Anastacio)* `atributo`
-
-Liga o bokeh olho de gato no DOF.
-
-#### useChromatic
-
-*(novo na Anastacio)* `atributo`
-
-Liga a aberração cromática.
-
-#### useChromaticSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Faz a aberração cromática aumentar com a velocidade.
-
-#### useDirectionalBlur
-
-*(novo na Anastacio)* `atributo`
-
-Liga o desfoque direcional.
-
-#### useDof
-
-*(novo na Anastacio)* `atributo`
-
-Liga a profundidade de campo (DOF).
-
-#### useShakeRoll
-
-*(novo na Anastacio)* `atributo`
-
-O tremor também gira a câmera em volta do eixo de visão.
-
-#### useSpeedBlur
-
-*(novo na Anastacio)* `atributo`
-
-Liga o desfoque de velocidade.
-
-#### useTrackUpLock
-
-*(novo na Anastacio)* `atributo`
-
-Mantém o "para cima" da câmera fixo durante o rastreio.
-
-#### useVignette
-
-*(novo na Anastacio)* `atributo`
-
-Liga a vinheta (bordas escuras).
-
-#### vignetteRadius
-
-*(novo na Anastacio)* `atributo`
-
-Raio da vinheta (0 a 2).
-
-#### vignetteStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força da vinheta (0 a 1).
+Adiciona tremor de câmera, somado ao terremoto do World. Com duração, o tremor some nesse tempo; sem duração, diminui a `shakeDecay` por segundo.
+
+- **`trauma`**: quantidade de tremor a adicionar, 0..1
+  - tipo: float
+- **`duration`**: segundos até o tremor acabar, 0 para usar `shakeDecay`
+  - tipo: float
 
 ---
 
@@ -9974,7 +10037,9 @@ o objeto que este atuador segue.
 
 ## KX_ChangeColorActuator
 
-Classe `Range.types.KX_ChangeColorActuator`.
+Classe base: [`SCA_IActuator`](#sca_iactuator)
+
+Muda a cor do objeto dono do atuador. Eventos negativos não fazem nada.
 
 ```python
 # Muda aos poucos a cor do objeto para vermelho.
@@ -9989,27 +10054,23 @@ act.lerp = 0.2
 cont.activate(act)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### color
 
- `atributo`
+A cor aplicada ao objeto (RGBA).
 
-Cor `[r, g, b, a]` aplicada pelo atuador.
-
-#### lerp
-
- `atributo`
-
-Velocidade da transição de cor quando `useLerp` está ligado (0.1 a 1.0).
+**Tipo:** `mathutils.Vector` (4 values)
 
 #### useLerp
 
- `atributo`
+Quando True, a cor do objeto vai em direção a `color` por `lerp` a cada execução do atuador, em vez de pular para ela.
 
-Faz a cor mudar aos poucos em vez de trocar de uma vez.
+**Tipo:** boolean
+
+#### lerp
+
+Fator de interpolação usado quando `useLerp` é True. Faixa 0.1 a 1.0.
+
+**Tipo:** float
 
 ---
 
@@ -10765,87 +10826,83 @@ O tamanho (largura e altura) do texto atual, em unidades do Blender.
 
 **Tipo:** `mathutils.Vector`
 
-### Sem documentação da Range
+#### useShadows
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Desenha uma sombra atrás do texto.
 
-#### atlas
-
-*(novo na Anastacio)* `atributo`
-
-Nome do texto que guarda o Bitmap Atlas usado para desenhar, `""` para o atlas do próprio texto ou `None` para nenhum atlas.
-
-#### characterCount
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Número total de caracteres do texto. Só leitura.
-
-#### font
-
-*(novo na Anastacio)* `atributo`
-
-Nome da fonte do texto (a fonte que aparece nas propriedades do Text), ou `None`. Trocar redesenha o texto na hora; nome que não existe no arquivo gera `ValueError`.
-
-#### lines
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Lista com as linhas do texto depois da quebra. Só leitura.
-
-#### page
-
-*(novo na Anastacio)* `atributo`
-
-Página atual da caixa de texto, a partir de 0. Valores fora do intervalo são limitados à última página válida.
-
-#### pageCount
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Número de páginas da caixa de texto. Só leitura.
-
-#### shadowColor
-
- `atributo`
-
-Cor `[r, g, b, a]` da sombra do texto.
+**Tipo:** boolean
 
 #### shadowOffset
 
- `atributo`
+Deslocamento da sombra.
 
-Deslocamento `[x, y]` da sombra do texto.
+**Tipo:** tuple of 2 floats
 
-#### textBox
+#### shadowColor
 
-*(novo na Anastacio)* `atributo`
+Cor RGBA da sombra.
 
-Tamanho `(largura, altura)` da caixa de texto. O texto quebra as linhas e se divide em páginas para caber nela; `(0, 0)` desliga.
+**Tipo:** tuple of 4 floats
+
+#### font
+
+Nome da fonte no arquivo do jogo. Definir um nome desconhecido gera ValueError.
+
+**Tipo:** string or None
+
+#### atlas
+
+Nome do dado de texto que guarda um atlas de bitmap. Um nome vazio usa o dado de texto do próprio objeto. Definir um nome desconhecido gera ValueError.
+
+**Tipo:** string or None
 
 #### translationKey
 
-*(novo na Anastacio)* `atributo`
+Chave de tradução; o texto é traduzido de novo no próximo desenho.
 
-Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de `Range.locale` e troca sozinho quando o idioma muda. `""` desliga.
+**Tipo:** string
 
 #### useLanguageFont
 
-*(novo na Anastacio)* `atributo`
+Usa a fonte do idioma atual.
 
-Quando `True`, o texto usa a fonte e o atlas definidos para o idioma atual no `locale/locale.json` (útil para russo, japonês etc.).
+**Tipo:** boolean
 
-#### useShadows
+#### textBox
 
- `atributo`
+Tamanho da caixa de texto. Valores negativos contam como 0.
 
-Liga a sombra do texto.
+**Tipo:** tuple of 2 floats
+
+#### page
+
+Página atual do texto na caixa.
+
+**Tipo:** int
 
 #### visibleCharacters
 
-*(novo na Anastacio)* `atributo`
+Número de caracteres mostrados, -1 para todos.
 
-Quantos caracteres aparecem, para o efeito de máquina de escrever. `-1` mostra tudo.
+**Tipo:** int
+
+#### lines
+
+As linhas do texto depois da quebra (somente leitura).
+
+**Tipo:** list of strings (read only)
+
+#### pageCount
+
+Número de páginas (somente leitura).
+
+**Tipo:** int (read only)
+
+#### characterCount
+
+Número de caracteres na página atual (somente leitura).
+
+**Tipo:** int (read only)
 
 ---
 
@@ -10890,21 +10947,17 @@ O modo deste atuador. Pode ser uma `destas constantes`
 
 **Tipo:** Int
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### extensionName
 
- `atributo`
+Extensão usada pelos modos Save Game e Load Game, no máximo 100 caracteres.
 
-Extensão do arquivo usado pelos modos de salvar/carregar o jogo.
+**Tipo:** string
 
 #### saveLocation
 
- `atributo`
+Local usado pelos modos Save Game e Load Game, no máximo 100 caracteres.
 
-Pasta onde o atuador salva e carrega o jogo.
+**Tipo:** string
 
 ---
 
@@ -11378,6 +11431,180 @@ A matriz de transformação do objeto no mundo. Matriz 4x4.
 
 **Tipo:** `mathutils.Matrix`
 
+#### linearVelocity
+
+Velocidade linear. Nome legado: ler dá a velocidade local (como `localLinearVelocity`), mas definir ajusta a velocidade no mundo (como `worldLinearVelocity`). Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+#### angularVelocity
+
+Velocidade angular. Nome legado: ler dá `localAngularVelocity`, mas definir ajusta `worldAngularVelocity`. Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+#### activitycullingdistance
+
+Distância usada pelo culling de atividade da cena para este objeto (somente leitura).
+
+**Tipo:** float (read only)
+
+#### animationEventManager
+
+O gerenciador de eventos de animação deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_AnimationEventManager or None (read only)
+
+#### anisotropicFriction
+
+True quando o atrito anisotrópico está ligado no controlador de física. False quando o objeto não tem controlador de física.
+
+**Tipo:** boolean
+
+#### anisotropicFrictionCoefficients
+
+Coeficientes de atrito [x, y, z] usados quando `anisotropicFriction` está ligado. Cada valor deve ser zero ou maior.
+
+**Tipo:** `mathutils.Vector`
+
+#### hiddenFromCamera
+
+A câmera da qual este objeto fica escondido, ou None.
+
+**Tipo:** KX_Camera or None
+
+#### parentRecursive
+
+O pai, o pai dele e assim por diante até a raiz (somente leitura).
+
+**Tipo:** list of `KX_GameObject` (read only)
+
+#### particles
+
+O sistema de partículas de GPU deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+#### particlesMix
+
+O segundo sistema de partículas (mix) deste objeto, ou None (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+#### passIndex
+
+Índice de passe do objeto, 0..32767, enviado aos shaders de material junto com o objeto.
+
+**Tipo:** int
+
+#### isDeformable
+
+True se Physics > Deform está ligado neste objeto (somente leitura).
+
+**Tipo:** boolean (read only)
+
+#### fragments
+
+Nome do grupo de fragmentos criado quando o objeto quebra. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** string or None
+
+#### burstSpeed
+
+Velocidade em m/s com que os fragmentos se afastam, 0..1000. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+#### debrisLifetime
+
+Segundos que os fragmentos permanecem, 0..3600. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+#### useBreakOnCollision
+
+O objeto quebra quando é atingido com força suficiente (veja `breakImpulse`). Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+#### useInheritVelocity
+
+Os fragmentos herdam a velocidade do objeto. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+#### impactImpulse
+
+Impulso que faz um objeto explosivo explodir no impacto, 0..100000. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** float
+
+#### useExplodeOnImpact
+
+O objeto explosivo explode quando atingido com `impactImpulse`. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+#### useChainReaction
+
+A explosão detona outros objetos explosivos. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+#### dentImpulse
+
+Impulso que amassa o objeto, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+#### useDentOnCollision
+
+O objeto amassa quando atingido com `dentImpulse`. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** boolean
+
+#### bendAxis
+
+Eixo em torno do qual o objeto dobra: 'X', 'Y' ou 'Z'. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** string
+
+#### bendAngle
+
+Ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+#### bendMaxAngle
+
+Maior ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+#### decal
+
+Objeto usado como decalque marcado nos amassados. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** KX_GameObject or None
+
+#### decalSize
+
+Tamanho do decalque, 0.001..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+#### decalLife
+
+Segundos que um decalque permanece, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+#### maxDecals
+
+Número máximo de decalques no objeto, 1..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** int
+
 #### localLinearVelocity
 
 A velocidade linear local do objeto. [x, y, z]
@@ -11407,6 +11634,21 @@ A velocidade angular do objeto no mundo. [x, y, z]
 A gravidade do objeto. [x, y, z]
 
 **Tipo:** `mathutils.Vector`
+
+#### net
+
+O lado de rede deste objeto (somente leitura). Cada leitura devolve um novo invólucro pequeno em volta do objeto, definido em `Range.network`. Ele tem:
+
+* `id`: o id de rede, `0` quando o objeto não é replicado.
+* `replicated`: `True` quando `id` não é `0`.
+* `owner`: o id do cliente dono, ou `None` (igual a `Range.network.owner(obj)`).
+* `isOwner`: `True` quando este peer é o dono do objeto.
+* `call(name, *args)`: chama um RPC registrado com este objeto como alvo (igual a `Range.network.call(name, *args, obj=obj)`).
+* `predict(fn)`: igual a `Range.network.predict(obj, fn)`.
+
+`Range.network` é importado a cada leitura, então guarde o resultado numa variável dentro de laços.
+
+**Tipo:** ObjectNet
 
 #### timeOffset
 
@@ -11657,6 +11899,24 @@ Quanto tempo a fumaça dura, relativo ao estilo (0.2 a 4).
 #### blastSpeed
 
 Força com que as partículas são lançadas, relativa ao tamanho (0.2 a 4).
+
+**Tipo:** float
+
+#### useLightFlash
+
+Uma luz pontual pisca na explosão (uma luz compartilhada por toda a cena).
+
+**Tipo:** bool
+
+#### flashStrength
+
+Intensidade do clarão, como multiplicador do preset de tamanho (0 a 10). 0 significa não definido: o clarão usa então a cor e a intensidade do estilo da explosão.
+
+**Tipo:** float
+
+#### flashDuration
+
+Duração do clarão, como multiplicador do preset de tamanho (0.1 a 10).
 
 **Tipo:** float
 
@@ -12352,504 +12612,370 @@ Adiciona uma propriedade à lista de depuração.
 - **`debug`**: O estado de depuração; se não for passado, vale True.
   - tipo: boolean
 
-### Sem documentação da Range
+#### lookAt(vect, axis=2, factor=1.0)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Alinha um eixo do objeto a uma direção. Um fator de 0 ou menos não faz nada e um fator acima de 1 conta como 1.
 
-#### getCurvePoints()
-
- `método`
-
-`getCurvePoints(world=True)`: pontos da primeira spline de um objeto Curve, como lista de `Vector`. Coordenadas do mundo por padrão; `world=False` devolve em coordenadas locais. Lista vazia se o objeto não for uma curva.
+- **`vect`**: direção para onde olhar
+  - tipo: Vector
+- **`axis`**: eixo a alinhar, 0 X, 1 Y, 2 Z
+  - tipo: int
+- **`factor`**: quanto do caminho girar, 0..1
+  - tipo: float
 
 #### getTurnTo(other)
 
- `método`
+Obtém o vetor local deste objeto até outro ponto ou objeto.
 
-Vetor local deste objeto até outro objeto ou ponto. Útil para saber para que lado virar.
+- **`other`**: alvo
+  - tipo: Vector or KX_GameObject
 
-**Retorna:** `Vector`
+**Tipo do retorno:** Vector
 
-#### getVehicle()
+#### getCurvePoints(world=True)
 
-*(novo na Anastacio)* `método`
+Amostra a primeira spline de um objeto curva. Vazio quando o objeto não é uma curva.
 
-O veículo criado pelo painel Vehicle deste objeto, ou `None`.
+- **`world`**: espaço do mundo, ou espaço local quando False
+  - tipo: boolean
 
-**Retorna:** `KX_VehicleWrapper`
-
-#### getVehicleGearboxType()
-
-*(novo na Anastacio)* `método`
-
-Tipo de câmbio configurado no painel Vehicle.
-
-**Retorna:** `int`
-
-#### getVehicleGearRatios()
-
-*(novo na Anastacio)* `método`
-
-Relações das marchas configuradas no painel Vehicle.
-
-**Retorna:** `tuple`
-
-#### getVehicleMaxRPM()
-
-*(novo na Anastacio)* `método`
-
-Rotação máxima do motor configurada no painel Vehicle.
-
-**Retorna:** `float`
-
-#### getVehicleMaxTorque()
-
-*(novo na Anastacio)* `método`
-
-Torque máximo do motor configurado no painel Vehicle.
-
-**Retorna:** `float`
-
-#### getVehicleSteeringWheel()
-
-*(novo na Anastacio)* `método`
-
-Objeto do volante configurado no painel Vehicle, ou `None`.
-
-**Retorna:** `KX_GameObject`
-
-#### is_playing_take()
-
- `método`
-
-`True` enquanto um Take do Rec Play move este objeto.
-
-**Retorna:** `bool`
-
-#### lookAt(vect, axis=2, factor=1.0)
-
-*(novo na Anastacio)* `método`
-
-Vira o objeto para que o eixo `axis` (0=X, 1=Y, 2=Z) aponte na direção `vect`. `factor` abaixo de 1 vira só uma parte (suaviza).
-
-#### play_take(name)
-
- `método`
-
-Toca o que um Take do Rec Play gravou deste objeto. `False` se não gravou nada dele.
-
-**Retorna:** `bool`
-
-#### resumeAnimations()
-
-*(novo na Anastacio)* `método`
-
-Retoma as animações pausadas por `suspendAnimations()`.
-
-#### setActionLayerSpeed(layer, speed)
-
- `método`
-
-Muda a velocidade da ação que toca na camada `layer`.
-
-#### setActionLayerWeight(layer, layerWeight)
-
- `método`
-
-Muda o peso (0 a 1) da camada de animação `layer`.
-
-#### setCcdMotionThreshold(threshold)
-
-*(novo na Anastacio)* `método`
-
-Velocidade a partir da qual a detecção contínua de colisão (CCD) entra, evitando que objetos rápidos atravessem paredes.
-
-#### setCcdSweptSphereRadius(radius)
-
-*(novo na Anastacio)* `método`
-
-Raio da esfera usada pela detecção contínua de colisão (CCD).
-
-#### setHalfAnimations(enabled)
-
-*(novo na Anastacio)* `método`
-
-Com `True`, atualiza as animações do objeto em frames alternados, para economizar CPU.
-
-#### setSoftAnchorsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez das âncoras.
-
-#### setSoftAngularStiffness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez angular.
-
-#### setSoftClusterSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de clusters.
-
-#### setSoftContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez dos contatos.
-
-#### setSoftDampingCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): amortecimento.
-
-#### setSoftDragCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): arrasto do ar.
-
-#### setSoftDriftSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de deriva.
-
-#### setSoftDynamicFrictionCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): atrito dinâmico.
-
-#### setSoftKineticContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez do contato com objetos cinemáticos.
-
-#### setSoftLiftCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): sustentação (lift).
-
-#### setSoftLinearStiffness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez linear.
-
-#### setSoftPoseMatching(enabled)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): liga a tentativa de voltar à forma original.
-
-#### setSoftPoseMatchingCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): força com que volta à forma original.
-
-#### setSoftPositionSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de posição.
-
-#### setSoftPressureCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): pressão interna (efeito balão).
-
-#### setSoftRigidContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez do contato com corpos rígidos.
-
-#### setSoftVelocitiesCorrectionFactor(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): fator de correção das velocidades.
-
-#### setSoftVelocitySolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de velocidade.
-
-#### setSoftVolume(volume)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): volume que o corpo tenta manter.
-
-#### setSoftVolumeConversationCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): conservação de volume.
-
-#### setSoftVsKineticHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra corpos cinemáticos (clusters).
-
-#### setSoftVsKineticImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra corpos cinemáticos (clusters).
-
-#### setSoftVsRigidHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra corpos rígidos (clusters).
-
-#### setSoftVsRigidImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra corpos rígidos (clusters).
-
-#### setSoftVsSoftHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra outros corpos moles (clusters).
-
-#### setSoftVsSoftImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra outros corpos moles (clusters).
-
-#### setVehicleGearRatios(relacoes)
-
-*(novo na Anastacio)* `método`
-
-Troca as relações de marcha do veículo. Recebe uma lista de números, uma por marcha.
-
-#### setVehicleMaxRPM(valor)
-
-*(novo na Anastacio)* `método`
-
-Muda em jogo a rotação máxima (RPM) do motor do veículo (número >= 0).
-
-#### setVehicleMaxTorque(valor)
-
-*(novo na Anastacio)* `método`
-
-Muda em jogo o torque máximo do motor do veículo deste objeto (número >= 0).
-
-#### stop_take()
-
- `método`
-
-Para o Take deste objeto e o devolve à lógica e à física.
-
-#### strikeLightning(bolt=True)
-
- `método`
-
-um raio cai agora (a chuva precisa estar ligada)
+**Tipo do retorno:** list of Vectors
 
 #### suspendAnimations()
 
-*(novo na Anastacio)* `método`
+Suspende as ações deste objeto. Não faz nada se ele nunca tocou uma ação.
 
-Pausa todas as animações do objeto até `resumeAnimations()`.
+#### resumeAnimations()
 
-#### activitycullingdistance
+Retoma as ações suspensas por `suspendAnimations`.
 
-*(novo na Anastacio)* `atributo · só leitura`
+#### setHalfAnimations(value)
 
-Distância deste objeto até a câmera calculada pelo Activity Culling.
+Atualiza as animações deste objeto só a cada dois quadros.
 
-#### angularVelocity
+- **`value`**: True para ligar
+  - tipo: boolean
 
-*(novo na Anastacio)* `atributo`
+#### setActionLayerSpeed(layer, speed=0.0)
 
-Velocidade angular. Lê em coordenadas locais e escreve em coordenadas do mundo.
+Muda a velocidade de uma camada de ação.
 
-#### animationEventManager
+- **`layer`**: índice da camada
+  - tipo: int
+- **`speed`**: nova velocidade
+  - tipo: float
 
-*(novo na Anastacio)* `atributo · só leitura`
+#### setActionLayerWeight(layer, layerWeight=0.0)
 
-Gerenciador dos eventos de animação do objeto (`KX_AnimationEventManager`).
+Muda o peso de uma camada de ação.
 
-#### anisotropicFriction
+- **`layer`**: índice da camada
+  - tipo: int
+- **`layerWeight`**: novo peso
+  - tipo: float
 
-*(novo na Anastacio)* `atributo`
+#### play_take(name)
 
-Liga o atrito diferente por eixo (anisotrópico).
+Toca o que uma gravação do Rec Play registrou deste objeto.
 
-#### anisotropicFrictionCoefficients
+- **`name`**: nome da gravação, veja `KX_Scene.takes`
+  - tipo: string
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** boolean
 
-Atrito `[x, y, z]` em cada eixo quando `anisotropicFriction` está ligado.
+**Retorna:** False se a gravação não registrou nada deste objeto
 
-#### bendAngle
+#### is_playing_take()
 
-*(novo na Anastacio)* `atributo`
+True enquanto uma gravação do Rec Play move este objeto.
 
-Quanto o objeto entorta a cada impacto.
+**Tipo do retorno:** boolean
 
-#### bendAxis
+#### stop_take()
 
-*(novo na Anastacio)* `atributo`
+Para a gravação deste objeto e devolve o objeto à lógica e à física.
 
-Eixo em que o objeto entorta: `'X'`, `'Y'` ou `'Z'`.
+#### strikeLightning(bolt=True)
 
-#### bendMaxAngle
+Um raio que cai agora dentro da área deste Empty (Object Data > Lightning). Gera TypeError quando o objeto não é um emissor de raios.
 
-*(novo na Anastacio)* `atributo`
+- **`bolt`**: False dá só um clarão na nuvem
+  - tipo: boolean
 
-Ângulo máximo que o objeto pode entortar.
+#### setCcdMotionThreshold(value)
 
-#### burstSpeed
+Define o limite de movimento da detecção contínua de colisão.
 
-*(novo na Anastacio)* `atributo`
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
 
-Velocidade com que os fragmentos saem quando o objeto quebra.
+#### setCcdSweptSphereRadius(value)
 
-#### debrisLifetime
+Define o raio da esfera varrida usada pela detecção contínua de colisão.
 
-*(novo na Anastacio)* `atributo`
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
 
-Tempo de vida dos fragmentos depois da quebra.
+#### getVehicle()
 
-#### decal
+A constraint de veículo deste objeto.
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** KX_VehicleWrapper or None
 
-Objeto usado como decalque de arranhão nas colisões, ou `None`. Precisa ser um objeto do arquivo da cena.
+#### setVehicleMaxRPM(value)
 
-#### decalLife
+Define o RPM máximo do motor do preset de veículo.
 
-*(novo na Anastacio)* `atributo`
+- **`value`**: RPM
+  - tipo: float
 
-Tempo de vida de cada decalque.
+#### getVehicleMaxRPM()
 
-#### decalSize
+RPM máximo do motor.
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** float
 
-Tamanho dos decalques.
+#### setVehicleMaxTorque(value)
 
-#### dentImpulse
+Define o torque máximo do motor do preset de veículo.
 
-*(novo na Anastacio)* `atributo`
+- **`value`**: torque
+  - tipo: float
 
-Impulso mínimo de colisão para amassar o objeto.
+#### getVehicleMaxTorque()
 
-#### fragments
+Torque máximo do motor.
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** float
 
-Nome do grupo com os fragmentos usados quando o objeto quebra, ou `None`. Só em objetos destrutíveis; senão levanta `AttributeError`.
+#### setVehicleGearRatios(ratios)
 
-#### hiddenFromCamera
+Define as relações de marcha.
 
-*(novo na Anastacio)* `atributo`
+- **`ratios`**: números finitos
+  - tipo: list of float
 
-Câmera que não deve mostrar este objeto (ex.: o próprio carro no split screen), ou `None`.
+#### getVehicleGearRatios()
 
-#### impactImpulse
+As relações de marcha.
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** tuple of float
 
-Impulso mínimo de colisão para um objeto explosivo detonar.
+#### getVehicleGearboxType()
 
-#### isDeformable
+O tipo de câmbio do preset de veículo.
 
-*(novo na Anastacio)* `atributo · só leitura`
+**Tipo do retorno:** int
 
-`True` se o objeto tem as configurações de deformação ligadas (amassar, entortar, decalques).
+#### getVehicleSteeringWheel()
 
-#### linearVelocity
+O objeto do volante, procurado primeiro entre os filhos deste objeto.
 
-*(novo na Anastacio)* `atributo`
+**Tipo do retorno:** KX_GameObject or None
 
-Velocidade linear. Lê em coordenadas locais e escreve em coordenadas do mundo.
+#### setSoftVolume(value)
 
-#### maxDecals
+Soft body: volume.
 
-*(novo na Anastacio)* `atributo`
+- **`value`**: 0.0 .. 1.0
+  - tipo: float
 
-Número máximo de decalques ao mesmo tempo neste objeto.
+Os métodos de soft body abaixo escrevem a configuração de soft body do Bullet deste objeto e não fazem nada sem um controlador de física.
 
-#### parentRecursive
+#### setSoftLinearStiffness(value)
 
-*(novo na Anastacio)* `atributo · só leitura`
+Soft body: rigidez linear.
 
-Lista de todos os pais acima do objeto, do mais próximo ao mais distante.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### particles
+#### setSoftAngularStiffness(value)
 
-*(novo na Anastacio)* `atributo · só leitura`
+Soft body: rigidez angular.
 
-Sistema de partículas do objeto (`KX_ParticleSystem`), ou `None`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### particlesMix
+#### setSoftVsRigidHardness(value)
 
-*(novo na Anastacio)* `atributo · só leitura`
+Soft body: dureza contra corpos rígidos (só cluster).
 
-Segundo sistema de partículas (mistura) do objeto, ou `None`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### passIndex
+#### setSoftVsKineticHardness(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: dureza contra corpos cinemáticos (só cluster).
 
-Pass Index do objeto, usado para separar objetos em filtros e efeitos.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### useBreakOnCollision
+#### setSoftVsSoftHardness(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: dureza contra outros soft bodies (só cluster).
 
-Se o objeto quebra ao colidir.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### useChainReaction
+#### setSoftVsRigidImpulseSplitCluster(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: divisão de impulso contra corpos rígidos (só cluster).
 
-Se a explosão deste objeto detona outros explosivos por perto.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### useDentOnCollision
+#### setSoftVsKineticImpulseSplitCluster(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: divisão de impulso contra corpos cinemáticos (só cluster).
 
-Se o objeto amassa ao colidir.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### useExplodeOnImpact
+#### setSoftVsSoftImpulseSplitCluster(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: divisão de impulso contra soft bodies (só cluster).
 
-Se o objeto explosivo detona ao sofrer um impacto acima de `impactImpulse`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-#### useInheritVelocity
+#### setSoftDampingCoefficient(value)
 
-*(novo na Anastacio)* `atributo`
+Soft body: coeficiente de amortecimento. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
 
-Se os fragmentos herdam a velocidade do objeto ao quebrar.
+- **`value`**: float
+  - tipo: float
+
+#### setSoftDynamicFrictionCoefficient(value)
+
+Soft body: coeficiente de atrito dinâmico. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftPoseMatchingCoefficient(value)
+
+Soft body: coeficiente de pose matching. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftRigidContactsHardness(value)
+
+Soft body: dureza dos contatos rígidos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftKineticContactsHardness(value)
+
+Soft body: dureza dos contatos cinéticos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftContactsHardness(value)
+
+Soft body: dureza dos contatos macios. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftAnchorsHardness(value)
+
+Soft body: dureza das âncoras. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftVelocitiesCorrectionFactor(value)
+
+Soft body: fator de correção das velocidades (Baumgarte). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftDragCoefficient(value)
+
+Soft body: coeficiente de arrasto (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftLiftCoefficient(value)
+
+Soft body: coeficiente de sustentação (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftPressureCoefficient(value)
+
+Soft body: coeficiente de pressão. O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftVolumeConversationCoefficient(value)
+
+Soft body: coeficiente de conservação de volume (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+#### setSoftPoseMatching(value)
+
+Soft body: liga o pose (shape) matching.
+
+- **`value`**: True para ligar
+  - tipo: boolean
+
+#### setSoftVelocitySolverIterations(value)
+
+Soft body: número de iterações do solver de velocidade. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+#### setSoftPositionSolverIterations(value)
+
+Soft body: número de iterações do solver de posição. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+#### setSoftDriftSolverIterations(value)
+
+Soft body: número de iterações do solver de drift. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+#### setSoftClusterSolverIterations(value)
+
+Soft body: número de iterações do solver de cluster. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
 
 ---
 
 ## KX_InputSystem
 
+Classe base: [`EXP_PyObjectPlus`](#exp_pyobjectplus)
+
 > **Veja também:**
 [`KX_InputTable`](#kx_inputtable), [`KX_PythonKeyboard`](#kx_pythonkeyboard), [`KX_PythonJoystick`](#kx_pythonjoystick)
 
-Classe `Range.types.KX_InputSystem`.
+Os mapas de entrada do jogo, disponíveis em `Range.logic.inputSystem`. Cada mapa é um arquivo JSON da pasta `KeyMapping`, ao lado do arquivo do jogo, e guarda tabelas de entrada (ações) com suas ligações.
+
+```python
+
+from Range import logic
+
+jump = logic.inputSystem.inputMaps["Player"]["Jump"]
+if jump.activated:
+    print("jump")
+```
 
 ```python
 # Lista os mapas e as ações carregados.
@@ -12879,48 +13005,69 @@ if system.changeKeyMap("Player", "Jump", "keyboard", "BUTTON", Range.events.SPAC
     system.reloadInputMaps()
 ```
 
-### Sem documentação da Range
+#### reloadInputMaps()
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### changeJoystickIndex(inputMap, inputTable, name, value)
-
- `método`
-
-Troca qual controle (índice do joystick) uma ação usa.
+Carrega de novo os arquivos JSON dos mapas, para que as mudanças feitas com `changeKeyMap`, `changeSensitivity` e `changeJoystickIndex` tenham efeito. É lento (a engine registra um aviso), então não chame a cada quadro.
 
 #### changeKeyMap(inputMap, inputTable, name, keyType, value)
 
- `método`
+Muda a tecla de uma ligação **no arquivo JSON** do mapa (o arquivo é reescrito). Registra um erro e devolve False quando o mapa, a tabela, a ligação ou `keyType` não é encontrado, ou o arquivo não pode ser escrito.
 
-Troca a tecla ou botão ligado a uma ação. Use para menus de "redefinir controles".
+- **`inputMap`**: nome do mapa (o nome do arquivo sem `.json`).
+  - tipo: string
+- **`inputTable`**: nome da tabela de entrada.
+  - tipo: string
+- **`name`**: nome da ligação.
+  - tipo: string
+- **`keyType`**: nome do campo da ligação que guarda a tecla.
+  - tipo: string
+- **`value`**: o novo código da tecla.
+  - tipo: integer
+
+**Retorna:** True quando o arquivo foi salvo.
+
+**Tipo do retorno:** boolean
 
 #### changeSensitivity(inputMap, inputTable, name, value)
 
- `método`
+Muda a sensibilidade de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
 
-Troca a sensibilidade de uma ação (ex.: do mouse ou do analógico).
+  - tipo: string
+  - tipo: string
+  - tipo: string
+- **`value`**: a nova sensibilidade.
+  - tipo: float
 
-#### reloadInputMaps()
+**Tipo do retorno:** boolean
 
- `método`
+#### changeJoystickIndex(inputMap, inputTable, name, value)
 
-Recarrega os mapas de entrada do arquivo. É lento; evite chamar várias vezes.
+Muda o índice do joystick de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
+
+  - tipo: string
+  - tipo: string
+  - tipo: string
+- **`value`**: o novo índice do joystick.
+  - tipo: integer
+
+**Tipo do retorno:** boolean
 
 #### inputMaps
 
- `atributo · só leitura`
+Os mapas carregados (somente leitura). Um dicionário `{nome do mapa: {nome da tabela: KX_InputTable}}`.
 
-Dicionário `{mapa: {tabela: KX_InputTable}}` com todos os mapas de entrada carregados.
+**Tipo:** dict
 
 ---
 
 ## KX_InputTable
 
+Classe base: [`EXP_Value`](#exp_value)
+
 > **Veja também:**
 [`KX_InputSystem`](#kx_inputsystem)
 
-Classe `Range.types.KX_InputTable`.
+Uma ação de um mapa de entrada (por exemplo "Jump" ou "Move"), com suas ligações. Obtenha em `KX_InputSystem.inputMaps`. O estado é o resultado de todas as ligações da tabela (teclado, mouse e joystick). Enquanto a UI de debug bloqueia os eventos de entrada, todo atributo lê como "sem entrada" (False, ou zeros em `values`).
 
 ```python
 # Usa uma ação sem saber qual tecla está ligada a ela.
@@ -12943,33 +13090,29 @@ if move.active:
     print(move.values)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### activated
 
- `atributo · só leitura`
+True no quadro em que alguma ligação ficou ativa (somente leitura).
 
-`True` no frame em que a ação acabou de ser acionada.
+**Tipo:** boolean
 
 #### active
 
- `atributo · só leitura`
+True enquanto alguma ligação está ativa (somente leitura).
 
-`True` enquanto a ação está acionada.
+**Tipo:** boolean
 
 #### released
 
- `atributo · só leitura`
+True no quadro em que alguma ligação foi solta (somente leitura).
 
-`True` no frame em que a ação acabou de ser solta.
+**Tipo:** boolean
 
 #### values
 
- `atributo · só leitura`
+Valor atual da tabela (somente leitura), depois das ligações e dos processadores (inverter, escala, zona morta...) do mapa. Para uma tabela do tipo valor é uma tupla com um número para cada eixo da tabela (2 para controle 2D, 3 para controle 3D) ou um único float para controle 1D. As ligações de mouse dão o movimento do mouse desde o último quadro vezes a sensibilidade. Para uma tabela que não é do tipo valor é False.
 
-Valores atuais da ação: `True`/`False` num botão simples (`VECTOR1D`); tupla com 2 ou 3 números em eixos 2D ou 3D.
+**Tipo:** tuple of float, float or False
 
 ---
 
@@ -13051,7 +13194,9 @@ O tempo, em segundos, que o carregamento levou (0 até a operação terminar).
 
 ## KX_LightningActuator
 
-Classe `Range.types.KX_LightningActuator`.
+Classe base: [`SCA_IActuator`](#sca_iactuator)
+
+Faz um raio cair no objeto dono, através da cena. Eventos negativos não fazem nada.
 
 ```python
 # Dispara um clarão com o raio visível.
@@ -13064,15 +13209,11 @@ act.bolt = True
 cont.activate(act)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### bolt
 
-*(novo na Anastacio)* `atributo`
+Passado à cena quando o raio cai (a opção `bolt` do atuador).
 
-Liga o raio visível do relâmpago, além do clarão.
+**Tipo:** boolean
 
 ---
 
@@ -13329,15 +13470,11 @@ Liga as sombras estáticas. Por padrão (staticShadow=False), a sombra da lâmpa
 
 Pede para a sombra ser atualizada no próximo frame, se a lâmpada usa sombra estática. Veja `staticShadow`.
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### autoShadowUpdate
 
-*(novo na Anastacio)* `atributo`
+A opção Auto Update das luzes Spot e Point. Quando True, a sombra só é redesenhada quando a luz, ou um objeto dentro da distância dela, mudou, entrou ou saiu; objetos com deformador sempre contam como movidos. Desligada por padrão.
 
-Quando `False`, a sombra desta luz para de ser recalculada a cada frame (economiza GPU em cenas paradas).
+**Tipo:** boolean
 
 ---
 
@@ -13464,15 +13601,11 @@ Multiplicador da distância até a câmera.
 
 **Tipo:** float
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### updatePhysics
 
- `atributo`
+Atualiza também a forma de física quando o nível de detalhe muda. Começa com a opção Update Physics LOD do objeto.
 
-Também troca a malha de física quando o nível de detalhe (LOD) muda.
+**Tipo:** boolean
 
 ---
 
@@ -13658,24 +13791,34 @@ Devolve uma árvore BVH baseada na geometria da malha. Os índices dos elementos
 
 **Tipo do retorno:** `mathutils.bvhtree.BVHTree`
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### destruct()
 
- `método`
-
-Apaga a malha da memória. Use só em malhas criadas por script que nenhum objeto usa mais.
+Libera a malha: a posse volta ao conversor. Não use a malha depois disso.
 
 ---
 
 ## KX_MeshBuilder
 
+Classe base: [`EXP_PyObjectPlus`](#exp_pyobjectplus)
+
 > **Veja também:**
 [`KX_MeshBuilderSlot`](#kx_meshbuilderslot), [`KX_Mesh`](#kx_mesh), [`KX_GameObject`](#kx_gameobject)
 
-Classe `Range.types.KX_MeshBuilder`.
+Cria uma nova malha pelo Python, vértice por vértice. Crie um, adicione um slot para cada material, preencha os slots e chame `finish` para obter o `KX_Mesh`.
+
+```python
+
+from Range import logic, types
+from mathutils import Vector
+
+scene = logic.getCurrentScene()
+builder = types.KX_MeshBuilder("triangle", scene)
+slot = builder.addSlot(material)
+for pos in (Vector((0, 0, 0)), Vector((1, 0, 0)), Vector((0, 1, 0))):
+    slot.addVertex(pos)
+slot.addIndex([0, 1, 2])
+mesh = builder.finish()
+```
 
 ```python
 # Cria um triângulo por script e coloca no objeto.
@@ -13706,25 +13849,52 @@ builder = Range.types.KX_MeshBuilder.FromMesh("Copy", own.meshes[0])
 print(len(builder.slots))
 ```
 
-### Sem documentação da Range
+#### __init__(name, scene, uvs=None, colors=None)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+- **`name`**: nome da nova malha.
+  - tipo: string
+- **`scene`**: cena da malha.
+  - tipo: `KX_Scene`
+- **`uvs`**: nomes das camadas de UV (no máximo o número de unidades de textura). A malha sempre tem pelo menos uma.
+  - tipo: list of string
+- **`colors`**: nomes das camadas de cor. A malha sempre tem pelo menos uma.
+  - tipo: list of string
+
+Cria um construtor que começa com os slots de uma malha existente.
+
+- **`name`**: nome da nova malha.
+  - tipo: string
+- **`mesh`**: a malha a copiar.
+  - tipo: `KX_Mesh`
+
+**Tipo do retorno:** `KX_MeshBuilder`
 
 #### addSlot(material, primitive=0)
 
- `método`
+Adiciona um slot para um material.
 
-Cria uma parte da malha com o material dado. `primitive`: 0 triângulos (padrão), 1 pontos, 2 linhas.
+- **`material`**: o material do slot.
+  - tipo: `KX_BlenderMaterial`
+- **`primitive`**: 0 - triângulos, 1 - pontos, 2 - linhas. Qualquer outro valor gera `TypeError`.
+  - tipo: integer
 
-**Retorna:** `KX_MeshBuilderSlot`
+**Tipo do retorno:** `KX_MeshBuilderSlot`
 
 #### finish()
 
- `método`
+Cria a malha a partir dos slots. Gera `TypeError` quando não há slot ou quando um slot tem número inválido de índices.
 
-Monta a malha com os slots e a registra na cena. Depois use `obj.replaceMesh()` para colocá-la num objeto.
+**Tipo do retorno:** `KX_Mesh`
 
-**Retorna:** `KX_Mesh`
+#### slots
+
+Os slots do construtor (somente leitura).
+
+**Tipo:** `EXP_ListValue` of `KX_MeshBuilderSlot`
+
+### Sem documentação da Range
+
+Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
 
 #### FromMesh(name, mesh)
 
@@ -13734,20 +13904,16 @@ Cria um construtor a partir de uma malha existente, para copiá-la e editá-la.
 
 **Retorna:** `KX_MeshBuilder`
 
-#### slots
-
- `atributo · só leitura`
-
-Lista dos slots (`KX_MeshBuilderSlot`) da malha.
-
 ---
 
 ## KX_MeshBuilderSlot
 
+Classe base: [`EXP_PyObjectPlus`](#exp_pyobjectplus)
+
 > **Veja também:**
 [`KX_MeshBuilder`](#kx_meshbuilder), [`KX_Mesh`](#kx_mesh)
 
-Classe `Range.types.KX_MeshBuilderSlot`.
+Um slot de material de um `KX_MeshBuilder`: os vértices e índices que usam um material. Obtenha em `KX_MeshBuilder.addSlot` ou `KX_MeshBuilder.slots`.
 
 ```python
 # Adiciona um quadrado feito de dois triângulos.
@@ -13765,107 +13931,120 @@ print(len(slot.vertices), len(slot.indices))
 print(slot.uvCount, slot.colorCount)
 ```
 
-### Sem documentação da Range
+#### addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Adiciona um vértice.
+
+- **`position`**: posição do vértice.
+  - tipo: `mathutils.Vector` (3 values)
+- **`normal`**: normal do vértice (padrão: o eixo Z).
+  - tipo: `mathutils.Vector` (3 values)
+- **`tangent`**: tangente do vértice (padrão: tudo 1).
+  - tipo: `mathutils.Vector` (4 values)
+- **`uvs`**: uma coordenada UV por camada de UV do construtor.
+  - tipo: list of `mathutils.Vector` (2 values)
+- **`colors`**: uma cor por camada de cor do construtor.
+  - tipo: list of `mathutils.Vector` (4 values)
+
+**Retorna:** o índice do novo vértice.
+
+**Tipo do retorno:** integer
 
 #### addIndex(indices)
 
- `método`
+Adiciona índices à lista de primitivas. Num slot de triângulos, eles também vão para a lista de triângulos.
 
-Acrescenta índices de vértices (lista de inteiros) aos primitivos e, se for malha de triângulos, aos triângulos.
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 #### addPrimitiveIndex(indices)
 
- `método`
+Adiciona índices só à lista de primitivas.
 
-Acrescenta índices só à lista de primitivos (desenho).
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 #### addTriangleIndex(indices)
 
- `método`
+Adiciona índices só à lista de triângulos.
 
-Acrescenta índices só à lista de triângulos (física e raios).
-
-#### addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
-
- `método`
-
-Acrescenta um vértice. `uvs` e `colors` são listas, uma entrada por camada.
-
-**Retorna:** `int`
-
-#### recalculateNormals()
-
- `método`
-
-Recalcula as normais dos vértices a partir dos triângulos.
-
-#### removePrimitiveIndex(start, end=-1)
-
- `método`
-
-Remove índices de primitivos de `start` até `end`.
-
-#### removeTriangleIndex(start, end=-1)
-
- `método`
-
-Remove índices de triângulos de `start` até `end`.
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 #### removeVertex(start, end=-1)
 
- `método`
+Remove os vértices de `start` até `end` (exclusive). Com `end` -1, só o vértice `start` é removido. Uma faixa fora da lista de vértices gera `TypeError`.
 
-Remove vértices de `start` até `end`.
+  - tipo: integer
+  - tipo: integer
 
-#### colorCount
+#### removePrimitiveIndex(start, end=-1)
 
- `atributo · só leitura`
+Igual a `removeVertex` para a lista de índices de primitivas.
 
-Quantas camadas de cor de vértice o slot tem.
+  - tipo: integer
+  - tipo: integer
 
-#### indices
+#### removeTriangleIndex(start, end=-1)
 
- `atributo · só leitura`
+Igual a `removeVertex` para a lista de índices de triângulos.
 
-Lista dos índices de primitivos.
+  - tipo: integer
+  - tipo: integer
 
-#### material
+#### recalculateNormals()
 
- `atributo`
-
-Material do slot.
-
-#### primitive
-
- `atributo · só leitura`
-
-Tipo de primitivo do slot (pontos, linhas ou triângulos).
-
-#### triangleIndices
-
- `atributo · só leitura`
-
-Lista dos índices de triângulos.
-
-#### uvCount
-
- `atributo · só leitura`
-
-Quantas camadas de UV o slot tem.
+Recalcula as normais de todos os vértices a partir das faces (suave: as normais das faces que compartilham um vértice são somadas). Gera `TypeError` quando o número de índices não é válido (não é múltiplo de 3 para triângulos).
 
 #### vertices
 
- `atributo · só leitura`
+Os vértices do slot (somente leitura).
 
-Lista dos vértices do slot.
+**Tipo:** `EXP_ListWrapper` of `KX_VertexProxy`
+
+#### indices
+
+Os índices de primitivas do slot (somente leitura).
+
+**Tipo:** `EXP_ListWrapper` of integer
+
+#### triangleIndices
+
+Os índices de triângulos do slot (somente leitura).
+
+**Tipo:** `EXP_ListWrapper` of integer
+
+#### material
+
+O material do slot.
+
+**Tipo:** `KX_BlenderMaterial`
+
+#### uvCount
+
+Número de camadas de UV de cada vértice (somente leitura).
+
+**Tipo:** integer
+
+#### colorCount
+
+Número de camadas de cor de cada vértice (somente leitura).
+
+**Tipo:** integer
+
+#### primitive
+
+Tipo de primitiva do slot (somente leitura). Os valores dados a `KX_MeshBuilder.addSlot` são 0 (triângulos), 1 (pontos) e 2 (linhas).
+
+**Tipo:** integer
 
 ---
 
 ## KX_MicrophoneSensor
 
-Sensor Microphone: reage à voz do jogador.
+Classe base: [`SCA_ISensor`](#sca_isensor)
+
+Reage ao nível do microfone. A primeira avaliação liga o microfone; ele é liberado quando o sensor é apagado. Os níveis vão de 0.0 a 1.0.
 
 ```python
 # Abre a boca do personagem enquanto o jogador fala.
@@ -13876,45 +14055,45 @@ sensor = cont.sensors["Microphone"]
 cont.owner["mouth"] = sensor.level
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### hold
-
-*(novo na Anastacio)* `atributo`
-
-Segundos, de 0 a 60: quanto a fala se mantém positiva, ou quanto silêncio é preciso.
-
-#### level
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Nível da voz agora (só leitura).
-
 #### mode
 
-*(novo na Anastacio)* `atributo`
+O que deixa o sensor positivo. Faixa 0 a 2:
 
-Modo: `0` falando (nível acima de `threshold`), `1` pico (um pulso, como palma ou sopro), `2` silêncio (depois de `hold` segundos abaixo de `threshold`).
+* 0 - falando: o nível está acima de `threshold` (e continua positivo por `hold` segundos depois de cair);
+* 1 - pico: um único pulso quando o pico passa de `threshold` (uma palma ou um sopro); rearma quando o pico cai abaixo de 70% do limite;
+* 2 - silêncio: o nível ficou abaixo de `threshold` por `hold` segundos.
 
-#### peak
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Pico da voz (só leitura).
-
-#### propName
-
-*(novo na Anastacio)* `atributo`
-
-Nome da propriedade do objeto ligada ao sensor.
+**Tipo:** integer
 
 #### threshold
 
-*(novo na Anastacio)* `atributo`
+Nível que separa som de silêncio. Faixa 0.0 a 1.0.
 
-Nível de voz que dispara o sensor, de 0 a 1.
+**Tipo:** float
+
+#### hold
+
+Tempo em segundos usado pelos modos falando e silêncio. Faixa 0.0 a 60.0.
+
+**Tipo:** float
+
+#### propName
+
+Nome de uma propriedade float do objeto dono que recebe o `level` atual a cada avaliação. Vazio para desligar (até 64 caracteres).
+
+**Tipo:** string
+
+#### level
+
+Nível atual do microfone, 0.0 a 1.0 (somente leitura).
+
+**Tipo:** float
+
+#### peak
+
+Pico atual do microfone, 0.0 a 1.0 (somente leitura).
+
+**Tipo:** float
 
 ---
 
@@ -14135,7 +14314,9 @@ Define se o sensor procura uma propriedade ou um material. KX_True = procura mat
 
 ## KX_MovementSensor
 
-Classe `Range.types.KX_MovementSensor`.
+Classe base: [`SCA_ISensor`](#sca_isensor)
+
+Detecta quando o objeto dono se move mais que um limite entre duas avaliações, em um eixo ou em qualquer eixo. Positivo quando o movimento começa, negativo quando para.
 
 ```python
 # Dispara quando o objeto se move em qualquer eixo.
@@ -14150,21 +14331,21 @@ if sensor.positive:
     print("Moving")
 ```
 
-### Sem documentação da Range
+#### threshold
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Mudança mínima de posição entre duas avaliações que conta como movimento. Faixa 0.001 a 10000.0.
+
+**Tipo:** float
 
 #### axis
 
- `atributo`
+Eixo verificado. Faixa 0 a 6:
 
-Eixo vigiado: 0 a 2 = +X, +Y, +Z; 3 a 5 = -X, -Y, -Z; 6 = todos.
+* 0, 1, 2 - movimento em direção a +X, +Y ou +Z;
+* 3, 4, 5 - movimento em direção a -X, -Y ou -Z;
+* 6 - movimento em qualquer direção em qualquer eixo.
 
-#### threshold
-
- `atributo`
-
-Quanto o objeto precisa se mover para o sensor disparar.
+**Tipo:** integer
 
 ---
 
@@ -14638,10 +14819,12 @@ Se o objeto deve virar ghost ao fazer o parent. Só tem efeito se a forma não f
 
 ## KX_ParticleSystem
 
+Classe base: [`EXP_PyObjectPlus`](#exp_pyobjectplus)
+
 > **Veja também:**
 [`KX_GameObject`](#kx_gameobject), [`KX_Scene`](#kx_scene)
 
-Classe `Range.types.KX_ParticleSystem`.
+Emissor de partículas de GPU de um objeto. Obtenha em `KX_GameObject.particles` (ou `KX_GameObject.particlesMix`). Ele segue o objeto: quando o objeto é liberado, ler ou escrever qualquer atributo gera `SystemError`.
 
 ```python
 # Muda o fogo do objeto com o jogo rodando.
@@ -14674,225 +14857,219 @@ particles = Range.logic.getCurrentController().owner.particles
 particles.enabled = False
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### burst()
 
- `método`
-
-Solta todas as partículas de uma vez no próximo frame. Só em emissores com `burstMode` ligado.
-
-#### billboardMode
-
-*(novo na Anastacio)* `atributo`
-
-Como as partículas ficam viradas para a câmera: `'FULL'` ou `'VERTICAL'` (gira só no eixo vertical).
-
-#### blendMode
-
-*(novo na Anastacio)* `atributo`
-
-Como as partículas se misturam com a cena: `'ALPHA'` ou `'ADDITIVE'`. Valor desconhecido levanta `ValueError`.
-
-#### burstInterval
-
-*(novo na Anastacio)* `atributo`
-
-Intervalo, em segundos, entre as rajadas automáticas do modo burst.
-
-#### burstMode
-
-*(novo na Anastacio)* `atributo`
-
-`True` emite em rajadas (explosões); `False` emite sem parar.
-
-#### collisionBounce
-
- `atributo`
-
-Quanto a partícula quica ao bater (0 = não quica).
-
-#### collisionFriction
-
- `atributo`
-
-Atrito da partícula ao deslizar depois de bater.
-
-#### collisionHeight
-
- `atributo`
-
-Altura do plano do chão quando `collisionMode` é 1.
-
-#### collisionMode
-
- `atributo`
-
-Colisão das partículas: 0 nenhuma, 1 plano do chão, 2 com o que aparece na tela (screen-space).
-
-#### color
-
- `atributo`
-
-Cor inicial `[r, g, b, a]` das partículas.
-
-#### debugUI
-
- `atributo · só leitura`
-
-`True` quando o painel de depuração do sistema de partículas está aberto.
-
-#### drag
-
-*(novo na Anastacio)* `atributo`
-
-Resistência do ar: quanto as partículas perdem velocidade com o tempo.
-
-#### emissionAngle
-
- `atributo`
-
-Abertura do cone de emissão, em graus.
-
-#### emissionDirection
-
- `atributo`
-
-Direção `[x, y, z]` em que as partículas saem.
-
-#### emissionMode
-
-*(novo na Anastacio)* `atributo`
-
-Modo de emissão: `'CONTINUOUS'` ou `'BURST'` (todas de uma vez). `burstMode` acompanha este valor.
-
-#### emitterPosition
-
- `atributo`
-
-Posição `[x, y, z]` do emissor em relação ao objeto.
-
-#### emitterRadius
-
- `atributo`
-
-Raio da área de onde as partículas nascem.
+Faz nascer todo o conjunto de partículas de uma vez no próximo quadro. Só tem efeito em emissores no modo burst (`emissionMode` `'BURST'`).
 
 #### enabled
 
- `atributo`
+Liga ou desliga a simulação e o desenho, independente da visibilidade do objeto dono.
 
-Liga ou desliga a emissão.
-
-#### endColor
-
- `atributo`
-
-Cor `[r, g, b, a]` da partícula no fim da vida (a cor vai mudando de `color` até ela).
-
-#### endSize
-
- `atributo`
-
-Tamanho da partícula no fim da vida.
-
-#### flipbook
-
-*(novo na Anastacio)* `atributo`
-
-Animação por quadros da textura da partícula, como tupla `(colunas, linhas, ciclos, aleatório)`. Ao atribuir, `ciclos` (padrão 1.0) e `aleatório` (padrão `False`) são opcionais: `ps.flipbook = (4, 4)`.
-
-#### fragmentShaderPath
-
- `atributo`
-
-Caminho de um `.glsl` próprio para desenhar as partículas. Vazio volta ao visual padrão.
-
-#### gravity
-
- `atributo`
-
-Gravidade aplicada às partículas.
-
-#### lifetime
-
- `atributo`
-
-Tempo de vida de cada partícula, em segundos.
+**Tipo:** boolean
 
 #### particleCount
 
- `atributo`
+Tamanho do conjunto de partículas. Deve ser um inteiro positivo; definir redimensiona o conjunto (`RuntimeError` se falhar).
 
-Quantidade máxima de partículas vivas.
+**Tipo:** integer
 
-#### size
+#### lifetime
 
- `atributo`
+Vida de cada partícula, em segundos.
 
-Tamanho inicial das partículas.
+**Tipo:** float
 
-#### texture
+#### gravity
 
- `atributo`
+Aceleração aplicada às partículas.
 
-Caminho da imagem usada nas partículas. Vazio remove a textura.
+**Tipo:** `mathutils.Vector` (3 values)
 
-#### useBackfaceCulling
+#### drag
 
-*(novo na Anastacio)* `atributo`
+Velocidade perdida por segundo (a velocidade é multiplicada por `exp(-drag * dt)`).
 
-Se as partículas deixam de ser desenhadas quando vistas por trás.
-
-#### useDebugUi
-
-*(novo na Anastacio)* `atributo`
-
-Mostra o painel de depuração do emissor durante o jogo.
-
-#### useObjectRotation
-
-*(novo na Anastacio)* `atributo`
-
-`True` faz gravidade, velocidade, direção, deslocamento e o eixo do vórtice seguirem a rotação do objeto dono.
-
-#### useVortex
-
-*(novo na Anastacio)* `atributo`
-
-Liga o redemoinho: as partículas sobem girando em volta do emissor.
+**Tipo:** float
 
 #### velocity
 
- `atributo`
+Velocidade base de uma nova partícula.
 
-Velocidade inicial das partículas.
+**Tipo:** `mathutils.Vector` (3 values)
 
 #### velocityRandomness
 
- `atributo`
+Variação aleatória em torno de `velocity`. Usada quando `emissionAngle` é 180 ou mais.
 
-Variação aleatória da velocidade inicial (0 = todas iguais).
+**Tipo:** float
+
+#### emitterPosition
+
+Deslocamento do ponto de emissão em relação ao objeto dono, no espaço local (não escorrega quando o objeto se move).
+
+**Tipo:** `mathutils.Vector` (3 values)
+
+#### emitterRadius
+
+Raio da área de emissão.
+
+**Tipo:** float
+
+#### emissionDirection
+
+Eixo do cone de emissão.
+
+**Tipo:** `mathutils.Vector` (3 values)
+
+#### emissionAngle
+
+Meio-ângulo do cone de emissão, em graus. 180 ou mais (padrão) mantém a emissão simples em torno de `velocity`.
+
+**Tipo:** float
+
+#### emissionMode
+
+`'CONTINUOUS'` ou `'BURST'`. Mesma chave que `burstMode`.
+
+**Tipo:** string
+
+#### burstMode
+
+True para emissão em burst: o conjunto começa morto e nasce todo de uma vez depois de `burst`.
+
+**Tipo:** boolean
+
+#### burstInterval
+
+Segundos entre bursts automáticos. 0 ou menos significa que só `burst` faz um burst.
+
+**Tipo:** float
+
+#### size
+
+Tamanho dos billboards no nascimento.
+
+**Tipo:** float
+
+#### endSize
+
+Tamanho no fim da vida. Igual a `size` até um script mudar, então não há gradiente por padrão.
+
+**Tipo:** float
+
+#### color
+
+Cor (RGBA) no nascimento.
+
+**Tipo:** `mathutils.Vector` (4 values)
+
+#### endColor
+
+Cor no fim da vida. Igual a `color` até um script mudar.
+
+**Tipo:** `mathutils.Vector` (4 values)
+
+#### texture
+
+Caminho do arquivo da textura do sprite. String vazia limpa (máscara redonda procedural). Definir carrega a imagem (`ValueError` se não puder ser carregada).
+
+**Tipo:** string
+
+#### flipbook
+
+Sprite sheet como `(columns, rows, cycles, random_start)`. Definir aceita `(columns, rows)` ou a tupla completa. `(1, 1, ...)` é uma textura simples.
+
+**Tipo:** tuple (int, int, float, bool)
+
+#### fragmentShaderPath
+
+Caminho de um arquivo `.glsl` com o corpo do fragment shader, substituindo o visual padrão. String vazia restaura o padrão. O arquivo é recarregado quando muda no disco. Um arquivo que não compila gera `ValueError`.
+
+**Tipo:** string
+
+#### blendMode
+
+`'ALPHA'` ou `'ADDITIVE'`.
+
+**Tipo:** string
+
+#### billboardMode
+
+`'CAMERA_FACING'`, `'VERTICAL'` ou `'HORIZONTAL'`.
+
+**Tipo:** string
+
+#### useBackfaceCulling
+
+Esconde os quads vistos por trás (útil com billboards `'VERTICAL'` e `'HORIZONTAL'`).
+
+**Tipo:** boolean
+
+#### useObjectRotation
+
+Gravidade, velocidade, direção de emissão, deslocamento do emissor e o eixo do vórtice seguem a rotação do objeto dono.
+
+**Tipo:** boolean
+
+#### collisionMode
+
+0 - nenhuma, 1 - plano do chão, 2 - espaço de tela. Qualquer outro valor gera `ValueError`.
+
+**Tipo:** integer
+
+#### collisionHeight
+
+Altura do plano do chão usado por `collisionMode` 1.
+
+**Tipo:** float
+
+#### collisionBounce
+
+Quique das partículas quando colidem.
+
+**Tipo:** float
+
+#### collisionFriction
+
+Atrito das partículas quando colidem.
+
+**Tipo:** float
+
+#### useVortex
+
+Gira as partículas em torno do eixo Z do emissor, como um funil.
+
+**Tipo:** boolean
 
 #### vortexHeight
 
-*(novo na Anastacio)* `atributo`
+Altura do funil do vórtice.
 
-Altura do redemoinho.
+**Tipo:** float
 
 #### vortexRadiusTop
 
-*(novo na Anastacio)* `atributo`
+Raio do funil em `vortexHeight`.
 
-Raio do redemoinho no topo.
+**Tipo:** float
 
 #### vortexRotationSpeed
 
-*(novo na Anastacio)* `atributo`
+Voltas por segundo em torno do eixo.
 
-Velocidade de rotação do redemoinho.
+**Tipo:** float
+
+#### useDebugUi
+
+Mostra este emissor na janela de debug de partículas.
+
+**Tipo:** boolean
+
+#### debugUI
+
+Se "Live Debug UI" estava marcado no emissor quando a cena foi convertida (somente leitura).
+
+**Tipo:** boolean
 
 ---
 
@@ -15383,6 +15560,12 @@ O número de hats do joystick neste índice (somente leitura).
 
 **Tipo:** integer
 
+#### inputs
+
+Um dicionário com a entrada de cada evento do joystick, indexado pelo código do evento (somente leitura).
+
+**Tipo:** dictionary {int: `SCA_InputEvent`, ...}
+
 #### startVibration()
 
 Começa a vibração.
@@ -15424,52 +15607,6 @@ Verifica o status da vibração do joystick
 Verifica se o joystick suporta vibração
 
 **Tipo:** bool (true supported and false not supported)
-
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### stopVibration()
-
- `método`
-
-Para a vibração do controle.
-
-#### duration
-
- `atributo`
-
-Duração da vibração, em milissegundos.
-
-#### hasVibration
-
- `atributo · só leitura`
-
-`True` se o controle suporta vibração.
-
-#### inputs
-
- `atributo · só leitura`
-
-Dicionário `{botão: SCA_InputEvent}` com o estado de cada botão do controle.
-
-#### isVibrating
-
- `atributo · só leitura`
-
-`True` enquanto o controle está vibrando.
-
-#### strengthLeft
-
- `atributo`
-
-Força do motor de vibração esquerdo (0 a 1).
-
-#### strengthRight
-
- `atributo`
-
-Força do motor de vibração direito (0 a 1).
 
 ---
 
@@ -15620,35 +15757,27 @@ Usa a posição atual como neutra para `tilt`, para o jogador segurar o disposit
 
 **Tipo do retorno:** boolean
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### recenter()
-
-*(novo na Anastacio)* `método`
-
-Usa a direção atual da cabeça (VR) como "frente". `False` se o sensor não está pronto.
-
-**Retorna:** `bool`
-
 #### headOrientation
 
-*(novo na Anastacio)* `atributo · só leitura`
+Orientação da cabeça lida do sensor de movimento, com o yaw de recentralização aplicado (somente leitura).
 
-Orientação da cabeça (matriz 3×3), já recentralizada.
-
-#### recenterTime
-
-*(novo na Anastacio)* `atributo`
-
-Tempo, em segundos, para recentralizar sozinho quando a cabeça fica parada (0 desliga).
+**Tipo:** `mathutils.Matrix` (read only)
 
 #### smoothing
 
-*(novo na Anastacio)* `atributo`
+Segundos (constante de tempo) usados para suavizar a orientação da cabeça. Faixa 0.0 .. 5.0.
 
-Suavização do movimento da cabeça (0 a 5).
+**Tipo:** float
+
+#### recenterTime
+
+Segundos que o jogador deve olhar mais de 60 graus para baixo para o yaw ser recentralizado. 0 desliga. Faixa 0.0 .. 10.0.
+
+**Tipo:** float
+
+#### recenter()
+
+Toma a direção atual como o yaw neutro.
 
 ---
 
@@ -15718,21 +15847,17 @@ A visibilidade do cursor do mouse.
 
 **Tipo:** boolean
 
-### Sem documentação da Range
+#### deltaPosition
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Quanto o cursor se moveu desde o último quadro, normalizado como `position`. (somente leitura).
+
+**Tipo:** tuple (x, y)
 
 #### reCenter()
 
- `método`
+Move o cursor de volta ao centro da janela e redefine a referência de `deltaPosition` para esse centro.
 
-Volta o cursor para o centro da janela (útil em câmera em primeira pessoa).
-
-#### deltaPosition
-
- `atributo · só leitura`
-
-Quanto o mouse se moveu desde o último frame, `(x, y)`.
+**Retorna:** None
 
 ---
 
@@ -15880,27 +16005,23 @@ O eixo para onde o raio aponta.
 * KX_RAY_AXIS_NEG_Y
 * KX_RAY_AXIS_NEG_Z
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### gazeAngle
 
-*(novo na Anastacio)* `atributo`
+Cone do olhar em radianos (0 .. 1). Com um cone acima de 0, quando o raio central erra, o sensor escolhe o objeto visível com o menor ângulo dentro do cone, depois de confirmar a linha de visão.
 
-Tolerância do olhar (0 a 1): quanto o alvo pode estar fora do centro do raio.
-
-#### gazeProgress
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Progresso do olhar fixo, de 0 a 1. Chega a 1 depois de `gazeTime` segundos olhando o alvo.
+**Tipo:** float
 
 #### gazeTime
 
-*(novo na Anastacio)* `atributo`
+Segundos que o olhar deve ficar no objeto para o sensor disparar. Faixa 0 .. 30.
 
-Tempo, em segundos, olhando o alvo para o sensor disparar (0 a 30).
+**Tipo:** float
+
+#### gazeProgress
+
+Quão firme está o olhar, de 0.0 a 1.0 (somente leitura). 1.0 quando `gazeTime` é 0 e um objeto é atingido.
+
+**Tipo:** float (read only)
 
 ---
 
@@ -16155,6 +16276,42 @@ O gerenciador de filtros 2D da cena (somente leitura).
 
 **Tipo:** `KX_2DFilterManager`
 
+#### unconvertedObjects
+
+Nomes dos objetos desta cena que ficaram de fora no carregamento pela flag Convert e ainda podem ser criados com `convertObject` (somente leitura).
+
+**Tipo:** list of strings
+
+#### speakers
+
+Lista dos speakers da cena (somente leitura).
+
+**Tipo:** `EXP_ListValue` of speaker objects
+
+#### takes
+
+Nomes das gravações do Rec Play feitas nesta cena (somente leitura). Veja `play_take`.
+
+**Tipo:** list of strings
+
+#### worldSun
+
+A luz que age como o sol do World, ou None quando não há (somente leitura).
+
+**Tipo:** `KX_LightObject` or None
+
+#### visible
+
+Quando False a cena não é desenhada. Ela continua rodando a lógica, a menos que também esteja suspensa.
+
+**Tipo:** boolean
+
+#### thread_logic_1
+
+Lista de callables executados a cada quadro de lógica, depois da atualização da lógica e enquanto a cena não está suspensa. Os callbacks não recebem argumento.
+
+**Tipo:** list
+
 #### suspended
 
 True se a cena estiver suspensa (somente leitura).
@@ -16291,109 +16448,92 @@ Devolve o valor da chave, ou o valor padrão se a chave não existir.
 
 Desenha a visualização de depuração da simulação de obstáculos.
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### convertObject(name, children=True)
 
- `método`
+Converte um objeto desta cena que ficou de fora no carregamento pela flag Convert, e seus filhos não convertidos. O objeto vai para `objects` quando está numa camada ativa; senão vai para `objectsInactive` (pronto para `addObject`). Um objeto já convertido é devolvido como está.
 
-Cria agora um objeto que ficou de fora no carregamento pela opção **Convert** (e os filhos não convertidos). Vai para `objects` se estiver numa camada ativa, senão para `objectsInactive` (pronto para `addObject`). Um objeto já convertido é retornado como está.
+- **`name`**: nome do objeto, veja `unconvertedObjects`
+  - tipo: string
+- **`children`**: converte também os filhos não convertidos
+  - tipo: boolean
 
-**Retorna:** `KX_GameObject`
+**Tipo do retorno:** `KX_GameObject`
 
-#### getQualityPreset()
-
- `método`
-
-Nome do preset de qualidade global (`'CUSTOM'`, `'VERY_LOW'`, ..., `'AUTO'`).
-
-**Retorna:** `str`
-
-#### play_cutscene(sequence=0)
-
- `método`
-
-Começa a Cutscene nativa da cena. Retorna `True` se deu certo.
-
-**Retorna:** `bool`
-
-#### play_take(name)
-
- `método`
-
-Toca um Take do Rec Play em todos os atores. `True` se o Take existe.
-
-**Retorna:** `bool`
-
-#### release_cutscene_trigger(name)
-
- `método`
-
-Libera um evento **Wait Trigger** da Cutscene esperando por `name`. `True` se ela estava esperando agora; senão o gatilho fica guardado para o próximo Wait Trigger com esse nome. Uma mensagem com assunto `name` faz o mesmo.
-
-**Retorna:** `bool`
-
-#### restart_cutscene()
-
- `método`
-
-Reinicia a Cutscene ativa e remove os objetos que ela criou.
+**Erro:** quando o objeto não pode ser convertido
 
 #### setQualityPreset(name)
 
- `método`
+Define o preset global de qualidade. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam agora; resoluções, sombras, DOF e céu valem no próximo `restart` ou carregamento.
 
-Define o preset de qualidade global: `'CUSTOM'`, `'VERY_LOW'`, `'LOW'`, `'MEDIUM'`, `'HIGH'`, `'ULTRA'` ou `'AUTO'`. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam na hora; resoluções, sombras, DOF e céu valem no próximo `scene.restart()` ou carregamento. Levanta `ValueError` se o nome não existir.
+- **`name`**: um entre 'CUSTOM', 'VERY_LOW', 'LOW', 'MEDIUM', 'HIGH', 'ULTRA' ou 'AUTO'
+  - tipo: string
 
-#### skip_cutscene()
+**Erro:** quando o nome não é um preset
 
- `método`
+#### getQualityPreset()
 
-Pula para o fim da Cutscene em andamento: falas, esperas, caminhos de câmera e fades são descartados; os outros eventos que faltam rodam (volta da câmera, destravar, troca de cena). Retorna `False` se nada estava tocando. Tab ou o botão Start do controle fazem o mesmo, a menos que `Range.logic.globalDict["cutscene_skip"]` seja `False`.
+Devolve o nome do preset global de qualidade ('CUSTOM', 'VERY_LOW', ..., 'AUTO').
+
+**Tipo do retorno:** string
+
+#### play_take(name)
+
+Toca uma gravação do Rec Play em todos os seus atores.
+
+- **`name`**: nome da gravação, veja `takes`
+  - tipo: string
+
+**Retorna:** True quando a gravação existe
+
+**Tipo do retorno:** boolean
+
+#### play_cutscene(sequence=0)
+
+Inicia a sequência nativa de Cutscene convertida.
+
+- **`sequence`**: índice da sequência
+  - tipo: integer
+
+**Retorna:** True em caso de sucesso
+
+**Tipo do retorno:** boolean
+
+**Erro:** quando a cena não tem Cutscene convertida, ou o índice da sequência está fora da faixa
 
 #### stop_cutscene()
 
- `método`
+Para a Cutscene nativa e remove os objetos que ela criou.
 
-Para a Cutscene e remove os objetos que ela criou.
+**Erro:** quando a cena não tem Cutscene convertida
 
-#### speakers
+#### skip_cutscene()
 
- `atributo · só leitura`
+Pula para o fim da Cutscene em execução: diálogos, esperas, caminhos de câmera e fades são descartados, os outros eventos restantes rodam (restaurar câmera, destravar, trocar de cena). Tab ou o botão Start do gamepad fazem o mesmo, a menos que `range.logic.globalDict['cutscene_skip']` seja False.
 
-Lista dos objetos de som (`KX_Speaker`) da cena.
+**Retorna:** False quando nada estava tocando
 
-#### takes
+**Tipo do retorno:** boolean
 
-*(novo na Anastacio)* `atributo · só leitura`
+**Erro:** quando a cena não tem Cutscene convertida
 
-Nomes dos Takes do Rec Play da cena (só leitura).
+#### restart_cutscene()
 
-#### thread_logic_1
+Reinicia a Cutscene nativa ativa e remove os objetos que ela criou.
 
- `atributo`
+**Erro:** quando a cena não tem Cutscene convertida ativa
 
-Lista de funções chamadas na thread de lógica paralela, a cada frame. Mesmo uso de `pre_draw`.
+#### release_cutscene_trigger(name)
 
-#### unconvertedObjects
+Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cutscene ainda não espera por ele, o gatilho é guardado e satisfaz o próximo Wait Trigger com o mesmo nome. Uma mensagem cujo assunto é `name` faz o mesmo.
 
-*(novo na Anastacio)* `atributo · só leitura`
+- **`name`**: nome do gatilho
+  - tipo: string
 
-Nomes dos objetos que ainda podem ser criados com `convertObject()`.
+**Retorna:** True se a Cutscene estava esperando por ele agora
 
-#### visible
+**Tipo do retorno:** boolean
 
-*(novo na Anastacio)* `atributo`
-
-`False` esconde a cena: ela deixa de ser desenhada. Útil para uma cena de overlay (HUD) que deve sumir sem ser removida.
-
-#### worldSun
-
- `atributo · só leitura`
-
-Luz Sun ligada ao World (posição do sol do céu), ou `None`.
+**Erro:** quando a cena não tem Cutscene convertida
 
 ---
 
@@ -16581,10 +16721,12 @@ Para o som.
 
 ## KX_Speaker
 
+Classe base: [`KX_GameObject`](#kx_gameobject)
+
 > **Veja também:**
 [`KX_SoundActuator`](#kx_soundactuator), [`KX_Scene`](#kx_scene)
 
-Classe `Range.types.KX_Speaker`.
+Um objeto speaker que toca um som na cena. Tem todos os atributos e métodos de `KX_GameObject`.
 
 ```python
 # Controla um speaker da cena.
@@ -16620,263 +16762,255 @@ speaker.distance_maximum = 40.0
 speaker.attenuation = 1.0
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### GetActiveEffect()
-
- `método`
-
-Efeito de som ativo: 0 nenhum, 1 reverb.
-
-**Retorna:** `int`
-
-#### GetActiveEffectFilter()
-
- `método`
-
-Filtro ativo: 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda.
-
-**Retorna:** `int`
-
-#### Pause()
-
- `método`
-
-Pausa o som.
-
 #### Play()
 
- `método`
-
-Toca o som.
-
-#### RemoveEffect()
-
- `método`
-
-Remove o efeito de som.
+Inicia o som. Se está pausado, retoma; se já está tocando, nada acontece.
 
 #### Restart()
 
- `método`
+Volta à posição inicial quando está tocando; retoma quando pausado; senão inicia o som.
 
-Toca o som desde o começo.
+#### Pause()
 
-#### SetEffect(effectType, filterType=0)
-
- `método`
-
-Aplica um efeito: `effectType` 1 = reverb; `filterType` 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda. Depois disso as áreas de reverb deixam este Speaker em paz.
-
-#### SetSound(sound, cache=False)
-
- `método`
-
-Troca o som (um `aud.Sound`). Com `cache=True`, guarda o som decodificado na memória.
+Pausa o som.
 
 #### Stop()
 
- `método`
+Para o som. Um `Play` posterior o inicia de novo.
 
-Para o som.
+#### SetSound(sound, cache=False)
 
-#### attenuation
+Muda o som do speaker e para o que estava tocando.
 
- `atributo`
+- **`sound`**: o novo som.
+  - tipo: `aud.Sound`
+- **`cache`**: quando True o som fica em cache na memória.
+  - tipo: boolean
 
-Quanto o volume cai com a distância (som 3D).
+#### SetEffect(effectType, filterType=0)
 
-#### catkey
+Aplica um efeito de som (e opcionalmente um filtro) ao som que está tocando. Daí em diante o script é dono do efeito e as áreas de reverb não mudam mais este speaker.
 
- `atributo`
+- **`effectType`**: tipo de efeito (os mesmos números devolvidos por `GetActiveEffect`).
+  - tipo: integer
+- **`filterType`**: tipo de filtro (os números devolvidos por `GetActiveEffectFilter`).
+  - tipo: integer
 
-Chave da categoria de som no gerenciador de reprodução, ou `None`.
+#### RemoveEffect()
 
-#### cone_angle_inner
+Remove o efeito e o filtro. Não tem efeito antes de o som ter começado.
 
- `atributo`
+#### GetActiveEffect()
 
-Ângulo, em graus, do cone em que o som toca no volume cheio.
+Devolve o tipo do efeito ativo.
 
-#### cone_angle_outer
+**Retorna:** o tipo do efeito ativo (0 quando não há).
 
- `atributo`
+**Tipo do retorno:** integer
 
-Ângulo, em graus, do cone fora do qual o volume é `cone_volume_outer`.
+#### GetActiveEffectFilter()
 
-#### cone_volume_outer
+Devolve o tipo do filtro ativo.
 
- `atributo`
+**Retorna:** o tipo do filtro ativo (0 quando não há).
 
-Volume fora do cone externo.
-
-#### distance_maximum
-
- `atributo`
-
-Distância a partir da qual o volume para de cair.
-
-#### distance_reference
-
- `atributo`
-
-Distância em que o som toca no volume normal.
-
-#### filter_gain
-
- `atributo`
-
-Ganho geral do filtro.
-
-#### filter_gainhf
-
- `atributo`
-
-Ganho das frequências altas no filtro.
-
-#### filter_gainlf
-
- `atributo`
-
-Ganho das frequências baixas no filtro.
-
-#### is3D
-
- `atributo · só leitura`
-
-`True` se o som é posicional (3D).
-
-#### mode
-
- `atributo`
-
-Modo de reprodução: 1 toca até o fim, 2 repete, 3 repete indo e voltando.
-
-#### pitch
-
- `atributo`
-
-Tom (velocidade) do som. 1.0 é normal.
-
-#### playbackManager
-
- `atributo`
-
-Gerenciador de reprodução (`aud.PlaybackManager`) usado pelo Speaker, ou `None`.
-
-#### reverb_air_absorption_gain_hf
-
- `atributo`
-
-Reverb: absorção das altas frequências pelo ar.
-
-#### reverb_decay_hf_ratio
-
- `atributo`
-
-Reverb: quanto as altas frequências somem mais rápido que as baixas.
-
-#### reverb_decay_limit_hf
-
- `atributo`
-
-Reverb: limita o decaimento das altas frequências.
-
-#### reverb_decay_time
-
- `atributo`
-
-Reverb: tempo, em segundos, que o eco leva para sumir.
-
-#### reverb_density
-
- `atributo`
-
-Reverb: densidade dos ecos.
-
-#### reverb_diffusion
-
- `atributo`
-
-Reverb: espalhamento dos ecos.
-
-#### reverb_gain
-
- `atributo`
-
-Reverb: volume geral do efeito.
-
-#### reverb_gain_hf
-
- `atributo`
-
-Reverb: volume das altas frequências.
-
-#### reverb_late_reverb_delay
-
- `atributo`
-
-Reverb: atraso da cauda do eco.
-
-#### reverb_late_reverb_gain
-
- `atributo`
-
-Reverb: volume da cauda do eco.
-
-#### reverb_reflections_delay
-
- `atributo`
-
-Reverb: atraso das primeiras reflexões.
-
-#### reverb_reflections_gain
-
- `atributo`
-
-Reverb: volume das primeiras reflexões.
-
-#### reverb_room_rolloff_factor
-
- `atributo`
-
-Reverb: quanto o efeito cai com a distância.
+**Tipo do retorno:** integer
 
 #### sound
 
- `atributo`
+O som do speaker, ou None.
 
-Som atual (`aud.Sound`), ou `None`.
+**Tipo:** `aud.Sound` or None
 
-#### time
+#### playbackManager
 
- `atributo`
+O gerenciador de reprodução que toca este speaker, ou None.
 
-Posição atual do som, em segundos. Pode ser mudada para pular.
+#### catkey
 
-#### use_reverb_area
+Chave da categoria de reprodução, ou None quando não há.
 
-*(novo na Anastacio)* `atributo`
+**Tipo:** integer or None
+
+#### is3D
+
+True quando o speaker tem posicionamento 3D (somente leitura).
+
+**Tipo:** boolean
+
+#### mode
+
+O que acontece quando o som termina. Faixa 1 a 3: 1 - tocar uma vez, 2 - repetir, 3 - repetir indo e voltando.
+
+**Tipo:** integer
 
 #### volume
 
- `atributo`
+Volume do speaker.
 
-Volume do som.
+**Tipo:** float
+
+#### pitch
+
+Pitch do speaker.
+
+**Tipo:** float
+
+#### time
+
+Posição de reprodução em segundos. 0.0 quando o som não está tocando.
+
+**Tipo:** float
 
 #### volume_maximum
 
- `atributo`
+Volume máximo (som 3D).
 
-Volume máximo, mesmo de perto.
+**Tipo:** float
 
 #### volume_minimum
 
- `atributo`
+Volume mínimo (som 3D).
 
-Volume mínimo, mesmo de longe.
+**Tipo:** float
+
+#### distance_reference
+
+Distância em que o volume é o volume cheio (som 3D).
+
+**Tipo:** float
+
+#### distance_maximum
+
+Distância a partir da qual o volume não cai mais (som 3D).
+
+**Tipo:** float
+
+#### attenuation
+
+Quão rápido o volume cai com a distância (som 3D).
+
+**Tipo:** float
+
+#### cone_angle_inner
+
+Ângulo interno do cone de som (som 3D).
+
+**Tipo:** float
+
+#### cone_angle_outer
+
+Ângulo externo do cone de som (som 3D).
+
+**Tipo:** float
+
+#### cone_volume_outer
+
+Volume fora do cone externo (som 3D).
+
+**Tipo:** float
+
+#### use_reverb_area
+
+Quando True o speaker usa o reverb da área de reverb em que está.
+
+**Tipo:** boolean
+
+#### reverb_density
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_diffusion
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_gain_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_decay_time
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_decay_hf_ratio
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_reflections_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_reflections_delay
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_late_reverb_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_late_reverb_delay
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_air_absorption_gain_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_room_rolloff_factor
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### reverb_decay_limit_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+#### filter_gain
+
+Ganho geral do filtro do speaker.
+
+**Tipo:** float
+
+#### filter_gainlf
+
+Ganho do filtro do speaker para baixas frequências.
+
+**Tipo:** float
+
+#### filter_gainhf
+
+Ganho do filtro do speaker para altas frequências.
+
+**Tipo:** float
 
 ---
 
@@ -17009,27 +17143,23 @@ Lista de pontos do caminho.
 
 **Tipo:** list of `mathutils.Vector`
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### facingMode
 
- `atributo`
+Como o atuador vira o objeto, limitado a 0 .. 6: 0 sem virar (o eixo Y do próprio objeto), 1 track X, 2 track Y, 3 track Z, 4 track -X, 5 track -Y, 6 track -Z (a opção Facing do atuador).
 
-Para onde o objeto vira ao andar: 0 não vira, 1 a 3 = eixo +X, +Y, +Z, 4 a 6 = -X, -Y, -Z.
+**Tipo:** int
 
 #### lockZVelocity
 
- `atributo`
+Mantém a velocidade Z inalterada.
 
-Não mexe na velocidade vertical (Z) do objeto.
+**Tipo:** boolean
 
 #### steeringVec
 
- `atributo · só leitura`
+O vetor de direção da última atualização (somente leitura).
 
-Vetor de direção calculado pelo atuador neste frame.
+**Tipo:** `mathutils.Vector` (read only)
 
 ---
 
@@ -17387,117 +17517,134 @@ Define a máscara do ray cast.
 
 **Tipo:** bitfield
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### getCoordinateSystem()
-
- `método`
-
-Eixos `(direita, cima, frente)` do veículo (0=X, 1=Y, 2=Z).
-
-**Retorna:** `tuple`
-
 #### getCurrentSpeedKmh()
-
- `método`
 
 Velocidade atual em km/h.
 
-**Retorna:** `float`
+**Tipo do retorno:** float
 
 #### getCurrentSpeedMps()
 
- `método`
+Velocidade atual em m/s.
 
-Velocidade atual em metros por segundo.
-
-**Retorna:** `float`
+**Tipo do retorno:** float
 
 #### getForwardVector()
 
- `método`
+A direção para a frente do veículo.
 
-Direção da frente do veículo, no mundo.
+**Tipo do retorno:** `mathutils.Vector`
 
-**Retorna:** `Vector`
+#### getCoordinateSystem()
 
-#### getWheelConfig(wheelIndex)
+Os índices dos eixos (direita, cima, frente) do chassi.
 
- `método`
+**Tipo do retorno:** tuple of 3 ints
 
-Configuração da roda: `connectionPoint`, `downDirection`, `axleDirection`, `suspensionRestLength`, `wheelRadius`, `hasSteering` e `isDriveWheel`.
+#### setCoordinateSystem(rightIndex, upIndex, forwardIndex)
 
-**Retorna:** `dict`
+Define os eixos do chassi. Os três índices devem ser uma permutação de (0, 1, 2).
 
-#### getWheelState(wheelIndex)
+- **`rightIndex`**: índice do eixo
+  - tipo: int
+- **`upIndex`**: índice do eixo
+  - tipo: int
+- **`forwardIndex`**: índice do eixo
+  - tipo: int
 
- `método`
-
-Estado da roda neste tick: posição e orientação no mundo, `rotation`, `isInContact`, ponto e normal do contato, `suspensionForce` e mais.
-
-**Retorna:** `dict`
-
-#### loadPreset(path)
-
- `método`
-
-Carrega um preset de veículo (arquivo) e aplica neste veículo.
-
-#### rebuildPreset(path, wheelObjects)
-
- `método`
-
-Recria as rodas a partir do preset, usando os objetos dados (um por roda). Use Empties com física **No Collision** como rodas.
+**Erro:** quando não são uma permutação de (0, 1, 2)
 
 #### resetSuspension()
 
- `método`
+Reinicia a suspensão do veículo.
 
-Volta a suspensão ao estado de repouso (útil depois de teleportar o carro).
+#### getWheelConfig(wheelIndex)
 
-#### savePreset(path)
+A configuração de uma roda.
 
- `método`
+- **`wheelIndex`**: índice da roda
+  - tipo: int
 
-Salva a configuração atual do veículo num arquivo de preset.
+**Tipo do retorno:** dict
 
-#### setCoordinateSystem(right, up, forward)
+**Retorna:** um dict com index, connectionPoint, downDirection, axleDirection, suspensionRestLength, wheelRadius, hasSteering e isDriveWheel
 
- `método`
+#### getWheelState(wheelIndex)
 
-Define quais eixos (0=X, 1=Y, 2=Z) são direita, cima e frente. Precisa usar os três eixos sem repetir.
+O estado de uma roda no último passo de física.
 
-#### setSuspensionRestLength(valor, wheelIndex)
+- **`wheelIndex`**: índice da roda
+  - tipo: int
 
-*(novo na Anastacio)* `método`
+**Tipo do retorno:** dict
 
-Muda o comprimento de repouso da suspensão de uma roda (valor positivo). Aplicado no próximo passo da física.
+**Retorna:** um dict com index, physicsTick, worldPosition, worldOrientation, rotation, isInContact, contactNormal, contactPoint, suspensionForce e hardPointWorld
 
 #### setWheelIsDriveWheel(wheelIndex, isDriveWheel)
 
- `método`
+Marca uma roda como roda motriz ou não.
 
-Define se a roda recebe tração do motor.
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+- **`isDriveWheel`**: True para roda motriz
+  - tipo: boolean
 
-#### setWheelRadius(valor, wheelIndex)
+#### setSuspensionRestLength(value, wheelIndex)
 
-*(novo na Anastacio)* `método`
+Enfileira um novo comprimento de repouso da suspensão para uma roda. O valor deve ser um número positivo.
 
-Muda o raio de uma roda (valor positivo). Aplicado no próximo passo da física.
+- **`value`**: comprimento
+  - tipo: float
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+
+#### setWheelRadius(value, wheelIndex)
+
+Enfileira um novo raio para uma roda. O valor deve ser um número positivo.
+
+- **`value`**: raio
+  - tipo: float
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+
+#### savePreset(path)
+
+Salva as configurações do veículo num arquivo de preset.
+
+- **`path`**: caminho do arquivo
+  - tipo: string
+
+#### loadPreset(path)
+
+Carrega as configurações do veículo de um arquivo de preset.
+
+- **`path`**: caminho do arquivo
+  - tipo: string
+
+#### rebuildPreset(path, wheelObjects)
+
+Cria um veículo substituto a partir de um arquivo de preset. O preset e os objetos de roda devem ter o mesmo número de rodas, e os objetos de roda devem ser objetos diferentes, sem controlador de física ou colisão ativo.
+
+- **`path`**: caminho do arquivo de preset
+  - tipo: string
+- **`wheelObjects`**: um objeto por roda
+  - tipo: sequence of KX_GameObject
+
+**Erro:** quando o preset ou os objetos de roda não são válidos
+
+**Erro:** quando o veículo substituto não pode ser criado ou validado
 
 #### constraint_id
 
- `atributo · só leitura`
+Id da constraint do veículo (somente leitura).
 
-Id da restrição (constraint) física do veículo.
+**Tipo:** int (read only)
 
 #### constraint_type
 
- `atributo · só leitura`
+Tipo da constraint, sempre a constraint de veículo (somente leitura).
 
-Tipo da restrição física do veículo.
+**Tipo:** int (read only)
 
 ---
 
@@ -17749,7 +17896,9 @@ Define o vetor normal deste vértice.
 
 ## KX_VideoActuator
 
-Classe `Range.types.KX_VideoActuator`.
+Classe base: [`SCA_IActuator`](#sca_iactuator)
+
+Controla o Video Player de um objeto (play, pause, stop, seek). O objeto precisa de um Video Player (painel Video Player da aba Object); sem ele o atuador avisa uma vez e termina como falho.
 
 ```python
 # Pausa o vídeo de outro objeto.
@@ -17776,33 +17925,36 @@ act.useRelative = True
 cont.activate(act)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### mode
 
-*(novo na Anastacio)* `atributo`
+Comando enviado ao Video Player num evento positivo. Faixa 0 a 5:
 
-Ação sobre o Video Player: `0` Play, `1` Pause, `2` Toggle, `3` Stop, `4` Restart, `5` Seek.
+* 0 - tocar;
+* 1 - pausar;
+* 2 - alternar (pausa se está tocando, toca senão);
+* 3 - parar;
+* 4 - reiniciar (vai para 0 e toca);
+* 5 - ir para `seconds`.
 
-#### object
-
-*(novo na Anastacio)* `atributo`
-
-Objeto com o Video Player que o actuator controla (`KX_GameObject`, nome ou `None`).
+**Tipo:** integer
 
 #### seconds
 
-*(novo na Anastacio)* `atributo`
+Tempo usado pelo modo seek, em segundos. Faixa -100000.0 a 100000.0.
 
-Posição em segundos usada pelo modo Seek.
+**Tipo:** float
 
 #### useRelative
 
-*(novo na Anastacio)* `atributo`
+Quando True, o seek se move a partir da posição atual em vez de ir ao tempo absoluto.
 
-No modo Seek, se `True`, `seconds` é somado à posição atual em vez de ser absoluto.
+**Tipo:** boolean
+
+#### object
+
+Objeto cujo Video Player é controlado. None significa o objeto dono do atuador.
+
+**Tipo:** `KX_GameObject` or None
 
 ---
 
@@ -17846,7 +17998,9 @@ se a visibilidade/oclusão deve ser propagada a todos os filhos do objeto.
 
 ## KX_VoiceActuator
 
-Atuador Voice: grava, toca e salva a voz do jogador.
+Classe base: [`SCA_IActuator`](#sca_iactuator)
+
+Grava, reproduz e salva a voz do microfone, e a toca ao vivo. As constantes de `mode` não são expostas em `Range.logic`; use os valores inteiros listados ali.
 
 ```python
 # Troca o efeito de voz antes de tocar.
@@ -17858,57 +18012,61 @@ voice.effect = "RADIO"
 cont.activate(voice)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### amount
-
-*(novo na Anastacio)* `atributo`
-
-Intensidade do efeito, de 0 a 1.
-
-#### effect
-
-*(novo na Anastacio)* `atributo`
-
-Efeito de voz, como `NONE`, `CHIPMUNK`, `GIANT`, `ROBOT`, `RADIO`, `ECHO` ou `CAVE`.
-
-#### maxSeconds
-
-*(novo na Anastacio)* `atributo`
-
-Tempo máximo de gravação em segundos, de 0 a 600.
-
 #### mode
 
-*(novo na Anastacio)* `atributo`
+O que o atuador faz. Faixa 0 a 4:
 
-Ação: `0` gravar, `1` tocar, `2` ao vivo, `3` parar, `4` salvar.
+* 0 - gravar do microfone (com `maxSeconds` 0 grava enquanto o sensor está ligado, senão até chegar a esse tempo);
+* 1 - tocar a gravação de `slot` (termina quando a reprodução acaba);
+* 2 - tocar o microfone ao vivo, enquanto o sensor está ligado;
+* 3 - parar a voz ao vivo;
+* 4 - salvar a gravação de `slot` como `<slot>.wav`.
+
+**Tipo:** integer
 
 #### slot
 
-*(novo na Anastacio)* `atributo`
+Nome da gravação (1 a 64 caracteres).
 
-Nome da gravação usada pelo atuador.
+**Tipo:** string
 
-#### useReverb
+#### effect
 
-*(novo na Anastacio)* `atributo`
+Preset de efeito de voz usado ao tocar (1 a 32 caracteres, padrão `NONE`).
 
-Usa o reverb da área ou do World.
+**Tipo:** string
+
+#### amount
+
+Quantidade do efeito. Faixa 0.0 a 1.0.
+
+**Tipo:** float
 
 #### volume
 
-*(novo na Anastacio)* `atributo`
+Volume de reprodução. Faixa 0.0 a 4.0.
 
-Volume, de 0 a 4.
+**Tipo:** float
+
+#### maxSeconds
+
+Tempo máximo de gravação em segundos. Faixa 0.0 a 600.0; 0 significa sem limite (grava enquanto o sensor está ligado).
+
+**Tipo:** float
+
+#### useReverb
+
+Aplica reverb à voz tocada.
+
+**Tipo:** boolean
 
 ---
 
 ## KX_VRHeadSensor
 
-Classe `Range.types.KX_VRHeadSensor`.
+Classe base: [`SCA_ISensor`](#sca_isensor)
+
+Detecta gestos da cabeça pela orientação da câmera ativa da cena (o headset VR quando ele a controla). Os ângulos estão em radianos.
 
 ```python
 # Confirma com um aceno de cabeça.
@@ -17932,45 +18090,48 @@ sensor = Range.logic.getCurrentController().sensors["VRHead"]
 print(sensor.yaw, sensor.pitch, sensor.roll)
 ```
 
-### Sem documentação da Range
+#### mode
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Gesto que deixa o sensor positivo. Faixa 0 a 5:
+
+* 0 - olhar para cima (pitch >= `angle`);
+* 1 - olhar para baixo (pitch <= -`angle`);
+* 2 - cabeça inclinada para a esquerda (roll >= `angle`);
+* 3 - cabeça inclinada para a direita (roll <= -`angle`);
+* 4 - assentir: o pitch se afasta do valor de repouso por `angle` e volta, dentro de `time`;
+* 5 - negar: o mesmo com o yaw.
+
+**Tipo:** integer
 
 #### angle
 
-*(novo na Anastacio)* `atributo`
+Ângulo do gesto, em radianos. Faixa 0.0 a 1.6.
 
-Ângulo, em radianos, que a cabeça precisa girar para o gesto contar (0 a 1.6).
-
-#### mode
-
-*(novo na Anastacio)* `atributo`
-
-Gesto detectado: 0 olhar para cima, 1 para baixo, 2 inclinar à esquerda, 3 à direita, 4 acenar "sim", 5 balançar "não".
-
-#### pitch
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Inclinação atual da cabeça para cima/baixo.
-
-#### roll
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Inclinação atual da cabeça para os lados.
+**Tipo:** float
 
 #### time
 
-*(novo na Anastacio)* `atributo`
+Tempo permitido para os gestos de assentir e negar, em segundos. Faixa 0.05 a 10.0.
 
-Tempo, em segundos, para completar o gesto (0.05 a 10).
+**Tipo:** float
+
+#### pitch
+
+Pitch atual da cabeça em radianos; positivo olhando para cima (somente leitura).
+
+**Tipo:** float
 
 #### yaw
 
-*(novo na Anastacio)* `atributo · só leitura`
+Yaw atual da cabeça em radianos, desenrolado para não pular em +-180 graus (somente leitura).
 
-Giro atual da cabeça para a esquerda/direita.
+**Tipo:** float
+
+#### roll
+
+Roll atual da cabeça em radianos; positivo quando inclinada para a esquerda (somente leitura).
+
+**Tipo:** float
 
 ---
 
@@ -18154,111 +18315,112 @@ Dispara um raio agora (World > Rain precisa estar ligado; os raios automáticos 
 - **`bolt`**: mostra o raio; False dá só um clarão distante atrás das nuvens
   - tipo: bool
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-#### getWeather(name)
-
-*(novo na Anastacio)* `método`
-
-valor atual de uma configuração de clima do World (bool ou float)
-
-#### atmosphereAltitude
-
-*(novo na Anastacio)* `atributo`
-
-Altitude do observador na atmosfera.
-
-#### atmosphereIntensity
-
-*(novo na Anastacio)* `atributo`
-
-Intensidade do céu atmosférico.
-
-#### atmosphereMieDensity
-
-*(novo na Anastacio)* `atributo`
-
-Densidade do espalhamento Mie (névoa e halo em volta do sol).
-
-#### atmosphereMieDirection
-
-*(novo na Anastacio)* `atributo`
-
-Direção do espalhamento Mie: quanto o brilho se concentra perto do sol.
-
-#### atmosphereRayleighColor
-
-*(novo na Anastacio)* `atributo`
-
-Cor do espalhamento Rayleigh (o azul do céu), como `[r, g, b]`. Valores negativos viram 0.
-
-#### atmosphereRayleighDensity
-
-*(novo na Anastacio)* `atributo`
-
-Densidade do espalhamento Rayleigh.
-
-#### auroraColors
-
-*(novo na Anastacio)* `atributo`
-
-Paleta de cores da aurora: `'GREEN'`, `'CLASSIC'` ou `'SHIFTING'`.
-
 #### backgroundColor
 
- `atributo`
+A cor do fundo (horizonte).
 
-Cor de fundo `[r, g, b]` do World.
-
-#### moonBrightness
-
-*(novo na Anastacio)* `atributo`
-
-Brilho da lua.
-
-#### moonSize
-
-*(novo na Anastacio)* `atributo`
-
-Tamanho da lua no céu.
-
-#### skyType
-
-*(novo na Anastacio)* `atributo`
-
-Tipo de céu do World: `'FLAT'`, `'GRADIENT'`, `'PROCEDURAL'` ou `'ATMOSPHERIC'`. Mudar recompila o shader do world no frame seguinte; materiais de objetos mantêm o tipo de céu com que foram compilados.
-
-#### starStyle
-
-*(novo na Anastacio)* `atributo`
-
-Estilo das estrelas: `'SIMPLE'`, `'REALISTIC'` ou `'CONSTELLATIONS'`.
+**Tipo:** `mathutils.Color`
 
 #### sunSize
 
- `atributo`
+Tamanho do sol, 0.0 .. 1.0.
 
-Tamanho do sol no céu (0 a 1).
+**Tipo:** float
 
-#### useSkyAurora
+#### skyType
 
-*(novo na Anastacio)* `atributo`
+Tipo de céu: 'FLAT', 'GRADIENT', 'PROCEDURAL' ou 'ATMOSPHERIC'. Igual ao painel World > Sky.
 
-Liga ou desliga a aurora no céu.
-
-#### useSkyMoon
-
-*(novo na Anastacio)* `atributo`
-
-Liga ou desliga a lua no céu. Muda na hora, sem recompilar o shader.
+**Tipo:** string
 
 #### useSkyStars
 
-*(novo na Anastacio)* `atributo`
+Desenha estrelas no céu atmosférico.
 
-Liga ou desliga as estrelas no céu.
+**Tipo:** boolean
+
+#### starStyle
+
+Estilo das estrelas: 'SIMPLE', 'REALISTIC' ou 'CONSTELLATIONS'.
+
+**Tipo:** string
+
+#### useSkyMoon
+
+Desenha a lua.
+
+**Tipo:** boolean
+
+#### moonSize
+
+Tamanho da lua, 0.001 .. 0.1.
+
+**Tipo:** float
+
+#### moonBrightness
+
+Brilho da lua, 0.0 .. 1.0.
+
+**Tipo:** float
+
+#### useSkyAurora
+
+Desenha a aurora.
+
+**Tipo:** boolean
+
+#### auroraColors
+
+Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
+
+**Tipo:** string
+
+#### atmosphereIntensity
+
+Intensidade da atmosfera, 0 .. 1000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+#### atmosphereRayleighColor
+
+Cor do espalhamento Rayleigh.
+
+**Tipo:** `mathutils.Color`
+
+#### atmosphereRayleighDensity
+
+Densidade Rayleigh, 0 .. 20. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+#### atmosphereMieDensity
+
+Densidade Mie, 0 .. 50. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+#### atmosphereMieDirection
+
+Direção do espalhamento Mie, 0 .. 0.99. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+#### atmosphereAltitude
+
+Altitude da atmosfera em metros, 1 .. 60000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+#### getWeather(name)
+
+Valor atual de uma configuração de clima do World.
+
+- **`name`**: nome da configuração
+  - tipo: string
+
+**Tipo do retorno:** boolean or float
+
+**Erro:** quando a configuração é desconhecida
 
 ---
 
@@ -18341,15 +18503,11 @@ o nome do atuador que o sensor está monitorando.
 
 **Tipo:** string
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### mode
 
-*(novo na Anastacio)* `atributo`
+O que o sensor informa: 0 é positivo enquanto o atuador está ativo, 1 dá um pulso positivo de um tick depois que o atuador terminou o trabalho.
 
-`0` Active: verdadeiro enquanto o actuator monitorado está ativo. `1` Finished: dá um pulso quando o actuator termina (ex.: Wait, Action, Video).
+**Tipo:** int
 
 ---
 
@@ -18469,15 +18627,11 @@ Número de vezes que o atuador vai repetir.
 
 **Tipo:** integer.
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### useDelta
 
- `atributo`
+Conta o atraso em segundos do delta time da engine em vez de quadros de lógica.
 
-Conta o atraso em segundos (tempo real) em vez de frames lógicos.
+**Tipo:** boolean
 
 ---
 
@@ -18485,7 +18639,7 @@ Conta o atraso em segundos (tempo real) em vez de frames lógicos.
 
 Classe base: [`SCA_ILogicBrick`](#sca_ilogicbrick)
 
-Classe base de todos os logic bricks de atuador.
+Classe base de todos os logic bricks de atuador. Não tem atributos nem métodos Python próprios. Na engine em execução não é um tipo Python: cada classe de atuador deriva direto de `SCA_ILogicBrick`, então `isinstance(x, SCA_IActuator)` não está disponível. Fica aqui só para casar com a hierarquia de classes do C++. Para testar um atuador, use a classe concreta (por exemplo `KX_SoundActuator`) ou a lista `actuators` do objeto.
 
 ```python
 # Todos os atuadores são ligados e desligados pelo controlador.
@@ -18600,15 +18754,11 @@ O nome deste logic brick (somente leitura).
 
 **Tipo:** string
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### fireCount
 
-*(novo na Anastacio)* `atributo · só leitura`
+Quantas vezes este brick disparou (somente leitura).
 
-Quantas vezes este brick disparou: o sensor conta as ativações (subidas) e o actuator conta as partidas; outros bricks devolvem 0. Somente leitura.
+**Tipo:** int (read only)
 
 ---
 
@@ -18840,15 +18990,11 @@ Reinicia o estado interno do sensor; o efeito depende do tipo de sensor e das co
 
 O sensor volta ao estado inicial, como se tivesse acabado de ser ativado.
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### useDeltaTime
 
- `atributo`
+Conta os pulos de pulso (frequência) com o delta time da engine em vez dos ticks de lógica.
 
-Usa o tempo real (delta time) para os intervalos do sensor em vez de contar frames.
+**Tipo:** boolean
 
 ---
 
@@ -19141,15 +19287,11 @@ Lê o estado de um botão do mouse.
 
 **Tipo do retorno:** int
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### holdTime
 
-*(novo na Anastacio)* `atributo`
+Segundos que um botão do mouse deve ficar apertado antes de o sensor disparar. Faixa 0 .. 30.
 
-Tempo, em segundos, segurando o botão para o sensor disparar (0 a 30).
+**Tipo:** float
 
 ---
 
@@ -19629,7 +19771,9 @@ Para a vibração.
 
 ## SCA_WaitActuator
 
-Classe `Range.types.SCA_WaitActuator`.
+Classe base: [`SCA_IActuator`](#sca_iactuator)
+
+Espera `duration` segundos depois de um evento positivo e então termina. Pulsos negativos não iniciam nem param a espera.
 
 ```python
 # Espera três segundos.
@@ -19653,33 +19797,29 @@ if act.waiting:
     print(act.duration - act.elapsed)
 ```
 
-### Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 #### duration
 
-*(novo na Anastacio)* `atributo`
+Tempo de espera, em segundos. Faixa 0.0 a 100000.0.
 
-Tempo de espera em segundos (0 a 100000). Ao receber pulso positivo o actuator começa a contar; quando o tempo passa, ele termina e um sensor **Actuator** em modo Finished dispara.
-
-#### elapsed
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Segundos já passados desde o início da espera atual.
+**Tipo:** float
 
 #### useRestart
 
-*(novo na Anastacio)* `atributo`
+Quando True, um novo evento positivo durante a espera reinicia a contagem.
 
-Se `True`, um novo pulso positivo durante a espera reinicia a contagem do zero.
+**Tipo:** boolean
 
 #### waiting
 
-*(novo na Anastacio)* `atributo · só leitura`
+True enquanto a espera está em andamento (somente leitura).
 
-`True` enquanto o actuator está contando.
+**Tipo:** boolean
+
+#### elapsed
+
+Segundos desde que a espera começou; 0.0 quando não está esperando (somente leitura).
+
+**Tipo:** float
 
 ---
 

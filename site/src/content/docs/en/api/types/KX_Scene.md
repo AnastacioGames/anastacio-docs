@@ -171,6 +171,44 @@ The scene's 2D filter manager, (read-only).
 
 **Type:** `KX_2DFilterManager`
 
+### unconvertedObjects
+
+Names of the objects of this scene that were left out at load by their Convert flag and can still be
+created with `convertObject` (read-only).
+
+**Type:** list of strings
+
+### speakers
+
+A list of the scene's speakers (read-only).
+
+**Type:** `EXP_ListValue` of speaker objects
+
+### takes
+
+Names of the Rec Play takes recorded in this scene (read-only). See `play_take`.
+
+**Type:** list of strings
+
+### worldSun
+
+The light that acts as the World sun, or None when there is none (read-only).
+
+**Type:** `KX_LightObject` or None
+
+### visible
+
+When False the scene is not drawn. It keeps running its logic unless it is also suspended.
+
+**Type:** boolean
+
+### thread_logic_1
+
+A list of callables run every logic frame, after the logic update and while the scene is not suspended.
+The callbacks receive no argument.
+
+**Type:** list
+
 ### suspended
 
 True if the scene is suspended, (read-only).
@@ -312,107 +350,97 @@ Return the value matching key, or the default value if its not found.
 
 Draw debug visualization of obstacle simulation.
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### convertObject(name, children=True)
 
- <small>method</small>
+Converts an object of this scene that was left out at load by its Convert flag, and its unconverted
+children. The object lands in `objects` when it is on an active layer, otherwise in
+`objectsInactive` (ready for `addObject`). An object that is already converted is returned as is.
 
-Creates now an object that was left out at load time by the **Convert** option (and its unconverted children). It goes to `objects` if it is on an active layer, otherwise to `objectsInactive` (ready for `addObject`). An object already converted is returned as is.
+- **`name`**: name of the object, see `unconvertedObjects`
+  - type: string
+- **`children`**: also convert the unconverted children
+  - type: boolean
 
-**Returns:** `KX_GameObject`
+**Return type:** `KX_GameObject`
 
-### getQualityPreset()
-
- <small>method</small>
-
-Name of the global quality preset (`'CUSTOM'`, `'VERY_LOW'`, ..., `'AUTO'`).
-
-**Returns:** `str`
-
-### play_cutscene(sequence=0)
-
- <small>method</small>
-
-Starts the scene native Cutscene. Returns `True` on success.
-
-**Returns:** `bool`
-
-### play_take(name)
-
- <small>method</small>
-
-Plays a Rec Play take on all its actors. `True` when the take exists.
-
-**Returns:** `bool`
-
-### release_cutscene_trigger(name)
-
- <small>method</small>
-
-Releases a Cutscene **Wait Trigger** event waiting for `name`. `True` if it was waiting right now; otherwise the trigger is kept for the next Wait Trigger with that name. A message with subject `name` does the same.
-
-**Returns:** `bool`
-
-### restart_cutscene()
-
- <small>method</small>
-
-Restarts the active Cutscene and removes the objects it created.
+**Raises:** when the object cannot be converted
 
 ### setQualityPreset(name)
 
- <small>method</small>
+Sets the global quality preset. Steps and samples (SSAO, SSGI, SSR, Light Scattering, clouds,
+Volumetric Fog) change now; resolutions, shadows, DOF and sky apply on the next `restart` or load.
 
-Sets the global quality preset: `'CUSTOM'`, `'VERY_LOW'`, `'LOW'`, `'MEDIUM'`, `'HIGH'`, `'ULTRA'` or `'AUTO'`. Steps and samples (SSAO, SSGI, SSR, Light Scattering, clouds, Volumetric Fog) change now; resolutions, shadows, DOF and sky apply on the next `scene.restart()` or load. Raises `ValueError` for an unknown name.
+- **`name`**: one of 'CUSTOM', 'VERY_LOW', 'LOW', 'MEDIUM', 'HIGH', 'ULTRA' or 'AUTO'
+  - type: string
 
-### skip_cutscene()
+**Raises:** when the name is not a preset
 
- <small>method</small>
+### getQualityPreset()
 
-Jumps to the end of the playing Cutscene: dialogs, waits, camera paths and fades are dropped; the other remaining events run (camera restore, unlock, scene change). Returns `False` when nothing was playing. Tab or the gamepad Start button do the same unless `Range.logic.globalDict["cutscene_skip"]` is `False`.
+Returns the name of the global quality preset ('CUSTOM', 'VERY_LOW', ..., 'AUTO').
+
+**Return type:** string
+
+### play_take(name)
+
+Plays a Rec Play take on all its actors.
+
+- **`name`**: name of the take, see `takes`
+  - type: string
+
+**Returns:** True when the take exists
+
+**Return type:** boolean
+
+### play_cutscene(sequence=0)
+
+Starts the converted native Cutscene sequence.
+
+- **`sequence`**: index of the sequence
+  - type: integer
+
+**Returns:** True on success
+
+**Return type:** boolean
+
+**Raises:** when the scene has no converted Cutscene, or the sequence index is out of range
 
 ### stop_cutscene()
 
- <small>method</small>
+Stops the native Cutscene and removes the objects it spawned.
 
-Stops the Cutscene and removes the objects it created.
+**Raises:** when the scene has no converted Cutscene
 
-### speakers
+### skip_cutscene()
 
- <small>attribute · read-only</small>
+Jumps to the end of the playing Cutscene: dialogs, waits, camera paths and fades are dropped, the other
+remaining events run (camera restore, unlock, scene change). Tab or the gamepad Start button do the same
+unless `range.logic.globalDict['cutscene_skip']` is False.
 
-List of the scene sound objects (`KX_Speaker`).
+**Returns:** False when nothing was playing
 
-### takes
+**Return type:** boolean
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+**Raises:** when the scene has no converted Cutscene
 
-Names of the scene's Rec Play takes (read-only).
+### restart_cutscene()
 
-### thread_logic_1
+Restarts the active native Cutscene and removes the objects it spawned.
 
- <small>attribute</small>
+**Raises:** when the scene has no active converted Cutscene
 
-List of functions called every frame on the parallel logic thread. Same usage as `pre_draw`.
+### release_cutscene_trigger(name)
 
-### unconvertedObjects
+Releases a Cutscene Wait Trigger event that is waiting for `name`. If the Cutscene is not waiting for it
+yet, the trigger is kept and satisfies the next Wait Trigger with the same name. A message whose subject is
+`name` does the same.
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+- **`name`**: name of the trigger
+  - type: string
 
-Names of the objects that can still be created with `convertObject()`.
+**Returns:** True if the Cutscene was waiting for it now
 
-### visible
+**Return type:** boolean
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-`False` hides the scene: it is no longer drawn. Useful for an overlay (HUD) scene that should disappear without being removed.
-
-### worldSun
-
- <small>attribute · read-only</small>
-
-Sun light linked to the World (sky sun position), or `None`.
+**Raises:** when the scene has no converted Cutscene
 

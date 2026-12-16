@@ -1,1 +1,13 @@
-Classe `Range.types.KX_VRHeadSensor`.
+Detecta gestos da cabeça pela orientação da câmera ativa da cena (o headset VR quando ele a controla). Os ângulos estão em radianos.
+Gesto que deixa o sensor positivo. Faixa 0 a 5:
+0 - olhar para cima (pitch >= `angle`);
+1 - olhar para baixo (pitch <= -`angle`);
+2 - cabeça inclinada para a esquerda (roll >= `angle`);
+3 - cabeça inclinada para a direita (roll <= -`angle`);
+4 - assentir: o pitch se afasta do valor de repouso por `angle` e volta, dentro de `time`;
+5 - negar: o mesmo com o yaw.
+Ângulo do gesto, em radianos. Faixa 0.0 a 1.6.
+Tempo permitido para os gestos de assentir e negar, em segundos. Faixa 0.05 a 10.0.
+Pitch atual da cabeça em radianos; positivo olhando para cima (somente leitura).
+Yaw atual da cabeça em radianos, desenrolado para não pular em +-180 graus (somente leitura).
+Roll atual da cabeça em radianos; positivo quando inclinada para a esquerda (somente leitura).

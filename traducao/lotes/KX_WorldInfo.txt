@@ -1,2 +1,19 @@
-A cor da névoa. Preto = [0.0, 0.0, 0.0], Branco = [1.0, 1.0, 1.0]. A névoa e a cor de fundo devem sempre ter a mesma cor. Definir esta cor desliga `mistColorAuto`.
-A cor da névoa segue `horizonColor`. Começa como a opção World > Mist > Auto Color (ligada por padrão).
+A cor do fundo (horizonte).
+Tamanho do sol, 0.0 .. 1.0.
+Tipo de céu: 'FLAT', 'GRADIENT', 'PROCEDURAL' ou 'ATMOSPHERIC'. Igual ao painel World > Sky.
+Desenha estrelas no céu atmosférico.
+Estilo das estrelas: 'SIMPLE', 'REALISTIC' ou 'CONSTELLATIONS'.
+Desenha a lua.
+Tamanho da lua, 0.001 .. 0.1.
+Brilho da lua, 0.0 .. 1.0.
+Desenha a aurora.
+Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
+Intensidade da atmosfera, 0 .. 1000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+Cor do espalhamento Rayleigh.
+Densidade Rayleigh, 0 .. 20. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+Densidade Mie, 0 .. 50. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+Direção do espalhamento Mie, 0 .. 0.99. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+Altitude da atmosfera em metros, 1 .. 60000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+Valor atual de uma configuração de clima do World.
+nome da configuração
+quando a configuração é desconhecida

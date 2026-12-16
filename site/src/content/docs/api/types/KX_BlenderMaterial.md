@@ -205,13 +205,9 @@ Define as funções aritméticas de cor dos pixels.
 - **`dest`**: Define como os fatores de mistura de destino de vermelho, verde, azul e alpha são calculados; um destes... * `GL_ZERO` * `GL_ONE` * `GL_SRC_COLOR` * `GL_ONE_MINUS_SRC_COLOR` * `GL_DST_COLOR` * `GL_ONE_MINUS_DST_COLOR` * `GL_SRC_ALPHA` * `GL_ONE_MINUS_SRC_ALPHA` * `GL_DST_ALPHA` * `GL_ONE_MINUS_DST_ALPHA` * `GL_SRC_ALPHA_SATURATE`
   - tipo: int
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### passIndex
 
- <small>atributo</small>
+Índice de passe do material, 0..32767, enviado ao shader do material (começa como o índice do material).
 
-Pass Index do material, usado para separar materiais em filtros e efeitos.
+**Tipo:** int
 

@@ -1,1 +1,12 @@
-Classe `Range.types.KX_MeshBuilder`.
+Cria uma nova malha pelo Python, vértice por vértice. Crie um, adicione um slot para cada material, preencha os slots e chame `finish` para obter o `KX_Mesh`.
+nome da nova malha.
+cena da malha.
+nomes das camadas de UV (no máximo o número de unidades de textura). A malha sempre tem pelo menos uma.
+nomes das camadas de cor. A malha sempre tem pelo menos uma.
+Cria um construtor que começa com os slots de uma malha existente.
+a malha a copiar.
+Adiciona um slot para um material.
+o material do slot.
+0 - triângulos, 1 - pontos, 2 - linhas. Qualquer outro valor gera `TypeError`.
+Cria a malha a partir dos slots. Gera `TypeError` quando não há slot ou quando um slot tem número inválido de índices.
+Os slots do construtor (somente leitura).

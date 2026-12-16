@@ -33,16 +33,12 @@
     "layer": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "layerWeight": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "frame": {
      "tipo": "atributo",
@@ -413,13 +409,11 @@
     },
     "setBoneRotationOffset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "clearBoneRotationOffset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "constraints": {
      "tipo": "atributo",
@@ -758,13 +752,11 @@
     },
     "recompile": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "setUniform": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "mipmap": {
      "tipo": "atributo",
@@ -779,34 +771,22 @@
     "compileLog": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b235b652e",
-     "data": "2026-10-10"
+     "status": "documentado"
     },
     "sourceName": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b235b652e",
-     "data": "2026-10-10"
+     "status": "documentado"
     },
     "sourcePath": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b235b652e",
-     "data": "2026-10-10"
+     "status": "documentado"
     },
     "activeUniforms": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b235b652e",
-     "data": "2026-10-10"
+     "status": "documentado"
     }
    }
   },
@@ -833,136 +813,94 @@
     },
     "changeFxaaValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeTonemapValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeBloomValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeGrainValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeLightScatterValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeSSRValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeSSAOValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeSSGIValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeGlobalIlluminationValues": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "fxaaEnabled": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "fxaaEdgeThreshold": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "fxaaEdgeThresholdMin": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "fxaaSubpix": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "fxaaSearchSteps": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "taaEnabled": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "759f421d2",
-     "data": "2026-11-01"
+     "status": "documentado"
     },
     "taaSharpen": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "759f421d2",
-     "data": "2026-11-01"
+     "status": "documentado"
     },
     "taaUpscale": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b3a72a077",
-     "data": "2026-11-11"
+     "status": "documentado"
     },
     "grainEnabled": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "grainStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "compositor": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "f9e3df364",
-     "data": "2026-10-26"
+     "status": "documentado"
     }
    }
   },
@@ -995,7 +933,7 @@
   },
   "KX_AddObjectActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_AddObjectActuator.cpp",
-   "rst": "KX_SCA_AddObjectActuator",
+   "rst": "KX_AddObjectActuator",
    "tem_rst": true,
    "itens": {
     "instantAddObject": {
@@ -1031,34 +969,29 @@
   },
   "KX_AnimationEvent": {
    "arquivo": "source/source/gameengine/Ketsji/KX_AnimationEvent.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_AnimationEvent",
+   "tem_rst": true,
    "itens": {
     "getFireCount": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "triggers": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
   "KX_AnimationEventManager": {
    "arquivo": "source/source/gameengine/Ketsji/KX_AnimationEventManager.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_AnimationEventManager",
+   "tem_rst": true,
    "itens": {
     "events": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -1211,9 +1144,7 @@
     "passIndex": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -1245,9 +1176,7 @@
     "volume": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "autoUpdate": {
      "tipo": "atributo",
@@ -1303,8 +1232,7 @@
     },
     "shake": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "frustum_culling": {
      "tipo": "atributo",
@@ -1404,386 +1332,242 @@
     "focusMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusObject": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusProperty": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusTarget": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusPosition": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusDistance": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusScreenPosition": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusValid": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusManualDistance": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusRange": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "focusSmooth": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackSpeed": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackLimit": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackDeadzone": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackScreenOffset": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "droneAmplitude": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "droneFrequency": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackBank": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "trackOrientation": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "gazeDirection": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "8513bab18",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "useDof": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useSpeedBlur": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useDirectionalBlur": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useBlurProtect": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useCatEye": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useChromatic": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useChromaticSpeed": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useVignette": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useShakeRoll": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "useTrackUpLock": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "dofQuality": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "dofBlur": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "speedBlurStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "speedBlurMaxSpeed": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "speedOverride": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "cameraSpeed": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "directionalBlurStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "directionalBlurMax": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "catEyeStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "chromaticStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "vignetteStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "vignetteRadius": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "fisheyeStrength": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "shakeAmplitude": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "shakeFrequency": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "shakeDecay": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "shakeTrauma": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "34459b1f6",
-     "data": "2026-09-29"
+     "status": "documentado"
     },
     "INSIDE": {
      "tipo": "atributo",
@@ -1841,29 +1625,23 @@
   },
   "KX_ChangeColorActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_ChangeColorActuator.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_ChangeColorActuator",
+   "tem_rst": true,
    "itens": {
     "useLerp": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "lerp": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "color": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -2144,7 +1922,7 @@
   },
   "KX_DynamicActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_DynamicActuator.cpp",
-   "rst": "KX_SCA_DynamicActuator",
+   "rst": "KX_DynamicActuator",
    "tem_rst": true,
    "itens": {
     "mode": {
@@ -2161,7 +1939,7 @@
   },
   "KX_EndObjectActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_EndObjectActuator.cpp",
-   "rst": "KX_SCA_EndObjectActuator",
+   "rst": "KX_EndObjectActuator",
    "tem_rst": true,
    "itens": {}
   },
@@ -2193,103 +1971,67 @@
     "useShadows": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "shadowOffset": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "shadowColor": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "font": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "376fea36c",
-     "data": "2026-10-20"
+     "status": "documentado"
     },
     "atlas": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "376fea36c",
-     "data": "2026-10-20"
+     "status": "documentado"
     },
     "translationKey": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "376fea36c",
-     "data": "2026-10-20"
+     "status": "documentado"
     },
     "useLanguageFont": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "376fea36c",
-     "data": "2026-10-20"
+     "status": "documentado"
     },
     "textBox": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "lines": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "page": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "pageCount": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "visibleCharacters": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "characterCount": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "80293068a",
-     "data": "2026-10-25"
+     "status": "documentado"
     }
    }
   },
@@ -2306,16 +2048,12 @@
     "saveLocation": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "extensionName": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "mode": {
      "tipo": "atributo",
@@ -2371,199 +2109,115 @@
     },
     "setCcdMotionThreshold": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setCcdSweptSphereRadius": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftLinearStiffness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftAngularStiffness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVolume": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsRigidHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsKineticHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsSoftHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsRigidImpulseSplitCluster": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsKineticImpulseSplitCluster": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVsSoftImpulseSplitCluster": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVelocitiesCorrectionFactor": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftDampingCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftDragCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftLiftCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftPressureCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVolumeConversationCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftDynamicFrictionCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftPoseMatchingCoefficient": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftRigidContactsHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftKineticContactsHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftContactsHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftAnchorsHardness": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftVelocitySolverIterations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftPositionSolverIterations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftDriftSolverIterations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftClusterSolverIterations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setSoftPoseMatching": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getReactionForce": {
      "tipo": "metodo",
@@ -2575,10 +2229,7 @@
     },
     "lookAt": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getAxisVect": {
      "tipo": "metodo",
@@ -2630,24 +2281,15 @@
     },
     "setHalfAnimations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "suspendAnimations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "resumeAnimations": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setOcclusion": {
      "tipo": "metodo",
@@ -2663,66 +2305,39 @@
     },
     "getVehicle": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getVehicleSteeringWheel": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getVehicleMaxTorque": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getVehicleMaxRPM": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getVehicleGearRatios": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getVehicleGearboxType": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setVehicleMaxTorque": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setVehicleMaxRPM": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "setVehicleGearRatios": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "getPropertyNames": {
      "tipo": "metodo",
@@ -2778,13 +2393,11 @@
     },
     "getCurvePoints": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "getTurnTo": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "sendMessage": {
      "tipo": "metodo",
@@ -2796,8 +2409,7 @@
     },
     "strikeLightning": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "playAction": {
      "tipo": "metodo",
@@ -2817,13 +2429,11 @@
     },
     "setActionLayerWeight": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "setActionLayerSpeed": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "setActionFrame": {
      "tipo": "metodo",
@@ -2839,18 +2449,15 @@
     },
     "play_take": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "stop_take": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "is_playing_take": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "getBoundBoxVolume": {
      "tipo": "metodo",
@@ -2902,10 +2509,7 @@
     "animationEventManager": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "name": {
      "tipo": "atributo",
@@ -2920,10 +2524,7 @@
     "parentRecursive": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "groupMembers": {
      "tipo": "atributo",
@@ -2958,18 +2559,12 @@
     "anisotropicFriction": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "anisotropicFrictionCoefficients": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "isSuspendDynamics": {
      "tipo": "atributo",
@@ -3014,130 +2609,82 @@
     "isDeformable": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "fragments": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "burstSpeed": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "debrisLifetime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "useBreakOnCollision": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "useInheritVelocity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "impactImpulse": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "useExplodeOnImpact": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "useChainReaction": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "dentImpulse": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "useDentOnCollision": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "bendAxis": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "bendAngle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "bendMaxAngle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "decal": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "decalSize": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "explosionRadius": {
      "tipo": "atributo",
@@ -3224,6 +2771,21 @@
      "so_leitura": false,
      "status": "documentado"
     },
+    "useLightFlash": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "flashStrength": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "flashDuration": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
     "useGroundMark": {
      "tipo": "atributo",
      "so_leitura": false,
@@ -3252,18 +2814,12 @@
     "decalLife": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "maxDecals": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "linVelocityMin": {
      "tipo": "atributo",
@@ -3293,10 +2849,7 @@
     "passIndex": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "visible": {
      "tipo": "atributo",
@@ -3306,10 +2859,7 @@
     "hiddenFromCamera": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "culled": {
      "tipo": "atributo",
@@ -3454,10 +3004,7 @@
     "linearVelocity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "localLinearVelocity": {
      "tipo": "atributo",
@@ -3472,10 +3019,7 @@
     "angularVelocity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "localAngularVelocity": {
      "tipo": "atributo",
@@ -3520,10 +3064,7 @@
     "activitycullingdistance": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "debug": {
      "tipo": "atributo",
@@ -3563,88 +3104,71 @@
     "particles": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "particlesMix": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "43603c281",
-     "data": "2026-10-23"
+     "status": "documentado"
+    },
+    "net": {
+     "tipo": "?",
+     "status": "so_no_rst"
     }
    }
   },
   "KX_InputSystem": {
    "arquivo": "source/source/gameengine/Ketsji/KX_InputSystem.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_InputSystem",
+   "tem_rst": true,
    "itens": {
     "reloadInputMaps": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "changeKeyMap": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeSensitivity": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "changeJoystickIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "inputMaps": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
   "KX_InputTable": {
    "arquivo": "source/source/gameengine/Ketsji/KX_InputTable.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_InputTable",
+   "tem_rst": true,
    "itens": {
     "released": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "active": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "activated": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "values": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -3812,25 +3336,19 @@
     "autoShadowUpdate": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "147229c27",
-     "data": "2026-10-07"
+     "status": "documentado"
     }
    }
   },
   "KX_LightningActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_LightningActuator.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_LightningActuator",
+   "tem_rst": true,
    "itens": {
     "bolt": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "2ad9b5f4b",
-     "data": "2026-10-03"
+     "status": "documentado"
     }
    }
   },
@@ -3894,9 +3412,7 @@
     "updatePhysics": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -3947,9 +3463,7 @@
     },
     "destruct": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "materials": {
      "tipo": "atributo",
@@ -3975,8 +3489,8 @@
   },
   "KX_MeshBuilder": {
    "arquivo": "source/source/gameengine/Ketsji/KX_MeshBuilder.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_MeshBuilder",
+   "tem_rst": true,
    "itens": {
     "FromMesh": {
      "tipo": "metodo",
@@ -3986,181 +3500,131 @@
     },
     "addSlot": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "finish": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "slots": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
+    },
+    "__init__": {
+     "tipo": "?",
+     "status": "so_no_rst"
     }
    }
   },
   "KX_MeshBuilderSlot": {
    "arquivo": "source/source/gameengine/Ketsji/KX_MeshBuilder.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_MeshBuilderSlot",
+   "tem_rst": true,
    "itens": {
     "addVertex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "addIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "removeVertex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "addPrimitiveIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "removePrimitiveIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "addTriangleIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "removeTriangleIndex": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "recalculateNormals": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "vertices": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "indices": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "triangleIndices": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "material": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "uvCount": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "colorCount": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "primitive": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
   "KX_MicrophoneSensor": {
    "arquivo": "source/source/gameengine/Ketsji/KX_MicrophoneSensor.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_MicrophoneSensor",
+   "tem_rst": true,
    "itens": {
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "threshold": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "hold": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "propName": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "level": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "peak": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     }
    }
   },
@@ -4309,22 +3773,18 @@
   },
   "KX_MovementSensor": {
    "arquivo": "source/source/gameengine/Ketsji/KX_MovementSensor.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_MovementSensor",
+   "tem_rst": true,
    "itens": {
     "threshold": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "axis": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -4566,272 +4026,187 @@
   },
   "KX_ParticleSystem": {
    "arquivo": "source/source/gameengine/Ketsji/KX_ParticleSystem.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_ParticleSystem",
+   "tem_rst": true,
    "itens": {
     "burst": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "gravity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "lifetime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "emitterPosition": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "emitterRadius": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "velocity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "velocityRandomness": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "size": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "color": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "particleCount": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "texture": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "endColor": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "endSize": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "emissionDirection": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "emissionAngle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "debugUI": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "enabled": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "collisionMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "collisionHeight": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "collisionBounce": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "collisionFriction": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "fragmentShaderPath": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "burstMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "f51619e10",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "burstInterval": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "f51619e10",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "drag": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "f51619e10",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "flipbook": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "b8f1dcb9a",
-     "data": "2026-10-25"
+     "status": "documentado"
     },
     "blendMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "billboardMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "emissionMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "useBackfaceCulling": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "useDebugUi": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "useVortex": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "useObjectRotation": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "8d6b6f333",
-     "data": "2026-10-30"
+     "status": "documentado"
     },
     "vortexHeight": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "vortexRadiusTop": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     },
     "vortexRotationSpeed": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c03248d33",
-     "data": "2026-10-12"
+     "status": "documentado"
     }
    }
   },
@@ -4975,7 +4350,7 @@
   },
   "KX_PythonJoystick": {
    "arquivo": "source/source/gameengine/Ketsji/KX_PythonJoystick.cpp",
-   "rst": "SCA_PythonJoystick",
+   "rst": "KX_PythonJoystick",
    "tem_rst": true,
    "itens": {
     "startVibration": {
@@ -4984,8 +4359,7 @@
     },
     "stopVibration": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "numButtons": {
      "tipo": "atributo",
@@ -5020,9 +4394,7 @@
     "inputs": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "name": {
      "tipo": "atributo",
@@ -5032,43 +4404,33 @@
     "duration": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "strengthLeft": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "strengthRight": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "isVibrating": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "hasVibration": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
   "KX_PythonKeyboard": {
    "arquivo": "source/source/gameengine/Ketsji/KX_PythonKeyboard.cpp",
-   "rst": "SCA_PythonKeyboard",
+   "rst": "KX_PythonKeyboard",
    "tem_rst": true,
    "itens": {
     "getClipboard": {
@@ -5117,10 +4479,7 @@
     },
     "recenter": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "2e09f64fd",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "available": {
      "tipo": "atributo",
@@ -5150,10 +4509,7 @@
     "headOrientation": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "2e09f64fd",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "tilt": {
      "tipo": "atributo",
@@ -5163,31 +4519,23 @@
     "smoothing": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "4cfee0931",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "recenterTime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "31b368e8a",
-     "data": "2026-10-01"
+     "status": "documentado"
     }
    }
   },
   "KX_PythonMouse": {
    "arquivo": "source/source/gameengine/Ketsji/KX_PythonMouse.cpp",
-   "rst": "SCA_PythonMouse",
+   "rst": "KX_PythonMouse",
    "tem_rst": true,
    "itens": {
     "reCenter": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "events": {
      "tipo": "atributo",
@@ -5217,9 +4565,7 @@
     "deltaPosition": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "visible": {
      "tipo": "atributo",
@@ -5298,26 +4644,17 @@
     "gazeTime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "849aea6fb",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "gazeAngle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "eff1742b4",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "gazeProgress": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "849aea6fb",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "hitPosition": {
      "tipo": "atributo",
@@ -5348,7 +4685,7 @@
   },
   "KX_ReplaceMeshActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_ReplaceMeshActuator.cpp",
-   "rst": "KX_SCA_ReplaceMeshActuator",
+   "rst": "KX_ReplaceMeshActuator",
    "tem_rst": true,
    "itens": {
     "instantReplaceMesh": {
@@ -5383,8 +4720,7 @@
     },
     "convertObject": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "end": {
      "tipo": "metodo",
@@ -5396,13 +4732,11 @@
     },
     "setQualityPreset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "getQualityPreset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "replace": {
      "tipo": "metodo",
@@ -5418,34 +4752,27 @@
     },
     "play_cutscene": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "play_take": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "stop_cutscene": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "skip_cutscene": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "restart_cutscene": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "release_cutscene_trigger": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "drawObstacleSimulation": {
      "tipo": "metodo",
@@ -5477,10 +4804,7 @@
     "unconvertedObjects": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "23cc130fe",
-     "data": "2026-10-07"
+     "status": "documentado"
     },
     "lights": {
      "tipo": "atributo",
@@ -5495,9 +4819,7 @@
     "speakers": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "cameras": {
      "tipo": "atributo",
@@ -5507,10 +4829,7 @@
     "takes": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "f0b2506f4",
-     "data": "2026-11-06"
+     "status": "documentado"
     },
     "filterManager": {
      "tipo": "atributo",
@@ -5525,9 +4844,7 @@
     "worldSun": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "active_camera": {
      "tipo": "atributo",
@@ -5552,9 +4869,7 @@
     "thread_logic_1": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "pre_draw_setup": {
      "tipo": "atributo",
@@ -5584,10 +4899,7 @@
     "visible": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "9066be922",
-     "data": "2026-10-19"
+     "status": "documentado"
     },
     "activityCulling": {
      "tipo": "atributo",
@@ -5719,285 +5031,209 @@
   },
   "KX_Speaker": {
    "arquivo": "source/source/gameengine/Ketsji/KX_Speaker.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_Speaker",
+   "tem_rst": true,
    "itens": {
     "Play": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "Restart": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "Pause": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "Stop": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "SetSound": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "GetActiveEffect": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "GetActiveEffectFilter": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "SetEffect": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "RemoveEffect": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "desconhecida"
+     "status": "documentado"
     },
     "is3D": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "use_reverb_area": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "10b4f6862",
-     "data": "2026-11-28"
+     "status": "documentado"
     },
     "volume_maximum": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "volume_minimum": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "distance_reference": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "distance_maximum": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "attenuation": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "cone_angle_inner": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "cone_angle_outer": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "cone_volume_outer": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "sound": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "playbackManager": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "catkey": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_density": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_diffusion": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_gain": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_gain_hf": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_decay_time": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_decay_hf_ratio": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_reflections_gain": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_reflections_delay": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_late_reverb_gain": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_late_reverb_delay": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_air_absorption_gain_hf": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_room_rolloff_factor": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "reverb_decay_limit_hf": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "filter_gain": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "filter_gainlf": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "filter_gainhf": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "time": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "volume": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "pitch": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -6071,16 +5307,12 @@
     "steeringVec": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "facingMode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "pathUpdatePeriod": {
      "tipo": "atributo",
@@ -6090,9 +5322,7 @@
     "lockZVelocity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "path": {
      "tipo": "atributo",
@@ -6181,56 +5411,38 @@
   },
   "KX_VRHeadSensor": {
    "arquivo": "source/source/gameengine/Ketsji/KX_VRHeadSensor.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_VRHeadSensor",
+   "tem_rst": true,
    "itens": {
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "angle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "time": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "pitch": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "yaw": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     },
     "roll": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "c56bb8357",
-     "data": "2026-10-01"
+     "status": "documentado"
     }
    }
   },
@@ -6285,9 +5497,7 @@
     },
     "setWheelIsDriveWheel": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "setSuspensionStiffness": {
      "tipo": "metodo",
@@ -6307,83 +5517,55 @@
     },
     "setSuspensionRestLength": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "0a371afcb",
-     "data": "2026-10-22"
+     "status": "documentado"
     },
     "setWheelRadius": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "0a371afcb",
-     "data": "2026-10-22"
+     "status": "documentado"
     },
     "getCurrentSpeedKmh": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "getCurrentSpeedMps": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "getForwardVector": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "getCoordinateSystem": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "setCoordinateSystem": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "resetSuspension": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "getWheelConfig": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "getWheelState": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "savePreset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "loadPreset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "rebuildPreset": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "rayMask": {
      "tipo": "atributo",
@@ -6393,16 +5575,12 @@
     "constraint_id": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "constraint_type": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -6545,40 +5723,28 @@
   },
   "KX_VideoActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_VideoActuator.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_VideoActuator",
+   "tem_rst": true,
    "itens": {
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "24e432cb0",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "seconds": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "24e432cb0",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "useRelative": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "24e432cb0",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "object": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "24e432cb0",
-     "data": "2026-10-18"
+     "status": "documentado"
     }
    }
   },
@@ -6606,64 +5772,43 @@
   },
   "KX_VoiceActuator": {
    "arquivo": "source/source/gameengine/Ketsji/KX_VoiceActuator.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "KX_VoiceActuator",
+   "tem_rst": true,
    "itens": {
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "slot": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "effect": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "amount": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "volume": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "maxSeconds": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     },
     "useReverb": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "6c7c573e8",
-     "data": "2026-11-08"
+     "status": "documentado"
     }
    }
   },
@@ -6678,10 +5823,7 @@
     },
     "getWeather": {
      "tipo": "metodo",
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "e1cd9a52c",
-     "data": "2026-10-03"
+     "status": "documentado"
     },
     "strikeLightning": {
      "tipo": "metodo",
@@ -6745,9 +5887,7 @@
     "backgroundColor": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "zenithColor": {
      "tipo": "atributo",
@@ -6787,121 +5927,77 @@
     "sunSize": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "skyType": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "useSkyStars": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "starStyle": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "useSkyMoon": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "moonSize": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "moonBrightness": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "useSkyAurora": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "auroraColors": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereIntensity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereRayleighColor": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereRayleighDensity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereMieDensity": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereMieDirection": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     },
     "atmosphereAltitude": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "49be685b7",
-     "data": "2026-10-09"
+     "status": "documentado"
     }
    }
   },
@@ -6956,10 +6052,7 @@
     "mode": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "fe0fc2e2e",
-     "data": "2026-10-18"
+     "status": "documentado"
     }
    }
   },
@@ -7003,9 +6096,7 @@
     "useDelta": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     }
    }
   },
@@ -7049,10 +6140,7 @@
     "fireCount": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "0e330f169",
-     "data": "2026-10-23"
+     "status": "documentado"
     },
     "executePriority": {
      "tipo": "atributo",
@@ -7103,9 +6191,7 @@
     "useDeltaTime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "snapshot",
-     "commit": "287753696"
+     "status": "documentado"
     },
     "level": {
      "tipo": "atributo",
@@ -7349,10 +6435,7 @@
     "holdTime": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "efc4e8bb4",
-     "data": "2026-10-01"
+     "status": "documentado"
     }
    }
   },
@@ -7593,40 +6676,28 @@
   },
   "SCA_WaitActuator": {
    "arquivo": "source/source/gameengine/GameLogic/SCA_WaitActuator.cpp",
-   "rst": null,
-   "tem_rst": false,
+   "rst": "SCA_WaitActuator",
+   "tem_rst": true,
    "itens": {
     "duration": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "fe0fc2e2e",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "useRestart": {
      "tipo": "atributo",
      "so_leitura": false,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "fe0fc2e2e",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "waiting": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "fe0fc2e2e",
-     "data": "2026-10-18"
+     "status": "documentado"
     },
     "elapsed": {
      "tipo": "atributo",
      "so_leitura": true,
-     "status": "novo",
-     "origem": "anastacio",
-     "commit": "fe0fc2e2e",
-     "data": "2026-10-18"
+     "status": "documentado"
     }
    }
   },

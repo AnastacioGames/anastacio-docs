@@ -88,19 +88,15 @@ O nome da propriedade que recebe o número do frame atual.
 
 **Tipo:** string
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### layer
 
- <small>atributo</small>
+Camada de ação em que este atuador toca, limitada a 0 .. MAX_ACTION_LAYERS - 1.
 
-Camada de animação (0 a 7) em que o atuador toca a ação. Camadas diferentes tocam ao mesmo tempo.
+**Tipo:** int
 
 ### layerWeight
 
- <small>atributo</small>
+Peso da camada, 0.0 .. 1.0.
 
-Peso da camada, de 0.0 a 1.0: quanto esta ação se mistura com as camadas de baixo.
+**Tipo:** float
 

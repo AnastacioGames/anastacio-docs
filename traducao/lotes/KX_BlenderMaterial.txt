@@ -1,2 +1,1 @@
-Intensidade da luz devolvida (placas de trânsito, fita refletiva). Até 1, ela assume o brilho especular normal. Um material clássico só tem o efeito no jogo se começar acima de zero.
-Ângulo, em graus, entre a lâmpada e o olho em que a luz devolvida cai para a metade.
+Índice de passe do material, 0..32767, enviado ao shader do material (começa como o índice do material).

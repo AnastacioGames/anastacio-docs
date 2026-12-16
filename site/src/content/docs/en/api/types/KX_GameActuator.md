@@ -44,19 +44,15 @@ The mode of this actuator. Can be on of `these constants`
 
 **Type:** Int
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### extensionName
 
- <small>attribute</small>
+Extension used by the Save Game and Load Game modes, at most 100 characters.
 
-File extension used by the save/load game modes.
+**Type:** string
 
 ### saveLocation
 
- <small>attribute</small>
+Location used by the Save Game and Load Game modes, at most 100 characters.
 
-Folder where the actuator saves and loads the game.
+**Type:** string
 

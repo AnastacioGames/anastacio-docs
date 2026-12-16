@@ -184,109 +184,110 @@ Dispara um raio agora (World > Rain precisa estar ligado; os raios automáticos 
 - **`bolt`**: mostra o raio; False dá só um clarão distante atrás das nuvens
   - tipo: bool
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### getWeather(name)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-valor atual de uma configuração de clima do World (bool ou float)
-
-### atmosphereAltitude
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Altitude do observador na atmosfera.
-
-### atmosphereIntensity
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Intensidade do céu atmosférico.
-
-### atmosphereMieDensity
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Densidade do espalhamento Mie (névoa e halo em volta do sol).
-
-### atmosphereMieDirection
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Direção do espalhamento Mie: quanto o brilho se concentra perto do sol.
-
-### atmosphereRayleighColor
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Cor do espalhamento Rayleigh (o azul do céu), como `[r, g, b]`. Valores negativos viram 0.
-
-### atmosphereRayleighDensity
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Densidade do espalhamento Rayleigh.
-
-### auroraColors
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Paleta de cores da aurora: `'GREEN'`, `'CLASSIC'` ou `'SHIFTING'`.
-
 ### backgroundColor
 
- <small>atributo</small>
+A cor do fundo (horizonte).
 
-Cor de fundo `[r, g, b]` do World.
-
-### moonBrightness
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Brilho da lua.
-
-### moonSize
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Tamanho da lua no céu.
-
-### skyType
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Tipo de céu do World: `'FLAT'`, `'GRADIENT'`, `'PROCEDURAL'` ou `'ATMOSPHERIC'`. Mudar recompila o shader do world no frame seguinte; materiais de objetos mantêm o tipo de céu com que foram compilados.
-
-### starStyle
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Estilo das estrelas: `'SIMPLE'`, `'REALISTIC'` ou `'CONSTELLATIONS'`.
+**Tipo:** `mathutils.Color`
 
 ### sunSize
 
- <small>atributo</small>
+Tamanho do sol, 0.0 .. 1.0.
 
-Tamanho do sol no céu (0 a 1).
+**Tipo:** float
 
-### useSkyAurora
+### skyType
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Tipo de céu: 'FLAT', 'GRADIENT', 'PROCEDURAL' ou 'ATMOSPHERIC'. Igual ao painel World > Sky.
 
-Liga ou desliga a aurora no céu.
-
-### useSkyMoon
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Liga ou desliga a lua no céu. Muda na hora, sem recompilar o shader.
+**Tipo:** string
 
 ### useSkyStars
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Desenha estrelas no céu atmosférico.
 
-Liga ou desliga as estrelas no céu.
+**Tipo:** boolean
+
+### starStyle
+
+Estilo das estrelas: 'SIMPLE', 'REALISTIC' ou 'CONSTELLATIONS'.
+
+**Tipo:** string
+
+### useSkyMoon
+
+Desenha a lua.
+
+**Tipo:** boolean
+
+### moonSize
+
+Tamanho da lua, 0.001 .. 0.1.
+
+**Tipo:** float
+
+### moonBrightness
+
+Brilho da lua, 0.0 .. 1.0.
+
+**Tipo:** float
+
+### useSkyAurora
+
+Desenha a aurora.
+
+**Tipo:** boolean
+
+### auroraColors
+
+Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
+
+**Tipo:** string
+
+### atmosphereIntensity
+
+Intensidade da atmosfera, 0 .. 1000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+### atmosphereRayleighColor
+
+Cor do espalhamento Rayleigh.
+
+**Tipo:** `mathutils.Color`
+
+### atmosphereRayleighDensity
+
+Densidade Rayleigh, 0 .. 20. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+### atmosphereMieDensity
+
+Densidade Mie, 0 .. 50. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+### atmosphereMieDirection
+
+Direção do espalhamento Mie, 0 .. 0.99. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+### atmosphereAltitude
+
+Altitude da atmosfera em metros, 1 .. 60000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
+
+**Tipo:** float
+
+### getWeather(name)
+
+Valor atual de uma configuração de clima do World.
+
+- **`name`**: nome da configuração
+  - tipo: string
+
+**Tipo do retorno:** boolean or float
+
+**Erro:** quando a configuração é desconhecida
 

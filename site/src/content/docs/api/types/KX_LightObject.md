@@ -258,13 +258,9 @@ Liga as sombras estáticas. Por padrão (staticShadow=False), a sombra da lâmpa
 
 Pede para a sombra ser atualizada no próximo frame, se a lâmpada usa sombra estática. Veja `staticShadow`.
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### autoShadowUpdate
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+A opção Auto Update das luzes Spot e Point. Quando True, a sombra só é redesenhada quando a luz, ou um objeto dentro da distância dela, mudou, entrou ou saiu; objetos com deformador sempre contam como movidos. Desligada por padrão.
 
-Quando `False`, a sombra desta luz para de ser recalculada a cada frame (economiza GPU em cenas paradas).
+**Tipo:** boolean
 

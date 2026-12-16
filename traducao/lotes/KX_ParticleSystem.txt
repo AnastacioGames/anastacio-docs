@@ -1,1 +1,37 @@
-Classe `Range.types.KX_ParticleSystem`.
+Emissor de partículas de GPU de um objeto. Obtenha em `KX_GameObject.particles` (ou `KX_GameObject.particlesMix`). Ele segue o objeto: quando o objeto é liberado, ler ou escrever qualquer atributo gera `SystemError`.
+Faz nascer todo o conjunto de partículas de uma vez no próximo quadro. Só tem efeito em emissores no modo burst (`emissionMode` `'BURST'`).
+Liga ou desliga a simulação e o desenho, independente da visibilidade do objeto dono.
+Tamanho do conjunto de partículas. Deve ser um inteiro positivo; definir redimensiona o conjunto (`RuntimeError` se falhar).
+Vida de cada partícula, em segundos.
+Aceleração aplicada às partículas.
+Velocidade perdida por segundo (a velocidade é multiplicada por `exp(-drag * dt)`).
+Velocidade base de uma nova partícula.
+Variação aleatória em torno de `velocity`. Usada quando `emissionAngle` é 180 ou mais.
+Deslocamento do ponto de emissão em relação ao objeto dono, no espaço local (não escorrega quando o objeto se move).
+Raio da área de emissão.
+Eixo do cone de emissão.
+Meio-ângulo do cone de emissão, em graus. 180 ou mais (padrão) mantém a emissão simples em torno de `velocity`.
+`'CONTINUOUS'` ou `'BURST'`. Mesma chave que `burstMode`.
+True para emissão em burst: o conjunto começa morto e nasce todo de uma vez depois de `burst`.
+Segundos entre bursts automáticos. 0 ou menos significa que só `burst` faz um burst.
+Tamanho dos billboards no nascimento.
+Tamanho no fim da vida. Igual a `size` até um script mudar, então não há gradiente por padrão.
+Cor (RGBA) no nascimento.
+Cor no fim da vida. Igual a `color` até um script mudar.
+Caminho do arquivo da textura do sprite. String vazia limpa (máscara redonda procedural). Definir carrega a imagem (`ValueError` se não puder ser carregada).
+Sprite sheet como `(columns, rows, cycles, random_start)`. Definir aceita `(columns, rows)` ou a tupla completa. `(1, 1, ...)` é uma textura simples.
+Caminho de um arquivo `.glsl` com o corpo do fragment shader, substituindo o visual padrão. String vazia restaura o padrão. O arquivo é recarregado quando muda no disco. Um arquivo que não compila gera `ValueError`.
+`'ALPHA'` ou `'ADDITIVE'`.
+`'CAMERA_FACING'`, `'VERTICAL'` ou `'HORIZONTAL'`.
+Esconde os quads vistos por trás (útil com billboards `'VERTICAL'` e `'HORIZONTAL'`).
+Gravidade, velocidade, direção de emissão, deslocamento do emissor e o eixo do vórtice seguem a rotação do objeto dono.
+0 - nenhuma, 1 - plano do chão, 2 - espaço de tela. Qualquer outro valor gera `ValueError`.
+Altura do plano do chão usado por `collisionMode` 1.
+Quique das partículas quando colidem.
+Atrito das partículas quando colidem.
+Gira as partículas em torno do eixo Z do emissor, como um funil.
+Altura do funil do vórtice.
+Raio do funil em `vortexHeight`.
+Voltas por segundo em torno do eixo.
+Mostra este emissor na janela de debug de partículas.
+Se "Live Debug UI" estava marcado no emissor quando a cena foi convertida (somente leitura).

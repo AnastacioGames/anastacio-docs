@@ -1,1 +1,5 @@
-Classe `Range.types.SCA_WaitActuator`.
+Espera `duration` segundos depois de um evento positivo e então termina. Pulsos negativos não iniciam nem param a espera.
+Tempo de espera, em segundos. Faixa 0.0 a 100000.0.
+Quando True, um novo evento positivo durante a espera reinicia a contagem.
+True enquanto a espera está em andamento (somente leitura).
+Segundos desde que a espera começou; 0.0 quando não está esperando (somente leitura).

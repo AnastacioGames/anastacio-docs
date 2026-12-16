@@ -75,19 +75,15 @@ A visibilidade do cursor do mouse.
 
 **Tipo:** boolean
 
-## Sem documentação da Range
+### deltaPosition
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Quanto o cursor se moveu desde o último quadro, normalizado como `position`. (somente leitura).
+
+**Tipo:** tuple (x, y)
 
 ### reCenter()
 
- <small>método</small>
+Move o cursor de volta ao centro da janela e redefine a referência de `deltaPosition` para esse centro.
 
-Volta o cursor para o centro da janela (útil em câmera em primeira pessoa).
-
-### deltaPosition
-
- <small>atributo · só leitura</small>
-
-Quanto o mouse se moveu desde o último frame, `(x, y)`.
+**Retorna:** None
 

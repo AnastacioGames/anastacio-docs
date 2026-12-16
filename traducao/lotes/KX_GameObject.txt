@@ -1,1 +1,108 @@
-Maior índice de nível de detalhe (LOD) para o qual o objeto pode trocar; -1 (padrão) significa sem limite. Enquanto estiver definido, os níveis mais distantes são pulados; por exemplo, um personagem em ragdoll fica num nível com malha em vez do cartão de impostor sentado.
+Velocidade linear. Nome legado: ler dá a velocidade local (como `localLinearVelocity`), mas definir ajusta a velocidade no mundo (como `worldLinearVelocity`). Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+Velocidade angular. Nome legado: ler dá `localAngularVelocity`, mas definir ajusta `worldAngularVelocity`. Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+Distância usada pelo culling de atividade da cena para este objeto (somente leitura).
+O gerenciador de eventos de animação deste objeto, ou None quando não tem (somente leitura).
+True quando o atrito anisotrópico está ligado no controlador de física. False quando o objeto não tem controlador de física.
+Coeficientes de atrito [x, y, z] usados quando `anisotropicFriction` está ligado. Cada valor deve ser zero ou maior.
+A câmera da qual este objeto fica escondido, ou None.
+O pai, o pai dele e assim por diante até a raiz (somente leitura).
+O sistema de partículas de GPU deste objeto, ou None quando não tem (somente leitura).
+O segundo sistema de partículas (mix) deste objeto, ou None (somente leitura).
+Índice de passe do objeto, 0..32767, enviado aos shaders de material junto com o objeto.
+True se Physics > Deform está ligado neste objeto (somente leitura).
+Nome do grupo de fragmentos criado quando o objeto quebra. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+Velocidade em m/s com que os fragmentos se afastam, 0..1000. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+Segundos que os fragmentos permanecem, 0..3600. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+O objeto quebra quando é atingido com força suficiente (veja `breakImpulse`). Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+Os fragmentos herdam a velocidade do objeto. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+Impulso que faz um objeto explosivo explodir no impacto, 0..100000. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+O objeto explosivo explode quando atingido com `impactImpulse`. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+A explosão detona outros objetos explosivos. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+Impulso que amassa o objeto, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+O objeto amassa quando atingido com `dentImpulse`. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Eixo em torno do qual o objeto dobra: 'X', 'Y' ou 'Z'. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Maior ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Objeto usado como decalque marcado nos amassados. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Tamanho do decalque, 0.001..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Segundos que um decalque permanece, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+Número máximo de decalques no objeto, 1..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+O lado de rede deste objeto (somente leitura). Cada leitura devolve um novo invólucro pequeno em volta do objeto, definido em `Range.network`. Ele tem:
+`id`: o id de rede, `0` quando o objeto não é replicado.
+`replicated`: `True` quando `id` não é `0`.
+`owner`: o id do cliente dono, ou `None` (igual a `Range.network.owner(obj)`).
+`isOwner`: `True` quando este peer é o dono do objeto.
+`call(name, *args)`: chama um RPC registrado com este objeto como alvo (igual a `Range.network.call(name, *args, obj=obj)`).
+`predict(fn)`: igual a `Range.network.predict(obj, fn)`.
+`Range.network` é importado a cada leitura, então guarde o resultado numa variável dentro de laços.
+Uma luz pontual pisca na explosão (uma luz compartilhada por toda a cena).
+Intensidade do clarão, como multiplicador do preset de tamanho (0 a 10). 0 significa não definido: o clarão usa então a cor e a intensidade do estilo da explosão.
+Duração do clarão, como multiplicador do preset de tamanho (0.1 a 10).
+Alinha um eixo do objeto a uma direção. Um fator de 0 ou menos não faz nada e um fator acima de 1 conta como 1.
+direção para onde olhar
+eixo a alinhar, 0 X, 1 Y, 2 Z
+quanto do caminho girar, 0..1
+Obtém o vetor local deste objeto até outro ponto ou objeto.
+alvo
+Amostra a primeira spline de um objeto curva. Vazio quando o objeto não é uma curva.
+espaço do mundo, ou espaço local quando False
+Suspende as ações deste objeto. Não faz nada se ele nunca tocou uma ação.
+Retoma as ações suspensas por `suspendAnimations`.
+Atualiza as animações deste objeto só a cada dois quadros.
+True para ligar
+Muda a velocidade de uma camada de ação.
+índice da camada
+nova velocidade
+Muda o peso de uma camada de ação.
+novo peso
+Toca o que uma gravação do Rec Play registrou deste objeto.
+nome da gravação, veja `KX_Scene.takes`
+False se a gravação não registrou nada deste objeto
+True enquanto uma gravação do Rec Play move este objeto.
+Para a gravação deste objeto e devolve o objeto à lógica e à física.
+Um raio que cai agora dentro da área deste Empty (Object Data > Lightning). Gera TypeError quando o objeto não é um emissor de raios.
+False dá só um clarão na nuvem
+Define o limite de movimento da detecção contínua de colisão.
+Define o raio da esfera varrida usada pela detecção contínua de colisão.
+A constraint de veículo deste objeto.
+Define o RPM máximo do motor do preset de veículo.
+RPM
+RPM máximo do motor.
+Define o torque máximo do motor do preset de veículo.
+torque
+Torque máximo do motor.
+Define as relações de marcha.
+números finitos
+As relações de marcha.
+O tipo de câmbio do preset de veículo.
+O objeto do volante, procurado primeiro entre os filhos deste objeto.
+Soft body: volume.
+Os métodos de soft body abaixo escrevem a configuração de soft body do Bullet deste objeto e não fazem nada sem um controlador de física.
+Soft body: rigidez linear.
+float em 0.0 .. 1.0
+Soft body: rigidez angular.
+Soft body: dureza contra corpos rígidos (só cluster).
+Soft body: dureza contra corpos cinemáticos (só cluster).
+Soft body: dureza contra outros soft bodies (só cluster).
+Soft body: divisão de impulso contra corpos rígidos (só cluster).
+Soft body: divisão de impulso contra corpos cinemáticos (só cluster).
+Soft body: divisão de impulso contra soft bodies (só cluster).
+Soft body: coeficiente de amortecimento. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+float
+Soft body: coeficiente de atrito dinâmico. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: coeficiente de pose matching. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: dureza dos contatos rígidos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: dureza dos contatos cinéticos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: dureza dos contatos macios. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: dureza das âncoras. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+Soft body: fator de correção das velocidades (Baumgarte). O valor não tem checagem de faixa.
+Soft body: coeficiente de arrasto (0 ou mais). O valor não tem checagem de faixa.
+Soft body: coeficiente de sustentação (0 ou mais). O valor não tem checagem de faixa.
+Soft body: coeficiente de pressão. O valor não tem checagem de faixa.
+Soft body: coeficiente de conservação de volume (0 ou mais). O valor não tem checagem de faixa.
+Soft body: liga o pose (shape) matching.
+Soft body: número de iterações do solver de velocidade. O valor não tem checagem de faixa.
+número de iterações
+Soft body: número de iterações do solver de posição. O valor não tem checagem de faixa.
+Soft body: número de iterações do solver de drift. O valor não tem checagem de faixa.
+Soft body: número de iterações do solver de cluster. O valor não tem checagem de faixa.

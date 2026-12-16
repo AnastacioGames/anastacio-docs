@@ -63,19 +63,21 @@ Isto não é necessário se um KX_ArmatureActuator no modo run estiver ativo ou 
 
 Desenha linhas que representam a armature, para vê-la em tempo real.
 
-## Sem documentação da Range
+### setBoneRotationOffset(bone, rotation)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Rotação extra de um osso por cima das ações em execução, no espaço local do osso. Permanece até `clearBoneRotationOffset`.
+
+- **`bone`**: nome do osso
+  - tipo: string
+- **`rotation`**: euler XYZ (3 floats, em radianos) ou quaternion (4 floats, w x y z)
+  - tipo: sequence of floats
+
+**Erro:** quando o osso não é encontrado ou a rotação tem outro tamanho
 
 ### clearBoneRotationOffset(bone=None)
 
- <small>método</small>
+Remove a rotação extra de um osso ou de todos os ossos.
 
-Remove a rotação extra de um osso, ou de todos quando `bone` é omitido.
-
-### setBoneRotationOffset(bone, rotation)
-
- <small>método</small>
-
-Rotação extra num osso por cima das actions que estão tocando, no espaço local do osso. `rotation`: euler XYZ (3 valores, radianos) ou quaternion (4 valores, w x y z). Fica até `clearBoneRotationOffset()`.
+- **`bone`**: nome do osso, None para todos os ossos
+  - tipo: string or None
 

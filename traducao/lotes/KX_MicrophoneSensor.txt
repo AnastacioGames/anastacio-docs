@@ -1,0 +1,10 @@
+Reage ao nível do microfone. A primeira avaliação liga o microfone; ele é liberado quando o sensor é apagado. Os níveis vão de 0.0 a 1.0.
+O que deixa o sensor positivo. Faixa 0 a 2:
+0 - falando: o nível está acima de `threshold` (e continua positivo por `hold` segundos depois de cair);
+1 - pico: um único pulso quando o pico passa de `threshold` (uma palma ou um sopro); rearma quando o pico cai abaixo de 70% do limite;
+2 - silêncio: o nível ficou abaixo de `threshold` por `hold` segundos.
+Nível que separa som de silêncio. Faixa 0.0 a 1.0.
+Tempo em segundos usado pelos modos falando e silêncio. Faixa 0.0 a 60.0.
+Nome de uma propriedade float do objeto dono que recebe o `level` atual a cada avaliação. Vazio para desligar (até 64 caracteres).
+Nível atual do microfone, 0.0 a 1.0 (somente leitura).
+Pico atual do microfone, 0.0 a 1.0 (somente leitura).

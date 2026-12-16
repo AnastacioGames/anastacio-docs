@@ -509,6 +509,180 @@ The object's world space transform matrix. 4x4 Matrix.
 
 **Type:** `mathutils.Matrix`
 
+### linearVelocity
+
+Linear velocity. Legacy name: reading it gives the local velocity (as `localLinearVelocity`) but setting it sets the world velocity (as `worldLinearVelocity`). Prefer the explicit names. Raises AttributeError on an object without a physics controller.
+
+**Type:** `mathutils.Vector`
+
+### angularVelocity
+
+Angular velocity. Legacy name: reading it gives `localAngularVelocity` but setting it sets `worldAngularVelocity`. Prefer the explicit names. Raises AttributeError on an object without a physics controller.
+
+**Type:** `mathutils.Vector`
+
+### activitycullingdistance
+
+Distance used by the scene's activity culling for this object (read-only).
+
+**Type:** float (read only)
+
+### animationEventManager
+
+The animation event manager of this object, or None when it has none (read-only).
+
+**Type:** KX_AnimationEventManager or None (read only)
+
+### anisotropicFriction
+
+True when anisotropic friction is enabled on the physics controller. False when the object has no physics controller.
+
+**Type:** boolean
+
+### anisotropicFrictionCoefficients
+
+Friction coefficients [x, y, z] used when `anisotropicFriction` is on. Each value must be zero or above.
+
+**Type:** `mathutils.Vector`
+
+### hiddenFromCamera
+
+The camera this object is hidden from, or None.
+
+**Type:** KX_Camera or None
+
+### parentRecursive
+
+The parent, its parent and so on up to the root (read-only).
+
+**Type:** list of `KX_GameObject` (read only)
+
+### particles
+
+The GPU particle system of this object, or None when it has none (read-only).
+
+**Type:** KX_ParticleSystem or None (read only)
+
+### particlesMix
+
+The second (mix) particle system of this object, or None (read-only).
+
+**Type:** KX_ParticleSystem or None (read only)
+
+### passIndex
+
+Object pass index, 0..32767, sent to the material shaders together with the object.
+
+**Type:** int
+
+### isDeformable
+
+True if Physics > Deform is enabled on this object (read-only).
+
+**Type:** boolean (read only)
+
+### fragments
+
+Name of the group of fragments created when the object breaks. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** string or None
+
+### burstSpeed
+
+Speed in m/s at which fragments fly apart, 0..1000. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** float
+
+### debrisLifetime
+
+Seconds the fragments stay, 0..3600. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** float
+
+### useBreakOnCollision
+
+The object breaks when it is hit hard enough (see `breakImpulse`). Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** boolean
+
+### useInheritVelocity
+
+Fragments inherit the velocity of the object. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** boolean
+
+### impactImpulse
+
+Impulse that makes an explosive object explode on impact, 0..100000. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** float
+
+### useExplodeOnImpact
+
+The explosive object explodes when hit with `impactImpulse`. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** boolean
+
+### useChainReaction
+
+The blast sets off other explosive objects. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** boolean
+
+### dentImpulse
+
+Impulse that dents the object, 0..100000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+### useDentOnCollision
+
+The object dents when hit with `dentImpulse`. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** boolean
+
+### bendAxis
+
+Axis the object bends around: 'X', 'Y' or 'Z'. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** string
+
+### bendAngle
+
+Bend angle in radians, 0..pi. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+### bendMaxAngle
+
+Largest bend angle in radians, 0..pi. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+### decal
+
+Object used as the decal stamped on dents. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** KX_GameObject or None
+
+### decalSize
+
+Size of the decal, 0.001..1000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+### decalLife
+
+Seconds a decal stays, 0..100000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+### maxDecals
+
+Maximum number of decals on the object, 1..1000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** int
+
 ### localLinearVelocity
 
 The object's local linear velocity. [x, y, z]
@@ -538,6 +712,22 @@ The object's world angular velocity. [x, y, z]
 The object's gravity. [x, y, z]
 
 **Type:** `mathutils.Vector`
+
+### net
+
+The network side of this object (read-only). Each read returns a new small wrapper around the object,
+defined in `Range.network`. It has:
+
+* `id`: the network id, `0` when the object is not replicated.
+* `replicated`: `True` when `id` is not `0`.
+* `owner`: the owner client id, or `None` (same as `Range.network.owner(obj)`).
+* `isOwner`: `True` when this peer owns the object.
+* `call(name, *args)`: calls a registered RPC with this object as target (same as `Range.network.call(name, *args, obj=obj)`).
+* `predict(fn)`: same as `Range.network.predict(obj, fn)`.
+
+Importing `Range.network` happens on each read, so keep the result in a variable inside loops.
+
+**Type:** ObjectNet
 
 ### timeOffset
 
@@ -807,6 +997,24 @@ How long the smoke lasts, relative to the style (0.2 to 4).
 ### blastSpeed
 
 How hard the particles are thrown out, relative to the size preset (0.2 to 4).
+
+**Type:** float
+
+### useLightFlash
+
+A point light flashes at the blast (one light shared by the whole scene).
+
+**Type:** bool
+
+### flashStrength
+
+Strength of the flash, as a multiplier of the size preset (0 to 10). 0 means not set: the flash then uses the color and strength of the explosion style.
+
+**Type:** float
+
+### flashDuration
+
+Duration of the flash, as a multiplier of the size preset (0.1 to 10).
 
 **Type:** float
 
@@ -1551,493 +1759,348 @@ Adds a single debug property to the debug list.
 - **`debug`**: the debug state, default to True is no value passed.
   - type: boolean
 
-## Not in the Range documentation
+### lookAt(vect, axis=2, factor=1.0)
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Aligns an axis of the object to a direction. A factor of 0 or less does nothing and a factor above 1 counts as 1.
 
-### getCurvePoints()
-
- <small>method</small>
-
-`getCurvePoints(world=True)`: points of the first spline of a Curve object, as a list of `Vector`. World space by default; `world=False` returns local space. Empty list if the object is not a curve.
+- **`vect`**: direction to look at
+  - type: Vector
+- **`axis`**: axis to align, 0 X, 1 Y, 2 Z
+  - type: int
+- **`factor`**: how much of the way to turn, 0..1
+  - type: float
 
 ### getTurnTo(other)
 
- <small>method</small>
+Gets the local vector from this object to another point or object.
 
-Local vector from this object to another object or point. Useful to know which way to turn.
+- **`other`**: target
+  - type: Vector or KX_GameObject
 
-**Returns:** `Vector`
+**Return type:** Vector
 
-### getVehicle()
+### getCurvePoints(world=True)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+Samples the first spline of a curve object. Empty when the object is not a curve.
 
-The vehicle created by this object's Vehicle panel, or `None`.
+- **`world`**: world space, or local space when False
+  - type: boolean
 
-**Returns:** `KX_VehicleWrapper`
+**Return type:** list of Vectors
 
-### getVehicleGearboxType()
+### suspendAnimations()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Gearbox type set in the Vehicle panel.
-
-**Returns:** `int`
-
-### getVehicleGearRatios()
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Gear ratios set in the Vehicle panel.
-
-**Returns:** `tuple`
-
-### getVehicleMaxRPM()
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Maximum engine RPM set in the Vehicle panel.
-
-**Returns:** `float`
-
-### getVehicleMaxTorque()
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Maximum engine torque set in the Vehicle panel.
-
-**Returns:** `float`
-
-### getVehicleSteeringWheel()
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Steering wheel object set in the Vehicle panel, or `None`.
-
-**Returns:** `KX_GameObject`
-
-### is_playing_take()
-
- <small>method</small>
-
-`True` while a Rec Play take moves this object.
-
-**Returns:** `bool`
-
-### lookAt(vect, axis=2, factor=1.0)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Turns the object so its `axis` (0=X, 1=Y, 2=Z) points along `vect`. A `factor` below 1 turns only part of the way (smoothing).
-
-### play_take(name)
-
- <small>method</small>
-
-Plays what a Rec Play take recorded of this object. `False` if it recorded nothing of it.
-
-**Returns:** `bool`
+Suspends the actions of this object. Does nothing when it never played an action.
 
 ### resumeAnimations()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+Resumes the actions suspended by `suspendAnimations`.
 
-Resumes the animations paused by `suspendAnimations()`.
+### setHalfAnimations(value)
 
-### setActionLayerSpeed(layer, speed)
+Updates the animations of this object only every other frame.
 
- <small>method</small>
+- **`value`**: True to enable
+  - type: boolean
 
-Changes the speed of the action playing on layer `layer`.
+### setActionLayerSpeed(layer, speed=0.0)
 
-### setActionLayerWeight(layer, layerWeight)
+Changes the speed of an action layer.
 
- <small>method</small>
+- **`layer`**: layer index
+  - type: int
+- **`speed`**: new speed
+  - type: float
 
-Changes the weight (0 to 1) of animation layer `layer`.
+### setActionLayerWeight(layer, layerWeight=0.0)
 
-### setCcdMotionThreshold(threshold)
+Changes the weight of an action layer.
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+- **`layer`**: layer index
+  - type: int
+- **`layerWeight`**: new weight
+  - type: float
 
-Speed above which continuous collision detection (CCD) kicks in, so fast objects don't pass through walls.
+### play_take(name)
 
-### setCcdSweptSphereRadius(radius)
+Plays what a Rec Play take recorded of this object.
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+- **`name`**: name of the take, see `KX_Scene.takes`
+  - type: string
 
-Radius of the sphere used by continuous collision detection (CCD).
+**Return type:** boolean
 
-### setHalfAnimations(enabled)
+**Returns:** False if the take recorded nothing of this object
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+### is_playing_take()
 
-With `True`, updates the object animations every other frame to save CPU.
+True while a Rec Play take moves this object.
 
-### setSoftAnchorsHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: anchor hardness.
-
-### setSoftAngularStiffness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: angular stiffness.
-
-### setSoftClusterSolverIterations(iterations)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: cluster solver iterations.
-
-### setSoftContactsHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: contact hardness.
-
-### setSoftDampingCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: damping.
-
-### setSoftDragCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: air drag.
-
-### setSoftDriftSolverIterations(iterations)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: drift solver iterations.
-
-### setSoftDynamicFrictionCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: dynamic friction.
-
-### setSoftKineticContactsHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: hardness of contact with kinematic objects.
-
-### setSoftLiftCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: lift.
-
-### setSoftLinearStiffness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: linear stiffness.
-
-### setSoftPoseMatching(enabled)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: tries to go back to the original shape.
-
-### setSoftPoseMatchingCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: how strongly it goes back to the original shape.
-
-### setSoftPositionSolverIterations(iterations)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: position solver iterations.
-
-### setSoftPressureCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: internal pressure (balloon effect).
-
-### setSoftRigidContactsHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: hardness of contact with rigid bodies.
-
-### setSoftVelocitiesCorrectionFactor(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: velocity correction factor.
-
-### setSoftVelocitySolverIterations(iterations)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: velocity solver iterations.
-
-### setSoftVolume(volume)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: volume the body tries to keep.
-
-### setSoftVolumeConversationCoefficient(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: volume conservation.
-
-### setSoftVsKineticHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: hardness against kinematic bodies (clusters).
-
-### setSoftVsKineticImpulseSplitCluster(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: impulse split against kinematic bodies (clusters).
-
-### setSoftVsRigidHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: hardness against rigid bodies (clusters).
-
-### setSoftVsRigidImpulseSplitCluster(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: impulse split against rigid bodies (clusters).
-
-### setSoftVsSoftHardness(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: hardness against other soft bodies (clusters).
-
-### setSoftVsSoftImpulseSplitCluster(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Soft body physics: impulse split against other soft bodies (clusters).
-
-### setVehicleGearRatios(ratios)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Replaces the vehicle gear ratios. Takes a list of numbers, one per gear.
-
-### setVehicleMaxRPM(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Changes the maximum engine RPM of the vehicle at runtime (number >= 0).
-
-### setVehicleMaxTorque(value)
-
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
-
-Changes the maximum engine torque of this object's vehicle at runtime (number >= 0).
+**Return type:** boolean
 
 ### stop_take()
-
- <small>method</small>
 
 Stops the take of this object and gives it back to its logic and physics.
 
 ### strikeLightning(bolt=True)
 
- <small>method</small>
+A lightning strike now inside the area of this Empty (Object Data > Lightning). Raises TypeError when the object is not a lightning emitter.
 
-a lightning strike now (rain must be on)
+- **`bolt`**: False gives a flash in the cloud only
+  - type: boolean
 
-### suspendAnimations()
+### setCcdMotionThreshold(value)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>method</small>
+Sets the continuous collision detection motion threshold.
 
-Pauses all object animations until `resumeAnimations()`.
+- **`value`**: 0.0 .. 200.0
+  - type: float
 
-### activitycullingdistance
+### setCcdSweptSphereRadius(value)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+Sets the radius of the swept sphere used by continuous collision detection.
 
-Distance from this object to the camera, computed by Activity Culling.
+- **`value`**: 0.0 .. 200.0
+  - type: float
 
-### angularVelocity
+### getVehicle()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+The vehicle constraint of this object.
 
-Angular velocity. Read in local coordinates, written in world coordinates.
+**Return type:** KX_VehicleWrapper or None
 
-### animationEventManager
+### setVehicleMaxRPM(value)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+Sets the maximum engine RPM of the vehicle preset.
 
-Manager of the object animation events (`KX_AnimationEventManager`).
+- **`value`**: RPM
+  - type: float
 
-### anisotropicFriction
+### getVehicleMaxRPM()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Maximum engine RPM.
 
-Turns on per-axis (anisotropic) friction.
+**Return type:** float
 
-### anisotropicFrictionCoefficients
+### setVehicleMaxTorque(value)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Sets the maximum engine torque of the vehicle preset.
 
-Friction `[x, y, z]` on each axis when `anisotropicFriction` is on.
+- **`value`**: torque
+  - type: float
 
-### bendAngle
+### getVehicleMaxTorque()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Maximum engine torque.
 
-How much the object bends on each impact.
+**Return type:** float
 
-### bendAxis
+### setVehicleGearRatios(ratios)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Sets the gear ratios.
 
-Axis the object bends on: `'X'`, `'Y'` or `'Z'`.
+- **`ratios`**: finite numbers
+  - type: list of float
 
-### bendMaxAngle
+### getVehicleGearRatios()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+The gear ratios.
 
-Maximum angle the object can bend.
+**Return type:** tuple of float
 
-### burstSpeed
+### getVehicleGearboxType()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+The gearbox type of the vehicle preset.
 
-Speed at which fragments fly out when the object breaks.
+**Return type:** int
 
-### debrisLifetime
+### getVehicleSteeringWheel()
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+The steering wheel object, searched first among the children of this object.
 
-Lifetime of the fragments after breaking.
+**Return type:** KX_GameObject or None
 
-### decal
+### setSoftVolume(value)
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Soft body: volume.
 
-Object used as a scratch decal on collisions, or `None`. It must be an object in the scene file.
+- **`value`**: 0.0 .. 1.0
+  - type: float
 
-### decalLife
+The soft body methods below write the Bullet soft body configuration of this object and do nothing without a physics controller.
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftLinearStiffness(value)
 
-Lifetime of each decal.
+Soft body: linear stiffness.
 
-### decalSize
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftAngularStiffness(value)
 
-Decal size.
+Soft body: angular stiffness.
 
-### dentImpulse
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVsRigidHardness(value)
 
-Minimum collision impulse to dent the object.
+Soft body: hardness against rigid bodies (cluster only).
 
-### fragments
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVsKineticHardness(value)
 
-Name of the group with the fragments used when the object breaks, or `None`. Only on destructible objects; otherwise raises `AttributeError`.
+Soft body: hardness against kinematic bodies (cluster only).
 
-### hiddenFromCamera
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVsSoftHardness(value)
 
-Camera that must not show this object (e.g. your own car in split screen), or `None`.
+Soft body: hardness against other soft bodies (cluster only).
 
-### impactImpulse
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVsRigidImpulseSplitCluster(value)
 
-Minimum collision impulse for an explosive object to detonate.
+Soft body: impulse split against rigid bodies (cluster only).
 
-### isDeformable
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+### setSoftVsKineticImpulseSplitCluster(value)
 
-`True` if the object has the deformation settings on (dent, bend, decals).
+Soft body: impulse split against kinematic bodies (cluster only).
 
-### linearVelocity
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVsSoftImpulseSplitCluster(value)
 
-Linear velocity. Read in local coordinates, written in world coordinates.
+Soft body: impulse split against soft bodies (cluster only).
 
-### maxDecals
+- **`value`**: float in 0.0 .. 1.0
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftDampingCoefficient(value)
 
-Maximum number of decals on this object at the same time.
+Soft body: damping coefficient. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### parentRecursive
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+### setSoftDynamicFrictionCoefficient(value)
 
-List of all parents above the object, from closest to farthest.
+Soft body: dynamic friction coefficient. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### particles
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+### setSoftPoseMatchingCoefficient(value)
 
-Object particle system (`KX_ParticleSystem`), or `None`.
+Soft body: pose matching coefficient. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### particlesMix
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+### setSoftRigidContactsHardness(value)
 
-Second (mix) particle system of the object, or `None`.
+Soft body: rigid contacts hardness. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### passIndex
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftKineticContactsHardness(value)
 
-Object Pass Index, used to separate objects in filters and effects.
+Soft body: kinetic contacts hardness. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### useBreakOnCollision
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftContactsHardness(value)
 
-Whether the object breaks on collision.
+Soft body: soft contacts hardness. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### useChainReaction
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftAnchorsHardness(value)
 
-Whether this object explosion detonates other explosives nearby.
+Soft body: anchors hardness. Not range checked; Bullet expects 0.0 .. 1.0.
 
-### useDentOnCollision
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftVelocitiesCorrectionFactor(value)
 
-Whether the object dents on collision.
+Soft body: velocities correction factor (Baumgarte). The value is not range checked.
 
-### useExplodeOnImpact
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftDragCoefficient(value)
 
-Whether the explosive object detonates on an impact above `impactImpulse`.
+Soft body: drag coefficient (0 and above). The value is not range checked.
 
-### useInheritVelocity
+- **`value`**: float
+  - type: float
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+### setSoftLiftCoefficient(value)
 
-Whether fragments inherit the object velocity when it breaks.
+Soft body: lift coefficient (0 and above). The value is not range checked.
+
+- **`value`**: float
+  - type: float
+
+### setSoftPressureCoefficient(value)
+
+Soft body: pressure coefficient. The value is not range checked.
+
+- **`value`**: float
+  - type: float
+
+### setSoftVolumeConversationCoefficient(value)
+
+Soft body: volume conversation coefficient (0 and above). The value is not range checked.
+
+- **`value`**: float
+  - type: float
+
+### setSoftPoseMatching(value)
+
+Soft body: enables pose (shape) matching.
+
+- **`value`**: True to enable
+  - type: boolean
+
+### setSoftVelocitySolverIterations(value)
+
+Soft body: number of iterations of the velocity solver. The value is not range checked.
+
+- **`value`**: number of iterations
+  - type: int
+
+### setSoftPositionSolverIterations(value)
+
+Soft body: number of iterations of the position solver. The value is not range checked.
+
+- **`value`**: number of iterations
+  - type: int
+
+### setSoftDriftSolverIterations(value)
+
+Soft body: number of iterations of the drift solver. The value is not range checked.
+
+- **`value`**: number of iterations
+  - type: int
+
+### setSoftClusterSolverIterations(value)
+
+Soft body: number of iterations of the cluster solver. The value is not range checked.
+
+- **`value`**: number of iterations
+  - type: int
 

@@ -1,10 +1,22 @@
-Gerenciador de filtros 2D, usado para adicionar, remover e achar filtros numa cena.
-Adiciona um filtro no passe `index`, do tipo `type`, com o fragment program se for filtro personalizado.
-O índice do passe do filtro.
-O tipo do filtro, um destes: * `Range.logic.RAS_2DFILTER_BLUR` * `Range.logic.RAS_2DFILTER_DILATION` * `Range.logic.RAS_2DFILTER_EROSION` * `Range.logic.RAS_2DFILTER_SHARPEN` * `Range.logic.RAS_2DFILTER_LAPLACIAN` * `Range.logic.RAS_2DFILTER_PREWITT` * `Range.logic.RAS_2DFILTER_SOBEL` * `Range.logic.RAS_2DFILTER_GRAYSCALE` * `Range.logic.RAS_2DFILTER_SEPIA` * `Range.logic.RAS_2DFILTER_CUSTOMFILTER`
-O fragment program do shader do filtro. Só é usado se `type` for `Range.logic.RAS_2DFILTER_CUSTOMFILTER`; se vazio ou omitido, o filtro é criado sem shader, esperando uma chamada a `BL_Shader.setSourceList` (opcional).
-O filtro 2D.
-Remove o filtro do passe `index`.
-Devolve o filtro do passe `index`.
-**aviso:** Se o filtro 2D for adicionado por um `SCA_2DFilterActuator`, ele só fica disponível depois que o programa do filtro 2D for linkado. O script Python que pega o filtro precisa rodar um frame depois. Dá para usar um sensor Delay.
-O filtro no passe indicado, ou None.
+Liga ou desliga o FXAA.
+valor
+Muda o tonemap.
+opcional
+Muda o film grain.
+Muda o bloom.
+Muda o light scattering.
+Muda as reflexões em espaço de tela.
+Muda a iluminação global em espaço de tela. Um divisor de 1, 2 ou 4 muda a resolução do trace; 0 mantém. O SSGI precisa estar ligado na Scene antes do Play.
+Liga ou desliga os bakes de probes Range da cena e o SSGI.
+Muda a oclusão de ambiente em espaço de tela.
+O passe de filtro do compositor, ou None quando não há (somente leitura).
+FXAA ligado ou desligado (Scene > Post-process).
+Limite de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
+Limite mínimo de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
+Qualidade de subpixel do FXAA. Limitada a 0.0 .. 1.0, a faixa do painel.
+Intensidade do film grain. Limitada a 0.0 .. 1.0, a faixa do painel.
+Nitidez do TAA. Limitada a 0.0 .. 1.0, a faixa do painel.
+Número de passos de busca do FXAA, de 2 até o máximo do painel.
+Film grain ligado ou desligado.
+Anti-aliasing temporal ligado ou desligado.
+Modo de upscale do TAA: 0 Off, 1 Quality, 2 Balanced, 3 Performance.

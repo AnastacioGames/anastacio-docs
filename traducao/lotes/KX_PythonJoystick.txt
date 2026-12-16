@@ -1,3 +1,1 @@
-Força do motor de baixa frequência do joystick (em geral o da esquerda). Padrão: 0.4.
-Força do motor de alta frequência do joystick (em geral o da direita). Padrão: 0.4.
-Duração da vibração em milissegundos. Padrão: 500.
+Um dicionário com a entrada de cada evento do joystick, indexado pelo código do evento (somente leitura).

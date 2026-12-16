@@ -95,25 +95,21 @@ Path point list.
 
 **Type:** list of `mathutils.Vector`
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### facingMode
 
- <small>attribute</small>
+How the actuator faces the object, clamped to 0 .. 6: 0 no facing (the object's own Y axis), 1 track X, 2 track Y, 3 track Z, 4 track -X, 5 track -Y, 6 track -Z (the Facing option of the actuator).
 
-Where the object turns while walking: 0 doesn't turn, 1 to 3 = +X, +Y, +Z axis, 4 to 6 = -X, -Y, -Z.
+**Type:** int
 
 ### lockZVelocity
 
- <small>attribute</small>
+Keep the Z velocity unchanged.
 
-Doesn't touch the object vertical (Z) velocity.
+**Type:** boolean
 
 ### steeringVec
 
- <small>attribute · read-only</small>
+The steering vector of the last update (read-only).
 
-Direction vector computed by the actuator this frame.
+**Type:** `mathutils.Vector` (read only)
 

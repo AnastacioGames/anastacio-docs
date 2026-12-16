@@ -54,13 +54,9 @@ Number of times the actuator will repeat.
 
 **Type:** integer.
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### useDelta
 
- <small>attribute</small>
+Count the delay in seconds of engine delta time instead of in logic frames.
 
-Counts the delay in seconds (real time) instead of logic frames.
+**Type:** boolean
 

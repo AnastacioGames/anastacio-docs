@@ -3,7 +3,11 @@ title: "KX_AnimationEvent"
 description: "Referência da classe Range.types.KX_AnimationEvent"
 ---
 
-Classe `Range.types.KX_AnimationEvent`.
+Classe base: [`EXP_Value`](../exp_value/)
+
+
+
+Um evento de animação de um objeto: dispara em quadros-gatilho de uma ação e pode chamar uma função Python (`module.function`). Obtenha em `KX_AnimationEventManager.events`.
 
 ```python
 # Mostra quantas vezes cada evento da animação disparou.
@@ -15,23 +19,18 @@ for event in own.animationEventManager.events:
     print(event.triggers, event.getFireCount())
 ```
 
-
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### getFireCount(index=-1)
 
- <small>método</small>
+Número de vezes que um gatilho disparou.
 
-Quantas vezes o gatilho de número `index` disparou. Com -1, soma todos os gatilhos.
+- **`index`**: índice do gatilho em `triggers`; -1 conta todos os gatilhos juntos.
+  - tipo: integer
 
-**Retorna:** `int`
+**Tipo do retorno:** integer
 
 ### triggers
 
- <small>atributo · só leitura</small>
+O quadro de cada gatilho do evento (somente leitura).
 
-Lista dos frames da animação em que o evento dispara.
+**Tipo:** list of integer
 

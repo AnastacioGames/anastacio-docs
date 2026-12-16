@@ -1,1 +1,2 @@
-Classe `Range.types.KX_LightningActuator`.
+Faz um raio cair no objeto dono, através da cena. Eventos negativos não fazem nada.
+Passado à cena quando o raio cai (a opção `bolt` do atuador).

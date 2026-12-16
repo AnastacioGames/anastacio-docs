@@ -71,33 +71,25 @@ Usa a posição atual como neutra para `tilt`, para o jogador segurar o disposit
 
 **Tipo do retorno:** boolean
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### recenter()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Usa a direção atual da cabeça (VR) como "frente". `False` se o sensor não está pronto.
-
-**Retorna:** `bool`
-
 ### headOrientation
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+Orientação da cabeça lida do sensor de movimento, com o yaw de recentralização aplicado (somente leitura).
 
-Orientação da cabeça (matriz 3×3), já recentralizada.
-
-### recenterTime
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Tempo, em segundos, para recentralizar sozinho quando a cabeça fica parada (0 desliga).
+**Tipo:** `mathutils.Matrix` (read only)
 
 ### smoothing
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Segundos (constante de tempo) usados para suavizar a orientação da cabeça. Faixa 0.0 .. 5.0.
 
-Suavização do movimento da cabeça (0 a 5).
+**Tipo:** float
+
+### recenterTime
+
+Segundos que o jogador deve olhar mais de 60 graus para baixo para o yaw ser recentralizado. 0 desliga. Faixa 0.0 .. 10.0.
+
+**Tipo:** float
+
+### recenter()
+
+Toma a direção atual como o yaw neutro.
 

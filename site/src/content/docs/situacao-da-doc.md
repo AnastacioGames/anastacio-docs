@@ -30,8 +30,8 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `EXP_BaseListWrapper` | 1 | 1 | 0 |  |
 | `EXP_PyObjectPlus` | 1 | 1 | 0 |  |
 | `EXP_Value` | 1 | 1 | 0 |  |
-| `KX_2DFilter` | 12 | 12 | 0 | 4 |
-| `KX_2DFilterManager` | 24 | 23 | 1 | 11 |
+| `KX_2DFilter` | 12 | 12 | 0 |  |
+| `KX_2DFilterManager` | 24 | 24 | 0 |  |
 | `KX_2DFilterOffScreen` | 4 | 4 | 0 |  |
 | `KX_AddObjectActuator` | 6 | 6 | 0 |  |
 | `KX_AnimationEvent` | 2 | 2 | 0 |  |
@@ -40,7 +40,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_BatchGroup` | 5 | 5 | 0 |  |
 | `KX_BlenderMaterial` | 20 | 20 | 0 |  |
 | `KX_BoundingBox` | 6 | 6 | 0 |  |
-| `KX_Camera` | 81 | 81 | 0 | 48 |
+| `KX_Camera` | 81 | 81 | 0 |  |
 | `KX_CameraActuator` | 6 | 6 | 0 |  |
 | `KX_ChangeColorActuator` | 3 | 3 | 0 |  |
 | `KX_CharacterWrapper` | 16 | 16 | 0 |  |
@@ -51,20 +51,20 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_CubeMap` | 0 | 0 | 0 |  |
 | `KX_DynamicActuator` | 2 | 2 | 0 |  |
 | `KX_EndObjectActuator` | 0 | 0 | 0 |  |
-| `KX_FontObject` | 17 | 17 | 0 | 10 |
+| `KX_FontObject` | 17 | 17 | 0 |  |
 | `KX_GameActuator` | 4 | 4 | 0 |  |
-| `KX_GameObject` | 227 | 227 | 0 | 70 |
+| `KX_GameObject` | 231 | 230 | 0 |  |
 | `KX_InputSystem` | 5 | 5 | 0 |  |
 | `KX_InputTable` | 4 | 4 | 0 |  |
 | `KX_LibLoadStatus` | 5 | 5 | 0 |  |
-| `KX_LightObject` | 26 | 26 | 0 | 1 |
-| `KX_LightningActuator` | 1 | 1 | 0 | 1 |
+| `KX_LightObject` | 26 | 26 | 0 |  |
+| `KX_LightningActuator` | 1 | 1 | 0 |  |
 | `KX_LodLevel` | 7 | 7 | 0 |  |
 | `KX_LodManager` | 3 | 3 | 0 |  |
 | `KX_Mesh` | 15 | 15 | 0 |  |
 | `KX_MeshBuilder` | 4 | 4 | 0 |  |
 | `KX_MeshBuilderSlot` | 15 | 15 | 0 |  |
-| `KX_MicrophoneSensor` | 6 | 6 | 0 | 6 |
+| `KX_MicrophoneSensor` | 6 | 6 | 0 |  |
 | `KX_MouseActuator` | 14 | 14 | 0 |  |
 | `KX_MouseFocusSensor` | 12 | 12 | 0 |  |
 | `KX_MovementSensor` | 2 | 2 | 0 |  |
@@ -74,46 +74,46 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_NetworkMessageSensor` | 4 | 4 | 0 |  |
 | `KX_ObjectActuator` | 18 | 18 | 0 |  |
 | `KX_ParentActuator` | 4 | 4 | 0 |  |
-| `KX_ParticleSystem` | 36 | 36 | 0 | 14 |
+| `KX_ParticleSystem` | 36 | 36 | 0 |  |
 | `KX_PlanarMap` | 1 | 1 | 0 |  |
 | `KX_PolyProxy` | 20 | 20 | 0 |  |
 | `KX_PythonComponent` | 5 | 1 | 0 |  |
 | `KX_PythonJoystick` | 15 | 15 | 0 |  |
 | `KX_PythonKeyboard` | 7 | 7 | 0 |  |
-| `KX_PythonMotion` | 11 | 11 | 0 | 4 |
+| `KX_PythonMotion` | 11 | 11 | 0 |  |
 | `KX_PythonMouse` | 8 | 8 | 0 |  |
 | `KX_RadarSensor` | 5 | 5 | 0 |  |
-| `KX_RaySensor` | 14 | 14 | 0 | 3 |
+| `KX_RaySensor` | 14 | 14 | 0 |  |
 | `KX_ReplaceMeshActuator` | 4 | 4 | 0 |  |
-| `KX_Scene` | 43 | 43 | 0 | 3 |
+| `KX_Scene` | 43 | 43 | 0 |  |
 | `KX_SceneActuator` | 4 | 4 | 0 |  |
 | `KX_SoundActuator` | 17 | 17 | 0 |  |
-| `KX_Speaker` | 42 | 41 | 1 | 1 |
+| `KX_Speaker` | 42 | 42 | 0 |  |
 | `KX_StateActuator` | 2 | 2 | 0 |  |
 | `KX_SteeringActuator` | 14 | 14 | 0 |  |
 | `KX_TextureRenderer` | 8 | 8 | 0 |  |
 | `KX_TrackToActuator` | 5 | 5 | 0 |  |
-| `KX_VRHeadSensor` | 6 | 6 | 0 | 6 |
-| `KX_VehicleWrapper` | 32 | 32 | 0 | 2 |
+| `KX_VRHeadSensor` | 6 | 6 | 0 |  |
+| `KX_VehicleWrapper` | 32 | 32 | 0 |  |
 | `KX_VertexProxy` | 28 | 28 | 0 |  |
-| `KX_VideoActuator` | 4 | 4 | 0 | 4 |
+| `KX_VideoActuator` | 4 | 4 | 0 |  |
 | `KX_VisibilityActuator` | 3 | 3 | 0 |  |
-| `KX_VoiceActuator` | 7 | 7 | 0 | 7 |
-| `KX_WorldInfo` | 37 | 37 | 0 | 15 |
+| `KX_VoiceActuator` | 7 | 7 | 0 |  |
+| `KX_WorldInfo` | 37 | 37 | 0 |  |
 | `SCA_2DFilterActuator` | 5 | 5 | 0 |  |
 | `SCA_ANDController` | 0 | 0 | 0 |  |
-| `SCA_ActuatorSensor` | 2 | 2 | 0 | 1 |
+| `SCA_ActuatorSensor` | 2 | 2 | 0 |  |
 | `SCA_AlwaysSensor` | 0 | 0 | 0 |  |
 | `SCA_AnimationEventSensor` | 0 | 0 | 0 |  |
 | `SCA_DelaySensor` | 5 | 5 | 0 |  |
 | `SCA_IController` | 4 | 4 | 0 |  |
-| `SCA_ILogicBrick` | 4 | 3 | 0 | 1 |
+| `SCA_ILogicBrick` | 4 | 3 | 0 |  |
 | `SCA_IObject` | 0 | 0 | 0 |  |
 | `SCA_ISensor` | 14 | 14 | 0 |  |
 | `SCA_InputEvent` | 8 | 8 | 0 |  |
 | `SCA_JoystickSensor` | 15 | 15 | 0 |  |
 | `SCA_KeyboardSensor` | 9 | 9 | 0 |  |
-| `SCA_MouseSensor` | 4 | 4 | 0 | 1 |
+| `SCA_MouseSensor` | 4 | 4 | 0 |  |
 | `SCA_NANDController` | 0 | 0 | 0 |  |
 | `SCA_NORController` | 0 | 0 | 0 |  |
 | `SCA_ORController` | 0 | 0 | 0 |  |
@@ -123,7 +123,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `SCA_RandomActuator` | 15 | 15 | 0 |  |
 | `SCA_RandomSensor` | 2 | 2 | 0 |  |
 | `SCA_VibrationActuator` | 8 | 8 | 0 |  |
-| `SCA_WaitActuator` | 4 | 4 | 0 | 4 |
+| `SCA_WaitActuator` | 4 | 4 | 0 |  |
 | `SCA_XNORController` | 0 | 0 | 0 |  |
 | `SCA_XORController` | 0 | 0 | 0 |  |
 | `Texture` | 24 | 5 | 0 |  |

@@ -1,8 +1,13 @@
-Um objeto de fonte.
-Mostra uma mensagem sobre a tecla de saída usando um objeto de fonte.
-O texto mostrado por este objeto de fonte.
-A resolução da fonte.
-Resoluções altas podem usar muita memória e travar.
-O tamanho (fator de escala) do objeto de fonte, a partir da origem dele (afeta a resolução do texto).
-Tamanhos grandes podem usar muita memória e travar.
-O tamanho (largura e altura) do texto atual, em unidades do Blender.
+Desenha uma sombra atrás do texto.
+Deslocamento da sombra.
+Cor RGBA da sombra.
+Nome da fonte no arquivo do jogo. Definir um nome desconhecido gera ValueError.
+Nome do dado de texto que guarda um atlas de bitmap. Um nome vazio usa o dado de texto do próprio objeto. Definir um nome desconhecido gera ValueError.
+Chave de tradução; o texto é traduzido de novo no próximo desenho.
+Usa a fonte do idioma atual.
+Tamanho da caixa de texto. Valores negativos contam como 0.
+Página atual do texto na caixa.
+Número de caracteres mostrados, -1 para todos.
+As linhas do texto depois da quebra (somente leitura).
+Número de páginas (somente leitura).
+Número de caracteres na página atual (somente leitura).

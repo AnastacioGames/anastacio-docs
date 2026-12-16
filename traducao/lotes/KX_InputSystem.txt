@@ -1,1 +1,14 @@
-Classe `Range.types.KX_InputSystem`.
+Os mapas de entrada do jogo, disponíveis em `Range.logic.inputSystem`. Cada mapa é um arquivo JSON da pasta `KeyMapping`, ao lado do arquivo do jogo, e guarda tabelas de entrada (ações) com suas ligações.
+Carrega de novo os arquivos JSON dos mapas, para que as mudanças feitas com `changeKeyMap`, `changeSensitivity` e `changeJoystickIndex` tenham efeito. É lento (a engine registra um aviso), então não chame a cada quadro.
+Muda a tecla de uma ligação **no arquivo JSON** do mapa (o arquivo é reescrito). Registra um erro e devolve False quando o mapa, a tabela, a ligação ou `keyType` não é encontrado, ou o arquivo não pode ser escrito.
+nome do mapa (o nome do arquivo sem `.json`).
+nome da tabela de entrada.
+nome da ligação.
+nome do campo da ligação que guarda a tecla.
+o novo código da tecla.
+True quando o arquivo foi salvo.
+Muda a sensibilidade de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
+a nova sensibilidade.
+Muda o índice do joystick de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.
+o novo índice do joystick.
+Os mapas carregados (somente leitura). Um dicionário `{nome do mapa: {nome da tabela: KX_InputTable}}`.

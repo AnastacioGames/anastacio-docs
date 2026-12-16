@@ -52,13 +52,9 @@ Method to multiply the distance to the camera.
 
 **Type:** float
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### updatePhysics
 
- <small>attribute</small>
+Also update the physics shape when the level of detail changes. Starts from the object's Update Physics LOD option.
 
-Also changes the physics mesh when the level of detail (LOD) changes.
+**Type:** boolean
 

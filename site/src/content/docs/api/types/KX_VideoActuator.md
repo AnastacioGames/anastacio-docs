@@ -3,7 +3,11 @@ title: "KX_VideoActuator"
 description: "Referência da classe Range.types.KX_VideoActuator"
 ---
 
-Classe `Range.types.KX_VideoActuator`.
+Classe base: [`SCA_IActuator`](../sca_iactuator/)
+
+
+
+Controla o Video Player de um objeto (play, pause, stop, seek). O objeto precisa de um Video Player (painel Video Player da aba Object); sem ele o atuador avisa uma vez e termina como falho.
 
 ```python
 # Pausa o vídeo de outro objeto.
@@ -30,33 +34,34 @@ act.useRelative = True
 cont.activate(act)
 ```
 
-
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### mode
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Comando enviado ao Video Player num evento positivo. Faixa 0 a 5:
 
-Ação sobre o Video Player: `0` Play, `1` Pause, `2` Toggle, `3` Stop, `4` Restart, `5` Seek.
+* 0 - tocar;
+* 1 - pausar;
+* 2 - alternar (pausa se está tocando, toca senão);
+* 3 - parar;
+* 4 - reiniciar (vai para 0 e toca);
+* 5 - ir para `seconds`.
 
-### object
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
-
-Objeto com o Video Player que o actuator controla (`KX_GameObject`, nome ou `None`).
+**Tipo:** integer
 
 ### seconds
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Tempo usado pelo modo seek, em segundos. Faixa -100000.0 a 100000.0.
 
-Posição em segundos usada pelo modo Seek.
+**Tipo:** float
 
 ### useRelative
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Quando True, o seek se move a partir da posição atual em vez de ir ao tempo absoluto.
 
-No modo Seek, se `True`, `seconds` é somado à posição atual em vez de ser absoluto.
+**Tipo:** boolean
+
+### object
+
+Objeto cujo Video Player é controlado. None significa o objeto dono do atuador.
+
+**Tipo:** `KX_GameObject` or None
 

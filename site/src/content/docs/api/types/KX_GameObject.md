@@ -495,6 +495,180 @@ A matriz de transformação do objeto no mundo. Matriz 4x4.
 
 **Tipo:** `mathutils.Matrix`
 
+### linearVelocity
+
+Velocidade linear. Nome legado: ler dá a velocidade local (como `localLinearVelocity`), mas definir ajusta a velocidade no mundo (como `worldLinearVelocity`). Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+### angularVelocity
+
+Velocidade angular. Nome legado: ler dá `localAngularVelocity`, mas definir ajusta `worldAngularVelocity`. Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+### activitycullingdistance
+
+Distância usada pelo culling de atividade da cena para este objeto (somente leitura).
+
+**Tipo:** float (read only)
+
+### animationEventManager
+
+O gerenciador de eventos de animação deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_AnimationEventManager or None (read only)
+
+### anisotropicFriction
+
+True quando o atrito anisotrópico está ligado no controlador de física. False quando o objeto não tem controlador de física.
+
+**Tipo:** boolean
+
+### anisotropicFrictionCoefficients
+
+Coeficientes de atrito [x, y, z] usados quando `anisotropicFriction` está ligado. Cada valor deve ser zero ou maior.
+
+**Tipo:** `mathutils.Vector`
+
+### hiddenFromCamera
+
+A câmera da qual este objeto fica escondido, ou None.
+
+**Tipo:** KX_Camera or None
+
+### parentRecursive
+
+O pai, o pai dele e assim por diante até a raiz (somente leitura).
+
+**Tipo:** list of `KX_GameObject` (read only)
+
+### particles
+
+O sistema de partículas de GPU deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+### particlesMix
+
+O segundo sistema de partículas (mix) deste objeto, ou None (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+### passIndex
+
+Índice de passe do objeto, 0..32767, enviado aos shaders de material junto com o objeto.
+
+**Tipo:** int
+
+### isDeformable
+
+True se Physics > Deform está ligado neste objeto (somente leitura).
+
+**Tipo:** boolean (read only)
+
+### fragments
+
+Nome do grupo de fragmentos criado quando o objeto quebra. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** string or None
+
+### burstSpeed
+
+Velocidade em m/s com que os fragmentos se afastam, 0..1000. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+### debrisLifetime
+
+Segundos que os fragmentos permanecem, 0..3600. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+### useBreakOnCollision
+
+O objeto quebra quando é atingido com força suficiente (veja `breakImpulse`). Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+### useInheritVelocity
+
+Os fragmentos herdam a velocidade do objeto. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+### impactImpulse
+
+Impulso que faz um objeto explosivo explodir no impacto, 0..100000. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** float
+
+### useExplodeOnImpact
+
+O objeto explosivo explode quando atingido com `impactImpulse`. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+### useChainReaction
+
+A explosão detona outros objetos explosivos. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+### dentImpulse
+
+Impulso que amassa o objeto, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+### useDentOnCollision
+
+O objeto amassa quando atingido com `dentImpulse`. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** boolean
+
+### bendAxis
+
+Eixo em torno do qual o objeto dobra: 'X', 'Y' ou 'Z'. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** string
+
+### bendAngle
+
+Ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+### bendMaxAngle
+
+Maior ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+### decal
+
+Objeto usado como decalque marcado nos amassados. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** KX_GameObject or None
+
+### decalSize
+
+Tamanho do decalque, 0.001..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+### decalLife
+
+Segundos que um decalque permanece, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+### maxDecals
+
+Número máximo de decalques no objeto, 1..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** int
+
 ### localLinearVelocity
 
 A velocidade linear local do objeto. [x, y, z]
@@ -524,6 +698,21 @@ A velocidade angular do objeto no mundo. [x, y, z]
 A gravidade do objeto. [x, y, z]
 
 **Tipo:** `mathutils.Vector`
+
+### net
+
+O lado de rede deste objeto (somente leitura). Cada leitura devolve um novo invólucro pequeno em volta do objeto, definido em `Range.network`. Ele tem:
+
+* `id`: o id de rede, `0` quando o objeto não é replicado.
+* `replicated`: `True` quando `id` não é `0`.
+* `owner`: o id do cliente dono, ou `None` (igual a `Range.network.owner(obj)`).
+* `isOwner`: `True` quando este peer é o dono do objeto.
+* `call(name, *args)`: chama um RPC registrado com este objeto como alvo (igual a `Range.network.call(name, *args, obj=obj)`).
+* `predict(fn)`: igual a `Range.network.predict(obj, fn)`.
+
+`Range.network` é importado a cada leitura, então guarde o resultado numa variável dentro de laços.
+
+**Tipo:** ObjectNet
 
 ### timeOffset
 
@@ -782,6 +971,24 @@ Quanto tempo a fumaça dura, relativo ao estilo (0.2 a 4).
 ### blastSpeed
 
 Força com que as partículas são lançadas, relativa ao tamanho (0.2 a 4).
+
+**Tipo:** float
+
+### useLightFlash
+
+Uma luz pontual pisca na explosão (uma luz compartilhada por toda a cena).
+
+**Tipo:** bool
+
+### flashStrength
+
+Intensidade do clarão, como multiplicador do preset de tamanho (0 a 10). 0 significa não definido: o clarão usa então a cor e a intensidade do estilo da explosão.
+
+**Tipo:** float
+
+### flashDuration
+
+Duração do clarão, como multiplicador do preset de tamanho (0.1 a 10).
 
 **Tipo:** float
 
@@ -1490,493 +1697,348 @@ Adiciona uma propriedade à lista de depuração.
 - **`debug`**: O estado de depuração; se não for passado, vale True.
   - tipo: boolean
 
-## Sem documentação da Range
+### lookAt(vect, axis=2, factor=1.0)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Alinha um eixo do objeto a uma direção. Um fator de 0 ou menos não faz nada e um fator acima de 1 conta como 1.
 
-### getCurvePoints()
-
- <small>método</small>
-
-`getCurvePoints(world=True)`: pontos da primeira spline de um objeto Curve, como lista de `Vector`. Coordenadas do mundo por padrão; `world=False` devolve em coordenadas locais. Lista vazia se o objeto não for uma curva.
+- **`vect`**: direção para onde olhar
+  - tipo: Vector
+- **`axis`**: eixo a alinhar, 0 X, 1 Y, 2 Z
+  - tipo: int
+- **`factor`**: quanto do caminho girar, 0..1
+  - tipo: float
 
 ### getTurnTo(other)
 
- <small>método</small>
+Obtém o vetor local deste objeto até outro ponto ou objeto.
 
-Vetor local deste objeto até outro objeto ou ponto. Útil para saber para que lado virar.
+- **`other`**: alvo
+  - tipo: Vector or KX_GameObject
 
-**Retorna:** `Vector`
+**Tipo do retorno:** Vector
 
-### getVehicle()
+### getCurvePoints(world=True)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
+Amostra a primeira spline de um objeto curva. Vazio quando o objeto não é uma curva.
 
-O veículo criado pelo painel Vehicle deste objeto, ou `None`.
+- **`world`**: espaço do mundo, ou espaço local quando False
+  - tipo: boolean
 
-**Retorna:** `KX_VehicleWrapper`
-
-### getVehicleGearboxType()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Tipo de câmbio configurado no painel Vehicle.
-
-**Retorna:** `int`
-
-### getVehicleGearRatios()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Relações das marchas configuradas no painel Vehicle.
-
-**Retorna:** `tuple`
-
-### getVehicleMaxRPM()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Rotação máxima do motor configurada no painel Vehicle.
-
-**Retorna:** `float`
-
-### getVehicleMaxTorque()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Torque máximo do motor configurado no painel Vehicle.
-
-**Retorna:** `float`
-
-### getVehicleSteeringWheel()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Objeto do volante configurado no painel Vehicle, ou `None`.
-
-**Retorna:** `KX_GameObject`
-
-### is_playing_take()
-
- <small>método</small>
-
-`True` enquanto um Take do Rec Play move este objeto.
-
-**Retorna:** `bool`
-
-### lookAt(vect, axis=2, factor=1.0)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Vira o objeto para que o eixo `axis` (0=X, 1=Y, 2=Z) aponte na direção `vect`. `factor` abaixo de 1 vira só uma parte (suaviza).
-
-### play_take(name)
-
- <small>método</small>
-
-Toca o que um Take do Rec Play gravou deste objeto. `False` se não gravou nada dele.
-
-**Retorna:** `bool`
-
-### resumeAnimations()
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Retoma as animações pausadas por `suspendAnimations()`.
-
-### setActionLayerSpeed(layer, speed)
-
- <small>método</small>
-
-Muda a velocidade da ação que toca na camada `layer`.
-
-### setActionLayerWeight(layer, layerWeight)
-
- <small>método</small>
-
-Muda o peso (0 a 1) da camada de animação `layer`.
-
-### setCcdMotionThreshold(threshold)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Velocidade a partir da qual a detecção contínua de colisão (CCD) entra, evitando que objetos rápidos atravessem paredes.
-
-### setCcdSweptSphereRadius(radius)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Raio da esfera usada pela detecção contínua de colisão (CCD).
-
-### setHalfAnimations(enabled)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Com `True`, atualiza as animações do objeto em frames alternados, para economizar CPU.
-
-### setSoftAnchorsHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez das âncoras.
-
-### setSoftAngularStiffness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez angular.
-
-### setSoftClusterSolverIterations(iterations)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): iterações do solver de clusters.
-
-### setSoftContactsHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez dos contatos.
-
-### setSoftDampingCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): amortecimento.
-
-### setSoftDragCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): arrasto do ar.
-
-### setSoftDriftSolverIterations(iterations)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): iterações do solver de deriva.
-
-### setSoftDynamicFrictionCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): atrito dinâmico.
-
-### setSoftKineticContactsHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez do contato com objetos cinemáticos.
-
-### setSoftLiftCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): sustentação (lift).
-
-### setSoftLinearStiffness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez linear.
-
-### setSoftPoseMatching(enabled)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): liga a tentativa de voltar à forma original.
-
-### setSoftPoseMatchingCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): força com que volta à forma original.
-
-### setSoftPositionSolverIterations(iterations)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): iterações do solver de posição.
-
-### setSoftPressureCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): pressão interna (efeito balão).
-
-### setSoftRigidContactsHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez do contato com corpos rígidos.
-
-### setSoftVelocitiesCorrectionFactor(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): fator de correção das velocidades.
-
-### setSoftVelocitySolverIterations(iterations)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): iterações do solver de velocidade.
-
-### setSoftVolume(volume)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): volume que o corpo tenta manter.
-
-### setSoftVolumeConversationCoefficient(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): conservação de volume.
-
-### setSoftVsKineticHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez contra corpos cinemáticos (clusters).
-
-### setSoftVsKineticImpulseSplitCluster(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): divisão de impulso contra corpos cinemáticos (clusters).
-
-### setSoftVsRigidHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez contra corpos rígidos (clusters).
-
-### setSoftVsRigidImpulseSplitCluster(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): divisão de impulso contra corpos rígidos (clusters).
-
-### setSoftVsSoftHardness(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): rigidez contra outros corpos moles (clusters).
-
-### setSoftVsSoftImpulseSplitCluster(value)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Física de corpo mole (soft body): divisão de impulso contra outros corpos moles (clusters).
-
-### setVehicleGearRatios(relacoes)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Troca as relações de marcha do veículo. Recebe uma lista de números, uma por marcha.
-
-### setVehicleMaxRPM(valor)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Muda em jogo a rotação máxima (RPM) do motor do veículo (número >= 0).
-
-### setVehicleMaxTorque(valor)
-
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
-
-Muda em jogo o torque máximo do motor do veículo deste objeto (número >= 0).
-
-### stop_take()
-
- <small>método</small>
-
-Para o Take deste objeto e o devolve à lógica e à física.
-
-### strikeLightning(bolt=True)
-
- <small>método</small>
-
-um raio cai agora (a chuva precisa estar ligada)
+**Tipo do retorno:** list of Vectors
 
 ### suspendAnimations()
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
+Suspende as ações deste objeto. Não faz nada se ele nunca tocou uma ação.
 
-Pausa todas as animações do objeto até `resumeAnimations()`.
+### resumeAnimations()
 
-### activitycullingdistance
+Retoma as ações suspensas por `suspendAnimations`.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+### setHalfAnimations(value)
 
-Distância deste objeto até a câmera calculada pelo Activity Culling.
+Atualiza as animações deste objeto só a cada dois quadros.
 
-### angularVelocity
+- **`value`**: True para ligar
+  - tipo: boolean
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+### setActionLayerSpeed(layer, speed=0.0)
 
-Velocidade angular. Lê em coordenadas locais e escreve em coordenadas do mundo.
+Muda a velocidade de uma camada de ação.
 
-### animationEventManager
+- **`layer`**: índice da camada
+  - tipo: int
+- **`speed`**: nova velocidade
+  - tipo: float
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+### setActionLayerWeight(layer, layerWeight=0.0)
 
-Gerenciador dos eventos de animação do objeto (`KX_AnimationEventManager`).
+Muda o peso de uma camada de ação.
 
-### anisotropicFriction
+- **`layer`**: índice da camada
+  - tipo: int
+- **`layerWeight`**: novo peso
+  - tipo: float
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+### play_take(name)
 
-Liga o atrito diferente por eixo (anisotrópico).
+Toca o que uma gravação do Rec Play registrou deste objeto.
 
-### anisotropicFrictionCoefficients
+- **`name`**: nome da gravação, veja `KX_Scene.takes`
+  - tipo: string
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** boolean
 
-Atrito `[x, y, z]` em cada eixo quando `anisotropicFriction` está ligado.
+**Retorna:** False se a gravação não registrou nada deste objeto
 
-### bendAngle
+### is_playing_take()
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+True enquanto uma gravação do Rec Play move este objeto.
 
-Quanto o objeto entorta a cada impacto.
+**Tipo do retorno:** boolean
 
-### bendAxis
+### stop_take()
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Para a gravação deste objeto e devolve o objeto à lógica e à física.
 
-Eixo em que o objeto entorta: `'X'`, `'Y'` ou `'Z'`.
+### strikeLightning(bolt=True)
 
-### bendMaxAngle
+Um raio que cai agora dentro da área deste Empty (Object Data > Lightning). Gera TypeError quando o objeto não é um emissor de raios.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`bolt`**: False dá só um clarão na nuvem
+  - tipo: boolean
 
-Ângulo máximo que o objeto pode entortar.
+### setCcdMotionThreshold(value)
 
-### burstSpeed
+Define o limite de movimento da detecção contínua de colisão.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
 
-Velocidade com que os fragmentos saem quando o objeto quebra.
+### setCcdSweptSphereRadius(value)
 
-### debrisLifetime
+Define o raio da esfera varrida usada pela detecção contínua de colisão.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
 
-Tempo de vida dos fragmentos depois da quebra.
+### getVehicle()
 
-### decal
+A constraint de veículo deste objeto.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** KX_VehicleWrapper or None
 
-Objeto usado como decalque de arranhão nas colisões, ou `None`. Precisa ser um objeto do arquivo da cena.
+### setVehicleMaxRPM(value)
 
-### decalLife
+Define o RPM máximo do motor do preset de veículo.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`value`**: RPM
+  - tipo: float
 
-Tempo de vida de cada decalque.
+### getVehicleMaxRPM()
 
-### decalSize
+RPM máximo do motor.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** float
 
-Tamanho dos decalques.
+### setVehicleMaxTorque(value)
 
-### dentImpulse
+Define o torque máximo do motor do preset de veículo.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`value`**: torque
+  - tipo: float
 
-Impulso mínimo de colisão para amassar o objeto.
+### getVehicleMaxTorque()
 
-### fragments
+Torque máximo do motor.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** float
 
-Nome do grupo com os fragmentos usados quando o objeto quebra, ou `None`. Só em objetos destrutíveis; senão levanta `AttributeError`.
+### setVehicleGearRatios(ratios)
 
-### hiddenFromCamera
+Define as relações de marcha.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`ratios`**: números finitos
+  - tipo: list of float
 
-Câmera que não deve mostrar este objeto (ex.: o próprio carro no split screen), ou `None`.
+### getVehicleGearRatios()
 
-### impactImpulse
+As relações de marcha.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** tuple of float
 
-Impulso mínimo de colisão para um objeto explosivo detonar.
+### getVehicleGearboxType()
 
-### isDeformable
+O tipo de câmbio do preset de veículo.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+**Tipo do retorno:** int
 
-`True` se o objeto tem as configurações de deformação ligadas (amassar, entortar, decalques).
+### getVehicleSteeringWheel()
 
-### linearVelocity
+O objeto do volante, procurado primeiro entre os filhos deste objeto.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+**Tipo do retorno:** KX_GameObject or None
 
-Velocidade linear. Lê em coordenadas locais e escreve em coordenadas do mundo.
+### setSoftVolume(value)
 
-### maxDecals
+Soft body: volume.
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+- **`value`**: 0.0 .. 1.0
+  - tipo: float
 
-Número máximo de decalques ao mesmo tempo neste objeto.
+Os métodos de soft body abaixo escrevem a configuração de soft body do Bullet deste objeto e não fazem nada sem um controlador de física.
 
-### parentRecursive
+### setSoftLinearStiffness(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+Soft body: rigidez linear.
 
-Lista de todos os pais acima do objeto, do mais próximo ao mais distante.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### particles
+### setSoftAngularStiffness(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+Soft body: rigidez angular.
 
-Sistema de partículas do objeto (`KX_ParticleSystem`), ou `None`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### particlesMix
+### setSoftVsRigidHardness(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo · só leitura</small>
+Soft body: dureza contra corpos rígidos (só cluster).
 
-Segundo sistema de partículas (mistura) do objeto, ou `None`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### passIndex
+### setSoftVsKineticHardness(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: dureza contra corpos cinemáticos (só cluster).
 
-Pass Index do objeto, usado para separar objetos em filtros e efeitos.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### useBreakOnCollision
+### setSoftVsSoftHardness(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: dureza contra outros soft bodies (só cluster).
 
-Se o objeto quebra ao colidir.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### useChainReaction
+### setSoftVsRigidImpulseSplitCluster(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: divisão de impulso contra corpos rígidos (só cluster).
 
-Se a explosão deste objeto detona outros explosivos por perto.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### useDentOnCollision
+### setSoftVsKineticImpulseSplitCluster(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: divisão de impulso contra corpos cinemáticos (só cluster).
 
-Se o objeto amassa ao colidir.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### useExplodeOnImpact
+### setSoftVsSoftImpulseSplitCluster(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: divisão de impulso contra soft bodies (só cluster).
 
-Se o objeto explosivo detona ao sofrer um impacto acima de `impactImpulse`.
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
 
-### useInheritVelocity
+### setSoftDampingCoefficient(value)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+Soft body: coeficiente de amortecimento. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
 
-Se os fragmentos herdam a velocidade do objeto ao quebrar.
+- **`value`**: float
+  - tipo: float
+
+### setSoftDynamicFrictionCoefficient(value)
+
+Soft body: coeficiente de atrito dinâmico. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftPoseMatchingCoefficient(value)
+
+Soft body: coeficiente de pose matching. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftRigidContactsHardness(value)
+
+Soft body: dureza dos contatos rígidos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftKineticContactsHardness(value)
+
+Soft body: dureza dos contatos cinéticos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftContactsHardness(value)
+
+Soft body: dureza dos contatos macios. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftAnchorsHardness(value)
+
+Soft body: dureza das âncoras. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftVelocitiesCorrectionFactor(value)
+
+Soft body: fator de correção das velocidades (Baumgarte). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftDragCoefficient(value)
+
+Soft body: coeficiente de arrasto (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftLiftCoefficient(value)
+
+Soft body: coeficiente de sustentação (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftPressureCoefficient(value)
+
+Soft body: coeficiente de pressão. O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftVolumeConversationCoefficient(value)
+
+Soft body: coeficiente de conservação de volume (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+### setSoftPoseMatching(value)
+
+Soft body: liga o pose (shape) matching.
+
+- **`value`**: True para ligar
+  - tipo: boolean
+
+### setSoftVelocitySolverIterations(value)
+
+Soft body: número de iterações do solver de velocidade. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+### setSoftPositionSolverIterations(value)
+
+Soft body: número de iterações do solver de posição. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+### setSoftDriftSolverIterations(value)
+
+Soft body: número de iterações do solver de drift. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+### setSoftClusterSolverIterations(value)
+
+Soft body: número de iterações do solver de cluster. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
 

@@ -1,3 +1,51 @@
-Oito (8) pontos dos cantos da caixa (em coordenadas do mundo), ou um `KX_GameObject` para testar a caixa delimitadora dele no mundo.
-Para testar um objeto do jogo, passe o próprio objeto. É o mesmo que passar os cantos dele no mundo, vindos de `getBoundBoxCorners`:
-mesmo resultado:
+Onde a câmera foca: 0 Manual, 1 Object, 2 Property, 3 Auto (o objeto sob o ponto de mira, achado por um raio de física). Limitado a 0..3. Padrão 0.
+Alvo do modo de foco Object (o mesmo objeto do `dof_object` da câmera).
+Nome da propriedade de jogo usada pelo modo de foco Property: o objeto mais próximo cuja propriedade é verdadeira (um bool true ou um número diferente de 0) é o alvo. No máximo 63 caracteres.
+O objeto que está em foco neste quadro, ou None.
+Posição no mundo do ponto de foco.
+Distância de foco suavizada em metros, medida ao longo do eixo da câmera.
+Ponto de foco na tela, 0..1 com Y a partir do topo (como `getScreenPosition`).
+True quando há um alvo ou ponto de foco real, False quando a câmera volta para `focusManualDistance`.
+Distância de foco em metros usada pelo modo Manual e como reserva quando não há alvo. Mínimo 0. Começa com a Focus Distance da própria câmera.
+Profundidade em metros que fica nítida em volta do ponto de foco. Mínimo 0, padrão 2.
+Segundos que a distância de foco leva para chegar a um novo valor. Faixa 0..10, padrão 0.2.
+Rastreamento da câmera: 0 Off, 1 Look At (a câmera só gira em direção ao alvo, suavizado), 2 Drone (Look At mais flutuação e inclinação nas curvas). Precisa do modo de foco Object ou Property. Limitado a 0..2, padrão 0.
+Segundos (constante de tempo) que a rotação leva para seguir o alvo; a mesma velocidade em qualquer taxa de quadros. Faixa 0..10, padrão 0.25.
+Ângulo máximo em radianos a partir da orientação própria da câmera. 0 significa sem limite. Faixa 0..3.1416.
+Fração da tela em volta do centro dentro da qual a câmera não gira. Faixa 0..0.5, padrão 0.
+Onde o alvo fica na tela, sendo (0, 0) o centro; um Y negativo põe o alvo mais baixo. Cada valor em -0.5..0.5.
+Intensidade do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+Frequência do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+Quanto a câmera inclina nas curvas no modo Drone. Faixa 0..5, padrão 0.3.
+A orientação que é desenhada: a orientação base mais o rastreamento mais o roll do tremor. `worldOrientation` não é alterada pelo rastreamento.
+Direção no mundo para onde a câmera olha, incluindo head tracking e rastreamento. Use com raios no estilo `getScreenRay` para mirar com o olhar.
+Liga o efeito Depth of Field (bokeh).
+Liga o Speed Blur radial, que cresce com a velocidade da câmera.
+Liga o desfoque na direção em que a câmera gira.
+Mantém a faixa de foco (por exemplo o carro) fora do Speed Blur e do Directional Blur.
+Transforma o disco do bokeh em formato de olho de gato perto das bordas da tela (precisa de `useDof`).
+Liga a aberração cromática (franjas de cor nas bordas).
+Faz a aberração cromática crescer com a velocidade da câmera.
+Liga a vinheta (cantos escuros) e a distorção olho de peixe.
+Faz o tremor também inclinar (roll) um pouco a câmera.
+Keep Horizon: o rastreamento não inclina a câmera.
+Qualidade do Depth of Field: 0 Low (2 anéis), 1 Medium (3 anéis), 2 High (5 anéis). Limitado a 0..2, padrão 1.
+Raio máximo do desfoque do Depth of Field em pixels. Faixa 0..32, padrão 6.
+Intensidade do Speed Blur. Faixa 0..2, padrão 0.5.
+Velocidade da câmera em m/s em que o Speed Blur chega à força total. Faixa 0.1..1000, padrão 40.
+Um valor de 0 ou mais substitui `cameraSpeed` no Speed Blur e na aberração cromática; -1 volta à velocidade automática.
+Velocidade em m/s da câmera desenhada, suavizada.
+Intensidade do Directional Blur. Faixa 0..2, padrão 0.5.
+Comprimento máximo do Directional Blur. Faixa 0..0.2, padrão 0.05.
+Intensidade do bokeh de olho de gato. Faixa 0..1, padrão 0.5.
+Intensidade da aberração cromática. Faixa 0..5, padrão 0.5.
+Intensidade da vinheta. Faixa 0..1, padrão 0.4.
+Raio da vinheta. Faixa 0..2, padrão 0.75.
+Distorção olho de peixe: positivo é barril, negativo é almofada. Faixa -1..1, padrão 0.
+Deslocamento do tremor: o deslocamento da lente é trauma ao quadrado vezes esta amplitude. Faixa 0..0.5, padrão 0.02.
+Frequência do ruído do tremor. Faixa 0..60, padrão 15.
+Trauma perdido por segundo quando `shake` foi chamado sem duração. Faixa 0..20, padrão 1.5.
+Trauma atual do tremor, 0..1. Soma com o terremoto do World.
+Adiciona tremor de câmera, somado ao terremoto do World. Com duração, o tremor some nesse tempo; sem duração, diminui a `shakeDecay` por segundo.
+quantidade de tremor a adicionar, 0..1
+segundos até o tremor acabar, 0 para usar `shakeDecay`

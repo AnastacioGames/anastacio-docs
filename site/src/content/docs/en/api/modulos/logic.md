@@ -127,10 +127,10 @@ See the actuator's reference for available methods
 * `KX_NetworkMessageActuator`
 * `KX_ObjectActuator`
 * `KX_ParentActuator`
-* `KX_SCA_AddObjectActuator`
-* `KX_SCA_DynamicActuator`
-* `KX_SCA_EndObjectActuator`
-* `KX_SCA_ReplaceMeshActuator`
+* `KX_AddObjectActuator`
+* `KX_DynamicActuator`
+* `KX_EndObjectActuator`
+* `KX_ReplaceMeshActuator`
 * `KX_SceneActuator`
 * `KX_SoundActuator`
 * `KX_StateActuator`
@@ -171,11 +171,11 @@ only python built in types such as int/string/bool/float/tuples/lists can be sav
 
 ### keyboard
 
-The current keyboard wrapped in an `SCA_PythonKeyboard` object.
+The current keyboard wrapped in an `KX_PythonKeyboard` object.
 
 ### mouse
 
-The current mouse wrapped in an `SCA_PythonMouse` object.
+The current mouse wrapped in an `KX_PythonMouse` object.
 
 ### motion
 
@@ -183,7 +183,7 @@ Device motion sensors (gyroscope, accelerometer, tilt) wrapped in a `KX_PythonMo
 
 ### joysticks
 
-A list of attached `SCA_PythonJoystick`.
+A list of attached `KX_PythonJoystick`.
 The list size is the maximum number of supported joysticks.
 If no joystick is available for a given slot, the slot is set to None.
 
@@ -1013,7 +1013,7 @@ Set force field along positive Z axis
 
 ## Dynamic Actuator
 
-See `Range.types.KX_SCA_DynamicActuator`
+See `Range.types.KX_DynamicActuator`
 
 ### KX_DYN_RESTORE_DYNAMICS
 
@@ -1582,7 +1582,7 @@ Material blend factor: zero (ignores the color). Used in setBlending().
 
 ## Input Status
 
-See `Range.types.SCA_PythonKeyboard`, `Range.types.SCA_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
+See `Range.types.KX_PythonKeyboard`, `Range.types.KX_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
 
 ### KX_INPUT_NONE
 

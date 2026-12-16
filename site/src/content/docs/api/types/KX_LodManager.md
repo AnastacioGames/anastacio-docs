@@ -52,13 +52,9 @@ Multiplicador da distância até a câmera.
 
 **Tipo:** float
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### updatePhysics
 
- <small>atributo</small>
+Atualiza também a forma de física quando o nível de detalhe muda. Começa com a opção Update Physics LOD do objeto.
 
-Também troca a malha de física quando o nível de detalhe (LOD) muda.
+**Tipo:** boolean
 

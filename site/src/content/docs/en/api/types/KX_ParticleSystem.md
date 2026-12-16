@@ -3,11 +3,16 @@ title: "KX_ParticleSystem"
 description: "Range.types.KX_ParticleSystem class reference"
 ---
 
+Base class: [`EXP_PyObjectPlus`](../exp_pyobjectplus/)
+
 :::tip[See also]
 [`KX_GameObject`](../../types/kx_gameobject/), [`KX_Scene`](../../types/kx_scene/)
 :::
 
-Class `Range.types.KX_ParticleSystem`.
+
+
+GPU particle emitter of an object. Get it from `KX_GameObject.particles` (or `KX_GameObject.particlesMix`).
+It follows the object: when the object is freed, reading or writing any attribute raises `SystemError`.
 
 ```python
 # Change the fire of the object while the game runs.
@@ -40,225 +45,217 @@ particles = Range.logic.getCurrentController().owner.particles
 particles.enabled = False
 ```
 
-
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### burst()
 
- <small>method</small>
-
-Releases all particles at once on the next frame. Only on emitters with `burstMode` on.
-
-### billboardMode
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-How particles face the camera: `'FULL'` or `'VERTICAL'` (rotates only on the vertical axis).
-
-### blendMode
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-How particles blend with the scene: `'ALPHA'` or `'ADDITIVE'`. An unknown value raises `ValueError`.
-
-### burstInterval
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Interval in seconds between automatic bursts in burst mode.
-
-### burstMode
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-`True` emits in bursts (explosions); `False` emits continuously.
-
-### collisionBounce
-
- <small>attribute</small>
-
-How much a particle bounces when it hits (0 = no bounce).
-
-### collisionFriction
-
- <small>attribute</small>
-
-Particle friction when sliding after a hit.
-
-### collisionHeight
-
- <small>attribute</small>
-
-Ground plane height when `collisionMode` is 1.
-
-### collisionMode
-
- <small>attribute</small>
-
-Particle collision: 0 none, 1 ground plane, 2 with what is on screen (screen-space).
-
-### color
-
- <small>attribute</small>
-
-Initial particle color `[r, g, b, a]`.
-
-### debugUI
-
- <small>attribute · read-only</small>
-
-`True` when the particle system debug panel is open.
-
-### drag
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Air resistance: how much particles slow down over time.
-
-### emissionAngle
-
- <small>attribute</small>
-
-Emission cone opening, in degrees.
-
-### emissionDirection
-
- <small>attribute</small>
-
-Direction `[x, y, z]` particles are emitted in.
-
-### emissionMode
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Emission mode: `'CONTINUOUS'` or `'BURST'` (all at once). `burstMode` follows this value.
-
-### emitterPosition
-
- <small>attribute</small>
-
-Emitter position `[x, y, z]` relative to the object.
-
-### emitterRadius
-
- <small>attribute</small>
-
-Radius of the area particles spawn from.
+Births the whole particle pool at once on the next frame. Only has an effect on emitters in burst mode (`emissionMode` `'BURST'`).
 
 ### enabled
 
- <small>attribute</small>
+Turns the simulation and the drawing on or off, independent of the visibility of the owner object.
 
-Turns emission on or off.
-
-### endColor
-
- <small>attribute</small>
-
-Particle color `[r, g, b, a]` at the end of its life (the color fades from `color` to it).
-
-### endSize
-
- <small>attribute</small>
-
-Particle size at the end of its life.
-
-### flipbook
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Flipbook animation of the particle texture, as a `(columns, rows, cycles, random)` tuple. When assigning, `cycles` (default 1.0) and `random` (default `False`) are optional: `ps.flipbook = (4, 4)`.
-
-### fragmentShaderPath
-
- <small>attribute</small>
-
-Path to your own `.glsl` to draw the particles. Empty goes back to the default look.
-
-### gravity
-
- <small>attribute</small>
-
-Gravity applied to particles.
-
-### lifetime
-
- <small>attribute</small>
-
-Lifetime of each particle, in seconds.
+**Type:** boolean
 
 ### particleCount
 
- <small>attribute</small>
+Size of the particle pool. Must be a positive integer; setting it resizes the pool (`RuntimeError` if that fails).
 
-Maximum number of live particles.
+**Type:** integer
 
-### size
+### lifetime
 
- <small>attribute</small>
+Life of each particle, in seconds.
 
-Initial particle size.
+**Type:** float
 
-### texture
+### gravity
 
- <small>attribute</small>
+Acceleration applied to the particles.
 
-Path of the image used on particles. Empty removes the texture.
+**Type:** `mathutils.Vector` (3 values)
 
-### useBackfaceCulling
+### drag
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Velocity lost per second (the velocity is multiplied by `exp(-drag * dt)`).
 
-Whether particles stop being drawn when seen from behind.
-
-### useDebugUi
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Shows the emitter debug panel during the game.
-
-### useObjectRotation
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-`True` makes gravity, velocity, direction, offset and the vortex axis follow the owner object rotation.
-
-### useVortex
-
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
-
-Turns on the vortex: particles rise spinning around the emitter.
+**Type:** float
 
 ### velocity
 
- <small>attribute</small>
+Base velocity of a new particle.
 
-Initial particle velocity.
+**Type:** `mathutils.Vector` (3 values)
 
 ### velocityRandomness
 
- <small>attribute</small>
+Random variation around `velocity`. Used when `emissionAngle` is 180 or more.
 
-Random variation of the initial velocity (0 = all the same).
+**Type:** float
+
+### emitterPosition
+
+Offset of the emission point from the owner object, in local space (it does not drift when the object moves).
+
+**Type:** `mathutils.Vector` (3 values)
+
+### emitterRadius
+
+Radius of the emission area.
+
+**Type:** float
+
+### emissionDirection
+
+Axis of the emission cone.
+
+**Type:** `mathutils.Vector` (3 values)
+
+### emissionAngle
+
+Half-angle of the emission cone, in degrees. 180 or more (default) keeps the plain emission around `velocity`.
+
+**Type:** float
+
+### emissionMode
+
+`'CONTINUOUS'` or `'BURST'`. Same switch as `burstMode`.
+
+**Type:** string
+
+### burstMode
+
+True for burst emission: the pool starts dead and is born all at once after `burst`.
+
+**Type:** boolean
+
+### burstInterval
+
+Seconds between automatic bursts. 0 or less means only `burst` makes a burst.
+
+**Type:** float
+
+### size
+
+Size of the billboards at birth.
+
+**Type:** float
+
+### endSize
+
+Size at the end of the life. Equal to `size` until a script changes it, so there is no gradient by default.
+
+**Type:** float
+
+### color
+
+Color (RGBA) at birth.
+
+**Type:** `mathutils.Vector` (4 values)
+
+### endColor
+
+Color at the end of the life. Equal to `color` until a script changes it.
+
+**Type:** `mathutils.Vector` (4 values)
+
+### texture
+
+File path of the sprite texture. Empty string clears it (procedural round mask). Setting it loads the image (`ValueError` if it cannot be loaded).
+
+**Type:** string
+
+### flipbook
+
+Sprite sheet as `(columns, rows, cycles, random_start)`. Setting accepts `(columns, rows)` or the full tuple. `(1, 1, ...)` is a plain texture.
+
+**Type:** tuple (int, int, float, bool)
+
+### fragmentShaderPath
+
+Path of a `.glsl` file with the body of the fragment shader, replacing the default look. Empty string restores the default. The file is reloaded when it changes on disk. A file that does not compile raises `ValueError`.
+
+**Type:** string
+
+### blendMode
+
+`'ALPHA'` or `'ADDITIVE'`.
+
+**Type:** string
+
+### billboardMode
+
+`'CAMERA_FACING'`, `'VERTICAL'` or `'HORIZONTAL'`.
+
+**Type:** string
+
+### useBackfaceCulling
+
+Hides the quads seen from behind (useful with `'VERTICAL'` and `'HORIZONTAL'` billboards).
+
+**Type:** boolean
+
+### useObjectRotation
+
+Gravity, velocity, emission direction, emitter offset and the vortex axis follow the rotation of the owner object.
+
+**Type:** boolean
+
+### collisionMode
+
+0 - none, 1 - ground plane, 2 - screen space. Any other value raises `ValueError`.
+
+**Type:** integer
+
+### collisionHeight
+
+Height of the ground plane used by `collisionMode` 1.
+
+**Type:** float
+
+### collisionBounce
+
+Bounce of the particles when they collide.
+
+**Type:** float
+
+### collisionFriction
+
+Friction of the particles when they collide.
+
+**Type:** float
+
+### useVortex
+
+Spins the particles around the Z axis of the emitter, as a funnel.
+
+**Type:** boolean
 
 ### vortexHeight
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Height of the vortex funnel.
 
-Vortex height.
+**Type:** float
 
 ### vortexRadiusTop
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Radius of the funnel at `vortexHeight`.
 
-Vortex radius at the top.
+**Type:** float
 
 ### vortexRotationSpeed
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Turns per second around the axis.
 
-Vortex rotation speed.
+**Type:** float
+
+### useDebugUi
+
+Shows this emitter in the particle debug window.
+
+**Type:** boolean
+
+### debugUI
+
+Whether "Live Debug UI" was checked on the emitter when the scene was converted (read-only).
+
+**Type:** boolean
 

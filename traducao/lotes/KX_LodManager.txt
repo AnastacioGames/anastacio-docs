@@ -1,3 +1,1 @@
-Esta classe tem a lista de todos os níveis de detalhe usados por um game object.
-Devolve a lista de todos os níveis de detalhe do lod manager.
-Multiplicador da distância até a câmera.
+Atualiza também a forma de física quando o nível de detalhe muda. Começa com a opção Update Physics LOD do objeto.

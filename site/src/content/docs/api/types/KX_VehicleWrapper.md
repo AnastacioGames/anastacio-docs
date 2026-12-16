@@ -220,115 +220,132 @@ Define a máscara do ray cast.
 
 **Tipo:** bitfield
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### getCoordinateSystem()
-
- <small>método</small>
-
-Eixos `(direita, cima, frente)` do veículo (0=X, 1=Y, 2=Z).
-
-**Retorna:** `tuple`
-
 ### getCurrentSpeedKmh()
-
- <small>método</small>
 
 Velocidade atual em km/h.
 
-**Retorna:** `float`
+**Tipo do retorno:** float
 
 ### getCurrentSpeedMps()
 
- <small>método</small>
+Velocidade atual em m/s.
 
-Velocidade atual em metros por segundo.
-
-**Retorna:** `float`
+**Tipo do retorno:** float
 
 ### getForwardVector()
 
- <small>método</small>
+A direção para a frente do veículo.
 
-Direção da frente do veículo, no mundo.
+**Tipo do retorno:** `mathutils.Vector`
 
-**Retorna:** `Vector`
+### getCoordinateSystem()
 
-### getWheelConfig(wheelIndex)
+Os índices dos eixos (direita, cima, frente) do chassi.
 
- <small>método</small>
+**Tipo do retorno:** tuple of 3 ints
 
-Configuração da roda: `connectionPoint`, `downDirection`, `axleDirection`, `suspensionRestLength`, `wheelRadius`, `hasSteering` e `isDriveWheel`.
+### setCoordinateSystem(rightIndex, upIndex, forwardIndex)
 
-**Retorna:** `dict`
+Define os eixos do chassi. Os três índices devem ser uma permutação de (0, 1, 2).
 
-### getWheelState(wheelIndex)
+- **`rightIndex`**: índice do eixo
+  - tipo: int
+- **`upIndex`**: índice do eixo
+  - tipo: int
+- **`forwardIndex`**: índice do eixo
+  - tipo: int
 
- <small>método</small>
-
-Estado da roda neste tick: posição e orientação no mundo, `rotation`, `isInContact`, ponto e normal do contato, `suspensionForce` e mais.
-
-**Retorna:** `dict`
-
-### loadPreset(path)
-
- <small>método</small>
-
-Carrega um preset de veículo (arquivo) e aplica neste veículo.
-
-### rebuildPreset(path, wheelObjects)
-
- <small>método</small>
-
-Recria as rodas a partir do preset, usando os objetos dados (um por roda). Use Empties com física **No Collision** como rodas.
+**Erro:** quando não são uma permutação de (0, 1, 2)
 
 ### resetSuspension()
 
- <small>método</small>
+Reinicia a suspensão do veículo.
 
-Volta a suspensão ao estado de repouso (útil depois de teleportar o carro).
+### getWheelConfig(wheelIndex)
 
-### savePreset(path)
+A configuração de uma roda.
 
- <small>método</small>
+- **`wheelIndex`**: índice da roda
+  - tipo: int
 
-Salva a configuração atual do veículo num arquivo de preset.
+**Tipo do retorno:** dict
 
-### setCoordinateSystem(right, up, forward)
+**Retorna:** um dict com index, connectionPoint, downDirection, axleDirection, suspensionRestLength, wheelRadius, hasSteering e isDriveWheel
 
- <small>método</small>
+### getWheelState(wheelIndex)
 
-Define quais eixos (0=X, 1=Y, 2=Z) são direita, cima e frente. Precisa usar os três eixos sem repetir.
+O estado de uma roda no último passo de física.
 
-### setSuspensionRestLength(valor, wheelIndex)
+- **`wheelIndex`**: índice da roda
+  - tipo: int
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
+**Tipo do retorno:** dict
 
-Muda o comprimento de repouso da suspensão de uma roda (valor positivo). Aplicado no próximo passo da física.
+**Retorna:** um dict com index, physicsTick, worldPosition, worldOrientation, rotation, isInContact, contactNormal, contactPoint, suspensionForce e hardPointWorld
 
 ### setWheelIsDriveWheel(wheelIndex, isDriveWheel)
 
- <small>método</small>
+Marca uma roda como roda motriz ou não.
 
-Define se a roda recebe tração do motor.
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+- **`isDriveWheel`**: True para roda motriz
+  - tipo: boolean
 
-### setWheelRadius(valor, wheelIndex)
+### setSuspensionRestLength(value, wheelIndex)
 
-<span class="ae-badge novo">novo na Anastacio</span> <small>método</small>
+Enfileira um novo comprimento de repouso da suspensão para uma roda. O valor deve ser um número positivo.
 
-Muda o raio de uma roda (valor positivo). Aplicado no próximo passo da física.
+- **`value`**: comprimento
+  - tipo: float
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+
+### setWheelRadius(value, wheelIndex)
+
+Enfileira um novo raio para uma roda. O valor deve ser um número positivo.
+
+- **`value`**: raio
+  - tipo: float
+- **`wheelIndex`**: índice da roda
+  - tipo: int
+
+### savePreset(path)
+
+Salva as configurações do veículo num arquivo de preset.
+
+- **`path`**: caminho do arquivo
+  - tipo: string
+
+### loadPreset(path)
+
+Carrega as configurações do veículo de um arquivo de preset.
+
+- **`path`**: caminho do arquivo
+  - tipo: string
+
+### rebuildPreset(path, wheelObjects)
+
+Cria um veículo substituto a partir de um arquivo de preset. O preset e os objetos de roda devem ter o mesmo número de rodas, e os objetos de roda devem ser objetos diferentes, sem controlador de física ou colisão ativo.
+
+- **`path`**: caminho do arquivo de preset
+  - tipo: string
+- **`wheelObjects`**: um objeto por roda
+  - tipo: sequence of KX_GameObject
+
+**Erro:** quando o preset ou os objetos de roda não são válidos
+
+**Erro:** quando o veículo substituto não pode ser criado ou validado
 
 ### constraint_id
 
- <small>atributo · só leitura</small>
+Id da constraint do veículo (somente leitura).
 
-Id da restrição (constraint) física do veículo.
+**Tipo:** int (read only)
 
 ### constraint_type
 
- <small>atributo · só leitura</small>
+Tipo da constraint, sempre a constraint de veículo (somente leitura).
 
-Tipo da restrição física do veículo.
+**Tipo:** int (read only)
 

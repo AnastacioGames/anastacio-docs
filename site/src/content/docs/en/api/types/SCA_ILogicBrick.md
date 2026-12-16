@@ -37,13 +37,9 @@ The name of this logic brick (read-only).
 
 **Type:** string
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### fireCount
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute · read-only</small>
+How many times this brick has fired (read-only).
 
-How many times this brick fired: a sensor counts its activations (rises) and an actuator counts its starts; other bricks return 0. Read-only.
+**Type:** int (read only)
 

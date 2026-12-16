@@ -1,12 +1,3 @@
-Atuador Steering para navegação.
-O comportamento de steering a usar.
-Módulo da velocidade
-Aceleração máxima
-Velocidade máxima de giro
-Distância de relaxamento
-Objeto alvo
-Navigation mesh
-Termina quando o alvo é alcançado
-Liga a visualização de depuração
-Período de atualização do caminho
-Lista de pontos do caminho.
+Como o atuador vira o objeto, limitado a 0 .. 6: 0 sem virar (o eixo Y do próprio objeto), 1 track X, 2 track Y, 3 track Z, 4 track -X, 5 track -Y, 6 track -Z (a opção Facing do atuador).
+Mantém a velocidade Z inalterada.
+O vetor de direção da última atualização (somente leitura).

@@ -3,7 +3,11 @@ title: "KX_LightningActuator"
 description: "Range.types.KX_LightningActuator class reference"
 ---
 
-Class `Range.types.KX_LightningActuator`.
+Base class: [`SCA_IActuator`](../sca_iactuator/)
+
+
+
+Strikes a lightning at the owner object, through the scene. Negative events do nothing.
 
 ```python
 # Fire a flash with a visible bolt.
@@ -16,15 +20,9 @@ act.bolt = True
 cont.activate(act)
 ```
 
-
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### bolt
 
-<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+Passed to the scene when the lightning strikes (the `bolt` option of the actuator).
 
-Turns on the visible lightning bolt, besides the flash.
+**Type:** boolean
 

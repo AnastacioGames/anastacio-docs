@@ -3,11 +3,15 @@ title: "KX_AnimationEventManager"
 description: "Referência da classe Range.types.KX_AnimationEventManager"
 ---
 
+Classe base: [`EXP_Value`](../exp_value/)
+
 :::tip[Veja também]
 [`KX_AnimationEvent`](../../types/kx_animationevent/), [`SCA_AnimationEventSensor`](../../types/sca_animationeventsensor/)
 :::
 
-Classe `Range.types.KX_AnimationEventManager`.
+
+
+Guarda os eventos de animação de um objeto. Obtenha em `KX_GameObject.animationEventManager`.
 
 ```python
 # Toca um som de passo nos quadros marcados na animação.
@@ -23,15 +27,9 @@ if fired != own.get("steps", 0):
     cont.activate("StepSound")
 ```
 
-
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### events
 
- <small>atributo · só leitura</small>
+Os eventos de animação do objeto (somente leitura).
 
-Lista dos eventos de animação (`KX_AnimationEvent`) do objeto.
+**Tipo:** `EXP_ListWrapper` of `KX_AnimationEvent`
 

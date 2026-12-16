@@ -1,1 +1,2 @@
-Classe `Range.types.KX_AnimationEventManager`.
+Guarda os eventos de animação de um objeto. Obtenha em `KX_GameObject.animationEventManager`.
+Os eventos de animação do objeto (somente leitura).

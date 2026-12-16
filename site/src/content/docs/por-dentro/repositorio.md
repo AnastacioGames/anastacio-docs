@@ -8,7 +8,7 @@ fontes:
   - source/source/creator/CMakeLists.txt
   - source/source/blenderplayer/CMakeLists.txt
   - source/CMakeLists.txt
-conferido: 1cf8de73
+conferido: 5457562c
 ---
 
 <div class="ae-x">
@@ -25,7 +25,7 @@ conferido: 1cf8de73
 │  └─ release/
 │     ├─ scripts/startup/       <em>painéis, operadores, Logic Tree, UI Tree</em>
 │     ├─ scripts/modules/       <em>range_web, range_locale, range_ui_runtime, range_track</em>
-│     └─ datafiles/             <em>startup.blend, splash, ícones, texturas do tema, esqueletos do auto-rig</em>
+│     └─ datafiles/             <em>startup.blend, splash, ícones, texturas do tema, esqueletos do auto-rig, studiolights (HDRI da prévia de ambiente)</em>
 ├─ <b>tools/</b>                      <em>web, android, linux, debug, modelagem</em>
 ├─ <b>docs/</b>                       <em>documentação técnica</em>
 └─ build*/                    <em>saída dos builds (fora do git)</em></pre>

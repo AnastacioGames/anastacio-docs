@@ -1,4 +1,4 @@
-"""Copia a fonte única (nucleo_editor, caminhos, sessao) para o complemento "Controle por IA" da engine.
+"""Copia a fonte única (nucleo_editor, caminhos, sessao, seq_api) para o complemento "Controle por IA" da engine.
 
 Uso: python sincronizar_addon.py <raiz da engine> [--verificar]
 --verificar só compara e sai com 1 se houver diferença (para teste/CI).
@@ -6,7 +6,7 @@ Uso: python sincronizar_addon.py <raiz da engine> [--verificar]
 import shutil, sys
 from pathlib import Path
 
-ARQUIVOS = ('nucleo_editor.py', 'caminhos.py', 'sessao.py')
+ARQUIVOS = ('nucleo_editor.py', 'caminhos.py', 'sessao.py', 'seq_api.py')
 aqui = Path(__file__).resolve().parent
 raiz = Path(sys.argv[1])
 destino = raiz / 'source' / 'release' / 'scripts' / 'addons' / 'anastacio_controle_ia'

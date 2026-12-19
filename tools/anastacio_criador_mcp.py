@@ -577,6 +577,19 @@ F = {
                      {"tecla": ("string", True), "x": ("integer", False), "y": ("integer", False)},
                      lambda a: editor_tecla(a["tecla"], a.get("x", 0), a.get("y", 0))),
     "editor_fechar": ("Fecha o editor sem salvar.", {}, lambda a: editor_fechar()),
+    "seq_estado": ("Video Sequencer: strips (nome, tipo, canal, inicio, fim exclusivo, arquivo, texto, fade), marcadores, fps, "
+                   "intervalo da cena e a `revisao` da timeline.", {}, lambda a: js(editor().pedir("seq_estado"))),
+    "seq_quadro": ("Imagem do vídeo composto pelo Sequencer num frame (mesmo caminho do render final). `largura` até 1920.",
+                   {"frame": ("integer", False), "largura": ("integer", False)}, "IMAGEM_SEQ"),
+    "seq_editar": ("Edita a timeline em lote; valida tudo antes e um desfazer reverte. Operações (campo `op`): "
+                   "add_imagem/add_som {nome,arquivo,inicio,canal,duracao}, add_texto {nome,texto,inicio,canal,duracao}, "
+                   "mover {nome,inicio?,canal?}, aparar {nome,inicio?,fim?}, apagar {nome}, fade {nome,entrada,saida}, "
+                   "definir {nome,propriedade,valor}. Use `simular` para ver o resultado sem mudar nada e `revisao` "
+                   "(de seq_estado) para recusar se a timeline mudou.",
+                   {"operacoes": ("array", True), "revisao": ("string", False), "simular": ("boolean", False)},
+                   lambda a: js(editor().pedir("seq_simular", operacoes=a["operacoes"], revisao=a.get("revisao")))
+                   if a.get("simular") else
+                   mutar(lambda: js(editor().pedir("seq_editar", operacoes=a["operacoes"], revisao=a.get("revisao"))))),
     "editor_py": ("Executa Python livre no editor (variável `resultado` é devolvida). Desligado por padrão.",
                   {"codigo": ("string", True)},
                   lambda a: (exigir_py("editor"), mutar(lambda: js(editor().pedir("py", codigo=a["codigo"]))))[1]),
@@ -614,6 +627,10 @@ def chamar(nome, args):
     if fn == "IMAGEM_EDITOR":
         arq = tela_temp("editor")
         editor().pedir("tela", arquivo=arq, editor=args.get("editor"))
+        return [imagem(arq)], False
+    if fn == "IMAGEM_SEQ":
+        arq = tela_temp("seq")
+        editor().pedir("seq_quadro", arquivo=arq, frame=args.get("frame"), largura=args.get("largura"))
         return [imagem(arq)], False
     if fn == "IMAGEM_JOGO":
         arq = tela_temp("jogo")

@@ -508,6 +508,57 @@ def js(valor):
     return json.dumps(valor, ensure_ascii=False, indent=1)
 
 
+# Roda no editor sem janela: grava num arquivo provisório e só no fim dá o nome pedido (nunca sobrescreve).
+SCRIPT_EXPORTAR = """import bpy, os, sys
+destino, porcentagem = sys.argv[sys.argv.index('--') + 1:]
+parte = '%s.%d.parte.mp4' % (destino[:-4], os.getpid())
+if os.path.exists(parte):
+    raise RuntimeError('arquivo provisorio ja existe: ' + parte)
+bpy.ops.sequencer.export_video(filepath=parte, percentage=int(porcentagem))
+if not os.path.isfile(parte) or not os.path.getsize(parte):
+    raise RuntimeError('o render nao gravou o video')
+os.rename(parte, destino)
+"""
+EXPORTACAO = {"proc": None, "destino": None, "log": None}
+
+
+def seq_exportar(arquivo=None, porcentagem=100):
+    proc = EXPORTACAO["proc"]
+    if not arquivo:
+        if proc is None:
+            return "nenhuma exportação nesta sessão"
+        destino = EXPORTACAO["destino"]
+        if proc.poll() is None:
+            return f"exportando ainda: {destino}"
+        if proc.returncode == 0 and destino.is_file():
+            return f"pronto: {destino} ({destino.stat().st_size} bytes)"
+        fim = EXPORTACAO["log"].read_text(encoding="utf-8", errors="replace").splitlines()[-15:]
+        raise RuntimeError("a exportação falhou:\n" + "\n".join(fim))
+    if proc is not None and proc.poll() is None:
+        raise RuntimeError(f"já há uma exportação em andamento: {EXPORTACAO['destino']}")
+    destino = Path(arquivo)
+    if not destino.is_absolute() or destino.suffix.lower() != ".mp4" or not destino.parent.is_dir():
+        raise ValueError("`arquivo` deve ser um caminho completo terminando em .mp4, numa pasta que já existe")
+    if destino.exists():
+        raise ValueError(f"{destino} já existe; escolha outro nome (não sobrescrevo vídeos)")
+    porcentagem = int(porcentagem)
+    if not 10 <= porcentagem <= 100:
+        raise ValueError("`porcentagem` vai de 10 a 100")
+    if editor().pedir("ping").get("modo") == "observar":
+        raise PermissionError('o editor está no modo "só observar": peça a liberação com pedir_liberacao')
+    PASTA.mkdir(parents=True, exist_ok=True)
+    marca = int(time.time() * 1000)
+    copia, script, log = (PASTA / f"exportar_{marca}{ext}" for ext in (".range", ".py", ".log"))
+    editor().pedir("copia_para_jogo", arquivo=str(copia))
+    script.write_text(SCRIPT_EXPORTAR, encoding="utf-8")
+    args = [achar_programa("--editor", "ANASTACIO_EDITOR", "AnastacioEngine"), "-b", "--disable-autoexec", str(copia),
+            "--python-exit-code", "1", "--python", str(script), "--", str(destino), str(porcentagem)]
+    with log.open("w") as saida:
+        EXPORTACAO.update(proc=subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=saida, stderr=subprocess.STDOUT),
+                          destino=destino, log=log)
+    return f"exportação iniciada: {destino}. Chame seq_exportar sem argumentos para saber quando terminou."
+
+
 # nome: (descrição, {param: (tipo, obrigatório)}, função(args) -> str | dict de imagem+texto)
 F = {
     "projeto_conectar": ("Abre o editor com o projeto (ou conecta a um já aberto). Informe `projeto` com o caminho do arquivo.",
@@ -577,12 +628,15 @@ F = {
                      {"tecla": ("string", True), "x": ("integer", False), "y": ("integer", False)},
                      lambda a: editor_tecla(a["tecla"], a.get("x", 0), a.get("y", 0))),
     "editor_fechar": ("Fecha o editor sem salvar.", {}, lambda a: editor_fechar()),
+    "seq_guia": ("Guia para fazer vídeo com o Video Sequencer. Leia antes de usar as outras ferramentas seq_*.", {},
+                 lambda a: (Path(__file__).resolve().parent.parent / "site" / "public" / "anastacio-video-pt.md")
+                 .read_text(encoding="utf-8")),
     "seq_estado": ("Video Sequencer: strips (nome, tipo, canal, inicio, fim exclusivo, arquivo, texto, fade), marcadores, fps, "
                    "intervalo da cena e a `revisao` da timeline.", {}, lambda a: js(editor().pedir("seq_estado"))),
     "seq_quadro": ("Imagem do vídeo composto pelo Sequencer num frame (mesmo caminho do render final). `largura` até 1920.",
                    {"frame": ("integer", False), "largura": ("integer", False)}, "IMAGEM_SEQ"),
     "seq_editar": ("Edita a timeline em lote; valida tudo antes e um desfazer reverte. Operações (campo `op`): "
-                   "add_imagem/add_som {nome,arquivo,inicio,canal,duracao}, add_texto {nome,texto,inicio,canal,duracao}, "
+                   "add_imagem/add_som {nome,arquivo,inicio,canal,duracao}, add_video {nome,arquivo,inicio,canal,duracao?} (o áudio do vídeo é um add_som à parte), add_texto {nome,texto,inicio,canal,duracao}, "
                    "mover {nome,inicio?,canal?}, aparar {nome,inicio?,fim?}, apagar {nome}, fade {nome,entrada,saida}, "
                    "definir {nome,propriedade,valor}. Use `simular` para ver o resultado sem mudar nada e `revisao` "
                    "(de seq_estado) para recusar se a timeline mudou.",
@@ -590,6 +644,10 @@ F = {
                    lambda a: js(editor().pedir("seq_simular", operacoes=a["operacoes"], revisao=a.get("revisao")))
                    if a.get("simular") else
                    mutar(lambda: js(editor().pedir("seq_editar", operacoes=a["operacoes"], revisao=a.get("revisao"))))),
+    "seq_exportar": ("Exporta a timeline para MP4 (H.264/AAC) sem travar o editor. Com `arquivo` (caminho completo .mp4, "
+                     "que não exista) começa; sem argumentos diz como está. `porcentagem` do tamanho da cena (10 a 100).",
+                     {"arquivo": ("string", False), "porcentagem": ("integer", False)},
+                     lambda a: seq_exportar(a.get("arquivo"), a.get("porcentagem", 100))),
     "editor_py": ("Executa Python livre no editor (variável `resultado` é devolvida). Desligado por padrão.",
                   {"codigo": ("string", True)},
                   lambda a: (exigir_py("editor"), mutar(lambda: js(editor().pedir("py", codigo=a["codigo"]))))[1]),
@@ -668,6 +726,9 @@ def responder(msg):
 
 
 def main():
+    # MCP é UTF-8; no Windows o Python usaria a página de código do sistema nos pipes
+    for fluxo in (sys.stdin, sys.stdout):
+        fluxo.reconfigure(encoding="utf-8")
     for linha in sys.stdin:
         linha = linha.strip()
         if not linha:

@@ -187,6 +187,9 @@ def responder(msg):
 
 
 def main():
+    # MCP é UTF-8; no Windows o Python usaria a página de código do sistema nos pipes
+    for fluxo in (sys.stdin, sys.stdout):
+        fluxo.reconfigure(encoding="utf-8")
     for linha in sys.stdin:
         linha = linha.strip()
         if not linha:

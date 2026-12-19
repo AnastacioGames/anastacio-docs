@@ -66,7 +66,7 @@ def rodar_mcp(pasta, pedidos, env_extra=None, extra=()):
     env["ANASTACIO_CRIADOR_SESSAO_DIR"] = str(Path(pasta) / "sessao_usuario")  # não achar o editor real do usuário
     entrada = "\n".join(json.dumps(p) for p in pedidos) + "\n"
     r = subprocess.run([sys.executable, str(MCP), "--pasta", str(pasta), *extra], input=entrada,
-                       capture_output=True, text=True, env=env, timeout=60)
+                       capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
     assert r.returncode == 0, r.stderr
     return {json.loads(l)["id"]: json.loads(l) for l in r.stdout.splitlines()}
 

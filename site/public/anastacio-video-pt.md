@@ -63,6 +63,7 @@ Não apare nem mova uma strip no meio de uma transição sem conferir o fade del
 | `sequencer.add_images` | `directory` (termina em barra), `files` (`[{"name": "a.png"}]`), `seconds`, `use_markers` | Várias imagens em sequência a partir do frame atual, em ordem de nome. Com `use_markers`, troca de imagem em cada marcador (batida da música). |
 | `sequencer.import_subtitles` | `filepath` (.srt), `height` (0 a 1) | Uma strip de texto por legenda. |
 | `sequencer.transition_add` | `strip`, `frames` | A strip precisa começar onde outra termina. Ela sobe um canal, começa antes e entra com fade. |
+| `sequencer.effect_apply` | `strip`, `effect` | Só imagem e vídeo. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT` (zoom lento), `NONE` (tira tudo). Com zoom, a strip original aparece como `mudo`: não desmute; para apagá-la, aplique `NONE` antes. |
 
 O frame atual se muda com `propriedade_definir` em `bpy.context.scene.frame_current`.
 
@@ -72,9 +73,9 @@ O frame atual se muda com `propriedade_definir` em `bpy.context.scene.frame_curr
 
 ## O que ainda não dá para fazer por aqui
 
-- Criar keyframes (zoom lento, texto que se move). Peça ao usuário para animar no editor.
+- Criar keyframes soltos (texto que se move). Zoom lento há: `sequencer.effect_apply`. O resto, peça ao usuário para animar no editor.
 - Gerar imagens, música ou voz: o Sequencer só monta arquivos que já existem.
-- Galeria de efeitos e movimentar direto no preview.
+- Movimentar direto no preview.
 
 ## Exemplo
 

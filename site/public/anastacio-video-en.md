@@ -63,6 +63,7 @@ Check the fade of a strip in `seq_estado` before trimming or moving it inside a 
 | `sequencer.add_images` | `directory` (ends with a slash), `files` (`[{"name": "a.png"}]`), `seconds`, `use_markers` | Many images in a row from the current frame, in name order. With `use_markers`, the image changes at each marker (music beat). |
 | `sequencer.import_subtitles` | `filepath` (.srt), `height` (0 to 1) | One text strip per subtitle. |
 | `sequencer.transition_add` | `strip`, `frames` | The strip must start where another one ends. It moves up a channel, starts earlier and fades in. |
+| `sequencer.effect_apply` | `strip`, `effect` | Image and movie only. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT` (slow zoom), `NONE` (removes all). With a zoom, the original strip shows as `mudo` (muted): do not unmute it; to delete it, apply `NONE` first. |
 
 Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_current`.
 
@@ -72,9 +73,9 @@ Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_
 
 ## Not possible from here yet
 
-- Creating keyframes (slow zoom, moving text). Ask the user to animate in the editor.
+- Creating free keyframes (moving text). Slow zoom exists: `sequencer.effect_apply`. For the rest, ask the user to animate in the editor.
 - Generating images, music or voice: the Sequencer only assembles existing files.
-- Effect gallery and dragging directly on the preview.
+- Dragging directly on the preview.
 
 ## Example
 

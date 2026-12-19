@@ -635,6 +635,10 @@ F = {
                    "intervalo da cena e a `revisao` da timeline.", {}, lambda a: js(editor().pedir("seq_estado"))),
     "seq_quadro": ("Imagem do vídeo composto pelo Sequencer num frame (mesmo caminho do render final). `largura` até 1920.",
                    {"frame": ("integer", False), "largura": ("integer", False)}, "IMAGEM_SEQ"),
+    "seq_folha": ("Vários quadros do vídeo numa imagem só, para conferir a montagem de uma vez (da esquerda para a direita, "
+                  "de cima para baixo). Sem `frames`, 12 igualmente espaçados; até 36.",
+                  {"frames": ("inteiros", False), "colunas": ("integer", False), "largura": ("integer", False)},
+                  "FOLHA_SEQ"),
     "seq_editar": ("Edita a timeline em lote; valida tudo antes e um desfazer reverte. Operações (campo `op`): "
                    "add_imagem/add_som {nome,arquivo,inicio,canal,duracao}, add_video {nome,arquivo,inicio,canal,duracao?} (o áudio do vídeo é um add_som à parte), add_texto {nome,texto,inicio,canal,duracao}, "
                    "mover {nome,inicio?,canal?}, aparar {nome,inicio?,fim?}, apagar {nome}, fade {nome,entrada,saida}, "
@@ -690,6 +694,11 @@ def chamar(nome, args):
         arq = tela_temp("seq")
         editor().pedir("seq_quadro", arquivo=arq, frame=args.get("frame"), largura=args.get("largura"))
         return [imagem(arq)], False
+    if fn == "FOLHA_SEQ":
+        arq = tela_temp("folha")
+        info = editor().pedir("seq_folha", arquivo=arq, frames=args.get("frames"), colunas=args.get("colunas"),
+                              largura=args.get("largura"))
+        return [{"type": "text", "text": "frames, na ordem: %s" % info["frames"]}, imagem(arq)], False
     if fn == "IMAGEM_JOGO":
         arq = tela_temp("jogo")
         jogo().pedir("tela", arquivo=arq)
@@ -699,6 +708,8 @@ def chamar(nome, args):
 
 def esquema(props):
     def um(t):
+        if t == "inteiros":
+            return {"type": "array", "items": {"type": "integer"}}
         if t == "array":
             return {"type": "array", "items": {"type": "object"}}
         return {"type": t} if t else {}

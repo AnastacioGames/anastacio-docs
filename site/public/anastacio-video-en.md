@@ -19,7 +19,7 @@ claude mcp add anastacio-criador -- python tools/anastacio_criador_mcp.py --edit
 1. `seq_estado`: read before touching anything. Keep the `revisao` (revision).
 2. `seq_editar` with `simular: true`: check the result.
 3. `seq_editar` with `revisao`: applies. It is refused if the user changed the timeline meanwhile; read the state again.
-4. `seq_quadro`: look at some frames (start, middle of transitions, end). Do not say it looks good without looking.
+4. `seq_folha`: see the whole edit in one image; `seq_quadro` shows one larger frame (middle of transitions, small text). Do not say it looks good without looking.
 5. `projeto_salvar` when the user wants to keep it.
 6. `seq_exportar`: writes the MP4.
 
@@ -61,6 +61,7 @@ Check the fade of a strip in `seq_estado` before trimming or moving it inside a 
 | Operator | `args` | What for |
 |---|---|---|
 | `sequencer.add_images` | `directory` (ends with a slash), `files` (`[{"name": "a.png"}]`), `seconds`, `use_markers` | Many images in a row from the current frame, in name order. With `use_markers`, the image changes at each marker (music beat). |
+| `sequencer.import_cuts` | `filepath` (.txt) | Builds the image track from a cut list, one `time \| file` line per cut (seconds or min:s). Images sit beside the list or in `images/`. |
 | `sequencer.import_subtitles` | `filepath` (.srt), `height` (0 to 1) | One text strip per subtitle. |
 | `sequencer.transition_add` | `strip`, `frames` | The strip must start where another one ends. It moves up a channel, starts earlier and fades in. |
 | `sequencer.effect_apply` | `strip`, `effect` | Image and movie only. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT` (slow zoom), `NONE` (removes all). With a zoom, the original strip shows as `mudo` (muted): do not unmute it; to delete it, apply `NONE` first. |

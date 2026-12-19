@@ -19,7 +19,7 @@ claude mcp add anastacio-criador -- python tools/anastacio_criador_mcp.py --edit
 1. `seq_estado`: leia antes de mexer. Guarde a `revisao`.
 2. `seq_editar` com `simular: true`: confira o resultado.
 3. `seq_editar` com a `revisao`: aplica. Se o usuário mexeu nesse meio tempo, é recusado; leia o estado de novo.
-4. `seq_quadro`: veja a imagem em alguns frames (começo, meio das transições, fim). Não diga que ficou bom sem olhar.
+4. `seq_folha`: veja a montagem inteira numa imagem só; `seq_quadro` mostra um frame maior (meio das transições, texto pequeno). Não diga que ficou bom sem olhar.
 5. `projeto_salvar` quando o usuário quiser manter.
 6. `seq_exportar`: gera o MP4.
 
@@ -61,6 +61,7 @@ Não apare nem mova uma strip no meio de uma transição sem conferir o fade del
 | Operador | `args` | Para quê |
 |---|---|---|
 | `sequencer.add_images` | `directory` (termina em barra), `files` (`[{"name": "a.png"}]`), `seconds`, `use_markers` | Várias imagens em sequência a partir do frame atual, em ordem de nome. Com `use_markers`, troca de imagem em cada marcador (batida da música). |
+| `sequencer.import_cuts` | `filepath` (.txt) | Monta a faixa de imagens por uma lista de cortes, uma linha `tempo \| arquivo` por corte (segundos ou min:s). As imagens ficam ao lado da lista ou em `imagens/`. |
 | `sequencer.import_subtitles` | `filepath` (.srt), `height` (0 a 1) | Uma strip de texto por legenda. |
 | `sequencer.transition_add` | `strip`, `frames` | A strip precisa começar onde outra termina. Ela sobe um canal, começa antes e entra com fade. |
 | `sequencer.effect_apply` | `strip`, `effect` | Só imagem e vídeo. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT` (zoom lento), `NONE` (tira tudo). Com zoom, a strip original aparece como `mudo`: não desmute; para apagá-la, aplique `NONE` antes. |

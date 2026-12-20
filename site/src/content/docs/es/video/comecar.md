@@ -22,6 +22,10 @@ Los botones flotantes acompañan el trabajo: sin clip seleccionado hay añadir, 
 
 **Velocidad** (0,25x a 4x en los botones) cambia la duración del vídeo y ajusta lo que viene después. El sonido es otro clip y **no cambia de velocidad**.
 
+**Vista general del editor de video**
+
 ![Vista general del editor de video](/anastacio-docs/video/editor_geral.png)
+
+**Botones flotantes sobre un clip de imagen**
 
 ![Botones flotantes sobre un clip de imagen](/anastacio-docs/video/botoes_flutuantes.png)

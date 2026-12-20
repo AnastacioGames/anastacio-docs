@@ -206,3 +206,11 @@ html[lang='en'] .sidebar-content a[data-desc-en]::after {
 
 /* Prints das janelas de export: menores que a coluna inteira */
 .sl-markdown-content img[src*="/export_"] { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 8px; }
+
+/* Capturas do editor de video: espaco e borda para nao parecerem uma imagem so */
+.sl-markdown-content img[src*="/video/"] {
+	display: block;
+	margin: 0.4rem 0 2rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 6px;
+}

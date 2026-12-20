@@ -11,6 +11,10 @@ Selecione o clipe de **som** (o do vídeo é separado). A seção **Audio** tem 
 
 O arquivo original não muda: o efeito vai para um WAV novo na pasta `sounds`, ao lado do projeto. Voz fina encurta o clipe e voz grossa alonga.
 
+**Bloco Effects na seção de áudio**
+
 ![Bloco Effects na seção de áudio](/anastacio-docs/video/audio_fx.png)
+
+**Botões flutuantes sobre o clipe de som**
 
 ![Botões flutuantes sobre o clipe de som](/anastacio-docs/video/botoes_audio.png)

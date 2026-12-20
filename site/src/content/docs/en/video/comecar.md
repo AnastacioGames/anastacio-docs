@@ -22,6 +22,10 @@ Floating buttons follow your work: with no clip selected there are add, undo, bl
 
 **Speed** (0.25x to 4x on the buttons) changes the video duration and adjusts what comes later. The sound is a separate clip and **does not change speed**.
 
+**Video editor overview**
+
 ![Video editor overview](/anastacio-docs/video/editor_geral.png)
+
+**Floating buttons over an image clip**
 
 ![Floating buttons over an image clip](/anastacio-docs/video/botoes_flutuantes.png)

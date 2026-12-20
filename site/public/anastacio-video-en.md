@@ -63,8 +63,10 @@ Check the fade of a strip in `seq_estado` before trimming or moving it inside a 
 | `sequencer.add_images` | `directory` (ends with a slash), `files` (`[{"name": "a.png"}]`), `seconds`, `use_markers` | Many images in a row from the current frame, in name order. With `use_markers`, the image changes at each marker (music beat). |
 | `sequencer.import_cuts` | `filepath` (.txt) | Builds the image track from a cut list, one `time \| file` line per cut (seconds or min:s). Images sit beside the list or in `images/`. |
 | `sequencer.import_subtitles` | `filepath` (.srt), `height` (0 to 1) | One text strip per subtitle. |
-| `sequencer.transition_add` | `strip`, `frames` | The strip must start where another one ends. It moves up a channel, starts earlier and fades in. |
-| `sequencer.effect_apply` | `strip`, `effect` | Image and movie only. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT` (slow zoom), `NONE` (removes all). With a zoom, the original strip shows as `mudo` (muted): do not unmute it; to delete it, apply `NONE` first. |
+| `sequencer.transition_add` | `strip`, `frames`, `type` | The strip must start where another one ends. `type`: `CROSS`, `GAMMA`, `BLACK`, `WHITE`, `BLUR`, `WIPE_LEFT`, `WIPE_RIGHT`, `WIPE_UP`, `WIPE_DOWN`, `IRIS_IN`, `IRIS_OUT`, `CLOCK`, `PUSH_LEFT`, `PUSH_RIGHT`, `PUSH_UP`, `PUSH_DOWN`, `ZOOM`, `SPIN`. |
+| `sequencer.effect_apply` | `strip`, `effect` | Pictures and videos only. `effect`: `BW`, `VIVID`, `WARM`, `COLD`, `DARK`, `BRIGHT`, `SEPIA`, `VINTAGE`, `CONTRAST`, `VAPORWAVE`, `MIRROR`, `ZOOM_IN`, `ZOOM_OUT`, `NONE` (removes everything). With zoom, the original strip shows as `mute`: do not unmute it; to delete it, apply `NONE` first. |
+| `sequencer.animation_set` | `strip`, `side` (`in` or `out`), `type`, `frames`, `direction` | Entrance or exit of a picture, video or text. `type`: `NONE`, `FADE`, `APPEAR`, `SLIDE`, `SLIDE_BOUNCE`, `SCALE`, `SCALE_BOUNCE`, `EXPAND`, `TYPE`. `TYPE` is the typewriter: text only, and no other animation on the same strip. `direction` (`LEFT`, `RIGHT`, `UP`, `DOWN`) applies to the `SLIDE` types. |
+| `sequencer.shape_add` | `item`, `use_color`, `color` (`[r, g, b]` from 0 to 1) | Built-in library, 3 s from the current frame. `item`: `CIRCLE`, `RING`, `SQUARE`, `ROUNDED`, `BAR`, `TRIANGLE`, `STAR`, `HEART`, `ARROW_RIGHT`, `ARROW_LEFT`, `ARROW_UP`, `ARROW_DOWN`, `ARROW_DIAGONAL`, `CHECK`, `CROSSMARK`, `HIGHLIGHT`, `UNDERLINE`, `MARKER`, `BUBBLE`, `BORDER`, `BORDER_THICK`, `BORDER_ROUND`, `CORNERS`, `CINEMA`, `VIGNETTE`, `BG_BLACK`, `BG_NIGHT`, `BG_SUNSET`, `BG_OCEAN`, `BG_FOREST`, `BG_PAPER`, `BG_DOTS`; openings with text: `OPEN_NIGHT`, `OPEN_SUNSET`, `END_THANKS`. The pictures are written to `age_biblioteca`, next to the project. |
 
 Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_current`.
 
@@ -74,8 +76,9 @@ Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_
 
 ## Not possible from here yet
 
-- Creating free keyframes (moving text). Slow zoom exists: `sequencer.effect_apply`. For the rest, ask the user to animate in the editor.
-- Generating images, music or voice: the Sequencer only assembles existing files.
+- Creating free keyframes (text following a path). There are animated entrances and exits (`sequencer.animation_set`) and a slow zoom (`sequencer.effect_apply`).
+| `sequencer.special_effect` | `strip`, `kind` | Turns an effect on or off in the strip (call again to turn off). `kind`: `CHROMA_KEY` (green screen: what becomes transparent shows the strip below), `PIXELATE`, `VHS`. The settings live in the strip modifiers. Do not open a project saved with them in an older engine version. |
+- Generating photos, music or voice. The library has shapes, arrows, frames, backgrounds and openings (`sequencer.shape_add`); anything else needs existing files.
 - Dragging directly on the preview.
 
 ## Example

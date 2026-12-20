@@ -50,7 +50,7 @@ The whole batch is validated first; if one operation fails, nothing changes. Use
 | `fade` | `nome, entrada, saida` | Fade in and out, in frames. For sound it is the volume. 0 removes; omitted keeps. |
 | `definir` | `nome, propriedade, valor` | Set a property. |
 
-Properties for `definir`: `mute`, `blend_alpha` (0 to 1), `blend_type` (`ALPHA_OVER`, `CROSS`, `ADD`, `REPLACE`...), `color_multiply`, `color_saturation`, `use_translation`, `transform.offset_x`, `transform.offset_y` (pixels), `volume`, and for text `text`, `font_size`, `location` (`[x, y]` from 0 to 1, y=0 at the bottom), `align_x`, `align_y`, `wrap_width` (0 to 1), `use_shadow`, `color`.
+Properties for `definir`: `mute`, `blend_alpha` (0 to 1), `blend_type` (`ALPHA_OVER`, `CROSS`, `ADD`, `REPLACE`...), `color_multiply`, `color_saturation`, `use_translation`, `transform.offset_x`, `transform.offset_y` (pixels), `volume`, `pitch`, `pan`, the text ones in "Text outline, glow and effects", and for text `text`, `font_size`, `location` (`[x, y]` from 0 to 1, y=0 at the bottom), `align_x`, `align_y`, `wrap_width` (0 to 1), `use_shadow`, `color`.
 
 Check the fade of a strip in `seq_estado` before trimming or moving it inside a transition. If the state shows `animacao_propria`, the user animated opacity or volume: do not change the fade.
 
@@ -70,6 +70,35 @@ Check the fade of a strip in `seq_estado` before trimming or moving it inside a 
 
 Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_current`.
 
+## Audio effects
+
+`sequencer.audio_fx_apply` writes a new WAV to the `sounds` folder next to the project and the strip uses it; the original file is not changed.
+
+- `effect`: `NONE`, `ECHO`, `CAVE`, `RADIO`, `ROBOT`, `CHIPMUNK` (thin voice), `GIANT` (deep voice), `REVERSE`.
+- `amount` (0 to 1, default 0.7): effect intensity. `bass` and `treble` (0 to 1): boost. `normalize`: volume by the peak.
+- Whatever you leave out stays as the strip already has it. Applying again starts from the original, so nothing stacks. `{"strip": "voice", "remove": true}` restores the original.
+- `CHIPMUNK` shortens the strip and `GIANT` lengthens it: check `seq_estado` afterwards.
+- `seq_estado` shows `efeito_audio` on strips that have an effect. You cannot hear the result: ask the user to check it.
+
+```json
+{"nome": "sequencer.audio_fx_apply", "args": {"strip": "voice", "effect": "ECHO", "amount": 0.5}}
+```
+
+## Text outline, glow and effects
+
+With `definir`, on text strips:
+
+| Property | Value |
+|---|---|
+| `use_outline`, `outline_color`, `outline_width` | outline (width in pixels) |
+| `use_glow`, `glow_color`, `glow_size` | glow around the letters |
+| `use_shadow`, `shadow_color`, `shadow_offset` (`[x, y]`), `shadow_blur` | shadow |
+| `text_effect` | `NONE`, `SMOKE`, `FIRE` or `SPARKS` (animated) |
+| `smoke_color`, `fire_color`, `spark_color` (`[r, g, b]`) | effect color |
+| `effect_size` (pixels), `effect_speed` | effect size and pace |
+
+Outline, glow and shadow colors take the same number of components as the text `color`: if the batch refuses, the message says how many. Animated effects make rendering slower.
+
 ## Exporting
 
 `seq_exportar` with `arquivo` (full path, `.mp4`, not existing yet) and optional `porcentagem` (10 to 100; use 50 for a draft). It renders a copy of the project without freezing the editor. Call it again **with no arguments** until it answers `pronto` (done). `op_executar` does not export.
@@ -78,6 +107,9 @@ Change the current frame with `propriedade_definir` on `bpy.context.scene.frame_
 
 - Creating free keyframes (text following a path). There are animated entrances and exits (`sequencer.animation_set`) and a slow zoom (`sequencer.effect_apply`).
 | `sequencer.special_effect` | `strip`, `kind` | Turns an effect on or off in the strip (call again to turn off). `kind`: `CHROMA_KEY` (green screen: what becomes transparent shows the strip below), `PIXELATE`, `VHS`. The settings live in the strip modifiers. Do not open a project saved with them in an older engine version. |
+| `sequencer.set_speed` | `strip`, `speed` (0.1 to 10) | Video only. The duration follows (2 = half) and what comes later adjusts. The sound, a separate strip, **does not change speed**: tell the user. |
+| `sequencer.audio_fx_apply` | `strip`, `effect`, `amount`, `bass`, `treble`, `normalize`, `remove` | Sound strips only (not the picture one). See "Audio effects". |
+| `sequencer.fade_set` | `strip`, `fade_in`, `fade_out` | In frames; same as the `fade` operation. |
 - Generating photos, music or voice. The library has shapes, arrows, frames, backgrounds and openings (`sequencer.shape_add`); anything else needs existing files.
 - Dragging directly on the preview.
 

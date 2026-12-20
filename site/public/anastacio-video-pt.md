@@ -50,7 +50,7 @@ O lote é validado inteiro antes; se uma operação falha, nada muda. Caminhos d
 | `fade` | `nome, entrada, saida` | Em frames. Em som, é o volume. 0 tira; omitido mantém. |
 | `definir` | `nome, propriedade, valor` | Ver abaixo. |
 
-Propriedades de `definir`: `mute`, `blend_alpha` (0 a 1), `blend_type` (`ALPHA_OVER`, `CROSS`, `ADD`, `REPLACE`...), `color_multiply`, `color_saturation`, `use_translation`, `transform.offset_x`, `transform.offset_y` (pixels), `volume`, e para texto `text`, `font_size`, `location` (`[x, y]` de 0 a 1, com y=0 embaixo), `align_x`, `align_y`, `wrap_width` (0 a 1), `use_shadow`, `color`.
+Propriedades de `definir`: `mute`, `blend_alpha` (0 a 1), `blend_type` (`ALPHA_OVER`, `CROSS`, `ADD`, `REPLACE`...), `color_multiply`, `color_saturation`, `use_translation`, `transform.offset_x`, `transform.offset_y` (pixels), `volume`, `pitch`, `pan`, as de texto da seção "Texto com contorno, brilho e efeitos", e para texto `text`, `font_size`, `location` (`[x, y]` de 0 a 1, com y=0 embaixo), `align_x`, `align_y`, `wrap_width` (0 a 1), `use_shadow`, `color`.
 
 Não apare nem mova uma strip no meio de uma transição sem conferir o fade dela no `seq_estado`. Se o estado mostrar `animacao_propria`, o usuário animou a opacidade ou o volume: não troque o fade.
 
@@ -68,8 +68,40 @@ Não apare nem mova uma strip no meio de uma transição sem conferir o fade del
 | `sequencer.animation_set` | `strip`, `side` (`in` ou `out`), `type`, `frames`, `direction` | Entrada ou saída de imagem, vídeo ou texto. `type`: `NONE`, `FADE`, `APPEAR`, `SLIDE`, `SLIDE_BOUNCE`, `SCALE`, `SCALE_BOUNCE`, `EXPAND`, `TYPE`. `TYPE` é a máquina de escrever: só texto e sem outra animação na mesma strip. `direction` (`LEFT`, `RIGHT`, `UP`, `DOWN`) vale para os `SLIDE`. |
 | `sequencer.shape_add` | `item`, `use_color`, `color` (`[r, g, b]` de 0 a 1) | Biblioteca da engine, 3 s a partir do frame atual. `item`: `CIRCLE`, `RING`, `SQUARE`, `ROUNDED`, `BAR`, `TRIANGLE`, `STAR`, `HEART`, `ARROW_RIGHT`, `ARROW_LEFT`, `ARROW_UP`, `ARROW_DOWN`, `ARROW_DIAGONAL`, `CHECK`, `CROSSMARK`, `HIGHLIGHT`, `UNDERLINE`, `MARKER`, `BUBBLE`, `BORDER`, `BORDER_THICK`, `BORDER_ROUND`, `CORNERS`, `CINEMA`, `VIGNETTE`, `BG_BLACK`, `BG_NIGHT`, `BG_SUNSET`, `BG_OCEAN`, `BG_FOREST`, `BG_PAPER`, `BG_DOTS`; aberturas com texto: `OPEN_NIGHT`, `OPEN_SUNSET`, `END_THANKS`. As imagens são gravadas em `age_biblioteca`, ao lado do projeto. |
 | `sequencer.special_effect` | `strip`, `kind` | Liga ou desliga um efeito na strip (chamar de novo desliga). `kind`: `CHROMA_KEY` (tela verde: o que for transparente mostra a strip de baixo), `PIXELATE`, `VHS`. Os ajustes ficam nos modificadores da strip. Projeto salvo com eles não deve ser aberto em versão anterior da engine. |
+| `sequencer.set_speed` | `strip`, `speed` (0.1 a 10) | Só vídeo. A duração acompanha (2 = metade) e o que vem depois se ajusta. O som, que é outra strip, **não muda de velocidade**: avise o usuário. |
+| `sequencer.audio_fx_apply` | `strip`, `effect`, `amount`, `bass`, `treble`, `normalize`, `remove` | Só strip de som (não a de imagem). Ver "Efeitos de áudio". |
+| `sequencer.fade_set` | `strip`, `fade_in`, `fade_out` | Em frames; o mesmo que a operação `fade`. |
 
 O frame atual se muda com `propriedade_definir` em `bpy.context.scene.frame_current`.
+
+## Efeitos de áudio
+
+`sequencer.audio_fx_apply` grava um WAV novo na pasta `sounds`, ao lado do projeto, e a strip passa a usá-lo; o arquivo original não muda.
+
+- `effect`: `NONE`, `ECHO`, `CAVE`, `RADIO`, `ROBOT`, `CHIPMUNK` (voz fina), `GIANT` (voz grossa), `REVERSE`.
+- `amount` (0 a 1, padrão 0.7): intensidade do efeito. `bass` e `treble` (0 a 1): reforço de grave e agudo. `normalize`: volume pelo pico.
+- O que você não informar fica como já está na strip. Aplicar de novo parte do original, sem acumular. `{"strip": "voz", "remove": true}` volta ao original.
+- `CHIPMUNK` encurta a strip e `GIANT` alonga: confira o `seq_estado` depois.
+- O `seq_estado` mostra `efeito_audio` nas strips que têm efeito. Você não ouve o resultado: peça ao usuário para conferir.
+
+```json
+{"nome": "sequencer.audio_fx_apply", "args": {"strip": "voz", "effect": "ECHO", "amount": 0.5}}
+```
+
+## Texto com contorno, brilho e efeitos
+
+Com `definir`, em strips de texto:
+
+| Propriedade | Valor |
+|---|---|
+| `use_outline`, `outline_color`, `outline_width` | contorno (largura em pixels) |
+| `use_glow`, `glow_color`, `glow_size` | brilho em volta das letras |
+| `use_shadow`, `shadow_color`, `shadow_offset` (`[x, y]`), `shadow_blur` | sombra |
+| `text_effect` | `NONE`, `SMOKE`, `FIRE` ou `SPARKS` (animados) |
+| `smoke_color`, `fire_color`, `spark_color` (`[r, g, b]`) | cor do efeito |
+| `effect_size` (pixels), `effect_speed` | tamanho e ritmo do efeito |
+
+As cores de contorno, brilho e sombra têm o mesmo número de componentes que o `color` do texto: se o lote recusar, a mensagem diz quantos. Os efeitos animados deixam o render mais lento.
 
 ## Exportar
 

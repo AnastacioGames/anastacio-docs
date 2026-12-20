@@ -21,3 +21,7 @@ Estes recursos são posteriores à versão 0.7.4: chegam na próxima versão e, 
 Botões flutuantes acompanham o trabalho: sem clipe selecionado há adicionar, desfazer, lâmina, fechar espaço e ver tudo; sobre um clipe há cortar, duplicar, apagar, fade, transição, efeitos e velocidade.
 
 **Velocidade** (0,25x a 4x nos botões) muda a duração do vídeo e ajusta o que vem depois. O som é outro clipe e **não muda de velocidade**.
+
+![Visão geral do editor de vídeo](/anastacio-docs/video/editor_geral.png)
+
+![Botões flutuantes sobre um clipe de imagem](/anastacio-docs/video/botoes_flutuantes.png)

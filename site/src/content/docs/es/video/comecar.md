@@ -21,3 +21,7 @@ Estas funciones son posteriores a la versión 0.7.4: llegan en la próxima versi
 Los botones flotantes acompañan el trabajo: sin clip seleccionado hay añadir, deshacer, cuchilla, cerrar hueco y ver todo; sobre un clip hay cortar, duplicar, borrar, fundido, transición, efectos y velocidad.
 
 **Velocidad** (0,25x a 4x en los botones) cambia la duración del vídeo y ajusta lo que viene después. El sonido es otro clip y **no cambia de velocidad**.
+
+![Vista general del editor de video](/anastacio-docs/video/editor_geral.png)
+
+![Botones flotantes sobre un clip de imagen](/anastacio-docs/video/botoes_flutuantes.png)

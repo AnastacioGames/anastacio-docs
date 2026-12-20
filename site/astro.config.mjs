@@ -36,6 +36,7 @@ export default defineConfig({
 					translations: { en: 'Exporting the game', es: 'Exportar el juego', ru: 'Экспорт игры' },
 					items: ['exportar/visao-geral', 'exportar/desktop', 'exportar/web', 'exportar/android'],
 				},
+				{ label: 'Editor de vídeo', badge: { text: 'Novo', variant: 'tip' }, translations: { en: 'Video editor', es: 'Editor de vídeo', ru: 'Видеоредактор' }, items: ['video/comecar', 'video/imagem-e-texto', 'video/audio', 'video/ia'] },
 				{
 					label: 'Recursos',
 					translations: { en: 'Features', es: 'Recursos', ru: 'Возможности' },

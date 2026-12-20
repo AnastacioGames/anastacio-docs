@@ -192,4 +192,17 @@ sidebar:
 <p class="ae-h-rel">Publicado en la versión 0.7.3 (11/12)</p>
 </section>
 
+<section class="ae-h-month">
+<header><span class="ae-h-num">▶</span><div><h2>Vídeo</h2><p>El editor de vídeo</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Vídeo</h3><ul>
+<li>Editor de vídeo propio (Video Properties), con medios, línea de tiempo sencilla y botones flotantes.</li>
+<li>Transiciones, animaciones, pantalla verde, VHS y texto con brillo, humo y fuego.</li>
+<li>Velocidad del vídeo y efectos de audio: eco, radio, robot, graves y agudos.</li>
+<li>Una IA monta y exporta el vídeo por MCP.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Llega en la próxima versión, después de la 0.7.4</p>
+</section>
+
 <p class="ae-h-foot">¿Quieres el detalle de algo? El diario completo está en el repositorio del motor, en <code>docs/changelog.md</code>. Lo que aún falta está en <code>docs/roadmap.md</code>.</p>

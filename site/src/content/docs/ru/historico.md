@@ -192,4 +192,17 @@ sidebar:
 <p class="ae-h-rel">Выпущено в версии 0.7.3 (11.12)</p>
 </section>
 
+<section class="ae-h-month">
+<header><span class="ae-h-num">▶</span><div><h2>Видео</h2><p>Видеоредактор</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Видео</h3><ul>
+<li>Отдельный видеоредактор (Video Properties): медиа, простая шкала времени и плавающие кнопки.</li>
+<li>Переходы, анимации, хромакей, VHS и текст со свечением, дымом и огнём.</li>
+<li>Скорость видео и звуковые эффекты: эхо, рация, робот, басы и высокие.</li>
+<li>ИИ может собрать и экспортировать видео через MCP.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Выйдет в следующей версии, после 0.7.4</p>
+</section>
+
 <p class="ae-h-foot">Нужны подробности? Полный журнал лежит в репозитории движка: <code>docs/changelog.md</code>. Что ещё впереди — в <code>docs/roadmap.md</code>.</p>

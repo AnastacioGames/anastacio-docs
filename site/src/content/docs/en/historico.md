@@ -192,4 +192,17 @@ sidebar:
 <p class="ae-h-rel">Published in version 0.7.3 (Dec 11)</p>
 </section>
 
+<section class="ae-h-month">
+<header><span class="ae-h-num">▶</span><div><h2>Video</h2><p>The video editor</p></div></header>
+<div class="ae-h-grid">
+<article><h3>Video</h3><ul>
+<li>A dedicated video editor (Video Properties), with media, a simple timeline and floating buttons.</li>
+<li>Transitions, animations, green screen, VHS and text with glow, smoke and fire.</li>
+<li>Video speed and audio effects: echo, radio, robot, bass and treble.</li>
+<li>An AI can build and export the video through MCP.</li>
+</ul></article>
+</div>
+<p class="ae-h-rel">Ships in the next release, after 0.7.4</p>
+</section>
+
 <p class="ae-h-foot">Want the detail on something? The full log lives in the engine repository, in <code>docs/changelog.md</code>. What is still missing is in <code>docs/roadmap.md</code>.</p>

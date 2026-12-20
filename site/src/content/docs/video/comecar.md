@@ -1,0 +1,23 @@
+---
+title: Editor de vídeo
+description: Monte vídeos dentro da engine, com o editor Video Properties, efeitos de texto, áudio e controle por IA.
+---
+
+A engine monta vídeos no **Video Sequencer**: cortes, textos, transições, efeitos, som e exportação em MP4.
+
+:::note
+Estes recursos são posteriores à versão 0.7.4: chegam na próxima versão e, por enquanto, estão no código do repositório.
+:::
+
+## Começar
+
+1. Abra o **Video Sequencer** e, ao lado, o editor **Video Properties** (no menu de editores). Ele mostra os ajustes do clipe selecionado.
+2. Na linha do tempo, use **+ Add** para trazer vídeo, imagem, som, texto ou legendas, ou arraste da seção **Media**.
+3. Defina o formato e os quadros por segundo na seção **Project**.
+4. Termine com **Export Video**.
+
+## Linha do tempo
+
+Botões flutuantes acompanham o trabalho: sem clipe selecionado há adicionar, desfazer, lâmina, fechar espaço e ver tudo; sobre um clipe há cortar, duplicar, apagar, fade, transição, efeitos e velocidade.
+
+**Velocidade** (0,25x a 4x nos botões) muda a duração do vídeo e ajusta o que vem depois. O som é outro clipe e **não muda de velocidade**.

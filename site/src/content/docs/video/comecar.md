@@ -16,6 +16,10 @@ Estes recursos são posteriores à versão 0.7.4: chegam na próxima versão e, 
 3. Defina o formato e os quadros por segundo na seção **Project**.
 4. Termine com **Export Video**.
 
+## Fixar a seção
+
+O Video Properties troca de seção sozinho conforme o clipe selecionado: texto abre **Text**, som abre **Audio**. Para manter a mesma seção ao trocar de clipe, clique no **alfinete** (Pin Section) na barra de ícones à esquerda. Clique de novo para voltar ao automático. Útil para ajustar a mesma coisa em vários clipes, como a animação.
+
 ## Linha do tempo
 
 Botões flutuantes acompanham o trabalho: sem clipe selecionado há adicionar, desfazer, lâmina, fechar espaço e ver tudo; sobre um clipe há cortar, duplicar, apagar, fade, transição, efeitos e velocidade.

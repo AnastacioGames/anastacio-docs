@@ -16,6 +16,10 @@ Estas funciones son posteriores a la versión 0.7.4: llegan en la próxima versi
 3. Define el formato y los fotogramas por segundo en la sección **Project**.
 4. Termina con **Export Video**.
 
+## Fijar la sección
+
+Video Properties cambia de sección solo según el clip seleccionado: un texto abre **Text**, un sonido abre **Audio**. Para mantener la misma sección al cambiar de clip, haga clic en la **chincheta** (Pin Section) de la barra de iconos de la izquierda. Haga clic de nuevo para volver al modo automático. Útil para ajustar lo mismo en varios clips, como la animación.
+
 ## Línea de tiempo
 
 Los botones flotantes acompañan el trabajo: sin clip seleccionado hay añadir, deshacer, cuchilla, cerrar hueco y ver todo; sobre un clip hay cortar, duplicar, borrar, fundido, transición, efectos y velocidad.

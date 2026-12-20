@@ -16,6 +16,10 @@ These features are newer than version 0.7.4: they ship in the next release and a
 3. Set the frame size and frame rate in the **Project** section.
 4. Finish with **Export Video**.
 
+## Pin a section
+
+Video Properties switches section on its own with the selected clip: a text clip opens **Text**, a sound clip opens **Audio**. To keep the same section when you select another clip, click the **pin** (Pin Section) in the icon bar on the left. Click it again to go back to automatic. Handy for adjusting the same thing on several clips, such as the animation.
+
 ## Timeline
 
 Floating buttons follow your work: with no clip selected there are add, undo, blade, close gap and fit all; over a clip there are cut, duplicate, delete, fade, transition, effects and speed.

@@ -33,3 +33,7 @@ Floating buttons follow your work: with no clip selected there are add, undo, bl
 **Floating buttons over an image clip**
 
 ![Floating buttons over an image clip](/anastacio-docs/video/botoes_flutuantes.png)
+
+**Speed menu of a video clip (0.25x to 4x)**
+
+![Speed menu of a video clip (0.25x to 4x)](/anastacio-docs/video/velocidade.png)

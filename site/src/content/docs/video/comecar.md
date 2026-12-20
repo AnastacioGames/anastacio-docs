@@ -33,3 +33,7 @@ Botões flutuantes acompanham o trabalho: sem clipe selecionado há adicionar, d
 **Botões flutuantes sobre um clipe de imagem**
 
 ![Botões flutuantes sobre um clipe de imagem](/anastacio-docs/video/botoes_flutuantes.png)
+
+**Menu de velocidade de um clipe de vídeo (0,25x a 4x)**
+
+![Menu de velocidade de um clipe de vídeo (0,25x a 4x)](/anastacio-docs/video/velocidade.png)

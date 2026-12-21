@@ -30,6 +30,7 @@ En la plantilla, **Jugar** oculta el menú y enciende el HUD; **Sonido** y **Vol
 
 - Propiedad `ui_screen` del dueño del script: nombre de la pantalla; `""` oculta el menú.
 - Propiedad `ui_hud` (bool): muestra u oculta el HUD.
+- Con una Screen de menú abierta sobre el HUD, los clics y teclas no llegan a los cuadros de diálogo del HUD. En la Screen, **Block HUD Input** (activado por defecto) controla esto y **Freeze HUD** hace que los cuadros de diálogo del HUD dejen de escribir. En el objeto, `ui_block_hud` (por defecto True) y `ui_freeze_hud` (por defecto False) hacen lo mismo.
 - Logic Bricks: actuador Property en `ui_screen`, o Send Message + sensor Message.
 - Teclado y mando: flechas o stick cambian el foco; Enter, Espacio o A pulsan; izquierda y derecha mueven el Slider.
 

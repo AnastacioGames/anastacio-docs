@@ -204,108 +204,123 @@ Strikes a lightning now (World > Rain must be on; automatic lightning can stay o
 - **`bolt`**: show a bolt; False gives only a far flash behind the clouds
   - type: bool
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### getWeather(name)
-
-*(new in Anastacio)* `method`
-
-current value of a World weather setting (bool or float)
-
-### atmosphereAltitude
-
-*(new in Anastacio)* `attribute`
-
-Observer altitude in the atmosphere.
-
-### atmosphereIntensity
-
-*(new in Anastacio)* `attribute`
-
-Intensity of the atmospheric sky.
-
-### atmosphereMieDensity
-
-*(new in Anastacio)* `attribute`
-
-Mie scattering density (haze and halo around the sun).
-
-### atmosphereMieDirection
-
-*(new in Anastacio)* `attribute`
-
-Mie scattering direction: how much the glow concentrates near the sun.
-
-### atmosphereRayleighColor
-
-*(new in Anastacio)* `attribute`
-
-Rayleigh scattering color (the blue of the sky), as `[r, g, b]`. Negative values become 0.
-
-### atmosphereRayleighDensity
-
-*(new in Anastacio)* `attribute`
-
-Rayleigh scattering density.
-
-### auroraColors
-
-*(new in Anastacio)* `attribute`
-
-Aurora color palette: `'GREEN'`, `'CLASSIC'` or `'SHIFTING'`.
-
 ### backgroundColor
 
- `attribute`
+The background (horizon) color.
 
-World background color `[r, g, b]`.
-
-### moonBrightness
-
-*(new in Anastacio)* `attribute`
-
-Moon brightness.
-
-### moonSize
-
-*(new in Anastacio)* `attribute`
-
-Size of the moon in the sky.
-
-### skyType
-
-*(new in Anastacio)* `attribute`
-
-World sky type: `'FLAT'`, `'GRADIENT'`, `'PROCEDURAL'` or `'ATMOSPHERIC'`. Changing it recompiles the world shader on the next frame; object materials keep the sky type they were compiled with.
-
-### starStyle
-
-*(new in Anastacio)* `attribute`
-
-Star style: `'SIMPLE'`, `'REALISTIC'` or `'CONSTELLATIONS'`.
+**Type:** `mathutils.Color`
 
 ### sunSize
 
- `attribute`
+Size of the sun, 0.0 .. 1.0.
 
-Size of the sun in the sky (0 to 1).
+**Type:** float
 
-### useSkyAurora
+### skyType
 
-*(new in Anastacio)* `attribute`
+Sky type: 'FLAT', 'GRADIENT', 'PROCEDURAL' or 'ATMOSPHERIC'. Same as the World > Sky panel.
 
-Turns the aurora in the sky on or off.
-
-### useSkyMoon
-
-*(new in Anastacio)* `attribute`
-
-Turns the moon in the sky on or off. Changes immediately, without recompiling the shader.
+**Type:** string
 
 ### useSkyStars
 
-*(new in Anastacio)* `attribute`
+Draws stars in the atmospheric sky.
 
-Turns the stars in the sky on or off.
+**Type:** boolean
+
+### starStyle
+
+Star style: 'SIMPLE', 'REALISTIC' or 'CONSTELLATIONS'.
+
+**Type:** string
+
+### useSkyMoon
+
+Draws the moon.
+
+**Type:** boolean
+
+### moonSize
+
+Size of the moon, 0.001 .. 0.1.
+
+**Type:** float
+
+### moonBrightness
+
+Brightness of the moon, 0.0 .. 1.0.
+
+**Type:** float
+
+### useSkyAurora
+
+Draws the aurora.
+
+**Type:** boolean
+
+### auroraColors
+
+Aurora colors: 'GREEN', 'CLASSIC' or 'SHIFTING'.
+
+**Type:** string
+
+### environmentRotation
+
+Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light.
+Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture
+with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.
+
+**Type:** float
+
+### environmentStrength
+
+Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.
+
+**Type:** float
+
+### atmosphereIntensity
+
+Intensity of the atmosphere, 0 .. 1000. Setting it rebuilds the world shader, one compile on the next frame.
+
+**Type:** float
+
+### atmosphereRayleighColor
+
+Rayleigh scattering color.
+
+**Type:** `mathutils.Color`
+
+### atmosphereRayleighDensity
+
+Rayleigh density, 0 .. 20. Setting it rebuilds the world shader, one compile on the next frame.
+
+**Type:** float
+
+### atmosphereMieDensity
+
+Mie density, 0 .. 50. Setting it rebuilds the world shader, one compile on the next frame.
+
+**Type:** float
+
+### atmosphereMieDirection
+
+Mie scattering direction, 0 .. 0.99. Setting it rebuilds the world shader, one compile on the next frame.
+
+**Type:** float
+
+### atmosphereAltitude
+
+Altitude of the atmosphere in meters, 1 .. 60000. Setting it rebuilds the world shader, one compile on the next frame.
+
+**Type:** float
+
+### getWeather(name)
+
+Current value of a World weather setting.
+
+- **`name`**: name of the setting
+  - type: string
+
+**Return type:** boolean or float
+
+**Raises:** when the setting is unknown

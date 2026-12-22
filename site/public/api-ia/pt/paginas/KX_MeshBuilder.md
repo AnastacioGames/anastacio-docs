@@ -1,9 +1,25 @@
 # KX_MeshBuilder
 
+Classe base: [`EXP_PyObjectPlus`](EXP_PyObjectPlus.md)
+
 > **Veja também:**
 [`KX_MeshBuilderSlot`](KX_MeshBuilderSlot.md), [`KX_Mesh`](KX_Mesh.md), [`KX_GameObject`](KX_GameObject.md)
 
-Classe `Range.types.KX_MeshBuilder`.
+Cria uma nova malha pelo Python, vértice por vértice. Crie um, adicione um slot para cada material, preencha os slots e chame `finish` para obter o `KX_Mesh`.
+
+```python
+
+from Range import logic, types
+from mathutils import Vector
+
+scene = logic.getCurrentScene()
+builder = types.KX_MeshBuilder("triangle", scene)
+slot = builder.addSlot(material)
+for pos in (Vector((0, 0, 0)), Vector((1, 0, 0)), Vector((0, 1, 0))):
+    slot.addVertex(pos)
+slot.addIndex([0, 1, 2])
+mesh = builder.finish()
+```
 
 ```python
 # Cria um triângulo por script e coloca no objeto.
@@ -34,25 +50,52 @@ builder = Range.types.KX_MeshBuilder.FromMesh("Copy", own.meshes[0])
 print(len(builder.slots))
 ```
 
-# Sem documentação da Range
+## __init__(name, scene, uvs=None, colors=None)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+- **`name`**: nome da nova malha.
+  - tipo: string
+- **`scene`**: cena da malha.
+  - tipo: `KX_Scene`
+- **`uvs`**: nomes das camadas de UV (no máximo o número de unidades de textura). A malha sempre tem pelo menos uma.
+  - tipo: list of string
+- **`colors`**: nomes das camadas de cor. A malha sempre tem pelo menos uma.
+  - tipo: list of string
+
+Cria um construtor que começa com os slots de uma malha existente.
+
+- **`name`**: nome da nova malha.
+  - tipo: string
+- **`mesh`**: a malha a copiar.
+  - tipo: `KX_Mesh`
+
+**Tipo do retorno:** `KX_MeshBuilder`
 
 ### addSlot(material, primitive=0)
 
- `método`
+Adiciona um slot para um material.
 
-Cria uma parte da malha com o material dado. `primitive`: 0 triângulos (padrão), 1 pontos, 2 linhas.
+- **`material`**: o material do slot.
+  - tipo: `KX_BlenderMaterial`
+- **`primitive`**: 0 - triângulos, 1 - pontos, 2 - linhas. Qualquer outro valor gera `TypeError`.
+  - tipo: integer
 
-**Retorna:** `KX_MeshBuilderSlot`
+**Tipo do retorno:** `KX_MeshBuilderSlot`
 
 ### finish()
 
- `método`
+Cria a malha a partir dos slots. Gera `TypeError` quando não há slot ou quando um slot tem número inválido de índices.
 
-Monta a malha com os slots e a registra na cena. Depois use `obj.replaceMesh()` para colocá-la num objeto.
+**Tipo do retorno:** `KX_Mesh`
 
-**Retorna:** `KX_Mesh`
+### slots
+
+Os slots do construtor (somente leitura).
+
+**Tipo:** `EXP_ListValue` of `KX_MeshBuilderSlot`
+
+## Sem documentação da Range
+
+Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
 
 ### FromMesh(name, mesh)
 
@@ -61,9 +104,3 @@ Monta a malha com os slots e a registra na cena. Depois use `obj.replaceMesh()` 
 Cria um construtor a partir de uma malha existente, para copiá-la e editá-la.
 
 **Retorna:** `KX_MeshBuilder`
-
-### slots
-
- `atributo · só leitura`
-
-Lista dos slots (`KX_MeshBuilderSlot`) da malha.

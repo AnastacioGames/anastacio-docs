@@ -444,3 +444,11 @@ yet, the trigger is kept and satisfies the next Wait Trigger with the same name.
 
 **Raises:** when the scene has no converted Cutscene
 
+## Not in the Range documentation
+
+These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+
+### shadowWarmup
+
+<span class="ae-badge novo">new in Anastacio</span> <small>attribute</small>
+

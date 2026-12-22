@@ -91,24 +91,20 @@ The axis the ray is pointing on.
 * KX_RAY_AXIS_NEG_Y
 * KX_RAY_AXIS_NEG_Z
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### gazeAngle
 
-*(new in Anastacio)* `attribute`
+Gaze cone in radians (0 .. 1). With a cone above 0, when the central ray misses, the sensor picks the visible object with the smallest angle inside the cone, after confirming the line of sight.
 
-Gaze tolerance (0 to 1): how far off the ray center the target can be.
-
-### gazeProgress
-
-*(new in Anastacio)* `attribute · read-only`
-
-Fixed gaze progress, from 0 to 1. Reaches 1 after `gazeTime` seconds looking at the target.
+**Type:** float
 
 ### gazeTime
 
-*(new in Anastacio)* `attribute`
+Seconds the gaze must stay on the object for the sensor to fire. Range 0 .. 30.
 
-Time in seconds looking at the target for the sensor to fire (0 to 30).
+**Type:** float
+
+### gazeProgress
+
+How far the gaze is, from 0.0 to 1.0 (read-only). 1.0 when `gazeTime` is 0 and an object is hit.
+
+**Type:** float (read only)

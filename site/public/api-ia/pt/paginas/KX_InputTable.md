@@ -1,9 +1,11 @@
 # KX_InputTable
 
+Classe base: [`EXP_Value`](EXP_Value.md)
+
 > **Veja também:**
 [`KX_InputSystem`](KX_InputSystem.md)
 
-Classe `Range.types.KX_InputTable`.
+Uma ação de um mapa de entrada (por exemplo "Jump" ou "Move"), com suas ligações. Obtenha em `KX_InputSystem.inputMaps`. O estado é o resultado de todas as ligações da tabela (teclado, mouse e joystick). Enquanto a UI de debug bloqueia os eventos de entrada, todo atributo lê como "sem entrada" (False, ou zeros em `values`).
 
 ```python
 # Usa uma ação sem saber qual tecla está ligada a ela.
@@ -26,30 +28,26 @@ if move.active:
     print(move.values)
 ```
 
-# Sem documentação da Range
+## activated
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+True no quadro em que alguma ligação ficou ativa (somente leitura).
 
-### activated
-
- `atributo · só leitura`
-
-`True` no frame em que a ação acabou de ser acionada.
+**Tipo:** boolean
 
 ### active
 
- `atributo · só leitura`
+True enquanto alguma ligação está ativa (somente leitura).
 
-`True` enquanto a ação está acionada.
+**Tipo:** boolean
 
 ### released
 
- `atributo · só leitura`
+True no quadro em que alguma ligação foi solta (somente leitura).
 
-`True` no frame em que a ação acabou de ser solta.
+**Tipo:** boolean
 
 ### values
 
- `atributo · só leitura`
+Valor atual da tabela (somente leitura), depois das ligações e dos processadores (inverter, escala, zona morta...) do mapa. Para uma tabela do tipo valor é uma tupla com um número para cada eixo da tabela (2 para controle 2D, 3 para controle 3D) ou um único float para controle 1D. As ligações de mouse dão o movimento do mouse desde o último quadro vezes a sensibilidade. Para uma tabela que não é do tipo valor é False.
 
-Valores atuais da ação: `True`/`False` num botão simples (`VECTOR1D`); tupla com 2 ou 3 números em eixos 2D ou 3D.
+**Tipo:** tuple of float, float or False

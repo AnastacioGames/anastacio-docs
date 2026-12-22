@@ -41,12 +41,8 @@ Lê o estado de um botão do mouse.
 
 **Tipo do retorno:** int
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### holdTime
 
-*(novo na Anastacio)* `atributo`
+Segundos que um botão do mouse deve ficar apertado antes de o sensor disparar. Faixa 0 .. 30.
 
-Tempo, em segundos, segurando o botão para o sensor disparar (0 a 30).
+**Tipo:** float

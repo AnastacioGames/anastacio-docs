@@ -47,12 +47,8 @@ Número de vezes que o atuador vai repetir.
 
 **Tipo:** integer.
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### useDelta
 
- `atributo`
+Conta o atraso em segundos do delta time da engine em vez de quadros de lógica.
 
-Conta o atraso em segundos (tempo real) em vez de frames lógicos.
+**Tipo:** boolean

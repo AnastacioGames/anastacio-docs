@@ -1,6 +1,8 @@
 # KX_VRHeadSensor
 
-Classe `Range.types.KX_VRHeadSensor`.
+Classe base: [`SCA_ISensor`](SCA_ISensor.md)
+
+Detecta gestos da cabeça pela orientação da câmera ativa da cena (o headset VR quando ele a controla). Os ângulos estão em radianos.
 
 ```python
 # Confirma com um aceno de cabeça.
@@ -24,42 +26,45 @@ sensor = Range.logic.getCurrentController().sensors["VRHead"]
 print(sensor.yaw, sensor.pitch, sensor.roll)
 ```
 
-# Sem documentação da Range
+## mode
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Gesto que deixa o sensor positivo. Faixa 0 a 5:
+
+* 0 - olhar para cima (pitch >= `angle`);
+* 1 - olhar para baixo (pitch <= -`angle`);
+* 2 - cabeça inclinada para a esquerda (roll >= `angle`);
+* 3 - cabeça inclinada para a direita (roll <= -`angle`);
+* 4 - assentir: o pitch se afasta do valor de repouso por `angle` e volta, dentro de `time`;
+* 5 - negar: o mesmo com o yaw.
+
+**Tipo:** integer
 
 ### angle
 
-*(novo na Anastacio)* `atributo`
+Ângulo do gesto, em radianos. Faixa 0.0 a 1.6.
 
-Ângulo, em radianos, que a cabeça precisa girar para o gesto contar (0 a 1.6).
-
-### mode
-
-*(novo na Anastacio)* `atributo`
-
-Gesto detectado: 0 olhar para cima, 1 para baixo, 2 inclinar à esquerda, 3 à direita, 4 acenar "sim", 5 balançar "não".
-
-### pitch
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Inclinação atual da cabeça para cima/baixo.
-
-### roll
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Inclinação atual da cabeça para os lados.
+**Tipo:** float
 
 ### time
 
-*(novo na Anastacio)* `atributo`
+Tempo permitido para os gestos de assentir e negar, em segundos. Faixa 0.05 a 10.0.
 
-Tempo, em segundos, para completar o gesto (0.05 a 10).
+**Tipo:** float
+
+### pitch
+
+Pitch atual da cabeça em radianos; positivo olhando para cima (somente leitura).
+
+**Tipo:** float
 
 ### yaw
 
-*(novo na Anastacio)* `atributo · só leitura`
+Yaw atual da cabeça em radianos, desenrolado para não pular em +-180 graus (somente leitura).
 
-Giro atual da cabeça para a esquerda/direita.
+**Tipo:** float
+
+### roll
+
+Roll atual da cabeça em radianos; positivo quando inclinada para a esquerda (somente leitura).
+
+**Tipo:** float

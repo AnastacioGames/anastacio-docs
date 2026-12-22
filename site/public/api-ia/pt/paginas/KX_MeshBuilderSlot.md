@@ -1,9 +1,11 @@
 # KX_MeshBuilderSlot
 
+Classe base: [`EXP_PyObjectPlus`](EXP_PyObjectPlus.md)
+
 > **Veja também:**
 [`KX_MeshBuilder`](KX_MeshBuilder.md), [`KX_Mesh`](KX_Mesh.md)
 
-Classe `Range.types.KX_MeshBuilderSlot`.
+Um slot de material de um `KX_MeshBuilder`: os vértices e índices que usam um material. Obtenha em `KX_MeshBuilder.addSlot` ou `KX_MeshBuilder.slots`.
 
 ```python
 # Adiciona um quadrado feito de dois triângulos.
@@ -21,98 +23,109 @@ print(len(slot.vertices), len(slot.indices))
 print(slot.uvCount, slot.colorCount)
 ```
 
-# Sem documentação da Range
+## addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Adiciona um vértice.
+
+- **`position`**: posição do vértice.
+  - tipo: `mathutils.Vector` (3 values)
+- **`normal`**: normal do vértice (padrão: o eixo Z).
+  - tipo: `mathutils.Vector` (3 values)
+- **`tangent`**: tangente do vértice (padrão: tudo 1).
+  - tipo: `mathutils.Vector` (4 values)
+- **`uvs`**: uma coordenada UV por camada de UV do construtor.
+  - tipo: list of `mathutils.Vector` (2 values)
+- **`colors`**: uma cor por camada de cor do construtor.
+  - tipo: list of `mathutils.Vector` (4 values)
+
+**Retorna:** o índice do novo vértice.
+
+**Tipo do retorno:** integer
 
 ### addIndex(indices)
 
- `método`
+Adiciona índices à lista de primitivas. Num slot de triângulos, eles também vão para a lista de triângulos.
 
-Acrescenta índices de vértices (lista de inteiros) aos primitivos e, se for malha de triângulos, aos triângulos.
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 ### addPrimitiveIndex(indices)
 
- `método`
+Adiciona índices só à lista de primitivas.
 
-Acrescenta índices só à lista de primitivos (desenho).
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 ### addTriangleIndex(indices)
 
- `método`
+Adiciona índices só à lista de triângulos.
 
-Acrescenta índices só à lista de triângulos (física e raios).
-
-### addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
-
- `método`
-
-Acrescenta um vértice. `uvs` e `colors` são listas, uma entrada por camada.
-
-**Retorna:** `int`
-
-### recalculateNormals()
-
- `método`
-
-Recalcula as normais dos vértices a partir dos triângulos.
-
-### removePrimitiveIndex(start, end=-1)
-
- `método`
-
-Remove índices de primitivos de `start` até `end`.
-
-### removeTriangleIndex(start, end=-1)
-
- `método`
-
-Remove índices de triângulos de `start` até `end`.
+- **`indices`**: índices de vértice (inteiros positivos).
+  - tipo: list of integer
 
 ### removeVertex(start, end=-1)
 
- `método`
+Remove os vértices de `start` até `end` (exclusive). Com `end` -1, só o vértice `start` é removido. Uma faixa fora da lista de vértices gera `TypeError`.
 
-Remove vértices de `start` até `end`.
+  - tipo: integer
+  - tipo: integer
 
-### colorCount
+### removePrimitiveIndex(start, end=-1)
 
- `atributo · só leitura`
+Igual a `removeVertex` para a lista de índices de primitivas.
 
-Quantas camadas de cor de vértice o slot tem.
+  - tipo: integer
+  - tipo: integer
 
-### indices
+### removeTriangleIndex(start, end=-1)
 
- `atributo · só leitura`
+Igual a `removeVertex` para a lista de índices de triângulos.
 
-Lista dos índices de primitivos.
+  - tipo: integer
+  - tipo: integer
 
-### material
+### recalculateNormals()
 
- `atributo`
-
-Material do slot.
-
-### primitive
-
- `atributo · só leitura`
-
-Tipo de primitivo do slot (pontos, linhas ou triângulos).
-
-### triangleIndices
-
- `atributo · só leitura`
-
-Lista dos índices de triângulos.
-
-### uvCount
-
- `atributo · só leitura`
-
-Quantas camadas de UV o slot tem.
+Recalcula as normais de todos os vértices a partir das faces (suave: as normais das faces que compartilham um vértice são somadas). Gera `TypeError` quando o número de índices não é válido (não é múltiplo de 3 para triângulos).
 
 ### vertices
 
- `atributo · só leitura`
+Os vértices do slot (somente leitura).
 
-Lista dos vértices do slot.
+**Tipo:** `EXP_ListWrapper` of `KX_VertexProxy`
+
+### indices
+
+Os índices de primitivas do slot (somente leitura).
+
+**Tipo:** `EXP_ListWrapper` of integer
+
+### triangleIndices
+
+Os índices de triângulos do slot (somente leitura).
+
+**Tipo:** `EXP_ListWrapper` of integer
+
+### material
+
+O material do slot.
+
+**Tipo:** `KX_BlenderMaterial`
+
+### uvCount
+
+Número de camadas de UV de cada vértice (somente leitura).
+
+**Tipo:** integer
+
+### colorCount
+
+Número de camadas de cor de cada vértice (somente leitura).
+
+**Tipo:** integer
+
+### primitive
+
+Tipo de primitiva do slot (somente leitura). Os valores dados a `KX_MeshBuilder.addSlot` são 0 (triângulos), 1 (pontos) e 2 (linhas).
+
+**Tipo:** integer

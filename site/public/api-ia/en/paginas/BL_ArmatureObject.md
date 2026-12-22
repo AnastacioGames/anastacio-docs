@@ -62,18 +62,20 @@ on each frame to ensure that the armature is updated continously.
 
 Draw lines that represent armature to view it in real time.
 
-## Not in the Range documentation
+### setBoneRotationOffset(bone, rotation)
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Extra rotation for a bone on top of the playing actions, in the bone's local space. It stays until `clearBoneRotationOffset`.
+
+- **`bone`**: name of the bone
+  - type: string
+- **`rotation`**: euler XYZ (3 floats, radians) or quaternion (4 floats, w x y z)
+  - type: sequence of floats
+
+**Raises:** when the bone is not found or the rotation has another size
 
 ### clearBoneRotationOffset(bone=None)
 
- `method`
+Removes the extra rotation of one bone, or of all bones.
 
-Removes the extra rotation of one bone, or of all bones when `bone` is omitted.
-
-### setBoneRotationOffset(bone, rotation)
-
- `method`
-
-Extra rotation for a bone on top of the playing actions, in the bone's local space. `rotation`: euler XYZ (3 floats, radians) or quaternion (4 floats, w x y z). Stays until `clearBoneRotationOffset()`.
+- **`bone`**: name of the bone, None for all bones
+  - type: string or None

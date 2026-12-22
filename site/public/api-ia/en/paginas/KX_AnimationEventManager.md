@@ -1,9 +1,11 @@
 # KX_AnimationEventManager
 
+Base class: [`EXP_Value`](EXP_Value.md)
+
 > **See also:**
 [`KX_AnimationEvent`](KX_AnimationEvent.md), [`SCA_AnimationEventSensor`](SCA_AnimationEventSensor.md)
 
-Class `Range.types.KX_AnimationEventManager`.
+Holds the animation events of an object. Get it from `KX_GameObject.animationEventManager`.
 
 ```python
 # Play a step sound on the frames marked in the animation.
@@ -19,12 +21,8 @@ if fired != own.get("steps", 0):
     cont.activate("StepSound")
 ```
 
-# Not in the Range documentation
+## events
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+The animation events of the object (read-only).
 
-### events
-
- `attribute · read-only`
-
-List of the object animation events (`KX_AnimationEvent`).
+**Type:** `EXP_ListWrapper` of `KX_AnimationEvent`

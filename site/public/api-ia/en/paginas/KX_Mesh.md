@@ -180,12 +180,6 @@ Return a BVH tree based on mesh geometry. Indices of tree elements match polygon
 
 **Return type:** `mathutils.bvhtree.BVHTree`
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### destruct()
 
- `method`
-
-Deletes the mesh from memory. Use only on script-created meshes no object uses anymore.
+Frees the mesh: ownership goes back to the converter. Do not use the mesh afterwards.

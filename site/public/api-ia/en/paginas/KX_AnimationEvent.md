@@ -1,6 +1,8 @@
 # KX_AnimationEvent
 
-Class `Range.types.KX_AnimationEvent`.
+Base class: [`EXP_Value`](EXP_Value.md)
+
+An animation event of an object: it fires at trigger frames of an action and can call a Python function (`module.function`). Get it from `KX_AnimationEventManager.events`.
 
 ```python
 # See how many times each event of the animation fired.
@@ -12,20 +14,17 @@ for event in own.animationEventManager.events:
     print(event.triggers, event.getFireCount())
 ```
 
-# Not in the Range documentation
+## getFireCount(index=-1)
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Number of times a trigger fired.
 
-### getFireCount(index=-1)
+- **`index`**: index of the trigger in `triggers`; -1 counts all the triggers together.
+  - type: integer
 
- `method`
-
-How many times trigger number `index` fired. With -1, adds up all triggers.
-
-**Returns:** `int`
+**Return type:** integer
 
 ### triggers
 
- `attribute · read-only`
+The frame of each trigger of the event (read-only).
 
-List of the animation frames where the event fires.
+**Type:** list of integer

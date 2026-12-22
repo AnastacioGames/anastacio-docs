@@ -1392,6 +1392,19 @@ Compatibilidade com scripts da Range 1.x: retorna `[volume, canto1, ..., canto8]
 
 **Tipo do retorno:** float
 
+### getWaterHeight(x, y)
+
+World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+
+- **`x`**: world X.
+  - tipo: float
+- **`y`**: world Y.
+  - tipo: float
+
+**Retorna:** the height, or None outside the water or when the object has no water material.
+
+**Tipo do retorno:** float
+
 ### getVectTo(other)
 
 Devolve o vetor e a distância até outro objeto ou ponto. O vetor vem normalizado, a não ser que a distância seja 0; nesse caso, vem um vetor de tamanho zero.

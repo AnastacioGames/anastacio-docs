@@ -2,7 +2,7 @@
 
 Gerado por `tools/docs/api_inventario.py`. Módulos expostos como `Range.<módulo>` e `bge.<módulo>`.
 
-**Total:** 109 classes, 10 módulos | documentados 1464 · sem doc 248 · novos 251 · só no rst 113
+**Total:** 109 classes, 10 módulos | documentados 1467 · sem doc 248 · novos 252 · só no rst 113
 
 Legenda: **novo** = existe no C++ e não está no rst (provável função da Anastacio); **sem doc** = está no rst sem descrição; **só no rst** = documentado mas não achado no C++ (removido, herdado de classe base ou definido de outro jeito).
 
@@ -29,6 +29,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `Texture` | 24 | 0 | 0 | 5 | 19 | sim |
 | `EXP_BaseListWrapper` | 1 | 0 | 0 | 1 | 0 | **não** |
 | `KX_MeshBuilder` | 5 | 3 | 0 | 1 | 1 | sim |
+| `KX_Scene` | 44 | 43 | 0 | 1 | 0 | sim |
 | `BL_ActionActuator` | 12 | 12 | 0 | 0 | 0 | sim |
 | `BL_ArmatureActuator` | 6 | 6 | 0 | 0 | 0 | sim |
 | `BL_ArmatureBone` | 15 | 0 | 0 | 0 | 15 | sim |
@@ -62,7 +63,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_EndObjectActuator` | 0 | 0 | 0 | 0 | 0 | sim |
 | `KX_FontObject` | 17 | 17 | 0 | 0 | 0 | sim |
 | `KX_GameActuator` | 4 | 4 | 0 | 0 | 0 | sim |
-| `KX_GameObject` | 231 | 230 | 0 | 0 | 1 | sim |
+| `KX_GameObject` | 232 | 231 | 0 | 0 | 1 | sim |
 | `KX_InputSystem` | 5 | 5 | 0 | 0 | 0 | sim |
 | `KX_InputTable` | 4 | 4 | 0 | 0 | 0 | sim |
 | `KX_LibLoadStatus` | 5 | 5 | 0 | 0 | 0 | sim |
@@ -93,7 +94,6 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_RadarSensor` | 5 | 5 | 0 | 0 | 0 | sim |
 | `KX_RaySensor` | 14 | 14 | 0 | 0 | 0 | sim |
 | `KX_ReplaceMeshActuator` | 4 | 4 | 0 | 0 | 0 | sim |
-| `KX_Scene` | 43 | 43 | 0 | 0 | 0 | sim |
 | `KX_SceneActuator` | 4 | 4 | 0 | 0 | 0 | sim |
 | `KX_SoundActuator` | 17 | 17 | 0 | 0 | 0 | sim |
 | `KX_Speaker` | 42 | 42 | 0 | 0 | 0 | sim |
@@ -107,7 +107,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `KX_VideoActuator` | 4 | 4 | 0 | 0 | 0 | sim |
 | `KX_VisibilityActuator` | 3 | 3 | 0 | 0 | 0 | sim |
 | `KX_VoiceActuator` | 7 | 7 | 0 | 0 | 0 | sim |
-| `KX_WorldInfo` | 37 | 37 | 0 | 0 | 0 | sim |
+| `KX_WorldInfo` | 39 | 39 | 0 | 0 | 0 | sim |
 | `SCA_2DFilterActuator` | 5 | 5 | 0 | 0 | 0 | sim |
 | `SCA_ANDController` | 0 | 0 | 0 | 0 | 0 | sim |
 | `SCA_ActuatorSensor` | 2 | 2 | 0 | 0 | 0 | sim |
@@ -137,7 +137,7 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 
 ## Itens novos por classe/módulo
 
-Origem pelo git: **109** adicionados depois de 15/09/2026 (Anastacio, marcados com ✦data); **71** já estavam no snapshot inicial do código (Range sem doc ou Anastacio antiga, precisa confirmar).
+Origem pelo git: **110** adicionados depois de 15/09/2026 (Anastacio, marcados com ✦data); **71** já estavam no snapshot inicial do código (Range sem doc ou Anastacio antiga, precisa confirmar).
 
 - **Range.audio** (source/source/gameengine/Ketsji/KX_AudioManager.cpp): `play` ✦2026-10-12, `stop` ✦2026-10-12, `pause` ✦2026-10-12, `resume` ✦2026-10-12, `next` ✦2026-10-12, `previous` ✦2026-10-12, `setVolume` ✦2026-10-12, `getVolume` ✦2026-10-12, `isPlaying` ✦2026-10-12, `playing` ✦2026-10-12, `sounds` ✦2026-10-12, `modules` ✦2026-10-12, `microphoneStart` ✦2026-11-08, `microphoneStop` ✦2026-11-08, `microphoneState` ✦2026-11-08, `microphoneError` ✦2026-11-08, `microphonePitch` ✦2026-11-09, `microphoneNote` ✦2026-11-09, `microphoneLevel` ✦2026-11-08, `microphonePeak` ✦2026-11-08, `microphoneDropped` ✦2026-11-08, `microphoneRecordStart` ✦2026-11-08, `microphoneRecordStop` ✦2026-11-08, `microphoneIsRecording` ✦2026-11-08, `microphoneRecordingSeconds` ✦2026-11-08, `microphoneSave` ✦2026-11-08, `microphone` ✦2026-11-08, `recordings` ✦2026-11-08, `recording` ✦2026-11-08, `setRecording` ✦2026-11-08, `playVoice` ✦2026-11-08, `playLive` ✦2026-11-08, `stopLive` ✦2026-11-08, `isLive` ✦2026-11-08, `voiceFx` ✦2026-11-08, `edit` ✦2026-11-08, `voicePresets` ✦2026-11-08
 - **Range.constraints** (source/source/gameengine/Ketsji/KX_PyConstraintBinding.cpp): `setErp`, `setErp2`, `setGlobalCfm`, `setSplitImpulse`, `setSplitImpulsePenetrationThreshold`, `setSplitImpulseTurnErp`, `setWarmstartingFactor`, `setMaxGyroscopicForce`
@@ -150,4 +150,5 @@ Origem pelo git: **109** adicionados depois de 15/09/2026 (Anastacio, marcados c
 - **EXP_BaseListValue** (source/source/gameengine/Expressions/intern/BaseListValue.cpp): `append`, `reverse`, `index`, `count`, `get`, `filter`, `from_id`
 - **EXP_BaseListWrapper** (source/source/gameengine/Expressions/intern/BaseListWrapper.cpp): `get`
 - **KX_MeshBuilder** (source/source/gameengine/Ketsji/KX_MeshBuilder.cpp): `FromMesh`
+- **KX_Scene** (source/source/gameengine/Ketsji/KX_Scene.cpp): `shadowWarmup` ✦2026-12-15
 - **Texture** (source/source/gameengine/VideoTexture/Texture.cpp): `close`, `refresh`, `mipmap`, `source`, `bindId` (só leitura)

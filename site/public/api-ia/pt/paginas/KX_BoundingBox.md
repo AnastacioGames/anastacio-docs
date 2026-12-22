@@ -66,12 +66,8 @@ Permite atualizar a bounding box se a malha for modificada.
 
 **Tipo:** boolean
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### volume
 
- `atributo · só leitura`
+Volume da caixa delimitadora (somente leitura).
 
-Volume da caixa delimitadora (largura × altura × profundidade).
+**Tipo:** float (read only)

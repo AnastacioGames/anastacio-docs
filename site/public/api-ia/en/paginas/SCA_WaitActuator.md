@@ -1,6 +1,8 @@
 # SCA_WaitActuator
 
-Class `Range.types.SCA_WaitActuator`.
+Base class: [`SCA_IActuator`](SCA_IActuator.md)
+
+Waits for `duration` seconds after a positive event and then ends. Negative pulses neither start nor stop the wait.
 
 ```python
 # Wait three seconds.
@@ -24,30 +26,26 @@ if act.waiting:
     print(act.duration - act.elapsed)
 ```
 
-# Not in the Range documentation
+## duration
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Time to wait, in seconds. Range 0.0 to 100000.0.
 
-### duration
-
-*(new in Anastacio)* `attribute`
-
-Wait time in seconds (0 to 100000). A positive pulse starts the count; when it elapses the actuator finishes and an **Actuator** sensor in Finished mode fires.
-
-### elapsed
-
-*(new in Anastacio)* `attribute · read-only`
-
-Seconds elapsed since the current wait started.
+**Type:** float
 
 ### useRestart
 
-*(new in Anastacio)* `attribute`
+When True, a new positive event while waiting restarts the count.
 
-If `True`, a new positive pulse while waiting restarts the count from zero.
+**Type:** boolean
 
 ### waiting
 
-*(new in Anastacio)* `attribute · read-only`
+True while the wait is in progress (read-only).
 
-`True` while the actuator is counting.
+**Type:** boolean
+
+### elapsed
+
+Seconds since the wait started; 0.0 when not waiting (read-only).
+
+**Type:** float

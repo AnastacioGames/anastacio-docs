@@ -332,6 +332,180 @@ A matriz de transformação do objeto no mundo. Matriz 4x4.
 
 **Tipo:** `mathutils.Matrix`
 
+## linearVelocity
+
+Velocidade linear. Nome legado: ler dá a velocidade local (como `localLinearVelocity`), mas definir ajusta a velocidade no mundo (como `worldLinearVelocity`). Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+## angularVelocity
+
+Velocidade angular. Nome legado: ler dá `localAngularVelocity`, mas definir ajusta `worldAngularVelocity`. Prefira os nomes explícitos. Gera AttributeError num objeto sem controlador de física.
+
+**Tipo:** `mathutils.Vector`
+
+## activitycullingdistance
+
+Distância usada pelo culling de atividade da cena para este objeto (somente leitura).
+
+**Tipo:** float (read only)
+
+## animationEventManager
+
+O gerenciador de eventos de animação deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_AnimationEventManager or None (read only)
+
+## anisotropicFriction
+
+True quando o atrito anisotrópico está ligado no controlador de física. False quando o objeto não tem controlador de física.
+
+**Tipo:** boolean
+
+## anisotropicFrictionCoefficients
+
+Coeficientes de atrito [x, y, z] usados quando `anisotropicFriction` está ligado. Cada valor deve ser zero ou maior.
+
+**Tipo:** `mathutils.Vector`
+
+## hiddenFromCamera
+
+A câmera da qual este objeto fica escondido, ou None.
+
+**Tipo:** KX_Camera or None
+
+## parentRecursive
+
+O pai, o pai dele e assim por diante até a raiz (somente leitura).
+
+**Tipo:** list of `KX_GameObject` (read only)
+
+## particles
+
+O sistema de partículas de GPU deste objeto, ou None quando não tem (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+## particlesMix
+
+O segundo sistema de partículas (mix) deste objeto, ou None (somente leitura).
+
+**Tipo:** KX_ParticleSystem or None (read only)
+
+## passIndex
+
+Índice de passe do objeto, 0..32767, enviado aos shaders de material junto com o objeto.
+
+**Tipo:** int
+
+## isDeformable
+
+True se Physics > Deform está ligado neste objeto (somente leitura).
+
+**Tipo:** boolean (read only)
+
+## fragments
+
+Nome do grupo de fragmentos criado quando o objeto quebra. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** string or None
+
+## burstSpeed
+
+Velocidade em m/s com que os fragmentos se afastam, 0..1000. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+## debrisLifetime
+
+Segundos que os fragmentos permanecem, 0..3600. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** float
+
+## useBreakOnCollision
+
+O objeto quebra quando é atingido com força suficiente (veja `breakImpulse`). Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+## useInheritVelocity
+
+Os fragmentos herdam a velocidade do objeto. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.
+
+**Tipo:** boolean
+
+## impactImpulse
+
+Impulso que faz um objeto explosivo explodir no impacto, 0..100000. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** float
+
+## useExplodeOnImpact
+
+O objeto explosivo explode quando atingido com `impactImpulse`. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+## useChainReaction
+
+A explosão detona outros objetos explosivos. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.
+
+**Tipo:** boolean
+
+## dentImpulse
+
+Impulso que amassa o objeto, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+## useDentOnCollision
+
+O objeto amassa quando atingido com `dentImpulse`. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** boolean
+
+## bendAxis
+
+Eixo em torno do qual o objeto dobra: 'X', 'Y' ou 'Z'. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** string
+
+## bendAngle
+
+Ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+## bendMaxAngle
+
+Maior ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+## decal
+
+Objeto usado como decalque marcado nos amassados. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** KX_GameObject or None
+
+## decalSize
+
+Tamanho do decalque, 0.001..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+## decalLife
+
+Segundos que um decalque permanece, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** float
+
+## maxDecals
+
+Número máximo de decalques no objeto, 1..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.
+
+**Tipo:** int
+
 ## localLinearVelocity
 
 A velocidade linear local do objeto. [x, y, z]
@@ -361,6 +535,21 @@ A velocidade angular do objeto no mundo. [x, y, z]
 A gravidade do objeto. [x, y, z]
 
 **Tipo:** `mathutils.Vector`
+
+## net
+
+O lado de rede deste objeto (somente leitura). Cada leitura devolve um novo invólucro pequeno em volta do objeto, definido em `Range.network`. Ele tem:
+
+* `id`: o id de rede, `0` quando o objeto não é replicado.
+* `replicated`: `True` quando `id` não é `0`.
+* `owner`: o id do cliente dono, ou `None` (igual a `Range.network.owner(obj)`).
+* `isOwner`: `True` quando este peer é o dono do objeto.
+* `call(name, *args)`: chama um RPC registrado com este objeto como alvo (igual a `Range.network.call(name, *args, obj=obj)`).
+* `predict(fn)`: igual a `Range.network.predict(obj, fn)`.
+
+`Range.network` é importado a cada leitura, então guarde o resultado numa variável dentro de laços.
+
+**Tipo:** ObjectNet
 
 ## timeOffset
 
@@ -614,6 +803,24 @@ Força com que as partículas são lançadas, relativa ao tamanho (0.2 a 4).
 
 **Tipo:** float
 
+## useLightFlash
+
+Uma luz pontual pisca na explosão (uma luz compartilhada por toda a cena).
+
+**Tipo:** bool
+
+## flashStrength
+
+Intensidade do clarão, como multiplicador do preset de tamanho (0 a 10). 0 significa não definido: o clarão usa então a cor e a intensidade do estilo da explosão.
+
+**Tipo:** float
+
+## flashDuration
+
+Duração do clarão, como multiplicador do preset de tamanho (0.1 a 10).
+
+**Tipo:** float
+
 ## useGroundMark
 
 Pinta o material de `groundMark` na superfície estática embaixo da explosão.
@@ -669,177 +876,3 @@ Lista de funções chamadas quando este objeto explode, com os argumentos `(obje
 Lista de funções chamadas quando este objeto deformável amassa (colisão, explosão ou `dent`), com os argumentos `(object, point, impulse)`: o ponto atingido no mundo (o centro da explosão, no caso de explosão) e a força do impacto, por exemplo para tocar um som de metal ou soltar faíscas ali. Funções definidas num objeto de camada inativa são copiadas para todo objeto adicionado a partir dele.
 
 **Tipo:** list of functions and/or methods
-
-## activitycullingdistance
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Distância deste objeto até a câmera calculada pelo Activity Culling.
-
-## angularVelocity
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade angular. Lê em coordenadas locais e escreve em coordenadas do mundo.
-
-## animationEventManager
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Gerenciador dos eventos de animação do objeto (`KX_AnimationEventManager`).
-
-## anisotropicFriction
-
-*(novo na Anastacio)* `atributo`
-
-Liga o atrito diferente por eixo (anisotrópico).
-
-## anisotropicFrictionCoefficients
-
-*(novo na Anastacio)* `atributo`
-
-Atrito `[x, y, z]` em cada eixo quando `anisotropicFriction` está ligado.
-
-## bendAngle
-
-*(novo na Anastacio)* `atributo`
-
-Quanto o objeto entorta a cada impacto.
-
-## bendAxis
-
-*(novo na Anastacio)* `atributo`
-
-Eixo em que o objeto entorta: `'X'`, `'Y'` ou `'Z'`.
-
-## bendMaxAngle
-
-*(novo na Anastacio)* `atributo`
-
-Ângulo máximo que o objeto pode entortar.
-
-## burstSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade com que os fragmentos saem quando o objeto quebra.
-
-## debrisLifetime
-
-*(novo na Anastacio)* `atributo`
-
-Tempo de vida dos fragmentos depois da quebra.
-
-## decal
-
-*(novo na Anastacio)* `atributo`
-
-Objeto usado como decalque de arranhão nas colisões, ou `None`. Precisa ser um objeto do arquivo da cena.
-
-## decalLife
-
-*(novo na Anastacio)* `atributo`
-
-Tempo de vida de cada decalque.
-
-## decalSize
-
-*(novo na Anastacio)* `atributo`
-
-Tamanho dos decalques.
-
-## dentImpulse
-
-*(novo na Anastacio)* `atributo`
-
-Impulso mínimo de colisão para amassar o objeto.
-
-## fragments
-
-*(novo na Anastacio)* `atributo`
-
-Nome do grupo com os fragmentos usados quando o objeto quebra, ou `None`. Só em objetos destrutíveis; senão levanta `AttributeError`.
-
-## hiddenFromCamera
-
-*(novo na Anastacio)* `atributo`
-
-Câmera que não deve mostrar este objeto (ex.: o próprio carro no split screen), ou `None`.
-
-## impactImpulse
-
-*(novo na Anastacio)* `atributo`
-
-Impulso mínimo de colisão para um objeto explosivo detonar.
-
-## isDeformable
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-`True` se o objeto tem as configurações de deformação ligadas (amassar, entortar, decalques).
-
-## linearVelocity
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade linear. Lê em coordenadas locais e escreve em coordenadas do mundo.
-
-## maxDecals
-
-*(novo na Anastacio)* `atributo`
-
-Número máximo de decalques ao mesmo tempo neste objeto.
-
-## parentRecursive
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Lista de todos os pais acima do objeto, do mais próximo ao mais distante.
-
-## particles
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Sistema de partículas do objeto (`KX_ParticleSystem`), ou `None`.
-
-## particlesMix
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Segundo sistema de partículas (mistura) do objeto, ou `None`.
-
-## passIndex
-
-*(novo na Anastacio)* `atributo`
-
-Pass Index do objeto, usado para separar objetos em filtros e efeitos.
-
-## useBreakOnCollision
-
-*(novo na Anastacio)* `atributo`
-
-Se o objeto quebra ao colidir.
-
-## useChainReaction
-
-*(novo na Anastacio)* `atributo`
-
-Se a explosão deste objeto detona outros explosivos por perto.
-
-## useDentOnCollision
-
-*(novo na Anastacio)* `atributo`
-
-Se o objeto amassa ao colidir.
-
-## useExplodeOnImpact
-
-*(novo na Anastacio)* `atributo`
-
-Se o objeto explosivo detona ao sofrer um impacto acima de `impactImpulse`.
-
-## useInheritVelocity
-
-*(novo na Anastacio)* `atributo`
-
-Se os fragmentos herdam a velocidade do objeto ao quebrar.

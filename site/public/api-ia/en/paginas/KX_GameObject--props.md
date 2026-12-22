@@ -343,6 +343,180 @@ The object's world space transform matrix. 4x4 Matrix.
 
 **Type:** `mathutils.Matrix`
 
+## linearVelocity
+
+Linear velocity. Legacy name: reading it gives the local velocity (as `localLinearVelocity`) but setting it sets the world velocity (as `worldLinearVelocity`). Prefer the explicit names. Raises AttributeError on an object without a physics controller.
+
+**Type:** `mathutils.Vector`
+
+## angularVelocity
+
+Angular velocity. Legacy name: reading it gives `localAngularVelocity` but setting it sets `worldAngularVelocity`. Prefer the explicit names. Raises AttributeError on an object without a physics controller.
+
+**Type:** `mathutils.Vector`
+
+## activitycullingdistance
+
+Distance used by the scene's activity culling for this object (read-only).
+
+**Type:** float (read only)
+
+## animationEventManager
+
+The animation event manager of this object, or None when it has none (read-only).
+
+**Type:** KX_AnimationEventManager or None (read only)
+
+## anisotropicFriction
+
+True when anisotropic friction is enabled on the physics controller. False when the object has no physics controller.
+
+**Type:** boolean
+
+## anisotropicFrictionCoefficients
+
+Friction coefficients [x, y, z] used when `anisotropicFriction` is on. Each value must be zero or above.
+
+**Type:** `mathutils.Vector`
+
+## hiddenFromCamera
+
+The camera this object is hidden from, or None.
+
+**Type:** KX_Camera or None
+
+## parentRecursive
+
+The parent, its parent and so on up to the root (read-only).
+
+**Type:** list of `KX_GameObject` (read only)
+
+## particles
+
+The GPU particle system of this object, or None when it has none (read-only).
+
+**Type:** KX_ParticleSystem or None (read only)
+
+## particlesMix
+
+The second (mix) particle system of this object, or None (read-only).
+
+**Type:** KX_ParticleSystem or None (read only)
+
+## passIndex
+
+Object pass index, 0..32767, sent to the material shaders together with the object.
+
+**Type:** int
+
+## isDeformable
+
+True if Physics > Deform is enabled on this object (read-only).
+
+**Type:** boolean (read only)
+
+## fragments
+
+Name of the group of fragments created when the object breaks. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** string or None
+
+## burstSpeed
+
+Speed in m/s at which fragments fly apart, 0..1000. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** float
+
+## debrisLifetime
+
+Seconds the fragments stay, 0..3600. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** float
+
+## useBreakOnCollision
+
+The object breaks when it is hit hard enough (see `breakImpulse`). Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** boolean
+
+## useInheritVelocity
+
+Fragments inherit the velocity of the object. Destruction panel: setting it on an object that is not destructible raises AttributeError.
+
+**Type:** boolean
+
+## impactImpulse
+
+Impulse that makes an explosive object explode on impact, 0..100000. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** float
+
+## useExplodeOnImpact
+
+The explosive object explodes when hit with `impactImpulse`. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** boolean
+
+## useChainReaction
+
+The blast sets off other explosive objects. Explosive panel: setting it on an object that is not explosive raises AttributeError.
+
+**Type:** boolean
+
+## dentImpulse
+
+Impulse that dents the object, 0..100000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+## useDentOnCollision
+
+The object dents when hit with `dentImpulse`. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** boolean
+
+## bendAxis
+
+Axis the object bends around: 'X', 'Y' or 'Z'. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** string
+
+## bendAngle
+
+Bend angle in radians, 0..pi. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+## bendMaxAngle
+
+Largest bend angle in radians, 0..pi. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+## decal
+
+Object used as the decal stamped on dents. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** KX_GameObject or None
+
+## decalSize
+
+Size of the decal, 0.001..1000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+## decalLife
+
+Seconds a decal stays, 0..100000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** float
+
+## maxDecals
+
+Maximum number of decals on the object, 1..1000. Deform panel: setting it on an object that is not deformable raises AttributeError.
+
+**Type:** int
+
 ## localLinearVelocity
 
 The object's local linear velocity. [x, y, z]
@@ -372,6 +546,22 @@ The object's world angular velocity. [x, y, z]
 The object's gravity. [x, y, z]
 
 **Type:** `mathutils.Vector`
+
+## net
+
+The network side of this object (read-only). Each read returns a new small wrapper around the object,
+defined in `Range.network`. It has:
+
+* `id`: the network id, `0` when the object is not replicated.
+* `replicated`: `True` when `id` is not `0`.
+* `owner`: the owner client id, or `None` (same as `Range.network.owner(obj)`).
+* `isOwner`: `True` when this peer owns the object.
+* `call(name, *args)`: calls a registered RPC with this object as target (same as `Range.network.call(name, *args, obj=obj)`).
+* `predict(fn)`: same as `Range.network.predict(obj, fn)`.
+
+Importing `Range.network` happens on each read, so keep the result in a variable inside loops.
+
+**Type:** ObjectNet
 
 ## timeOffset
 
@@ -636,6 +826,24 @@ How hard the particles are thrown out, relative to the size preset (0.2 to 4).
 
 **Type:** float
 
+## useLightFlash
+
+A point light flashes at the blast (one light shared by the whole scene).
+
+**Type:** bool
+
+## flashStrength
+
+Strength of the flash, as a multiplier of the size preset (0 to 10). 0 means not set: the flash then uses the color and strength of the explosion style.
+
+**Type:** float
+
+## flashDuration
+
+Duration of the flash, as a multiplier of the size preset (0.1 to 10).
+
+**Type:** float
+
 ## useGroundMark
 
 Paint the material of `groundMark` on the static surface under the blast.
@@ -698,177 +906,3 @@ for an explosion) and hit strength, e.g. to play a metal sound or spawn sparks t
 Callbacks set on an object of an inactive layer are copied to every object added from it.
 
 **Type:** list of functions and/or methods
-
-## activitycullingdistance
-
-*(new in Anastacio)* `attribute · read-only`
-
-Distance from this object to the camera, computed by Activity Culling.
-
-## angularVelocity
-
-*(new in Anastacio)* `attribute`
-
-Angular velocity. Read in local coordinates, written in world coordinates.
-
-## animationEventManager
-
-*(new in Anastacio)* `attribute · read-only`
-
-Manager of the object animation events (`KX_AnimationEventManager`).
-
-## anisotropicFriction
-
-*(new in Anastacio)* `attribute`
-
-Turns on per-axis (anisotropic) friction.
-
-## anisotropicFrictionCoefficients
-
-*(new in Anastacio)* `attribute`
-
-Friction `[x, y, z]` on each axis when `anisotropicFriction` is on.
-
-## bendAngle
-
-*(new in Anastacio)* `attribute`
-
-How much the object bends on each impact.
-
-## bendAxis
-
-*(new in Anastacio)* `attribute`
-
-Axis the object bends on: `'X'`, `'Y'` or `'Z'`.
-
-## bendMaxAngle
-
-*(new in Anastacio)* `attribute`
-
-Maximum angle the object can bend.
-
-## burstSpeed
-
-*(new in Anastacio)* `attribute`
-
-Speed at which fragments fly out when the object breaks.
-
-## debrisLifetime
-
-*(new in Anastacio)* `attribute`
-
-Lifetime of the fragments after breaking.
-
-## decal
-
-*(new in Anastacio)* `attribute`
-
-Object used as a scratch decal on collisions, or `None`. It must be an object in the scene file.
-
-## decalLife
-
-*(new in Anastacio)* `attribute`
-
-Lifetime of each decal.
-
-## decalSize
-
-*(new in Anastacio)* `attribute`
-
-Decal size.
-
-## dentImpulse
-
-*(new in Anastacio)* `attribute`
-
-Minimum collision impulse to dent the object.
-
-## fragments
-
-*(new in Anastacio)* `attribute`
-
-Name of the group with the fragments used when the object breaks, or `None`. Only on destructible objects; otherwise raises `AttributeError`.
-
-## hiddenFromCamera
-
-*(new in Anastacio)* `attribute`
-
-Camera that must not show this object (e.g. your own car in split screen), or `None`.
-
-## impactImpulse
-
-*(new in Anastacio)* `attribute`
-
-Minimum collision impulse for an explosive object to detonate.
-
-## isDeformable
-
-*(new in Anastacio)* `attribute · read-only`
-
-`True` if the object has the deformation settings on (dent, bend, decals).
-
-## linearVelocity
-
-*(new in Anastacio)* `attribute`
-
-Linear velocity. Read in local coordinates, written in world coordinates.
-
-## maxDecals
-
-*(new in Anastacio)* `attribute`
-
-Maximum number of decals on this object at the same time.
-
-## parentRecursive
-
-*(new in Anastacio)* `attribute · read-only`
-
-List of all parents above the object, from closest to farthest.
-
-## particles
-
-*(new in Anastacio)* `attribute · read-only`
-
-Object particle system (`KX_ParticleSystem`), or `None`.
-
-## particlesMix
-
-*(new in Anastacio)* `attribute · read-only`
-
-Second (mix) particle system of the object, or `None`.
-
-## passIndex
-
-*(new in Anastacio)* `attribute`
-
-Object Pass Index, used to separate objects in filters and effects.
-
-## useBreakOnCollision
-
-*(new in Anastacio)* `attribute`
-
-Whether the object breaks on collision.
-
-## useChainReaction
-
-*(new in Anastacio)* `attribute`
-
-Whether this object explosion detonates other explosives nearby.
-
-## useDentOnCollision
-
-*(new in Anastacio)* `attribute`
-
-Whether the object dents on collision.
-
-## useExplodeOnImpact
-
-*(new in Anastacio)* `attribute`
-
-Whether the explosive object detonates on an impact above `impactImpulse`.
-
-## useInheritVelocity
-
-*(new in Anastacio)* `attribute`
-
-Whether fragments inherit the object velocity when it breaks.

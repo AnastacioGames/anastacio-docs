@@ -1,6 +1,8 @@
 # KX_ChangeColorActuator
 
-Class `Range.types.KX_ChangeColorActuator`.
+Base class: [`SCA_IActuator`](SCA_IActuator.md)
+
+Changes the color of the object that owns the actuator. Negative events do nothing.
 
 ```python
 # Fade the color of the object to red.
@@ -15,24 +17,20 @@ act.lerp = 0.2
 cont.activate(act)
 ```
 
-# Not in the Range documentation
+## color
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+The color applied to the object (RGBA).
 
-### color
-
- `attribute`
-
-Color `[r, g, b, a]` applied by the actuator.
-
-### lerp
-
- `attribute`
-
-Color transition speed when `useLerp` is on (0.1 to 1.0).
+**Type:** `mathutils.Vector` (4 values)
 
 ### useLerp
 
- `attribute`
+When True the object color moves toward `color` by `lerp` each time the actuator runs, instead of jumping to it.
 
-Makes the color change gradually instead of all at once.
+**Type:** boolean
+
+### lerp
+
+Interpolation factor used when `useLerp` is True. Range 0.1 to 1.0.
+
+**Type:** float

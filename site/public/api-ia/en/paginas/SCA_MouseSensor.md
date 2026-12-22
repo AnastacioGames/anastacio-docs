@@ -41,12 +41,8 @@ Get the mouse button status.
 
 **Return type:** int
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### holdTime
 
-*(new in Anastacio)* `attribute`
+Seconds a mouse button must be held before the sensor fires. Range 0 .. 30.
 
-Time in seconds holding the button for the sensor to fire (0 to 30).
+**Type:** float

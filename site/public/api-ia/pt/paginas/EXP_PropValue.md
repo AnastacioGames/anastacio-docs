@@ -2,7 +2,7 @@
 
 Classe base: [`EXP_Value`](EXP_Value.md)
 
-Esta classe não tem funções Python
+Classe base interna de `EXP_ListValue`. Não tem atributos nem métodos Python. Na engine em execução não é um tipo Python próprio: `EXP_ListValue` deriva direto de `EXP_Value`, então `isinstance(x, EXP_PropValue)` não está disponível. Fica aqui só para casar com a hierarquia de classes do C++.
 
 ```python
 # Esta é uma classe base interna e não está em Range.types. Confira a classe base pública.

@@ -91,84 +91,80 @@ The size (width and height) of the current text in Blender Units.
 
 **Type:** `mathutils.Vector`
 
-## Not in the Range documentation
+### useShadows
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Draws a shadow behind the text.
 
-### atlas
-
-*(new in Anastacio)* `attribute`
-
-Name of the text data holding the Bitmap Atlas used for drawing, `""` for the text's own atlas, or `None` for no atlas.
-
-### characterCount
-
-*(new in Anastacio)* `attribute · read-only`
-
-Total number of characters in the text. Read-only.
-
-### font
-
-*(new in Anastacio)* `attribute`
-
-Name of the text's font (as shown in the Text properties), or `None`. Changing it redraws the text immediately; an unknown name raises `ValueError`.
-
-### lines
-
-*(new in Anastacio)* `attribute · read-only`
-
-List of the text lines after wrapping. Read-only.
-
-### page
-
-*(new in Anastacio)* `attribute`
-
-Current page of the text box, from 0. Out-of-range values are clamped to the last valid page.
-
-### pageCount
-
-*(new in Anastacio)* `attribute · read-only`
-
-Number of pages in the text box. Read-only.
-
-### shadowColor
-
- `attribute`
-
-Text shadow color `[r, g, b, a]`.
+**Type:** boolean
 
 ### shadowOffset
 
- `attribute`
+Offset of the shadow.
 
-Text shadow offset `[x, y]`.
+**Type:** tuple of 2 floats
 
-### textBox
+### shadowColor
 
-*(new in Anastacio)* `attribute`
+RGBA color of the shadow.
 
-Size `(width, height)` of the text box. The text wraps and splits into pages to fit it; `(0, 0)` turns it off.
+**Type:** tuple of 4 floats
+
+### font
+
+Name of the font in the game file. Setting an unknown name raises ValueError.
+
+**Type:** string or None
+
+### atlas
+
+Name of the text data that holds a bitmap atlas. An empty name uses the object's own text data. Setting an unknown name raises ValueError.
+
+**Type:** string or None
 
 ### translationKey
 
-*(new in Anastacio)* `attribute`
+Translation key; the text is translated again at the next draw.
 
-Key in the language table (`locale/translations.csv`). With a key, the text shows the translation for the current [`Range.locale`](../guias/idiomas.md) language and updates by itself when the language changes. `""` turns it off.
+**Type:** string
 
 ### useLanguageFont
 
-*(new in Anastacio)* `attribute`
+Use the font of the current language.
 
-When `True`, the text uses the font and atlas set for the current language in `locale/locale.json` (useful for Russian, Japanese, etc.).
+**Type:** boolean
 
-### useShadows
+### textBox
 
- `attribute`
+Size of the text box. Negative values count as 0.
 
-Turns on the text shadow.
+**Type:** tuple of 2 floats
+
+### page
+
+Current page of the text in the box.
+
+**Type:** int
 
 ### visibleCharacters
 
-*(new in Anastacio)* `attribute`
+Number of characters shown, -1 for all.
 
-How many characters are shown, for the typewriter effect. `-1` shows everything.
+**Type:** int
+
+### lines
+
+The lines of the text after wrapping (read-only).
+
+**Type:** list of strings (read only)
+
+### pageCount
+
+Number of pages (read-only).
+
+**Type:** int (read only)
+
+### characterCount
+
+Number of characters on the current page (read-only).
+
+**Type:** int (read only)

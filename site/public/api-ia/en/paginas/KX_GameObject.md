@@ -143,5 +143,5 @@ obj.removeParent()
 
 Overview. The items are in the parts below:
 
-- [attributes](KX_GameObject--props.md) (121 items)
-- [methods and functions](KX_GameObject--funcs.md) (106 items)
+- [attributes](KX_GameObject--props.md) (125 items)
+- [methods and functions](KX_GameObject--funcs.md) (107 items)

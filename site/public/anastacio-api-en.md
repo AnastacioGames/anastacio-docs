@@ -2,7 +2,7 @@
 
 Single-file version of the API reference, for search and local AI (RAG). Each function and property has its own heading. Programming guides are at the end.
 
-124 pages, 2205 entries (functions, properties and constants).
+124 pages, 2209 entries (functions, properties and constants).
 
 ## Contents
 
@@ -12646,6 +12646,21 @@ the world scale and the corners are the `'OFFSET'` ones of `getBoundBoxCorners`,
 
 **Return type:** float
 
+#### getWaterHeight(x, y)
+
+World height of this object's water surface at the world point (x, y), waves included. For floating
+objects. Call it on the object with the water material. It follows the wave formula, not the mesh
+faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+
+- **`x`**: world X.
+  - type: float
+- **`y`**: world Y.
+  - type: float
+
+**Returns:** the height, or None outside the water or when the object has no water material.
+
+**Return type:** float
+
 #### getVectTo(other)
 
 Returns the vector and the distance to another object or point.
@@ -16945,6 +16960,14 @@ yet, the trigger is kept and satisfies the next Wait Trigger with the same name.
 
 **Raises:** when the scene has no converted Cutscene
 
+### Not in the Range documentation
+
+These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+
+#### shadowWarmup
+
+*(new in Anastacio)* `attribute`
+
 ---
 
 ## KX_SceneActuator
@@ -18319,6 +18342,8 @@ Base class: [`SCA_IActuator`](#sca_iactuator)
 
 Controls the Video Player of an object (play, pause, stop, seek). The object needs a Video Player (Video Player panel of the Object tab); without it the actuator warns once and ends as failed.
 
+The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.
+
 ```python
 # Pause the video of another object.
 import Range
@@ -18819,6 +18844,20 @@ Draws the aurora.
 Aurora colors: 'GREEN', 'CLASSIC' or 'SHIFTING'.
 
 **Type:** string
+
+#### environmentRotation
+
+Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light.
+Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture
+with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.
+
+**Type:** float
+
+#### environmentStrength
+
+Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.
+
+**Type:** float
 
 #### atmosphereIntensity
 
@@ -21361,6 +21400,7 @@ In the template, **Play** hides the menu and turns on the HUD; **Sound** and **V
 
 - `ui_screen` property on the script owner: name of the screen to show; `""` hides the menu.
 - `ui_hud` property (bool): shows or hides the HUD.
+- With a menu Screen open above the HUD, clicks and keys do not reach the HUD dialogue boxes. On the Screen, **Block HUD Input** (on by default) controls this and **Freeze HUD** makes the HUD dialogue boxes stop typing. On the object, `ui_block_hud` (default True) and `ui_freeze_hud` (default False) do the same.
 - Logic Bricks: Property actuator on `ui_screen`, or Send Message + Message sensor.
 - Keyboard and gamepad: arrows or stick move the focus; Enter, Space or A press; left and right move the Slider.
 

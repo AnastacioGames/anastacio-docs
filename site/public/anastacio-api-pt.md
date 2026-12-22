@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.
 
-124 páginas, 2205 itens (funções, propriedades e constantes).
+124 páginas, 2209 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -12316,6 +12316,19 @@ Compatibilidade com scripts da Range 1.x: retorna `[volume, canto1, ..., canto8]
 
 **Tipo do retorno:** float
 
+#### getWaterHeight(x, y)
+
+World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+
+- **`x`**: world X.
+  - tipo: float
+- **`y`**: world Y.
+  - tipo: float
+
+**Retorna:** the height, or None outside the water or when the object has no water material.
+
+**Tipo do retorno:** float
+
 #### getVectTo(other)
 
 Devolve o vetor e a distância até outro objeto ou ponto. O vetor vem normalizado, a não ser que a distância seja 0; nesse caso, vem um vetor de tamanho zero.
@@ -16535,6 +16548,14 @@ Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cuts
 
 **Erro:** quando a cena não tem Cutscene convertida
 
+### Sem documentação da Range
+
+Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+
+#### shadowWarmup
+
+*(novo na Anastacio)* `atributo`
+
 ---
 
 ## KX_SceneActuator
@@ -17900,6 +17921,8 @@ Classe base: [`SCA_IActuator`](#sca_iactuator)
 
 Controla o Video Player de um objeto (play, pause, stop, seek). O objeto precisa de um Video Player (painel Video Player da aba Object); sem ele o atuador avisa uma vez e termina como falho.
 
+The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.
+
 ```python
 # Pausa o vídeo de outro objeto.
 import Range
@@ -18374,6 +18397,18 @@ Desenha a aurora.
 Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
 
 **Tipo:** string
+
+#### environmentRotation
+
+Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.
+
+**Tipo:** float
+
+#### environmentStrength
+
+Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.
+
+**Tipo:** float
 
 #### atmosphereIntensity
 
@@ -20862,6 +20897,7 @@ No template, **Jogar** esconde o menu e liga o HUD; **Som** e **Volume** mandam 
 
 - Propriedade `ui_screen` do dono do script: nome da tela a mostrar; `""` esconde o menu.
 - Propriedade `ui_hud` (bool): mostra ou esconde o HUD.
+- Com uma Screen de menu aberta por cima do HUD, o clique e as teclas não chegam aos Diálogos do HUD. Na Screen, **Block HUD Input** (padrão ligado) controla isso e **Freeze HUD** faz os Diálogos do HUD pararem de digitar. No objeto, `ui_block_hud` (padrão True) e `ui_freeze_hud` (padrão False) fazem o mesmo.
 - Logic Bricks: atuador Property em `ui_screen`, ou Send Message + sensor Message.
 - Teclado e controle: setas ou analógico mudam o foco; Enter, Espaço ou A apertam; esquerda e direita mexem o Slider.
 

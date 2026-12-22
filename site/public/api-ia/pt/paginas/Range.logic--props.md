@@ -11,11 +11,11 @@ só tipos nativos do Python, como int/string/bool/float/tuplas/listas, podem ser
 
 ## keyboard
 
-O teclado atual, dentro de um objeto `SCA_PythonKeyboard`.
+O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
 
 ## mouse
 
-O mouse atual, dentro de um objeto `SCA_PythonMouse`.
+O mouse atual, dentro de um objeto `KX_PythonMouse`.
 
 ## motion
 
@@ -23,7 +23,7 @@ Os sensores de movimento do aparelho (giroscópio, acelerômetro, inclinação),
 
 ## joysticks
 
-Lista dos `SCA_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick numa posição, ela vale None.
+Lista de `KX_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick num slot, o slot fica como None.
 
 ## inputSystem
 

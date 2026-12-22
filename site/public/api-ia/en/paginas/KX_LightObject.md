@@ -258,12 +258,8 @@ Enables static shadows. By default (staticShadow=False) the shadow cast by the l
 
 Set the shadow to be updated next frame if the lamp uses a static shadow, see `staticShadow`.
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### autoShadowUpdate
 
-*(new in Anastacio)* `attribute`
+The Auto Update option of Spot and Point lights. When True the shadow is redrawn only when the light, or an object inside its distance, changed, entered or left; objects with a deformer always count as moved. Off by default.
 
-When `False`, this light shadow stops being recomputed every frame (saves GPU in static scenes).
+**Type:** boolean

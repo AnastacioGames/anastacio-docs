@@ -1,9 +1,11 @@
 # KX_Speaker
 
+Classe base: [`KX_GameObject`](KX_GameObject.md)
+
 > **Veja também:**
 [`KX_SoundActuator`](KX_SoundActuator.md), [`KX_Scene`](KX_Scene.md)
 
-Classe `Range.types.KX_Speaker`.
+Um objeto speaker que toca um som na cena. Tem todos os atributos e métodos de `KX_GameObject`.
 
 ```python
 # Controla um speaker da cena.
@@ -39,260 +41,252 @@ speaker.distance_maximum = 40.0
 speaker.attenuation = 1.0
 ```
 
-# Sem documentação da Range
+## Play()
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### GetActiveEffect()
-
- `método`
-
-Efeito de som ativo: 0 nenhum, 1 reverb.
-
-**Retorna:** `int`
-
-### GetActiveEffectFilter()
-
- `método`
-
-Filtro ativo: 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda.
-
-**Retorna:** `int`
-
-### Pause()
-
- `método`
-
-Pausa o som.
-
-### Play()
-
- `método`
-
-Toca o som.
-
-### RemoveEffect()
-
- `método`
-
-Remove o efeito de som.
+Inicia o som. Se está pausado, retoma; se já está tocando, nada acontece.
 
 ### Restart()
 
- `método`
+Volta à posição inicial quando está tocando; retoma quando pausado; senão inicia o som.
 
-Toca o som desde o começo.
+### Pause()
 
-### SetEffect(effectType, filterType=0)
-
- `método`
-
-Aplica um efeito: `effectType` 1 = reverb; `filterType` 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda. Depois disso as áreas de reverb deixam este Speaker em paz.
-
-### SetSound(sound, cache=False)
-
- `método`
-
-Troca o som (um `aud.Sound`). Com `cache=True`, guarda o som decodificado na memória.
+Pausa o som.
 
 ### Stop()
 
- `método`
+Para o som. Um `Play` posterior o inicia de novo.
 
-Para o som.
+### SetSound(sound, cache=False)
 
-### attenuation
+Muda o som do speaker e para o que estava tocando.
 
- `atributo`
+- **`sound`**: o novo som.
+  - tipo: `aud.Sound`
+- **`cache`**: quando True o som fica em cache na memória.
+  - tipo: boolean
 
-Quanto o volume cai com a distância (som 3D).
+### SetEffect(effectType, filterType=0)
 
-### catkey
+Aplica um efeito de som (e opcionalmente um filtro) ao som que está tocando. Daí em diante o script é dono do efeito e as áreas de reverb não mudam mais este speaker.
 
- `atributo`
+- **`effectType`**: tipo de efeito (os mesmos números devolvidos por `GetActiveEffect`).
+  - tipo: integer
+- **`filterType`**: tipo de filtro (os números devolvidos por `GetActiveEffectFilter`).
+  - tipo: integer
 
-Chave da categoria de som no gerenciador de reprodução, ou `None`.
+### RemoveEffect()
 
-### cone_angle_inner
+Remove o efeito e o filtro. Não tem efeito antes de o som ter começado.
 
- `atributo`
+### GetActiveEffect()
 
-Ângulo, em graus, do cone em que o som toca no volume cheio.
+Devolve o tipo do efeito ativo.
 
-### cone_angle_outer
+**Retorna:** o tipo do efeito ativo (0 quando não há).
 
- `atributo`
+**Tipo do retorno:** integer
 
-Ângulo, em graus, do cone fora do qual o volume é `cone_volume_outer`.
+### GetActiveEffectFilter()
 
-### cone_volume_outer
+Devolve o tipo do filtro ativo.
 
- `atributo`
+**Retorna:** o tipo do filtro ativo (0 quando não há).
 
-Volume fora do cone externo.
-
-### distance_maximum
-
- `atributo`
-
-Distância a partir da qual o volume para de cair.
-
-### distance_reference
-
- `atributo`
-
-Distância em que o som toca no volume normal.
-
-### filter_gain
-
- `atributo`
-
-Ganho geral do filtro.
-
-### filter_gainhf
-
- `atributo`
-
-Ganho das frequências altas no filtro.
-
-### filter_gainlf
-
- `atributo`
-
-Ganho das frequências baixas no filtro.
-
-### is3D
-
- `atributo · só leitura`
-
-`True` se o som é posicional (3D).
-
-### mode
-
- `atributo`
-
-Modo de reprodução: 1 toca até o fim, 2 repete, 3 repete indo e voltando.
-
-### pitch
-
- `atributo`
-
-Tom (velocidade) do som. 1.0 é normal.
-
-### playbackManager
-
- `atributo`
-
-Gerenciador de reprodução (`aud.PlaybackManager`) usado pelo Speaker, ou `None`.
-
-### reverb_air_absorption_gain_hf
-
- `atributo`
-
-Reverb: absorção das altas frequências pelo ar.
-
-### reverb_decay_hf_ratio
-
- `atributo`
-
-Reverb: quanto as altas frequências somem mais rápido que as baixas.
-
-### reverb_decay_limit_hf
-
- `atributo`
-
-Reverb: limita o decaimento das altas frequências.
-
-### reverb_decay_time
-
- `atributo`
-
-Reverb: tempo, em segundos, que o eco leva para sumir.
-
-### reverb_density
-
- `atributo`
-
-Reverb: densidade dos ecos.
-
-### reverb_diffusion
-
- `atributo`
-
-Reverb: espalhamento dos ecos.
-
-### reverb_gain
-
- `atributo`
-
-Reverb: volume geral do efeito.
-
-### reverb_gain_hf
-
- `atributo`
-
-Reverb: volume das altas frequências.
-
-### reverb_late_reverb_delay
-
- `atributo`
-
-Reverb: atraso da cauda do eco.
-
-### reverb_late_reverb_gain
-
- `atributo`
-
-Reverb: volume da cauda do eco.
-
-### reverb_reflections_delay
-
- `atributo`
-
-Reverb: atraso das primeiras reflexões.
-
-### reverb_reflections_gain
-
- `atributo`
-
-Reverb: volume das primeiras reflexões.
-
-### reverb_room_rolloff_factor
-
- `atributo`
-
-Reverb: quanto o efeito cai com a distância.
+**Tipo do retorno:** integer
 
 ### sound
 
- `atributo`
+O som do speaker, ou None.
 
-Som atual (`aud.Sound`), ou `None`.
+**Tipo:** `aud.Sound` or None
 
-### time
+### playbackManager
 
- `atributo`
+O gerenciador de reprodução que toca este speaker, ou None.
 
-Posição atual do som, em segundos. Pode ser mudada para pular.
+### catkey
 
-### use_reverb_area
+Chave da categoria de reprodução, ou None quando não há.
 
-*(novo na Anastacio)* `atributo`
+**Tipo:** integer or None
+
+### is3D
+
+True quando o speaker tem posicionamento 3D (somente leitura).
+
+**Tipo:** boolean
+
+### mode
+
+O que acontece quando o som termina. Faixa 1 a 3: 1 - tocar uma vez, 2 - repetir, 3 - repetir indo e voltando.
+
+**Tipo:** integer
 
 ### volume
 
- `atributo`
+Volume do speaker.
 
-Volume do som.
+**Tipo:** float
+
+### pitch
+
+Pitch do speaker.
+
+**Tipo:** float
+
+### time
+
+Posição de reprodução em segundos. 0.0 quando o som não está tocando.
+
+**Tipo:** float
 
 ### volume_maximum
 
- `atributo`
+Volume máximo (som 3D).
 
-Volume máximo, mesmo de perto.
+**Tipo:** float
 
 ### volume_minimum
 
- `atributo`
+Volume mínimo (som 3D).
 
-Volume mínimo, mesmo de longe.
+**Tipo:** float
+
+### distance_reference
+
+Distância em que o volume é o volume cheio (som 3D).
+
+**Tipo:** float
+
+### distance_maximum
+
+Distância a partir da qual o volume não cai mais (som 3D).
+
+**Tipo:** float
+
+### attenuation
+
+Quão rápido o volume cai com a distância (som 3D).
+
+**Tipo:** float
+
+### cone_angle_inner
+
+Ângulo interno do cone de som (som 3D).
+
+**Tipo:** float
+
+### cone_angle_outer
+
+Ângulo externo do cone de som (som 3D).
+
+**Tipo:** float
+
+### cone_volume_outer
+
+Volume fora do cone externo (som 3D).
+
+**Tipo:** float
+
+### use_reverb_area
+
+Quando True o speaker usa o reverb da área de reverb em que está.
+
+**Tipo:** boolean
+
+### reverb_density
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_diffusion
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_gain_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_decay_time
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_decay_hf_ratio
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_reflections_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_reflections_delay
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_late_reverb_gain
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_late_reverb_delay
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_air_absorption_gain_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_room_rolloff_factor
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### reverb_decay_limit_hf
+
+Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).
+
+**Tipo:** float
+
+### filter_gain
+
+Ganho geral do filtro do speaker.
+
+**Tipo:** float
+
+### filter_gainlf
+
+Ganho do filtro do speaker para baixas frequências.
+
+**Tipo:** float
+
+### filter_gainhf
+
+Ganho do filtro do speaker para altas frequências.
+
+**Tipo:** float

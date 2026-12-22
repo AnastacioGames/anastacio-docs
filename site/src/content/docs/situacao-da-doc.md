@@ -53,7 +53,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_EndObjectActuator` | 0 | 0 | 0 |  |
 | `KX_FontObject` | 17 | 17 | 0 |  |
 | `KX_GameActuator` | 4 | 4 | 0 |  |
-| `KX_GameObject` | 231 | 230 | 0 |  |
+| `KX_GameObject` | 232 | 231 | 0 |  |
 | `KX_InputSystem` | 5 | 5 | 0 |  |
 | `KX_InputTable` | 4 | 4 | 0 |  |
 | `KX_LibLoadStatus` | 5 | 5 | 0 |  |
@@ -85,7 +85,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_RadarSensor` | 5 | 5 | 0 |  |
 | `KX_RaySensor` | 14 | 14 | 0 |  |
 | `KX_ReplaceMeshActuator` | 4 | 4 | 0 |  |
-| `KX_Scene` | 43 | 43 | 0 |  |
+| `KX_Scene` | 44 | 43 | 1 | 1 |
 | `KX_SceneActuator` | 4 | 4 | 0 |  |
 | `KX_SoundActuator` | 17 | 17 | 0 |  |
 | `KX_Speaker` | 42 | 42 | 0 |  |
@@ -99,7 +99,7 @@ Gerado a partir do inventário da engine. **Pendentes** existem no código e ain
 | `KX_VideoActuator` | 4 | 4 | 0 |  |
 | `KX_VisibilityActuator` | 3 | 3 | 0 |  |
 | `KX_VoiceActuator` | 7 | 7 | 0 |  |
-| `KX_WorldInfo` | 37 | 37 | 0 |  |
+| `KX_WorldInfo` | 39 | 39 | 0 |  |
 | `SCA_2DFilterActuator` | 5 | 5 | 0 |  |
 | `SCA_ANDController` | 0 | 0 | 0 |  |
 | `SCA_ActuatorSensor` | 2 | 2 | 0 |  |

@@ -2071,6 +2071,10 @@
      "tipo": "metodo",
      "status": "documentado"
     },
+    "getWaterHeight": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
     "applyTorque": {
      "tipo": "metodo",
      "status": "documentado"
@@ -4901,6 +4905,14 @@
      "so_leitura": false,
      "status": "documentado"
     },
+    "shadowWarmup": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "novo",
+     "origem": "anastacio",
+     "commit": "c36f336ee",
+     "data": "2026-12-15"
+    },
     "activityCulling": {
      "tipo": "atributo",
      "so_leitura": true,
@@ -5925,6 +5937,16 @@
      "status": "documentado"
     },
     "sunSize": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "environmentRotation": {
+     "tipo": "atributo",
+     "so_leitura": false,
+     "status": "documentado"
+    },
+    "environmentStrength": {
      "tipo": "atributo",
      "so_leitura": false,
      "status": "documentado"

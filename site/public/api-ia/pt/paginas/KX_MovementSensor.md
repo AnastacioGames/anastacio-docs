@@ -1,6 +1,8 @@
 # KX_MovementSensor
 
-Classe `Range.types.KX_MovementSensor`.
+Classe base: [`SCA_ISensor`](SCA_ISensor.md)
+
+Detecta quando o objeto dono se move mais que um limite entre duas avaliações, em um eixo ou em qualquer eixo. Positivo quando o movimento começa, negativo quando para.
 
 ```python
 # Dispara quando o objeto se move em qualquer eixo.
@@ -15,18 +17,18 @@ if sensor.positive:
     print("Moving")
 ```
 
-# Sem documentação da Range
+## threshold
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Mudança mínima de posição entre duas avaliações que conta como movimento. Faixa 0.001 a 10000.0.
+
+**Tipo:** float
 
 ### axis
 
- `atributo`
+Eixo verificado. Faixa 0 a 6:
 
-Eixo vigiado: 0 a 2 = +X, +Y, +Z; 3 a 5 = -X, -Y, -Z; 6 = todos.
+* 0, 1, 2 - movimento em direção a +X, +Y ou +Z;
+* 3, 4, 5 - movimento em direção a -X, -Y ou -Z;
+* 6 - movimento em qualquer direção em qualquer eixo.
 
-### threshold
-
- `atributo`
-
-Quanto o objeto precisa se mover para o sensor disparar.
+**Tipo:** integer

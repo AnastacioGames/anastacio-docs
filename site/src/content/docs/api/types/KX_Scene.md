@@ -428,3 +428,11 @@ Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cuts
 
 **Erro:** quando a cena não tem Cutscene convertida
 
+## Sem documentação da Range
+
+Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+
+### shadowWarmup
+
+<span class="ae-badge novo">novo na Anastacio</span> <small>atributo</small>
+

@@ -180,12 +180,6 @@ Devolve uma árvore BVH baseada na geometria da malha. Os índices dos elementos
 
 **Tipo do retorno:** `mathutils.bvhtree.BVHTree`
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### destruct()
 
- `método`
-
-Apaga a malha da memória. Use só em malhas criadas por script que nenhum objeto usa mais.
+Libera a malha: a posse volta ao conversor. Não use a malha depois disso.

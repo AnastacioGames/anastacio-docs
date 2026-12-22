@@ -342,6 +342,19 @@ Compatibilidade com scripts da Range 1.x: retorna `[volume, canto1, ..., canto8]
 
 **Tipo do retorno:** float
 
+## getWaterHeight(x, y)
+
+World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+
+- **`x`**: world X.
+  - tipo: float
+- **`y`**: world Y.
+  - tipo: float
+
+**Retorna:** the height, or None outside the water or when the object has no water material.
+
+**Tipo do retorno:** float
+
 ## getVectTo(other)
 
 Devolve o vetor e a distância até outro objeto ou ponto. O vetor vem normalizado, a não ser que a distância seja 0; nesse caso, vem um vetor de tamanho zero.
@@ -638,314 +651,347 @@ Adiciona uma propriedade à lista de depuração.
 - **`debug`**: O estado de depuração; se não for passado, vale True.
   - tipo: boolean
 
-## getCurvePoints()
+## lookAt(vect, axis=2, factor=1.0)
 
- `método`
+Alinha um eixo do objeto a uma direção. Um fator de 0 ou menos não faz nada e um fator acima de 1 conta como 1.
 
-`getCurvePoints(world=True)`: pontos da primeira spline de um objeto Curve, como lista de `Vector`. Coordenadas do mundo por padrão; `world=False` devolve em coordenadas locais. Lista vazia se o objeto não for uma curva.
+- **`vect`**: direção para onde olhar
+  - tipo: Vector
+- **`axis`**: eixo a alinhar, 0 X, 1 Y, 2 Z
+  - tipo: int
+- **`factor`**: quanto do caminho girar, 0..1
+  - tipo: float
 
 ## getTurnTo(other)
 
- `método`
+Obtém o vetor local deste objeto até outro ponto ou objeto.
 
-Vetor local deste objeto até outro objeto ou ponto. Útil para saber para que lado virar.
+- **`other`**: alvo
+  - tipo: Vector or KX_GameObject
 
-**Retorna:** `Vector`
+**Tipo do retorno:** Vector
 
-## getVehicle()
+## getCurvePoints(world=True)
 
-*(novo na Anastacio)* `método`
+Amostra a primeira spline de um objeto curva. Vazio quando o objeto não é uma curva.
 
-O veículo criado pelo painel Vehicle deste objeto, ou `None`.
+- **`world`**: espaço do mundo, ou espaço local quando False
+  - tipo: boolean
 
-**Retorna:** `KX_VehicleWrapper`
-
-## getVehicleGearboxType()
-
-*(novo na Anastacio)* `método`
-
-Tipo de câmbio configurado no painel Vehicle.
-
-**Retorna:** `int`
-
-## getVehicleGearRatios()
-
-*(novo na Anastacio)* `método`
-
-Relações das marchas configuradas no painel Vehicle.
-
-**Retorna:** `tuple`
-
-## getVehicleMaxRPM()
-
-*(novo na Anastacio)* `método`
-
-Rotação máxima do motor configurada no painel Vehicle.
-
-**Retorna:** `float`
-
-## getVehicleMaxTorque()
-
-*(novo na Anastacio)* `método`
-
-Torque máximo do motor configurado no painel Vehicle.
-
-**Retorna:** `float`
-
-## getVehicleSteeringWheel()
-
-*(novo na Anastacio)* `método`
-
-Objeto do volante configurado no painel Vehicle, ou `None`.
-
-**Retorna:** `KX_GameObject`
-
-## is_playing_take()
-
- `método`
-
-`True` enquanto um Take do Rec Play move este objeto.
-
-**Retorna:** `bool`
-
-## lookAt(vect, axis=2, factor=1.0)
-
-*(novo na Anastacio)* `método`
-
-Vira o objeto para que o eixo `axis` (0=X, 1=Y, 2=Z) aponte na direção `vect`. `factor` abaixo de 1 vira só uma parte (suaviza).
-
-## play_take(name)
-
- `método`
-
-Toca o que um Take do Rec Play gravou deste objeto. `False` se não gravou nada dele.
-
-**Retorna:** `bool`
-
-## resumeAnimations()
-
-*(novo na Anastacio)* `método`
-
-Retoma as animações pausadas por `suspendAnimations()`.
-
-## setActionLayerSpeed(layer, speed)
-
- `método`
-
-Muda a velocidade da ação que toca na camada `layer`.
-
-## setActionLayerWeight(layer, layerWeight)
-
- `método`
-
-Muda o peso (0 a 1) da camada de animação `layer`.
-
-## setCcdMotionThreshold(threshold)
-
-*(novo na Anastacio)* `método`
-
-Velocidade a partir da qual a detecção contínua de colisão (CCD) entra, evitando que objetos rápidos atravessem paredes.
-
-## setCcdSweptSphereRadius(radius)
-
-*(novo na Anastacio)* `método`
-
-Raio da esfera usada pela detecção contínua de colisão (CCD).
-
-## setHalfAnimations(enabled)
-
-*(novo na Anastacio)* `método`
-
-Com `True`, atualiza as animações do objeto em frames alternados, para economizar CPU.
-
-## setSoftAnchorsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez das âncoras.
-
-## setSoftAngularStiffness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez angular.
-
-## setSoftClusterSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de clusters.
-
-## setSoftContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez dos contatos.
-
-## setSoftDampingCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): amortecimento.
-
-## setSoftDragCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): arrasto do ar.
-
-## setSoftDriftSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de deriva.
-
-## setSoftDynamicFrictionCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): atrito dinâmico.
-
-## setSoftKineticContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez do contato com objetos cinemáticos.
-
-## setSoftLiftCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): sustentação (lift).
-
-## setSoftLinearStiffness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez linear.
-
-## setSoftPoseMatching(enabled)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): liga a tentativa de voltar à forma original.
-
-## setSoftPoseMatchingCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): força com que volta à forma original.
-
-## setSoftPositionSolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de posição.
-
-## setSoftPressureCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): pressão interna (efeito balão).
-
-## setSoftRigidContactsHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez do contato com corpos rígidos.
-
-## setSoftVelocitiesCorrectionFactor(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): fator de correção das velocidades.
-
-## setSoftVelocitySolverIterations(iterations)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): iterações do solver de velocidade.
-
-## setSoftVolume(volume)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): volume que o corpo tenta manter.
-
-## setSoftVolumeConversationCoefficient(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): conservação de volume.
-
-## setSoftVsKineticHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra corpos cinemáticos (clusters).
-
-## setSoftVsKineticImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra corpos cinemáticos (clusters).
-
-## setSoftVsRigidHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra corpos rígidos (clusters).
-
-## setSoftVsRigidImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra corpos rígidos (clusters).
-
-## setSoftVsSoftHardness(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): rigidez contra outros corpos moles (clusters).
-
-## setSoftVsSoftImpulseSplitCluster(value)
-
-*(novo na Anastacio)* `método`
-
-Física de corpo mole (soft body): divisão de impulso contra outros corpos moles (clusters).
-
-## setVehicleGearRatios(relacoes)
-
-*(novo na Anastacio)* `método`
-
-Troca as relações de marcha do veículo. Recebe uma lista de números, uma por marcha.
-
-## setVehicleMaxRPM(valor)
-
-*(novo na Anastacio)* `método`
-
-Muda em jogo a rotação máxima (RPM) do motor do veículo (número >= 0).
-
-## setVehicleMaxTorque(valor)
-
-*(novo na Anastacio)* `método`
-
-Muda em jogo o torque máximo do motor do veículo deste objeto (número >= 0).
-
-## stop_take()
-
- `método`
-
-Para o Take deste objeto e o devolve à lógica e à física.
-
-## strikeLightning(bolt=True)
-
- `método`
-
-um raio cai agora (a chuva precisa estar ligada)
+**Tipo do retorno:** list of Vectors
 
 ## suspendAnimations()
 
-*(novo na Anastacio)* `método`
+Suspende as ações deste objeto. Não faz nada se ele nunca tocou uma ação.
 
-Pausa todas as animações do objeto até `resumeAnimations()`.
+## resumeAnimations()
+
+Retoma as ações suspensas por `suspendAnimations`.
+
+## setHalfAnimations(value)
+
+Atualiza as animações deste objeto só a cada dois quadros.
+
+- **`value`**: True para ligar
+  - tipo: boolean
+
+## setActionLayerSpeed(layer, speed=0.0)
+
+Muda a velocidade de uma camada de ação.
+
+- **`layer`**: índice da camada
+  - tipo: int
+- **`speed`**: nova velocidade
+  - tipo: float
+
+## setActionLayerWeight(layer, layerWeight=0.0)
+
+Muda o peso de uma camada de ação.
+
+- **`layer`**: índice da camada
+  - tipo: int
+- **`layerWeight`**: novo peso
+  - tipo: float
+
+## play_take(name)
+
+Toca o que uma gravação do Rec Play registrou deste objeto.
+
+- **`name`**: nome da gravação, veja `KX_Scene.takes`
+  - tipo: string
+
+**Tipo do retorno:** boolean
+
+**Retorna:** False se a gravação não registrou nada deste objeto
+
+## is_playing_take()
+
+True enquanto uma gravação do Rec Play move este objeto.
+
+**Tipo do retorno:** boolean
+
+## stop_take()
+
+Para a gravação deste objeto e devolve o objeto à lógica e à física.
+
+## strikeLightning(bolt=True)
+
+Um raio que cai agora dentro da área deste Empty (Object Data > Lightning). Gera TypeError quando o objeto não é um emissor de raios.
+
+- **`bolt`**: False dá só um clarão na nuvem
+  - tipo: boolean
+
+## setCcdMotionThreshold(value)
+
+Define o limite de movimento da detecção contínua de colisão.
+
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
+
+## setCcdSweptSphereRadius(value)
+
+Define o raio da esfera varrida usada pela detecção contínua de colisão.
+
+- **`value`**: 0.0 .. 200.0
+  - tipo: float
+
+## getVehicle()
+
+A constraint de veículo deste objeto.
+
+**Tipo do retorno:** KX_VehicleWrapper or None
+
+## setVehicleMaxRPM(value)
+
+Define o RPM máximo do motor do preset de veículo.
+
+- **`value`**: RPM
+  - tipo: float
+
+## getVehicleMaxRPM()
+
+RPM máximo do motor.
+
+**Tipo do retorno:** float
+
+## setVehicleMaxTorque(value)
+
+Define o torque máximo do motor do preset de veículo.
+
+- **`value`**: torque
+  - tipo: float
+
+## getVehicleMaxTorque()
+
+Torque máximo do motor.
+
+**Tipo do retorno:** float
+
+## setVehicleGearRatios(ratios)
+
+Define as relações de marcha.
+
+- **`ratios`**: números finitos
+  - tipo: list of float
+
+## getVehicleGearRatios()
+
+As relações de marcha.
+
+**Tipo do retorno:** tuple of float
+
+## getVehicleGearboxType()
+
+O tipo de câmbio do preset de veículo.
+
+**Tipo do retorno:** int
+
+## getVehicleSteeringWheel()
+
+O objeto do volante, procurado primeiro entre os filhos deste objeto.
+
+**Tipo do retorno:** KX_GameObject or None
+
+## setSoftVolume(value)
+
+Soft body: volume.
+
+- **`value`**: 0.0 .. 1.0
+  - tipo: float
+
+Os métodos de soft body abaixo escrevem a configuração de soft body do Bullet deste objeto e não fazem nada sem um controlador de física.
+
+## setSoftLinearStiffness(value)
+
+Soft body: rigidez linear.
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftAngularStiffness(value)
+
+Soft body: rigidez angular.
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsRigidHardness(value)
+
+Soft body: dureza contra corpos rígidos (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsKineticHardness(value)
+
+Soft body: dureza contra corpos cinemáticos (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsSoftHardness(value)
+
+Soft body: dureza contra outros soft bodies (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsRigidImpulseSplitCluster(value)
+
+Soft body: divisão de impulso contra corpos rígidos (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsKineticImpulseSplitCluster(value)
+
+Soft body: divisão de impulso contra corpos cinemáticos (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftVsSoftImpulseSplitCluster(value)
+
+Soft body: divisão de impulso contra soft bodies (só cluster).
+
+- **`value`**: float em 0.0 .. 1.0
+  - tipo: float
+
+## setSoftDampingCoefficient(value)
+
+Soft body: coeficiente de amortecimento. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftDynamicFrictionCoefficient(value)
+
+Soft body: coeficiente de atrito dinâmico. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftPoseMatchingCoefficient(value)
+
+Soft body: coeficiente de pose matching. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftRigidContactsHardness(value)
+
+Soft body: dureza dos contatos rígidos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftKineticContactsHardness(value)
+
+Soft body: dureza dos contatos cinéticos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftContactsHardness(value)
+
+Soft body: dureza dos contatos macios. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftAnchorsHardness(value)
+
+Soft body: dureza das âncoras. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftVelocitiesCorrectionFactor(value)
+
+Soft body: fator de correção das velocidades (Baumgarte). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftDragCoefficient(value)
+
+Soft body: coeficiente de arrasto (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftLiftCoefficient(value)
+
+Soft body: coeficiente de sustentação (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftPressureCoefficient(value)
+
+Soft body: coeficiente de pressão. O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftVolumeConversationCoefficient(value)
+
+Soft body: coeficiente de conservação de volume (0 ou mais). O valor não tem checagem de faixa.
+
+- **`value`**: float
+  - tipo: float
+
+## setSoftPoseMatching(value)
+
+Soft body: liga o pose (shape) matching.
+
+- **`value`**: True para ligar
+  - tipo: boolean
+
+## setSoftVelocitySolverIterations(value)
+
+Soft body: número de iterações do solver de velocidade. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+## setSoftPositionSolverIterations(value)
+
+Soft body: número de iterações do solver de posição. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+## setSoftDriftSolverIterations(value)
+
+Soft body: número de iterações do solver de drift. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int
+
+## setSoftClusterSolverIterations(value)
+
+Soft body: número de iterações do solver de cluster. O valor não tem checagem de faixa.
+
+- **`value`**: número de iterações
+  - tipo: int

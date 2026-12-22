@@ -89,24 +89,20 @@ Lista de pontos do caminho.
 
 **Tipo:** list of `mathutils.Vector`
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### facingMode
 
- `atributo`
+Como o atuador vira o objeto, limitado a 0 .. 6: 0 sem virar (o eixo Y do próprio objeto), 1 track X, 2 track Y, 3 track Z, 4 track -X, 5 track -Y, 6 track -Z (a opção Facing do atuador).
 
-Para onde o objeto vira ao andar: 0 não vira, 1 a 3 = eixo +X, +Y, +Z, 4 a 6 = -X, -Y, -Z.
+**Tipo:** int
 
 ### lockZVelocity
 
- `atributo`
+Mantém a velocidade Z inalterada.
 
-Não mexe na velocidade vertical (Z) do objeto.
+**Tipo:** boolean
 
 ### steeringVec
 
- `atributo · só leitura`
+O vetor de direção da última atualização (somente leitura).
 
-Vetor de direção calculado pelo atuador neste frame.
+**Tipo:** `mathutils.Vector` (read only)

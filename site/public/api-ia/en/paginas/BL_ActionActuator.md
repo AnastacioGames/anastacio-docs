@@ -83,18 +83,14 @@ The name of the property that is set to the current frame number.
 
 **Type:** string
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### layer
 
- `attribute`
+Action layer this actuator plays on, clamped to 0 .. MAX_ACTION_LAYERS - 1.
 
-Animation layer (0 to 7) the actuator plays the action on. Different layers play at the same time.
+**Type:** int
 
 ### layerWeight
 
- `attribute`
+Weight of the layer, 0.0 .. 1.0.
 
-Layer weight, from 0.0 to 1.0: how much this action blends with the layers below.
+**Type:** float

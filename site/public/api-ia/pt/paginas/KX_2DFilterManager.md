@@ -101,124 +101,179 @@ Devolve o filtro do passe `index`.
 
 **Tipo do retorno:** `KX_2DFilter` or None
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### changeBloomValues(enabled, intensity, threshold)
-
- `método`
-
-Liga/desliga o Bloom da cena e muda intensidade e limiar de brilho.
-
 ### changeFxaaValues(enabled)
 
- `método`
+Liga ou desliga o FXAA.
 
-Liga ou desliga o FXAA (anti-serrilhado) da cena.
-
-### changeGlobalIlluminationValues()
-
-*(sem documentação)* `método`
-
-### changeGrainValues(enabled, strength)
-
- `método`
-
-Liga/desliga o grão de filme e muda a força.
-
-### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
-
- `método`
-
-Liga/desliga os raios de luz (light scattering) e muda passos, tamanho do passo, limiar e intensidade.
-
-### changeSSAOValues(enabled, samples, strength, distance, attenuation)
-
- `método`
-
-Liga/desliga a oclusão de ambiente (SSAO) e muda amostras, força, distância e atenuação.
-
-### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
-
- `método`
-
-Liga/desliga a iluminação global em tela (SSGI) e muda seus parâmetros. `divisor` 1, 2 ou 4 muda a resolução do traçado; 0 mantém. O SSGI precisa estar ligado na cena antes do Play.
-
-### changeSSRValues(enabled, step_max, bias, max_distance)
-
- `método`
-
-Liga/desliga os reflexos em tela (SSR) e muda passos, bias e distância máxima.
+- **`enabled`**: valor
+  - tipo: boolean
 
 ### changeTonemapValues(enabled, exposure, gamma)
 
- `método`
+Muda o tonemap.
 
-Liga/desliga o tonemap e muda exposição e gamma.
+- **`enabled`**: valor
+  - tipo: boolean
+- **`exposure`**: opcional
+  - tipo: float
+- **`gamma`**: opcional
+  - tipo: float
+
+### changeGrainValues(enabled, strength)
+
+Muda o film grain.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`strength`**: valor
+  - tipo: float
+
+### changeBloomValues(enabled, intensity, threshold)
+
+Muda o bloom.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`intensity`**: valor
+  - tipo: float
+- **`threshold`**: valor
+  - tipo: float
+
+### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
+
+Muda o light scattering.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`step_max`**: valor
+  - tipo: int
+- **`step_size`**: valor
+  - tipo: float
+- **`threshold`**: valor
+  - tipo: float
+- **`intensity`**: valor
+  - tipo: float
+
+### changeSSRValues(enabled, step_max, bias, max_distance)
+
+Muda as reflexões em espaço de tela.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`step_max`**: valor
+  - tipo: int
+- **`bias`**: valor
+  - tipo: float
+- **`max_distance`**: valor
+  - tipo: float
+
+### changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)
+
+Muda a iluminação global em espaço de tela. Um divisor de 1, 2 ou 4 muda a resolução do trace; 0 mantém. O SSGI precisa estar ligado na Scene antes do Play.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`radius`**: valor
+  - tipo: float
+- **`strength`**: valor
+  - tipo: float
+- **`rays`**: valor
+  - tipo: int
+- **`steps`**: valor
+  - tipo: int
+- **`thickness`**: valor
+  - tipo: float
+- **`divisor`**: valor
+  - tipo: int
+
+### changeGlobalIlluminationValues(enabled, lod=0, precision=0)
+
+Liga ou desliga os bakes de probes Range da cena e o SSGI.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`lod`**: valor
+  - tipo: int
+- **`precision`**: valor
+  - tipo: int
+
+### changeSSAOValues(enabled, samples, strength, distance, attenuation)
+
+Muda a oclusão de ambiente em espaço de tela.
+
+- **`enabled`**: valor
+  - tipo: boolean
+- **`samples`**: valor
+  - tipo: int
+- **`strength`**: valor
+  - tipo: float
+- **`distance`**: valor
+  - tipo: float
+- **`attenuation`**: valor
+  - tipo: float
 
 ### compositor
 
-*(novo na Anastacio)* `atributo · só leitura`
+O passe de filtro do compositor, ou None quando não há (somente leitura).
 
-Filtro gerado pela árvore do Compositor da cena (Use Nodes). Nós Value e RGB mudam ao vivo com `compositor.setUniform()`. Só leitura.
-
-### fxaaEdgeThreshold
-
-*(novo na Anastacio)* `atributo`
-
-Contraste mínimo, relativo, para uma borda receber FXAA, de 0.0 a 1.0. Valores menores suavizam mais bordas.
-
-### fxaaEdgeThresholdMin
-
-*(novo na Anastacio)* `atributo`
-
-Contraste mínimo absoluto para o FXAA agir, de 0.0 a 1.0. Evita processar áreas escuras.
+**Tipo:** KX_2DFilter or None (read only)
 
 ### fxaaEnabled
 
-*(novo na Anastacio)* `atributo`
+FXAA ligado ou desligado (Scene > Post-process).
 
-Liga ou desliga o FXAA da cena (Scene > Post-process). `True` ou `False`.
+**Tipo:** boolean
 
-### fxaaSearchSteps
+### fxaaEdgeThreshold
 
-*(novo na Anastacio)* `atributo`
+Limite de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
 
-Número de passos da busca de bordas do FXAA (inteiro, a partir de 2). Mais passos pegam bordas mais longas e custam mais.
+**Tipo:** float
+
+### fxaaEdgeThresholdMin
+
+Limite mínimo de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
+
+**Tipo:** float
 
 ### fxaaSubpix
 
-*(novo na Anastacio)* `atributo`
+Qualidade de subpixel do FXAA. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Quanto o FXAA suaviza detalhes menores que um pixel, de 0.0 a 1.0.
-
-### grainEnabled
-
-*(novo na Anastacio)* `atributo`
-
-Liga ou desliga o grão de filme da cena.
+**Tipo:** float
 
 ### grainStrength
 
-*(novo na Anastacio)* `atributo`
+Intensidade do film grain. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Força do grão de filme, de 0.0 a 1.0.
-
-### taaEnabled
-
-*(novo na Anastacio)* `atributo`
-
-Liga ou desliga o TAA (anti-aliasing temporal) da cena (Render > TAA). `True` ou `False`. Suaviza bordas misturando quadros com a câmera levemente deslocada Em tela dividida e em estéreo só a nitidez é aplicada.
+**Tipo:** float
 
 ### taaSharpen
 
-*(novo na Anastacio)* `atributo`
+Nitidez do TAA. Limitada a 0.0 .. 1.0, a faixa do painel.
 
-Nitidez aplicada depois do TAA, de 0.0 a 1.0 (padrão 0.25). Compensa o leve desfoque da mistura de quadros.
+**Tipo:** float
+
+### fxaaSearchSteps
+
+Número de passos de busca do FXAA, de 2 até o máximo do painel.
+
+**Tipo:** int
+
+### grainEnabled
+
+Film grain ligado ou desligado.
+
+**Tipo:** boolean
+
+### taaEnabled
+
+Anti-aliasing temporal ligado ou desligado.
+
+**Tipo:** boolean
 
 ### taaUpscale
 
-*(novo na Anastacio)* `atributo`
+Modo de upscale do TAA: 0 Off, 1 Quality, 2 Balanced, 3 Performance.
 
-Upscaling temporal do TAA (Scene > TAA > Upscaling): `0` Off, `1` Quality, `2` Balanced, `3` Performance. A cena é desenhada menor e o TAA amplia para o tamanho da janela; cenas de HUD por cima ficam no tamanho da janela. Outro valor dá `ValueError`.
+**Tipo:** int

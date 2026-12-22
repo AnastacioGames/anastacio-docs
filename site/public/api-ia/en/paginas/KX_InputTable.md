@@ -1,9 +1,11 @@
 # KX_InputTable
 
+Base class: [`EXP_Value`](EXP_Value.md)
+
 > **See also:**
 [`KX_InputSystem`](KX_InputSystem.md)
 
-Class `Range.types.KX_InputTable`.
+An action of an input map (for example "Jump" or "Move"), with its bindings. Get it from `KX_InputSystem.inputMaps`. The state is the result of all the bindings of the table (keyboard, mouse and joystick). While the debug UI is blocking the input events, every attribute reads as "no input" (False, or zeros for `values`).
 
 ```python
 # Use an action without knowing which key is connected to it.
@@ -26,30 +28,26 @@ if move.active:
     print(move.values)
 ```
 
-# Not in the Range documentation
+## activated
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+True on the frame when any binding became active (read-only).
 
-### activated
-
- `attribute · read-only`
-
-`True` on the frame the action was just triggered.
+**Type:** boolean
 
 ### active
 
- `attribute · read-only`
+True while any binding is active (read-only).
 
-`True` while the action is triggered.
+**Type:** boolean
 
 ### released
 
- `attribute · read-only`
+True on the frame when any binding was released (read-only).
 
-`True` on the frame the action was just released.
+**Type:** boolean
 
 ### values
 
- `attribute · read-only`
+Current value of the table (read-only), after the bindings and the processors (invert, scale, dead zone...) of the map. For a table of the value type it is a tuple with one number for each axis of the table (2 for a 2D control, 3 for a 3D control) or a single float for a 1D control. The mouse bindings give the movement of the mouse since the last frame times the sensitivity. For a table that is not of the value type it is False.
 
-Current action values: `True`/`False` on a simple button (`VECTOR1D`); tuple with 2 or 3 numbers on 2D or 3D axes.
+**Type:** tuple of float, float or False

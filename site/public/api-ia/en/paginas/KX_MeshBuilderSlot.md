@@ -1,9 +1,11 @@
 # KX_MeshBuilderSlot
 
+Base class: [`EXP_PyObjectPlus`](EXP_PyObjectPlus.md)
+
 > **See also:**
 [`KX_MeshBuilder`](KX_MeshBuilder.md), [`KX_Mesh`](KX_Mesh.md)
 
-Class `Range.types.KX_MeshBuilderSlot`.
+One material slot of a `KX_MeshBuilder`: the vertices and indices that use one material. Get it from `KX_MeshBuilder.addSlot` or `KX_MeshBuilder.slots`.
 
 ```python
 # Add a square made of two triangles.
@@ -21,98 +23,109 @@ print(len(slot.vertices), len(slot.indices))
 print(slot.uvCount, slot.colorCount)
 ```
 
-# Not in the Range documentation
+## addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Adds a vertex.
+
+- **`position`**: position of the vertex.
+  - type: `mathutils.Vector` (3 values)
+- **`normal`**: normal of the vertex (default: the Z axis).
+  - type: `mathutils.Vector` (3 values)
+- **`tangent`**: tangent of the vertex (default: all ones).
+  - type: `mathutils.Vector` (4 values)
+- **`uvs`**: one UV coordinate per UV layer of the builder.
+  - type: list of `mathutils.Vector` (2 values)
+- **`colors`**: one color per color layer of the builder.
+  - type: list of `mathutils.Vector` (4 values)
+
+**Returns:** the index of the new vertex.
+
+**Return type:** integer
 
 ### addIndex(indices)
 
- `method`
+Adds indices to the primitive list. For a triangle slot they are also added to the triangle list.
 
-Adds vertex indices (list of integers) to the primitives and, for triangle meshes, to the triangles.
+- **`indices`**: vertex indices (positive integers).
+  - type: list of integer
 
 ### addPrimitiveIndex(indices)
 
- `method`
+Adds indices to the primitive list only.
 
-Adds indices only to the primitive (drawing) list.
+- **`indices`**: vertex indices (positive integers).
+  - type: list of integer
 
 ### addTriangleIndex(indices)
 
- `method`
+Adds indices to the triangle list only.
 
-Adds indices only to the triangle list (physics and rays).
-
-### addVertex(position, normal=None, tangent=None, uvs=None, colors=None)
-
- `method`
-
-Adds a vertex. `uvs` and `colors` are lists, one entry per layer.
-
-**Returns:** `int`
-
-### recalculateNormals()
-
- `method`
-
-Recomputes vertex normals from the triangles.
-
-### removePrimitiveIndex(start, end=-1)
-
- `method`
-
-Removes primitive indices from `start` to `end`.
-
-### removeTriangleIndex(start, end=-1)
-
- `method`
-
-Removes triangle indices from `start` to `end`.
+- **`indices`**: vertex indices (positive integers).
+  - type: list of integer
 
 ### removeVertex(start, end=-1)
 
- `method`
+Removes the vertices from `start` up to (not including) `end`. With `end` -1 only the vertex `start` is removed. A range outside the vertex list raises `TypeError`.
 
-Removes vertices from `start` to `end`.
+  - type: integer
+  - type: integer
 
-### colorCount
+### removePrimitiveIndex(start, end=-1)
 
- `attribute · read-only`
+Same as `removeVertex` for the primitive index list.
 
-How many vertex color layers the slot has.
+  - type: integer
+  - type: integer
 
-### indices
+### removeTriangleIndex(start, end=-1)
 
- `attribute · read-only`
+Same as `removeVertex` for the triangle index list.
 
-List of primitive indices.
+  - type: integer
+  - type: integer
 
-### material
+### recalculateNormals()
 
- `attribute`
-
-Slot material.
-
-### primitive
-
- `attribute · read-only`
-
-Slot primitive type (points, lines or triangles).
-
-### triangleIndices
-
- `attribute · read-only`
-
-List of triangle indices.
-
-### uvCount
-
- `attribute · read-only`
-
-How many UV layers the slot has.
+Recomputes the normals of all the vertices from the faces (smooth: the normals of the faces that share a vertex are added). Raises `TypeError` when the number of indices is not valid (not a multiple of 3 for triangles).
 
 ### vertices
 
- `attribute · read-only`
+The vertices of the slot (read-only).
 
-List of the slot vertices.
+**Type:** `EXP_ListWrapper` of `KX_VertexProxy`
+
+### indices
+
+The primitive indices of the slot (read-only).
+
+**Type:** `EXP_ListWrapper` of integer
+
+### triangleIndices
+
+The triangle indices of the slot (read-only).
+
+**Type:** `EXP_ListWrapper` of integer
+
+### material
+
+The material of the slot.
+
+**Type:** `KX_BlenderMaterial`
+
+### uvCount
+
+Number of UV layers of each vertex (read-only).
+
+**Type:** integer
+
+### colorCount
+
+Number of color layers of each vertex (read-only).
+
+**Type:** integer
+
+### primitive
+
+Primitive type of the slot (read-only). The values given to `KX_MeshBuilder.addSlot` are 0 (triangles), 1 (points) and 2 (lines).
+
+**Type:** integer

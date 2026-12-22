@@ -121,10 +121,10 @@ See the actuator's reference for available methods
 * `KX_NetworkMessageActuator`
 * `KX_ObjectActuator`
 * `KX_ParentActuator`
-* `KX_SCA_AddObjectActuator`
-* `KX_SCA_DynamicActuator`
-* `KX_SCA_EndObjectActuator`
-* `KX_SCA_ReplaceMeshActuator`
+* `KX_AddObjectActuator`
+* `KX_DynamicActuator`
+* `KX_EndObjectActuator`
+* `KX_ReplaceMeshActuator`
 * `KX_SceneActuator`
 * `KX_SoundActuator`
 * `KX_StateActuator`
@@ -182,7 +182,7 @@ See `Range.types.KX_ConstraintActuator.option`
 
 ## Dynamic Actuator
 
-See `Range.types.KX_SCA_DynamicActuator`
+See `Range.types.KX_DynamicActuator`
 
 ## Game Actuator
 
@@ -221,7 +221,7 @@ See `Range.types.BL_ArmatureConstraint.type`
 
 ## Input Status
 
-See `Range.types.SCA_PythonKeyboard`, `Range.types.SCA_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
+See `Range.types.KX_PythonKeyboard`, `Range.types.KX_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
 
 ## KX_GameObject
 

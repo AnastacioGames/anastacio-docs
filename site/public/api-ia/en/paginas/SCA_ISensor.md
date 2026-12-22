@@ -125,12 +125,8 @@ Reset sensor internal state, effect depends on the type of sensor and settings.
 
 The sensor is put in its initial state as if it was just activated.
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### useDeltaTime
 
- `attribute`
+Count the pulse skips (frequency) with the engine delta time instead of the logic ticks.
 
-Uses real time (delta time) for the sensor intervals instead of counting frames.
+**Type:** boolean

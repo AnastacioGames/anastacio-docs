@@ -1441,6 +1441,21 @@ the world scale and the corners are the `'OFFSET'` ones of `getBoundBoxCorners`,
 
 **Return type:** float
 
+### getWaterHeight(x, y)
+
+World height of this object's water surface at the world point (x, y), waves included. For floating
+objects. Call it on the object with the water material. It follows the wave formula, not the mesh
+faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+
+- **`x`**: world X.
+  - type: float
+- **`y`**: world Y.
+  - type: float
+
+**Returns:** the height, or None outside the water or when the object has no water material.
+
+**Return type:** float
+
 ### getVectTo(other)
 
 Returns the vector and the distance to another object or point.

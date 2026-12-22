@@ -1,6 +1,10 @@
 # KX_VideoActuator
 
-Class `Range.types.KX_VideoActuator`.
+Base class: [`SCA_IActuator`](SCA_IActuator.md)
+
+Controls the Video Player of an object (play, pause, stop, seek). The object needs a Video Player (Video Player panel of the Object tab); without it the actuator warns once and ends as failed.
+
+The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.
 
 ```python
 # Pause the video of another object.
@@ -27,30 +31,33 @@ act.useRelative = True
 cont.activate(act)
 ```
 
-# Not in the Range documentation
+## mode
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+Command sent to the Video Player on a positive event. Range 0 to 5:
 
-### mode
+* 0 - play;
+* 1 - pause;
+* 2 - toggle (pause if playing, play otherwise);
+* 3 - stop;
+* 4 - restart (seek to 0 and play);
+* 5 - seek to `seconds`.
 
-*(new in Anastacio)* `attribute`
-
-Action on the Video Player: `0` Play, `1` Pause, `2` Toggle, `3` Stop, `4` Restart, `5` Seek.
-
-### object
-
-*(new in Anastacio)* `attribute`
-
-Object with the Video Player controlled by the actuator (`KX_GameObject`, name or `None`).
+**Type:** integer
 
 ### seconds
 
-*(new in Anastacio)* `attribute`
+Time used by the seek mode, in seconds. Range -100000.0 to 100000.0.
 
-Position in seconds used by Seek mode.
+**Type:** float
 
 ### useRelative
 
-*(new in Anastacio)* `attribute`
+When True the seek moves from the current position instead of going to the absolute time.
 
-In Seek mode, if `True`, `seconds` is added to the current position instead of being absolute.
+**Type:** boolean
+
+### object
+
+Object whose Video Player is controlled. None means the object that owns the actuator.
+
+**Type:** `KX_GameObject` or None

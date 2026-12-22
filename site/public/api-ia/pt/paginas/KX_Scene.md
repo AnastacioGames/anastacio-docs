@@ -162,6 +162,42 @@ O gerenciador de filtros 2D da cena (somente leitura).
 
 **Tipo:** `KX_2DFilterManager`
 
+### unconvertedObjects
+
+Nomes dos objetos desta cena que ficaram de fora no carregamento pela flag Convert e ainda podem ser criados com `convertObject` (somente leitura).
+
+**Tipo:** list of strings
+
+### speakers
+
+Lista dos speakers da cena (somente leitura).
+
+**Tipo:** `EXP_ListValue` of speaker objects
+
+### takes
+
+Nomes das gravações do Rec Play feitas nesta cena (somente leitura). Veja `play_take`.
+
+**Tipo:** list of strings
+
+### worldSun
+
+A luz que age como o sol do World, ou None quando não há (somente leitura).
+
+**Tipo:** `KX_LightObject` or None
+
+### visible
+
+Quando False a cena não é desenhada. Ela continua rodando a lógica, a menos que também esteja suspensa.
+
+**Tipo:** boolean
+
+### thread_logic_1
+
+Lista de callables executados a cada quadro de lógica, depois da atualização da lógica e enquanto a cena não está suspensa. Os callbacks não recebem argumento.
+
+**Tipo:** list
+
 ### suspended
 
 True se a cena estiver suspensa (somente leitura).
@@ -298,106 +334,97 @@ Devolve o valor da chave, ou o valor padrão se a chave não existir.
 
 Desenha a visualização de depuração da simulação de obstáculos.
 
+### convertObject(name, children=True)
+
+Converte um objeto desta cena que ficou de fora no carregamento pela flag Convert, e seus filhos não convertidos. O objeto vai para `objects` quando está numa camada ativa; senão vai para `objectsInactive` (pronto para `addObject`). Um objeto já convertido é devolvido como está.
+
+- **`name`**: nome do objeto, veja `unconvertedObjects`
+  - tipo: string
+- **`children`**: converte também os filhos não convertidos
+  - tipo: boolean
+
+**Tipo do retorno:** `KX_GameObject`
+
+**Erro:** quando o objeto não pode ser convertido
+
+### setQualityPreset(name)
+
+Define o preset global de qualidade. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam agora; resoluções, sombras, DOF e céu valem no próximo `restart` ou carregamento.
+
+- **`name`**: um entre 'CUSTOM', 'VERY_LOW', 'LOW', 'MEDIUM', 'HIGH', 'ULTRA' ou 'AUTO'
+  - tipo: string
+
+**Erro:** quando o nome não é um preset
+
+### getQualityPreset()
+
+Devolve o nome do preset global de qualidade ('CUSTOM', 'VERY_LOW', ..., 'AUTO').
+
+**Tipo do retorno:** string
+
+### play_take(name)
+
+Toca uma gravação do Rec Play em todos os seus atores.
+
+- **`name`**: nome da gravação, veja `takes`
+  - tipo: string
+
+**Retorna:** True quando a gravação existe
+
+**Tipo do retorno:** boolean
+
+### play_cutscene(sequence=0)
+
+Inicia a sequência nativa de Cutscene convertida.
+
+- **`sequence`**: índice da sequência
+  - tipo: integer
+
+**Retorna:** True em caso de sucesso
+
+**Tipo do retorno:** boolean
+
+**Erro:** quando a cena não tem Cutscene convertida, ou o índice da sequência está fora da faixa
+
+### stop_cutscene()
+
+Para a Cutscene nativa e remove os objetos que ela criou.
+
+**Erro:** quando a cena não tem Cutscene convertida
+
+### skip_cutscene()
+
+Pula para o fim da Cutscene em execução: diálogos, esperas, caminhos de câmera e fades são descartados, os outros eventos restantes rodam (restaurar câmera, destravar, trocar de cena). Tab ou o botão Start do gamepad fazem o mesmo, a menos que `range.logic.globalDict['cutscene_skip']` seja False.
+
+**Retorna:** False quando nada estava tocando
+
+**Tipo do retorno:** boolean
+
+**Erro:** quando a cena não tem Cutscene convertida
+
+### restart_cutscene()
+
+Reinicia a Cutscene nativa ativa e remove os objetos que ela criou.
+
+**Erro:** quando a cena não tem Cutscene convertida ativa
+
+### release_cutscene_trigger(name)
+
+Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cutscene ainda não espera por ele, o gatilho é guardado e satisfaz o próximo Wait Trigger com o mesmo nome. Uma mensagem cujo assunto é `name` faz o mesmo.
+
+- **`name`**: nome do gatilho
+  - tipo: string
+
+**Retorna:** True se a Cutscene estava esperando por ele agora
+
+**Tipo do retorno:** boolean
+
+**Erro:** quando a cena não tem Cutscene convertida
+
 ## Sem documentação da Range
 
 Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
 
-### convertObject(name, children=True)
-
- `método`
-
-Cria agora um objeto que ficou de fora no carregamento pela opção **Convert** (e os filhos não convertidos). Vai para `objects` se estiver numa camada ativa, senão para `objectsInactive` (pronto para `addObject`). Um objeto já convertido é retornado como está.
-
-**Retorna:** `KX_GameObject`
-
-### getQualityPreset()
-
- `método`
-
-Nome do preset de qualidade global (`'CUSTOM'`, `'VERY_LOW'`, ..., `'AUTO'`).
-
-**Retorna:** `str`
-
-### play_cutscene(sequence=0)
-
- `método`
-
-Começa a Cutscene nativa da cena. Retorna `True` se deu certo.
-
-**Retorna:** `bool`
-
-### play_take(name)
-
- `método`
-
-Toca um Take do Rec Play em todos os atores. `True` se o Take existe.
-
-**Retorna:** `bool`
-
-### release_cutscene_trigger(name)
-
- `método`
-
-Libera um evento **Wait Trigger** da Cutscene esperando por `name`. `True` se ela estava esperando agora; senão o gatilho fica guardado para o próximo Wait Trigger com esse nome. Uma mensagem com assunto `name` faz o mesmo.
-
-**Retorna:** `bool`
-
-### restart_cutscene()
-
- `método`
-
-Reinicia a Cutscene ativa e remove os objetos que ela criou.
-
-### setQualityPreset(name)
-
- `método`
-
-Define o preset de qualidade global: `'CUSTOM'`, `'VERY_LOW'`, `'LOW'`, `'MEDIUM'`, `'HIGH'`, `'ULTRA'` ou `'AUTO'`. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam na hora; resoluções, sombras, DOF e céu valem no próximo `scene.restart()` ou carregamento. Levanta `ValueError` se o nome não existir.
-
-### skip_cutscene()
-
- `método`
-
-Pula para o fim da Cutscene em andamento: falas, esperas, caminhos de câmera e fades são descartados; os outros eventos que faltam rodam (volta da câmera, destravar, troca de cena). Retorna `False` se nada estava tocando. Tab ou o botão Start do controle fazem o mesmo, a menos que `Range.logic.globalDict["cutscene_skip"]` seja `False`.
-
-### stop_cutscene()
-
- `método`
-
-Para a Cutscene e remove os objetos que ela criou.
-
-### speakers
-
- `atributo · só leitura`
-
-Lista dos objetos de som (`KX_Speaker`) da cena.
-
-### takes
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Nomes dos Takes do Rec Play da cena (só leitura).
-
-### thread_logic_1
-
- `atributo`
-
-Lista de funções chamadas na thread de lógica paralela, a cada frame. Mesmo uso de `pre_draw`.
-
-### unconvertedObjects
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Nomes dos objetos que ainda podem ser criados com `convertObject()`.
-
-### visible
+### shadowWarmup
 
 *(novo na Anastacio)* `atributo`
-
-`False` esconde a cena: ela deixa de ser desenhada. Útil para uma cena de overlay (HUD) que deve sumir sem ser removida.
-
-### worldSun
-
- `atributo · só leitura`
-
-Luz Sun ligada ao World (posição do sol do céu), ou `None`.

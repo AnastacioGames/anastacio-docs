@@ -100,6 +100,12 @@ The number of hats for the joystick at this index. (read-only).
 
 **Type:** integer
 
+### inputs
+
+A dictionary with the input of each joystick event, keyed by event code (read-only).
+
+**Type:** dictionary {int: `SCA_InputEvent`, ...}
+
 ### startVibration()
 
 Starts the vibration.
@@ -141,49 +147,3 @@ Check status of joystick vibration
 Check if the joystick supports vibration
 
 **Type:** bool (true supported and false not supported)
-
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### stopVibration()
-
- `method`
-
-Stops the gamepad vibration.
-
-### duration
-
- `attribute`
-
-Vibration duration, in milliseconds.
-
-### hasVibration
-
- `attribute · read-only`
-
-`True` if the gamepad supports vibration.
-
-### inputs
-
- `attribute · read-only`
-
-Dictionary `{button: SCA_InputEvent}` with the state of each gamepad button.
-
-### isVibrating
-
- `attribute · read-only`
-
-`True` while the gamepad is vibrating.
-
-### strengthLeft
-
- `attribute`
-
-Left vibration motor strength (0 to 1).
-
-### strengthRight
-
- `attribute`
-
-Right vibration motor strength (0 to 1).

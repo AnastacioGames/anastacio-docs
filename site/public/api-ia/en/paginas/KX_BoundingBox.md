@@ -66,12 +66,8 @@ Allow to update the bounding box if the mesh is modified.
 
 **Type:** boolean
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### volume
 
- `attribute · read-only`
+Volume of the bounding box (read-only).
 
-Bounding box volume (width × height × depth).
+**Type:** float (read only)

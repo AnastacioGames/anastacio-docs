@@ -39,18 +39,14 @@ O modo deste atuador. Pode ser uma `destas constantes`
 
 **Tipo:** Int
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### extensionName
 
- `atributo`
+Extensão usada pelos modos Save Game e Load Game, no máximo 100 caracteres.
 
-Extensão do arquivo usado pelos modos de salvar/carregar o jogo.
+**Tipo:** string
 
 ### saveLocation
 
- `atributo`
+Local usado pelos modos Save Game e Load Game, no máximo 100 caracteres.
 
-Pasta onde o atuador salva e carrega o jogo.
+**Tipo:** string

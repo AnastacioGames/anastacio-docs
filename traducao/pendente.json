@@ -1,1 +1,15 @@
-{}
+{
+ "KX_GameObject": {
+  "World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.": "",
+  "world X.": "",
+  "world Y.": "",
+  "the height, or None outside the water or when the object has no water material.": ""
+ },
+ "KX_VideoActuator": {
+  "The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.": ""
+ },
+ "KX_WorldInfo": {
+  "Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.": "",
+  "Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.": ""
+ }
+}

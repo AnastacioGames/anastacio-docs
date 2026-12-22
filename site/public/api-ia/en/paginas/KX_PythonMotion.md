@@ -76,32 +76,24 @@ Take the current position as neutral for `tilt`, so the player can hold the devi
 
 **Return type:** boolean
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### recenter()
-
-*(new in Anastacio)* `method`
-
-Uses the current head direction (VR) as "forward". `False` if the sensor is not ready.
-
-**Returns:** `bool`
-
 ### headOrientation
 
-*(new in Anastacio)* `attribute · read-only`
+Head orientation read from the motion sensor, with the recenter yaw applied (read-only).
 
-Head orientation (3×3 matrix), already recentered.
-
-### recenterTime
-
-*(new in Anastacio)* `attribute`
-
-Time in seconds to recenter by itself when the head stays still (0 turns it off).
+**Type:** `mathutils.Matrix` (read only)
 
 ### smoothing
 
-*(new in Anastacio)* `attribute`
+Seconds (time constant) used to smooth the head orientation. Range 0.0 .. 5.0.
 
-Head movement smoothing (0 to 5).
+**Type:** float
+
+### recenterTime
+
+Seconds the player must look more than 60 degrees down for the yaw to be recentered. 0 turns it off. Range 0.0 .. 10.0.
+
+**Type:** float
+
+### recenter()
+
+Takes the current direction as the neutral yaw.

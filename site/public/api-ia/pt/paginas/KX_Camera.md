@@ -89,6 +89,294 @@ Fator que multiplica a distância até a câmera para ajustar os níveis de deta
 
 **Tipo:** float
 
+### focusMode
+
+Onde a câmera foca: 0 Manual, 1 Object, 2 Property, 3 Auto (o objeto sob o ponto de mira, achado por um raio de física). Limitado a 0..3. Padrão 0.
+
+**Tipo:** int
+
+### focusObject
+
+Alvo do modo de foco Object (o mesmo objeto do `dof_object` da câmera).
+
+**Tipo:** `KX_GameObject` or None
+
+### focusProperty
+
+Nome da propriedade de jogo usada pelo modo de foco Property: o objeto mais próximo cuja propriedade é verdadeira (um bool true ou um número diferente de 0) é o alvo. No máximo 63 caracteres.
+
+**Tipo:** string
+
+### focusTarget
+
+O objeto que está em foco neste quadro, ou None.
+
+**Tipo:** `KX_GameObject` or None (read only)
+
+### focusPosition
+
+Posição no mundo do ponto de foco.
+
+**Tipo:** `mathutils.Vector` (read only)
+
+### focusDistance
+
+Distância de foco suavizada em metros, medida ao longo do eixo da câmera.
+
+**Tipo:** float (read only)
+
+### focusScreenPosition
+
+Ponto de foco na tela, 0..1 com Y a partir do topo (como `getScreenPosition`).
+
+**Tipo:** `mathutils.Vector` (read only)
+
+### focusValid
+
+True quando há um alvo ou ponto de foco real, False quando a câmera volta para `focusManualDistance`.
+
+**Tipo:** bool (read only)
+
+### focusManualDistance
+
+Distância de foco em metros usada pelo modo Manual e como reserva quando não há alvo. Mínimo 0. Começa com a Focus Distance da própria câmera.
+
+**Tipo:** float
+
+### focusRange
+
+Profundidade em metros que fica nítida em volta do ponto de foco. Mínimo 0, padrão 2.
+
+**Tipo:** float
+
+### focusSmooth
+
+Segundos que a distância de foco leva para chegar a um novo valor. Faixa 0..10, padrão 0.2.
+
+**Tipo:** float
+
+### trackMode
+
+Rastreamento da câmera: 0 Off, 1 Look At (a câmera só gira em direção ao alvo, suavizado), 2 Drone (Look At mais flutuação e inclinação nas curvas). Precisa do modo de foco Object ou Property. Limitado a 0..2, padrão 0.
+
+**Tipo:** int
+
+### trackSpeed
+
+Segundos (constante de tempo) que a rotação leva para seguir o alvo; a mesma velocidade em qualquer taxa de quadros. Faixa 0..10, padrão 0.25.
+
+**Tipo:** float
+
+### trackLimit
+
+Ângulo máximo em radianos a partir da orientação própria da câmera. 0 significa sem limite. Faixa 0..3.1416.
+
+**Tipo:** float
+
+### trackDeadzone
+
+Fração da tela em volta do centro dentro da qual a câmera não gira. Faixa 0..0.5, padrão 0.
+
+**Tipo:** float
+
+### trackScreenOffset
+
+Onde o alvo fica na tela, sendo (0, 0) o centro; um Y negativo põe o alvo mais baixo. Cada valor em -0.5..0.5.
+
+**Tipo:** list of 2 floats
+
+### droneAmplitude
+
+Intensidade do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+
+**Tipo:** float
+
+### droneFrequency
+
+Frequência do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.
+
+**Tipo:** float
+
+### trackBank
+
+Quanto a câmera inclina nas curvas no modo Drone. Faixa 0..5, padrão 0.3.
+
+**Tipo:** float
+
+### trackOrientation
+
+A orientação que é desenhada: a orientação base mais o rastreamento mais o roll do tremor. `worldOrientation` não é alterada pelo rastreamento.
+
+**Tipo:** `mathutils.Matrix` (read only)
+
+### gazeDirection
+
+Direção no mundo para onde a câmera olha, incluindo head tracking e rastreamento. Use com raios no estilo `getScreenRay` para mirar com o olhar.
+
+**Tipo:** `mathutils.Vector` (read only)
+
+### useDof
+
+Liga o efeito Depth of Field (bokeh).
+
+**Tipo:** bool
+
+### useSpeedBlur
+
+Liga o Speed Blur radial, que cresce com a velocidade da câmera.
+
+**Tipo:** bool
+
+### useDirectionalBlur
+
+Liga o desfoque na direção em que a câmera gira.
+
+**Tipo:** bool
+
+### useBlurProtect
+
+Mantém a faixa de foco (por exemplo o carro) fora do Speed Blur e do Directional Blur.
+
+**Tipo:** bool
+
+### useCatEye
+
+Transforma o disco do bokeh em formato de olho de gato perto das bordas da tela (precisa de `useDof`).
+
+**Tipo:** bool
+
+### useChromatic
+
+Liga a aberração cromática (franjas de cor nas bordas).
+
+**Tipo:** bool
+
+### useChromaticSpeed
+
+Faz a aberração cromática crescer com a velocidade da câmera.
+
+**Tipo:** bool
+
+### useVignette
+
+Liga a vinheta (cantos escuros) e a distorção olho de peixe.
+
+**Tipo:** bool
+
+### useShakeRoll
+
+Faz o tremor também inclinar (roll) um pouco a câmera.
+
+**Tipo:** bool
+
+### useTrackUpLock
+
+Keep Horizon: o rastreamento não inclina a câmera.
+
+**Tipo:** bool
+
+### dofQuality
+
+Qualidade do Depth of Field: 0 Low (2 anéis), 1 Medium (3 anéis), 2 High (5 anéis). Limitado a 0..2, padrão 1.
+
+**Tipo:** int
+
+### dofBlur
+
+Raio máximo do desfoque do Depth of Field em pixels. Faixa 0..32, padrão 6.
+
+**Tipo:** float
+
+### speedBlurStrength
+
+Intensidade do Speed Blur. Faixa 0..2, padrão 0.5.
+
+**Tipo:** float
+
+### speedBlurMaxSpeed
+
+Velocidade da câmera em m/s em que o Speed Blur chega à força total. Faixa 0.1..1000, padrão 40.
+
+**Tipo:** float
+
+### speedOverride
+
+Um valor de 0 ou mais substitui `cameraSpeed` no Speed Blur e na aberração cromática; -1 volta à velocidade automática.
+
+**Tipo:** float
+
+### cameraSpeed
+
+Velocidade em m/s da câmera desenhada, suavizada.
+
+**Tipo:** float (read only)
+
+### directionalBlurStrength
+
+Intensidade do Directional Blur. Faixa 0..2, padrão 0.5.
+
+**Tipo:** float
+
+### directionalBlurMax
+
+Comprimento máximo do Directional Blur. Faixa 0..0.2, padrão 0.05.
+
+**Tipo:** float
+
+### catEyeStrength
+
+Intensidade do bokeh de olho de gato. Faixa 0..1, padrão 0.5.
+
+**Tipo:** float
+
+### chromaticStrength
+
+Intensidade da aberração cromática. Faixa 0..5, padrão 0.5.
+
+**Tipo:** float
+
+### vignetteStrength
+
+Intensidade da vinheta. Faixa 0..1, padrão 0.4.
+
+**Tipo:** float
+
+### vignetteRadius
+
+Raio da vinheta. Faixa 0..2, padrão 0.75.
+
+**Tipo:** float
+
+### fisheyeStrength
+
+Distorção olho de peixe: positivo é barril, negativo é almofada. Faixa -1..1, padrão 0.
+
+**Tipo:** float
+
+### shakeAmplitude
+
+Deslocamento do tremor: o deslocamento da lente é trauma ao quadrado vezes esta amplitude. Faixa 0..0.5, padrão 0.02.
+
+**Tipo:** float
+
+### shakeFrequency
+
+Frequência do ruído do tremor. Faixa 0..60, padrão 15.
+
+**Tipo:** float
+
+### shakeDecay
+
+Trauma perdido por segundo quando `shake` foi chamado sem duração. Faixa 0..20, padrão 1.5.
+
+**Tipo:** float
+
+### shakeTrauma
+
+Trauma atual do tremor, 0..1. Soma com o terremoto do World.
+
+**Tipo:** float (read only)
+
 ### fov
 
 O campo de visão da câmera.
@@ -417,300 +705,11 @@ Olha na direção de uma coordenada de tela (x, y) e acha o primeiro objeto atin
 target = camera.getScreenRay(0.5, 0.5, 100, "wall")
 ```
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### shake(trauma, duration=0.0)
 
- `método`
-
-Treme a câmera. `trauma` vai de 0 a 1 e soma com o terremoto do World. Com `duration`, o tremor some nesse tempo; sem, diminui no ritmo de `shakeDecay` por segundo.
-
-### cameraSpeed
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Velocidade atual da câmera (unidades por segundo), usada pelos efeitos ligados à velocidade.
-
-### catEyeStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do bokeh "olho de gato" do desfoque (DOF), de 0.0 a 1.0: os círculos ficam achatados perto das bordas.
-
-### chromaticStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força da aberração cromática, de 0.0 a 5.0.
-
-### directionalBlurMax
-
-*(novo na Anastacio)* `atributo`
-
-Limite do desfoque direcional (rastro ao girar a câmera), de 0.0 a 0.2.
-
-### directionalBlurStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do desfoque direcional, de 0.0 a 2.0.
-
-### dofBlur
-
-*(novo na Anastacio)* `atributo`
-
-Tamanho máximo do desfoque de profundidade (DOF), de 0 a 32.
-
-### dofQuality
-
-*(novo na Anastacio)* `atributo`
-
-Qualidade do DOF: 0 baixa, 1 média, 2 alta.
-
-### droneAmplitude
-
-*(novo na Anastacio)* `atributo`
-
-Amplitude do balanço do modo de rastreio Drone (0 a 20).
-
-### droneFrequency
-
-*(novo na Anastacio)* `atributo`
-
-Frequência do balanço do modo Drone (0 a 20).
-
-### fisheyeStrength
-
-*(novo na Anastacio)* `atributo`
-
-Distorção olho de peixe, de -1.0 (almofada) a 1.0 (barril).
-
-### focusDistance
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Distância de foco usada neste frame, depois de suavizada.
-
-### focusManualDistance
-
-*(novo na Anastacio)* `atributo`
-
-Distância de foco quando `focusMode` é 0 (manual).
-
-### focusMode
-
-*(novo na Anastacio)* `atributo`
-
-Como o foco é escolhido: 0 manual (`focusManualDistance`), 1 objeto (`focusObject`), 2 propriedade (`focusProperty`), 3 automático (raio no ponto da tela).
-
-### focusObject
-
-*(novo na Anastacio)* `atributo`
-
-Objeto em foco quando `focusMode` é 1. `None` para nenhum.
-
-### focusPosition
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Posição no mundo do ponto em foco, ou `None`.
-
-### focusProperty
-
-*(novo na Anastacio)* `atributo`
-
-Nome da propriedade de jogo usada quando `focusMode` é 2: foca o objeto mais próximo que a tiver verdadeira.
-
-### focusRange
-
-*(novo na Anastacio)* `atributo`
-
-Faixa de distância, em volta do foco, que continua nítida.
-
-### focusScreenPosition
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Posição na tela (0 a 1) do ponto em foco.
-
-### focusSmooth
-
-*(novo na Anastacio)* `atributo`
-
-Suavização da troca de foco, de 0 (instantânea) a 10.
-
-### focusTarget
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Objeto que está em foco agora, ou `None`.
-
-### focusValid
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-`True` quando o foco achou um alvo neste frame.
-
-### gazeDirection
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Direção para onde a câmera está olhando, no mundo.
-
-### shakeAmplitude
-
-*(novo na Anastacio)* `atributo`
-
-Amplitude máxima do tremor (0 a 0.5).
-
-### shakeDecay
-
-*(novo na Anastacio)* `atributo`
-
-Quanto o tremor diminui por segundo (0 a 20).
-
-### shakeFrequency
-
-*(novo na Anastacio)* `atributo`
-
-Frequência do tremor (0 a 60).
-
-### shakeTrauma
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Trauma atual do tremor (0 a 1).
-
-### speedBlurMaxSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade em que o desfoque de velocidade chega ao máximo.
-
-### speedBlurStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força do desfoque de velocidade, de 0.0 a 2.0.
-
-### speedOverride
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade usada pelos efeitos no lugar da velocidade real. -1 desliga e volta a usar a real.
-
-### trackBank
-
-*(novo na Anastacio)* `atributo`
-
-Inclinação lateral da câmera nas curvas do rastreio (0 a 5).
-
-### trackDeadzone
-
-*(novo na Anastacio)* `atributo`
-
-Zona morta do rastreio: o alvo pode se mover nessa margem da tela sem a câmera virar (0 a 0.5).
-
-### trackLimit
-
-*(novo na Anastacio)* `atributo`
-
-Ângulo máximo, em radianos, que o rastreio pode girar a câmera.
-
-### trackMode
-
-*(novo na Anastacio)* `atributo`
-
-Modo de rastreio: 0 desligado, 1 olhar para o alvo, 2 drone.
-
-### trackOrientation
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Orientação calculada pelo rastreio neste frame.
-
-### trackScreenOffset
-
-*(novo na Anastacio)* `atributo`
-
-Deslocamento `[x, y]` do alvo na tela, de -0.5 a 0.5.
-
-### trackSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Velocidade com que a câmera vira para o alvo (0 a 10).
-
-### useBlurProtect
-
-*(novo na Anastacio)* `atributo`
-
-Protege o centro da tela dos desfoques.
-
-### useCatEye
-
-*(novo na Anastacio)* `atributo`
-
-Liga o bokeh olho de gato no DOF.
-
-### useChromatic
-
-*(novo na Anastacio)* `atributo`
-
-Liga a aberração cromática.
-
-### useChromaticSpeed
-
-*(novo na Anastacio)* `atributo`
-
-Faz a aberração cromática aumentar com a velocidade.
-
-### useDirectionalBlur
-
-*(novo na Anastacio)* `atributo`
-
-Liga o desfoque direcional.
-
-### useDof
-
-*(novo na Anastacio)* `atributo`
-
-Liga a profundidade de campo (DOF).
-
-### useShakeRoll
-
-*(novo na Anastacio)* `atributo`
-
-O tremor também gira a câmera em volta do eixo de visão.
-
-### useSpeedBlur
-
-*(novo na Anastacio)* `atributo`
-
-Liga o desfoque de velocidade.
-
-### useTrackUpLock
-
-*(novo na Anastacio)* `atributo`
-
-Mantém o "para cima" da câmera fixo durante o rastreio.
-
-### useVignette
-
-*(novo na Anastacio)* `atributo`
-
-Liga a vinheta (bordas escuras).
-
-### vignetteRadius
-
-*(novo na Anastacio)* `atributo`
-
-Raio da vinheta (0 a 2).
-
-### vignetteStrength
-
-*(novo na Anastacio)* `atributo`
-
-Força da vinheta (0 a 1).
+Adiciona tremor de câmera, somado ao terremoto do World. Com duração, o tremor some nesse tempo; sem duração, diminui a `shakeDecay` por segundo.
+
+- **`trauma`**: quantidade de tremor a adicionar, 0..1
+  - tipo: float
+- **`duration`**: segundos até o tremor acabar, 0 para usar `shakeDecay`
+  - tipo: float

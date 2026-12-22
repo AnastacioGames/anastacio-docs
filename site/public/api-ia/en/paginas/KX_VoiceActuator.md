@@ -1,6 +1,8 @@
 # KX_VoiceActuator
 
-Class `Range.types.KX_VoiceActuator`.
+Base class: [`SCA_IActuator`](SCA_IActuator.md)
+
+Records, plays back and saves the microphone voice, and plays it live. The constants for `mode` are not exposed in `Range.logic`; use the integer values listed there.
 
 ```python
 # Change the voice effect before playing.
@@ -12,48 +14,50 @@ voice.effect = "RADIO"
 cont.activate(voice)
 ```
 
-# Not in the Range documentation
+## mode
 
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
+What the actuator does. Range 0 to 4:
 
-### amount
+* 0 - record from the microphone (with `maxSeconds` 0 it records while the sensor is on, otherwise until that time is reached);
+* 1 - play the recording of `slot` (ends when the playback finishes);
+* 2 - play the microphone live, while the sensor is on;
+* 3 - stop the live voice;
+* 4 - save the recording of `slot` as `<slot>.wav`.
 
-*(new in Anastacio)* `attribute`
-
-Effect strength, 0 to 1.
-
-### effect
-
-*(new in Anastacio)* `attribute`
-
-Voice effect, such as `NONE`, `CHIPMUNK`, `GIANT`, `ROBOT`, `RADIO`, `ECHO` or `CAVE`.
-
-### maxSeconds
-
-*(new in Anastacio)* `attribute`
-
-Maximum recording time in seconds, 0 to 600.
-
-### mode
-
-*(new in Anastacio)* `attribute`
-
-Action: `0` record, `1` play, `2` live, `3` stop, `4` save.
+**Type:** integer
 
 ### slot
 
-*(new in Anastacio)* `attribute`
+Name of the recording (1 to 64 characters).
 
-Name of the recording used by the actuator.
+**Type:** string
 
-### useReverb
+### effect
 
-*(new in Anastacio)* `attribute`
+Voice effect preset used when playing (1 to 32 characters, default `NONE`).
 
-Uses the area or World reverb.
+**Type:** string
+
+### amount
+
+Amount of the effect. Range 0.0 to 1.0.
+
+**Type:** float
 
 ### volume
 
-*(new in Anastacio)* `attribute`
+Playback volume. Range 0.0 to 4.0.
 
-Volume, 0 to 4.
+**Type:** float
+
+### maxSeconds
+
+Maximum recording time in seconds. Range 0.0 to 600.0; 0 means no limit (record while the sensor is on).
+
+**Type:** float
+
+### useReverb
+
+Applies reverb to the played voice.
+
+**Type:** boolean

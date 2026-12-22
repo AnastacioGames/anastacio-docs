@@ -90,44 +90,48 @@ the next render of the filter and the it can change when the viewport is resized
 
 Unregister the custom off screen the filter render to.
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
-### recompile(fragmentProgram=None)
-
- `method`
-
-Compiles new GLSL code. Without an argument, rereads the external text file (if the filter came from one) or recompiles the current code. Returns `True` on success; otherwise see `compileLog`.
-
-**Returns:** `bool`
-
-### setUniform(name, value)
-
- `method`
-
-Sets a shader uniform by name. The type comes from the shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 or arrays of them). The value stays after a `recompile()`.
-
-### activeUniforms
-
-*(new in Anastacio)* `attribute · read-only`
-
-List of the uniforms used by the shader, as `(name, type, size)` tuples.
-
 ### compileLog
 
-*(new in Anastacio)* `attribute · read-only`
+Compiler messages of the last compile (read-only).
 
-Messages from the last shader compile (errors and warnings). Empty when it compiled without problems.
+**Type:** string (read only)
 
 ### sourceName
 
-*(new in Anastacio)* `attribute · read-only`
+Name of the shader source (read-only).
 
-Name of the text or file the filter code came from.
+**Type:** string (read only)
 
 ### sourcePath
 
-*(new in Anastacio)* `attribute · read-only`
+Path of the external shader file, empty when the source is inline (read-only).
 
-Path of the filter external `.glsl` file; empty when the code is inside the `.range`.
+**Type:** string (read only)
+
+### activeUniforms
+
+The uniforms the driver kept, as (name, type, size) tuples (read-only). The driver removes unused uniforms.
+
+**Type:** list of tuples (read only)
+
+### recompile(fragmentProgram=None)
+
+Compiles a new fragment source. Without an argument it reads the external text file again, or recompiles the current source when there is none.
+
+- **`fragmentProgram`**: new GLSL fragment source
+  - type: string or None
+
+**Return type:** boolean
+
+**Returns:** True on success, otherwise see `compileLog`
+
+### setUniform(name, value)
+
+Sets a uniform by name. The type comes from the shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 or arrays of them). The value is kept after a recompile.
+
+- **`name`**: uniform name
+  - type: string
+- **`value`**: new value
+  - type: number, sequence or matrix
+
+**Raises:** when there is no active uniform with that name

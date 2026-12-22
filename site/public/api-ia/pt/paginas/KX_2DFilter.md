@@ -87,44 +87,48 @@ Se o off screen é criado com tamanho dinâmico (`width` e `height` iguais a -1)
 
 Remove o registro do off screen personalizado em que o filtro renderiza.
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### recompile(fragmentProgram=None)
-
- `método`
-
-Compila um novo código GLSL. Sem argumento, relê o arquivo de texto externo (se o filtro veio de um) ou recompila o código atual. Retorna `True` se deu certo; senão veja `compileLog`.
-
-**Retorna:** `bool`
-
-### setUniform(name, value)
-
- `método`
-
-Define um uniform do shader pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor continua valendo depois de um `recompile()`.
-
-### activeUniforms
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Lista dos uniforms usados pelo shader, como tuplas `(nome, tipo, tamanho)`.
-
 ### compileLog
 
-*(novo na Anastacio)* `atributo · só leitura`
+Mensagens do compilador da última compilação (somente leitura).
 
-Mensagens da última compilação do shader (erros e avisos). Vazio quando compilou sem problemas.
+**Tipo:** string (read only)
 
 ### sourceName
 
-*(novo na Anastacio)* `atributo · só leitura`
+Nome da fonte do shader (somente leitura).
 
-Nome do texto ou arquivo de onde veio o código do filtro.
+**Tipo:** string (read only)
 
 ### sourcePath
 
-*(novo na Anastacio)* `atributo · só leitura`
+Caminho do arquivo de shader externo, vazio quando a fonte está embutida (somente leitura).
 
-Caminho do arquivo externo `.glsl` do filtro; vazio quando o código está dentro do `.range`.
+**Tipo:** string (read only)
+
+### activeUniforms
+
+Os uniforms que o driver manteve, como tuplas (nome, tipo, tamanho) (somente leitura). O driver remove os uniforms não usados.
+
+**Tipo:** list of tuples (read only)
+
+### recompile(fragmentProgram=None)
+
+Compila uma nova fonte de fragment. Sem argumento, lê o arquivo de texto externo de novo, ou recompila a fonte atual quando não há arquivo.
+
+- **`fragmentProgram`**: nova fonte GLSL de fragment
+  - tipo: string or None
+
+**Tipo do retorno:** boolean
+
+**Retorna:** True em caso de sucesso; senão veja `compileLog`
+
+### setUniform(name, value)
+
+Define um uniform pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor é mantido depois de uma recompilação.
+
+- **`name`**: nome do uniform
+  - tipo: string
+- **`value`**: novo valor
+  - tipo: number, sequence or matrix
+
+**Erro:** quando não há uniform ativo com esse nome

@@ -90,24 +90,20 @@ O eixo para onde o raio aponta.
 * KX_RAY_AXIS_NEG_Y
 * KX_RAY_AXIS_NEG_Z
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### gazeAngle
 
-*(novo na Anastacio)* `atributo`
+Cone do olhar em radianos (0 .. 1). Com um cone acima de 0, quando o raio central erra, o sensor escolhe o objeto visível com o menor ângulo dentro do cone, depois de confirmar a linha de visão.
 
-Tolerância do olhar (0 a 1): quanto o alvo pode estar fora do centro do raio.
-
-### gazeProgress
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Progresso do olhar fixo, de 0 a 1. Chega a 1 depois de `gazeTime` segundos olhando o alvo.
+**Tipo:** float
 
 ### gazeTime
 
-*(novo na Anastacio)* `atributo`
+Segundos que o olhar deve ficar no objeto para o sensor disparar. Faixa 0 .. 30.
 
-Tempo, em segundos, olhando o alvo para o sensor disparar (0 a 30).
+**Tipo:** float
+
+### gazeProgress
+
+Quão firme está o olhar, de 0.0 a 1.0 (somente leitura). 1.0 quando `gazeTime` é 0 e um objeto é atingido.
+
+**Tipo:** float (read only)

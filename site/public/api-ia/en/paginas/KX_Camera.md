@@ -91,6 +91,294 @@ levels of detail decrease.
 
 **Type:** float
 
+### focusMode
+
+Where the camera focuses: 0 Manual, 1 Object, 2 Property, 3 Auto (the object under the aim point, found by a physics ray). Clamped to 0..3. Default 0.
+
+**Type:** int
+
+### focusObject
+
+Target of focus mode Object (the same object as the camera's `dof_object`).
+
+**Type:** `KX_GameObject` or None
+
+### focusProperty
+
+Name of the game property used by focus mode Property: the nearest object whose property is true (a bool true or a number other than 0) is the target. At most 63 characters.
+
+**Type:** string
+
+### focusTarget
+
+The object that is in focus this frame, or None.
+
+**Type:** `KX_GameObject` or None (read only)
+
+### focusPosition
+
+World position of the focus point.
+
+**Type:** `mathutils.Vector` (read only)
+
+### focusDistance
+
+Smoothed focus distance in meters, measured along the camera axis.
+
+**Type:** float (read only)
+
+### focusScreenPosition
+
+Focus point on screen, 0..1 with Y from the top (like `getScreenPosition`).
+
+**Type:** `mathutils.Vector` (read only)
+
+### focusValid
+
+True when there is a real focus target or point, False when the camera falls back to `focusManualDistance`.
+
+**Type:** bool (read only)
+
+### focusManualDistance
+
+Focus distance in meters used by focus mode Manual and as fallback when there is no target. Minimum 0. It starts from the camera's own Focus Distance setting.
+
+**Type:** float
+
+### focusRange
+
+Depth in meters that stays sharp around the focus point. Minimum 0, default 2.
+
+**Type:** float
+
+### focusSmooth
+
+Seconds the focus distance takes to reach a new value. Range 0..10, default 0.2.
+
+**Type:** float
+
+### trackMode
+
+Camera tracking: 0 Off, 1 Look At (the camera only rotates toward the target, smoothed), 2 Drone (Look At plus hover and banking in turns). Needs focus mode Object or Property. Clamped to 0..2, default 0.
+
+**Type:** int
+
+### trackSpeed
+
+Seconds (time constant) the rotation takes to follow the target; the same speed at any frame rate. Range 0..10, default 0.25.
+
+**Type:** float
+
+### trackLimit
+
+Maximum angle in radians from the camera's own orientation. 0 means no limit. Range 0..3.1416.
+
+**Type:** float
+
+### trackDeadzone
+
+Fraction of the screen around the center inside which the camera does not rotate. Range 0..0.5, default 0.
+
+**Type:** float
+
+### trackScreenOffset
+
+Where the target sits on screen, (0, 0) being the center; a negative Y puts the target lower. Each value in -0.5..0.5.
+
+**Type:** list of 2 floats
+
+### droneAmplitude
+
+Strength of the hover motion in Drone mode. Range 0..20, default 1.
+
+**Type:** float
+
+### droneFrequency
+
+Frequency of the hover motion in Drone mode. Range 0..20, default 1.
+
+**Type:** float
+
+### trackBank
+
+How much the camera rolls in turns in Drone mode. Range 0..5, default 0.3.
+
+**Type:** float
+
+### trackOrientation
+
+The orientation that is drawn: the base orientation plus tracking plus the shake roll. `worldOrientation` is not changed by tracking.
+
+**Type:** `mathutils.Matrix` (read only)
+
+### gazeDirection
+
+World direction the camera looks at, including head tracking and tracking. Use it with `getScreenRay`-style ray casts for gaze aiming.
+
+**Type:** `mathutils.Vector` (read only)
+
+### useDof
+
+Enables the Depth of Field effect (bokeh).
+
+**Type:** bool
+
+### useSpeedBlur
+
+Enables the radial Speed Blur, which grows with the camera speed.
+
+**Type:** bool
+
+### useDirectionalBlur
+
+Enables the blur in the direction in which the camera turns.
+
+**Type:** bool
+
+### useBlurProtect
+
+Keeps the focus band (for example the car) out of Speed Blur and Directional Blur.
+
+**Type:** bool
+
+### useCatEye
+
+Turns the bokeh disc into a cat's eye shape near the screen edges (needs `useDof`).
+
+**Type:** bool
+
+### useChromatic
+
+Enables the chromatic aberration (color fringes at the edges).
+
+**Type:** bool
+
+### useChromaticSpeed
+
+Makes the chromatic aberration grow with the camera speed.
+
+**Type:** bool
+
+### useVignette
+
+Enables the vignette (dark corners) and the fisheye distortion.
+
+**Type:** bool
+
+### useShakeRoll
+
+Makes the shake also roll the camera a little.
+
+**Type:** bool
+
+### useTrackUpLock
+
+Keep Horizon: tracking does not roll the camera.
+
+**Type:** bool
+
+### dofQuality
+
+Depth of Field quality: 0 Low (2 rings), 1 Medium (3 rings), 2 High (5 rings). Clamped to 0..2, default 1.
+
+**Type:** int
+
+### dofBlur
+
+Maximum Depth of Field blur radius in pixels. Range 0..32, default 6.
+
+**Type:** float
+
+### speedBlurStrength
+
+Strength of the Speed Blur. Range 0..2, default 0.5.
+
+**Type:** float
+
+### speedBlurMaxSpeed
+
+Camera speed in m/s at which the Speed Blur reaches full strength. Range 0.1..1000, default 40.
+
+**Type:** float
+
+### speedOverride
+
+A value of 0 or more replaces `cameraSpeed` in the Speed Blur and in the chromatic aberration; -1 goes back to the automatic speed.
+
+**Type:** float
+
+### cameraSpeed
+
+Speed in m/s of the drawn camera, smoothed.
+
+**Type:** float (read only)
+
+### directionalBlurStrength
+
+Strength of the Directional Blur. Range 0..2, default 0.5.
+
+**Type:** float
+
+### directionalBlurMax
+
+Maximum length of the Directional Blur. Range 0..0.2, default 0.05.
+
+**Type:** float
+
+### catEyeStrength
+
+Strength of the cat's eye bokeh. Range 0..1, default 0.5.
+
+**Type:** float
+
+### chromaticStrength
+
+Strength of the chromatic aberration. Range 0..5, default 0.5.
+
+**Type:** float
+
+### vignetteStrength
+
+Strength of the vignette. Range 0..1, default 0.4.
+
+**Type:** float
+
+### vignetteRadius
+
+Radius of the vignette. Range 0..2, default 0.75.
+
+**Type:** float
+
+### fisheyeStrength
+
+Fisheye distortion: positive is barrel, negative is pincushion. Range -1..1, default 0.
+
+**Type:** float
+
+### shakeAmplitude
+
+Shake displacement: the lens shift is trauma squared times this amplitude. Range 0..0.5, default 0.02.
+
+**Type:** float
+
+### shakeFrequency
+
+Frequency of the shake noise. Range 0..60, default 15.
+
+**Type:** float
+
+### shakeDecay
+
+Trauma that is lost per second when `shake` was called without a duration. Range 0..20, default 1.5.
+
+**Type:** float
+
+### shakeTrauma
+
+Current shake trauma, 0..1. It sums with the World earthquake.
+
+**Type:** float (read only)
+
 ### fov
 
 The camera's field of view value.
@@ -422,300 +710,12 @@ The ray is similar to KX_GameObject->rayCastTo.
 target = camera.getScreenRay(0.5, 0.5, 100, "wall")
 ```
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### shake(trauma, duration=0.0)
 
- `method`
-
-Shakes the camera. `trauma` goes from 0 to 1 and adds to the World earthquake. With `duration`, the shake fades in that time; without it, it decreases at `shakeDecay` per second.
-
-### cameraSpeed
-
-*(new in Anastacio)* `attribute · read-only`
-
-Current camera speed (units per second), used by speed-based effects.
-
-### catEyeStrength
-
-*(new in Anastacio)* `attribute`
-
-Strength of the "cat eye" bokeh of the depth of field (DOF), from 0.0 to 1.0: circles get flattened near the edges.
-
-### chromaticStrength
-
-*(new in Anastacio)* `attribute`
-
-Chromatic aberration strength, from 0.0 to 5.0.
-
-### directionalBlurMax
-
-*(new in Anastacio)* `attribute`
-
-Directional blur limit (trail when turning the camera), from 0.0 to 0.2.
-
-### directionalBlurStrength
-
-*(new in Anastacio)* `attribute`
-
-Directional blur strength, from 0.0 to 2.0.
-
-### dofBlur
-
-*(new in Anastacio)* `attribute`
-
-Maximum depth of field (DOF) blur size, from 0 to 32.
-
-### dofQuality
-
-*(new in Anastacio)* `attribute`
-
-DOF quality: 0 low, 1 medium, 2 high.
-
-### droneAmplitude
-
-*(new in Anastacio)* `attribute`
-
-Sway amplitude of the Drone tracking mode (0 to 20).
-
-### droneFrequency
-
-*(new in Anastacio)* `attribute`
-
-Sway frequency of the Drone mode (0 to 20).
-
-### fisheyeStrength
-
-*(new in Anastacio)* `attribute`
-
-Fisheye distortion, from -1.0 (pincushion) to 1.0 (barrel).
-
-### focusDistance
-
-*(new in Anastacio)* `attribute · read-only`
-
-Focus distance used this frame, after smoothing.
-
-### focusManualDistance
-
-*(new in Anastacio)* `attribute`
-
-Focus distance when `focusMode` is 0 (manual).
-
-### focusMode
-
-*(new in Anastacio)* `attribute`
-
-How focus is chosen: 0 manual (`focusManualDistance`), 1 object (`focusObject`), 2 property (`focusProperty`), 3 automatic (ray at the screen point).
-
-### focusObject
-
-*(new in Anastacio)* `attribute`
-
-Object in focus when `focusMode` is 1. `None` for none.
-
-### focusPosition
-
-*(new in Anastacio)* `attribute · read-only`
-
-World position of the focus point, or `None`.
-
-### focusProperty
-
-*(new in Anastacio)* `attribute`
-
-Name of the game property used when `focusMode` is 2: focuses the closest object that has it true.
-
-### focusRange
-
-*(new in Anastacio)* `attribute`
-
-Distance range around the focus that stays sharp.
-
-### focusScreenPosition
-
-*(new in Anastacio)* `attribute · read-only`
-
-Screen position (0 to 1) of the focus point.
-
-### focusSmooth
-
-*(new in Anastacio)* `attribute`
-
-Focus change smoothing, from 0 (instant) to 10.
-
-### focusTarget
-
-*(new in Anastacio)* `attribute · read-only`
-
-Object in focus right now, or `None`.
-
-### focusValid
-
-*(new in Anastacio)* `attribute · read-only`
-
-`True` when focus found a target this frame.
-
-### gazeDirection
-
-*(new in Anastacio)* `attribute · read-only`
-
-Direction the camera is looking at, in world space.
-
-### shakeAmplitude
-
-*(new in Anastacio)* `attribute`
-
-Maximum shake amplitude (0 to 0.5).
-
-### shakeDecay
-
-*(new in Anastacio)* `attribute`
-
-How much the shake decreases per second (0 to 20).
-
-### shakeFrequency
-
-*(new in Anastacio)* `attribute`
-
-Shake frequency (0 to 60).
-
-### shakeTrauma
-
-*(new in Anastacio)* `attribute · read-only`
-
-Current shake trauma (0 to 1).
-
-### speedBlurMaxSpeed
-
-*(new in Anastacio)* `attribute`
-
-Speed at which the speed blur reaches its maximum.
-
-### speedBlurStrength
-
-*(new in Anastacio)* `attribute`
-
-Speed blur strength, from 0.0 to 2.0.
-
-### speedOverride
-
-*(new in Anastacio)* `attribute`
-
-Speed used by the effects instead of the real speed. -1 turns it off and goes back to the real one.
-
-### trackBank
-
-*(new in Anastacio)* `attribute`
-
-Camera side tilt in tracking turns (0 to 5).
-
-### trackDeadzone
-
-*(new in Anastacio)* `attribute`
-
-Tracking dead zone: the target can move within this screen margin without the camera turning (0 to 0.5).
-
-### trackLimit
-
-*(new in Anastacio)* `attribute`
-
-Maximum angle, in radians, tracking can turn the camera.
-
-### trackMode
-
-*(new in Anastacio)* `attribute`
-
-Tracking mode: 0 off, 1 look at target, 2 drone.
-
-### trackOrientation
-
-*(new in Anastacio)* `attribute · read-only`
-
-Orientation computed by tracking this frame.
-
-### trackScreenOffset
-
-*(new in Anastacio)* `attribute`
-
-Target offset `[x, y]` on screen, from -0.5 to 0.5.
-
-### trackSpeed
-
-*(new in Anastacio)* `attribute`
-
-How fast the camera turns to the target (0 to 10).
-
-### useBlurProtect
-
-*(new in Anastacio)* `attribute`
-
-Protects the center of the screen from blurs.
-
-### useCatEye
-
-*(new in Anastacio)* `attribute`
-
-Turns on cat eye bokeh in the DOF.
-
-### useChromatic
-
-*(new in Anastacio)* `attribute`
-
-Turns on chromatic aberration.
-
-### useChromaticSpeed
-
-*(new in Anastacio)* `attribute`
-
-Makes chromatic aberration grow with speed.
-
-### useDirectionalBlur
-
-*(new in Anastacio)* `attribute`
-
-Turns on directional blur.
-
-### useDof
-
-*(new in Anastacio)* `attribute`
-
-Turns on depth of field (DOF).
-
-### useShakeRoll
-
-*(new in Anastacio)* `attribute`
-
-The shake also rolls the camera around the view axis.
-
-### useSpeedBlur
-
-*(new in Anastacio)* `attribute`
-
-Turns on speed blur.
-
-### useTrackUpLock
-
-*(new in Anastacio)* `attribute`
-
-Keeps the camera "up" fixed during tracking.
-
-### useVignette
-
-*(new in Anastacio)* `attribute`
-
-Turns on the vignette (dark edges).
-
-### vignetteRadius
-
-*(new in Anastacio)* `attribute`
-
-Vignette radius (0 to 2).
-
-### vignetteStrength
-
-*(new in Anastacio)* `attribute`
-
-Vignette strength (0 to 1).
+Adds camera shake, summed with the World earthquake.
+With a duration the shake fades out over that time, otherwise it fades at `shakeDecay` per second.
+
+- **`trauma`**: amount of shake to add, 0..1
+  - type: float
+- **`duration`**: seconds until the shake is gone, 0 to use `shakeDecay`
+  - type: float

@@ -91,84 +91,80 @@ O tamanho (largura e altura) do texto atual, em unidades do Blender.
 
 **Tipo:** `mathutils.Vector`
 
-## Sem documentação da Range
+### useShadows
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
+Desenha uma sombra atrás do texto.
 
-### atlas
-
-*(novo na Anastacio)* `atributo`
-
-Nome do texto que guarda o Bitmap Atlas usado para desenhar, `""` para o atlas do próprio texto ou `None` para nenhum atlas.
-
-### characterCount
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Número total de caracteres do texto. Só leitura.
-
-### font
-
-*(novo na Anastacio)* `atributo`
-
-Nome da fonte do texto (a fonte que aparece nas propriedades do Text), ou `None`. Trocar redesenha o texto na hora; nome que não existe no arquivo gera `ValueError`.
-
-### lines
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Lista com as linhas do texto depois da quebra. Só leitura.
-
-### page
-
-*(novo na Anastacio)* `atributo`
-
-Página atual da caixa de texto, a partir de 0. Valores fora do intervalo são limitados à última página válida.
-
-### pageCount
-
-*(novo na Anastacio)* `atributo · só leitura`
-
-Número de páginas da caixa de texto. Só leitura.
-
-### shadowColor
-
- `atributo`
-
-Cor `[r, g, b, a]` da sombra do texto.
+**Tipo:** boolean
 
 ### shadowOffset
 
- `atributo`
+Deslocamento da sombra.
 
-Deslocamento `[x, y]` da sombra do texto.
+**Tipo:** tuple of 2 floats
 
-### textBox
+### shadowColor
 
-*(novo na Anastacio)* `atributo`
+Cor RGBA da sombra.
 
-Tamanho `(largura, altura)` da caixa de texto. O texto quebra as linhas e se divide em páginas para caber nela; `(0, 0)` desliga.
+**Tipo:** tuple of 4 floats
+
+### font
+
+Nome da fonte no arquivo do jogo. Definir um nome desconhecido gera ValueError.
+
+**Tipo:** string or None
+
+### atlas
+
+Nome do dado de texto que guarda um atlas de bitmap. Um nome vazio usa o dado de texto do próprio objeto. Definir um nome desconhecido gera ValueError.
+
+**Tipo:** string or None
 
 ### translationKey
 
-*(novo na Anastacio)* `atributo`
+Chave de tradução; o texto é traduzido de novo no próximo desenho.
 
-Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de [`Range.locale`](../guias/idiomas.md) e troca sozinho quando o idioma muda. `""` desliga.
+**Tipo:** string
 
 ### useLanguageFont
 
-*(novo na Anastacio)* `atributo`
+Usa a fonte do idioma atual.
 
-Quando `True`, o texto usa a fonte e o atlas definidos para o idioma atual no `locale/locale.json` (útil para russo, japonês etc.).
+**Tipo:** boolean
 
-### useShadows
+### textBox
 
- `atributo`
+Tamanho da caixa de texto. Valores negativos contam como 0.
 
-Liga a sombra do texto.
+**Tipo:** tuple of 2 floats
+
+### page
+
+Página atual do texto na caixa.
+
+**Tipo:** int
 
 ### visibleCharacters
 
-*(novo na Anastacio)* `atributo`
+Número de caracteres mostrados, -1 para todos.
 
-Quantos caracteres aparecem, para o efeito de máquina de escrever. `-1` mostra tudo.
+**Tipo:** int
+
+### lines
+
+As linhas do texto depois da quebra (somente leitura).
+
+**Tipo:** list of strings (read only)
+
+### pageCount
+
+Número de páginas (somente leitura).
+
+**Tipo:** int (read only)
+
+### characterCount
+
+Número de caracteres na página atual (somente leitura).
+
+**Tipo:** int (read only)

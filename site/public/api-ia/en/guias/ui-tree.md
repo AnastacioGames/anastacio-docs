@@ -27,6 +27,7 @@ In the template, **Play** hides the menu and turns on the HUD; **Sound** and **V
 
 - `ui_screen` property on the script owner: name of the screen to show; `""` hides the menu.
 - `ui_hud` property (bool): shows or hides the HUD.
+- With a menu Screen open above the HUD, clicks and keys do not reach the HUD dialogue boxes. On the Screen, **Block HUD Input** (on by default) controls this and **Freeze HUD** makes the HUD dialogue boxes stop typing. On the object, `ui_block_hud` (default True) and `ui_freeze_hud` (default False) do the same.
 - Logic Bricks: Property actuator on `ui_screen`, or Send Message + Message sensor.
 - Keyboard and gamepad: arrows or stick move the focus; Enter, Space or A press; left and right move the Slider.
 

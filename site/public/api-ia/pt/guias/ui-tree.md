@@ -27,6 +27,7 @@ No template, **Jogar** esconde o menu e liga o HUD; **Som** e **Volume** mandam 
 
 - Propriedade `ui_screen` do dono do script: nome da tela a mostrar; `""` esconde o menu.
 - Propriedade `ui_hud` (bool): mostra ou esconde o HUD.
+- Com uma Screen de menu aberta por cima do HUD, o clique e as teclas não chegam aos Diálogos do HUD. Na Screen, **Block HUD Input** (padrão ligado) controla isso e **Freeze HUD** faz os Diálogos do HUD pararem de digitar. No objeto, `ui_block_hud` (padrão True) e `ui_freeze_hud` (padrão False) fazem o mesmo.
 - Logic Bricks: atuador Property em `ui_screen`, ou Send Message + sensor Message.
 - Teclado e controle: setas ou analógico mudam o foco; Enter, Espaço ou A apertam; esquerda e direita mexem o Slider.
 

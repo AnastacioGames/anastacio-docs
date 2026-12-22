@@ -97,6 +97,12 @@ O número de hats do joystick neste índice (somente leitura).
 
 **Tipo:** integer
 
+### inputs
+
+Um dicionário com a entrada de cada evento do joystick, indexado pelo código do evento (somente leitura).
+
+**Tipo:** dictionary {int: `SCA_InputEvent`, ...}
+
 ### startVibration()
 
 Começa a vibração.
@@ -138,49 +144,3 @@ Verifica o status da vibração do joystick
 Verifica se o joystick suporta vibração
 
 **Tipo:** bool (true supported and false not supported)
-
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### stopVibration()
-
- `método`
-
-Para a vibração do controle.
-
-### duration
-
- `atributo`
-
-Duração da vibração, em milissegundos.
-
-### hasVibration
-
- `atributo · só leitura`
-
-`True` se o controle suporta vibração.
-
-### inputs
-
- `atributo · só leitura`
-
-Dicionário `{botão: SCA_InputEvent}` com o estado de cada botão do controle.
-
-### isVibrating
-
- `atributo · só leitura`
-
-`True` enquanto o controle está vibrando.
-
-### strengthLeft
-
- `atributo`
-
-Força do motor de vibração esquerdo (0 a 1).
-
-### strengthRight
-
- `atributo`
-
-Força do motor de vibração direito (0 a 1).

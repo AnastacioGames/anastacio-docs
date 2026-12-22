@@ -2140,7 +2140,7 @@
 "assinatura": "keyboard",
 "pagina": "Range.logic",
 "tipo": "attribute",
-"resumo": "O teclado atual, dentro de um objeto `SCA_PythonKeyboard`.",
+"resumo": "O teclado atual, dentro de um objeto `KX_PythonKeyboard`.",
 "arquivo": "paginas/Range.logic--props.md"
 },
 {
@@ -2148,7 +2148,7 @@
 "assinatura": "mouse",
 "pagina": "Range.logic",
 "tipo": "attribute",
-"resumo": "O mouse atual, dentro de um objeto `SCA_PythonMouse`.",
+"resumo": "O mouse atual, dentro de um objeto `KX_PythonMouse`.",
 "arquivo": "paginas/Range.logic--props.md"
 },
 {
@@ -2164,7 +2164,7 @@
 "assinatura": "joysticks",
 "pagina": "Range.logic",
 "tipo": "attribute",
-"resumo": "Lista dos `SCA_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick numa posição, ela vale None.",
+"resumo": "Lista de `KX_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick num slot, o slot fica como None.",
 "arquivo": "paginas/Range.logic--props.md"
 },
 {
@@ -7436,7 +7436,7 @@
 "assinatura": "layer",
 "pagina": "BL_ActionActuator",
 "tipo": "attribute",
-"resumo": "Camada de animação (0 a 7) em que o atuador toca a ação. Camadas diferentes tocam ao mesmo tempo.",
+"resumo": "Camada de ação em que este atuador toca, limitada a 0 .. MAX_ACTION_LAYERS - 1.",
 "arquivo": "paginas/BL_ActionActuator.md"
 },
 {
@@ -7444,7 +7444,7 @@
 "assinatura": "layerWeight",
 "pagina": "BL_ActionActuator",
 "tipo": "attribute",
-"resumo": "Peso da camada, de 0.0 a 1.0: quanto esta ação se mistura com as camadas de baixo.",
+"resumo": "Peso da camada, 0.0 .. 1.0.",
 "arquivo": "paginas/BL_ActionActuator.md"
 },
 {
@@ -8032,19 +8032,19 @@
 "arquivo": "paginas/BL_ArmatureObject.md"
 },
 {
-"nome": "clearBoneRotationOffset",
-"assinatura": "clearBoneRotationOffset(bone=None)",
-"pagina": "BL_ArmatureObject",
-"tipo": "method",
-"resumo": "Remove a rotação extra de um osso, ou de todos quando `bone` é omitido.",
-"arquivo": "paginas/BL_ArmatureObject.md"
-},
-{
 "nome": "setBoneRotationOffset",
 "assinatura": "setBoneRotationOffset(bone, rotation)",
 "pagina": "BL_ArmatureObject",
 "tipo": "method",
-"resumo": "Rotação extra num osso por cima das actions que estão tocando, no espaço local do osso. `rotation`: euler XYZ (3 valores, radianos) ou quaternion (4 valores, w …",
+"resumo": "Rotação extra de um osso por cima das ações em execução, no espaço local do osso. Permanece até `clearBoneRotationOffset`.",
+"arquivo": "paginas/BL_ArmatureObject.md"
+},
+{
+"nome": "clearBoneRotationOffset",
+"assinatura": "clearBoneRotationOffset(bone=None)",
+"pagina": "BL_ArmatureObject",
+"tipo": "method",
+"resumo": "Remove a rotação extra de um osso ou de todos os ossos.",
 "arquivo": "paginas/BL_ArmatureObject.md"
 },
 {
@@ -8528,6 +8528,14 @@
 "arquivo": "paginas/EXP_ListValue.md"
 },
 {
+"nome": "get",
+"assinatura": "get(key, default=None)",
+"pagina": "EXP_ListWrapper",
+"tipo": "method",
+"resumo": "Igual a `dict.get`: devolve o item cujo nome é `key`, ou `default` quando não há. Só funciona para listas cujos itens têm nome; senão gera `SystemError`.",
+"arquivo": "paginas/EXP_ListWrapper.md"
+},
+{
 "nome": "invalid",
 "assinatura": "invalid",
 "pagina": "EXP_PyObjectPlus",
@@ -8592,35 +8600,11 @@
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
-"nome": "recompile",
-"assinatura": "recompile(fragmentProgram=None)",
-"pagina": "KX_2DFilter",
-"tipo": "method",
-"resumo": "Compila um novo código GLSL. Sem argumento, relê o arquivo de texto externo (se o filtro veio de um) ou recompila o código atual. Retorna `True` se deu certo; s…",
-"arquivo": "paginas/KX_2DFilter.md"
-},
-{
-"nome": "setUniform",
-"assinatura": "setUniform(name, value)",
-"pagina": "KX_2DFilter",
-"tipo": "method",
-"resumo": "Define um uniform do shader pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor continua valendo depois de …",
-"arquivo": "paginas/KX_2DFilter.md"
-},
-{
-"nome": "activeUniforms",
-"assinatura": "activeUniforms",
-"pagina": "KX_2DFilter",
-"tipo": "attribute",
-"resumo": "Lista dos uniforms usados pelo shader, como tuplas `(nome, tipo, tamanho)`.",
-"arquivo": "paginas/KX_2DFilter.md"
-},
-{
 "nome": "compileLog",
 "assinatura": "compileLog",
 "pagina": "KX_2DFilter",
 "tipo": "attribute",
-"resumo": "Mensagens da última compilação do shader (erros e avisos). Vazio quando compilou sem problemas.",
+"resumo": "Mensagens do compilador da última compilação (somente leitura).",
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
@@ -8628,7 +8612,7 @@
 "assinatura": "sourceName",
 "pagina": "KX_2DFilter",
 "tipo": "attribute",
-"resumo": "Nome do texto ou arquivo de onde veio o código do filtro.",
+"resumo": "Nome da fonte do shader (somente leitura).",
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
@@ -8636,7 +8620,31 @@
 "assinatura": "sourcePath",
 "pagina": "KX_2DFilter",
 "tipo": "attribute",
-"resumo": "Caminho do arquivo externo `.glsl` do filtro; vazio quando o código está dentro do `.range`.",
+"resumo": "Caminho do arquivo de shader externo, vazio quando a fonte está embutida (somente leitura).",
+"arquivo": "paginas/KX_2DFilter.md"
+},
+{
+"nome": "activeUniforms",
+"assinatura": "activeUniforms",
+"pagina": "KX_2DFilter",
+"tipo": "attribute",
+"resumo": "Os uniforms que o driver manteve, como tuplas (nome, tipo, tamanho) (somente leitura). O driver remove os uniforms não usados.",
+"arquivo": "paginas/KX_2DFilter.md"
+},
+{
+"nome": "recompile",
+"assinatura": "recompile(fragmentProgram=None)",
+"pagina": "KX_2DFilter",
+"tipo": "method",
+"resumo": "Compila uma nova fonte de fragment. Sem argumento, lê o arquivo de texto externo de novo, ou recompila a fonte atual quando não há arquivo.",
+"arquivo": "paginas/KX_2DFilter.md"
+},
+{
+"nome": "setUniform",
+"assinatura": "setUniform(name, value)",
+"pagina": "KX_2DFilter",
+"tipo": "method",
+"resumo": "Define um uniform pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor é mantido depois de uma recompilação.",
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
@@ -8672,67 +8680,11 @@
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
-"nome": "changeBloomValues",
-"assinatura": "changeBloomValues(enabled, intensity, threshold)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga o Bloom da cena e muda intensidade e limiar de brilho.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
 "nome": "changeFxaaValues",
 "assinatura": "changeFxaaValues(enabled)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Liga ou desliga o FXAA (anti-serrilhado) da cena.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeGlobalIlluminationValues",
-"assinatura": "changeGlobalIlluminationValues()",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeGrainValues",
-"assinatura": "changeGrainValues(enabled, strength)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga o grão de filme e muda a força.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeLightScatterValues",
-"assinatura": "changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga os raios de luz (light scattering) e muda passos, tamanho do passo, limiar e intensidade.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeSSAOValues",
-"assinatura": "changeSSAOValues(enabled, samples, strength, distance, attenuation)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga a oclusão de ambiente (SSAO) e muda amostras, força, distância e atenuação.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeSSGIValues",
-"assinatura": "changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga a iluminação global em tela (SSGI) e muda seus parâmetros. `divisor` 1, 2 ou 4 muda a resolução do traçado; 0 mantém. O SSGI precisa estar ligado n…",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "changeSSRValues",
-"assinatura": "changeSSRValues(enabled, step_max, bias, max_distance)",
-"pagina": "KX_2DFilterManager",
-"tipo": "method",
-"resumo": "Liga/desliga os reflexos em tela (SSR) e muda passos, bias e distância máxima.",
+"resumo": "Liga ou desliga o FXAA.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8740,7 +8692,63 @@
 "assinatura": "changeTonemapValues(enabled, exposure, gamma)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Liga/desliga o tonemap e muda exposição e gamma.",
+"resumo": "Muda o tonemap.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeGrainValues",
+"assinatura": "changeGrainValues(enabled, strength)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda o film grain.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeBloomValues",
+"assinatura": "changeBloomValues(enabled, intensity, threshold)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda o bloom.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeLightScatterValues",
+"assinatura": "changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda o light scattering.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeSSRValues",
+"assinatura": "changeSSRValues(enabled, step_max, bias, max_distance)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda as reflexões em espaço de tela.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeSSGIValues",
+"assinatura": "changeSSGIValues(enabled, radius=3.0, strength=1.0, rays=4, steps=8, thickness=0.1, divisor=0)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda a iluminação global em espaço de tela. Um divisor de 1, 2 ou 4 muda a resolução do trace; 0 mantém. O SSGI precisa estar ligado na Scene antes do Play.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeGlobalIlluminationValues",
+"assinatura": "changeGlobalIlluminationValues(enabled, lod=0, precision=0)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Liga ou desliga os bakes de probes Range da cena e o SSGI.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "changeSSAOValues",
+"assinatura": "changeSSAOValues(enabled, samples, strength, distance, attenuation)",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Muda a oclusão de ambiente em espaço de tela.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8748,23 +8756,7 @@
 "assinatura": "compositor",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Filtro gerado pela árvore do Compositor da cena (Use Nodes). Nós Value e RGB mudam ao vivo com `compositor.setUniform()`. Só leitura.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "fxaaEdgeThreshold",
-"assinatura": "fxaaEdgeThreshold",
-"pagina": "KX_2DFilterManager",
-"tipo": "attribute",
-"resumo": "Contraste mínimo, relativo, para uma borda receber FXAA, de 0.0 a 1.0. Valores menores suavizam mais bordas.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "fxaaEdgeThresholdMin",
-"assinatura": "fxaaEdgeThresholdMin",
-"pagina": "KX_2DFilterManager",
-"tipo": "attribute",
-"resumo": "Contraste mínimo absoluto para o FXAA agir, de 0.0 a 1.0. Evita processar áreas escuras.",
+"resumo": "O passe de filtro do compositor, ou None quando não há (somente leitura).",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8772,15 +8764,23 @@
 "assinatura": "fxaaEnabled",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Liga ou desliga o FXAA da cena (Scene > Post-process). `True` ou `False`.",
+"resumo": "FXAA ligado ou desligado (Scene > Post-process).",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
-"nome": "fxaaSearchSteps",
-"assinatura": "fxaaSearchSteps",
+"nome": "fxaaEdgeThreshold",
+"assinatura": "fxaaEdgeThreshold",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Número de passos da busca de bordas do FXAA (inteiro, a partir de 2). Mais passos pegam bordas mais longas e custam mais.",
+"resumo": "Limite de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "fxaaEdgeThresholdMin",
+"assinatura": "fxaaEdgeThresholdMin",
+"pagina": "KX_2DFilterManager",
+"tipo": "attribute",
+"resumo": "Limite mínimo de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8788,15 +8788,7 @@
 "assinatura": "fxaaSubpix",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Quanto o FXAA suaviza detalhes menores que um pixel, de 0.0 a 1.0.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "grainEnabled",
-"assinatura": "grainEnabled",
-"pagina": "KX_2DFilterManager",
-"tipo": "attribute",
-"resumo": "Liga ou desliga o grão de filme da cena.",
+"resumo": "Qualidade de subpixel do FXAA. Limitada a 0.0 .. 1.0, a faixa do painel.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8804,15 +8796,7 @@
 "assinatura": "grainStrength",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Força do grão de filme, de 0.0 a 1.0.",
-"arquivo": "paginas/KX_2DFilterManager.md"
-},
-{
-"nome": "taaEnabled",
-"assinatura": "taaEnabled",
-"pagina": "KX_2DFilterManager",
-"tipo": "attribute",
-"resumo": "Liga ou desliga o TAA (anti-aliasing temporal) da cena (Render > TAA). `True` ou `False`. Suaviza bordas misturando quadros com a câmera levemente deslocada Em …",
+"resumo": "Intensidade do film grain. Limitada a 0.0 .. 1.0, a faixa do painel.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8820,7 +8804,31 @@
 "assinatura": "taaSharpen",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Nitidez aplicada depois do TAA, de 0.0 a 1.0 (padrão 0.25). Compensa o leve desfoque da mistura de quadros.",
+"resumo": "Nitidez do TAA. Limitada a 0.0 .. 1.0, a faixa do painel.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "fxaaSearchSteps",
+"assinatura": "fxaaSearchSteps",
+"pagina": "KX_2DFilterManager",
+"tipo": "attribute",
+"resumo": "Número de passos de busca do FXAA, de 2 até o máximo do painel.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "grainEnabled",
+"assinatura": "grainEnabled",
+"pagina": "KX_2DFilterManager",
+"tipo": "attribute",
+"resumo": "Film grain ligado ou desligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "taaEnabled",
+"assinatura": "taaEnabled",
+"pagina": "KX_2DFilterManager",
+"tipo": "attribute",
+"resumo": "Anti-aliasing temporal ligado ou desligado.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8828,7 +8836,7 @@
 "assinatura": "taaUpscale",
 "pagina": "KX_2DFilterManager",
 "tipo": "attribute",
-"resumo": "Upscaling temporal do TAA (Scene > TAA > Upscaling): `0` Off, `1` Quality, `2` Balanced, `3` Performance. A cena é desenhada menor e o TAA amplia para o tamanho…",
+"resumo": "Modo de upscale do TAA: 0 Off, 1 Quality, 2 Balanced, 3 Performance.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8916,7 +8924,7 @@
 "assinatura": "getFireCount(index=-1)",
 "pagina": "KX_AnimationEvent",
 "tipo": "method",
-"resumo": "Quantas vezes o gatilho de número `index` disparou. Com -1, soma todos os gatilhos.",
+"resumo": "Número de vezes que um gatilho disparou.",
 "arquivo": "paginas/KX_AnimationEvent.md"
 },
 {
@@ -8924,7 +8932,7 @@
 "assinatura": "triggers",
 "pagina": "KX_AnimationEvent",
 "tipo": "attribute",
-"resumo": "Lista dos frames da animação em que o evento dispara.",
+"resumo": "O quadro de cada gatilho do evento (somente leitura).",
 "arquivo": "paginas/KX_AnimationEvent.md"
 },
 {
@@ -8932,7 +8940,7 @@
 "assinatura": "events",
 "pagina": "KX_AnimationEventManager",
 "tipo": "attribute",
-"resumo": "Lista dos eventos de animação (`KX_AnimationEvent`) do objeto.",
+"resumo": "Os eventos de animação do objeto (somente leitura).",
 "arquivo": "paginas/KX_AnimationEventManager.md"
 },
 {
@@ -9156,7 +9164,7 @@
 "assinatura": "passIndex",
 "pagina": "KX_BlenderMaterial",
 "tipo": "attribute",
-"resumo": "Pass Index do material, usado para separar materiais em filtros e efeitos.",
+"resumo": "Índice de passe do material, 0..32767, enviado ao shader do material (começa como o índice do material).",
 "arquivo": "paginas/KX_BlenderMaterial.md"
 },
 {
@@ -9204,7 +9212,7 @@
 "assinatura": "volume",
 "pagina": "KX_BoundingBox",
 "tipo": "attribute",
-"resumo": "Volume da caixa delimitadora (largura × altura × profundidade).",
+"resumo": "Volume da caixa delimitadora (somente leitura).",
 "arquivo": "paginas/KX_BoundingBox.md"
 },
 {
@@ -9245,6 +9253,390 @@
 "pagina": "KX_Camera",
 "tipo": "attribute",
 "resumo": "Fator que multiplica a distância até a câmera para ajustar os níveis de detalhe. Um valor < 1.0 faz a distância usada para calcular os níveis de detalhe diminui…",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusMode",
+"assinatura": "focusMode",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Onde a câmera foca: 0 Manual, 1 Object, 2 Property, 3 Auto (o objeto sob o ponto de mira, achado por um raio de física). Limitado a 0..3. Padrão 0.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusObject",
+"assinatura": "focusObject",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Alvo do modo de foco Object (o mesmo objeto do `dof_object` da câmera).",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusProperty",
+"assinatura": "focusProperty",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Nome da propriedade de jogo usada pelo modo de foco Property: o objeto mais próximo cuja propriedade é verdadeira (um bool true ou um número diferente de 0) é o…",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusTarget",
+"assinatura": "focusTarget",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "O objeto que está em foco neste quadro, ou None.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusPosition",
+"assinatura": "focusPosition",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Posição no mundo do ponto de foco.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusDistance",
+"assinatura": "focusDistance",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Distância de foco suavizada em metros, medida ao longo do eixo da câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusScreenPosition",
+"assinatura": "focusScreenPosition",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Ponto de foco na tela, 0..1 com Y a partir do topo (como `getScreenPosition`).",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusValid",
+"assinatura": "focusValid",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "True quando há um alvo ou ponto de foco real, False quando a câmera volta para `focusManualDistance`.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusManualDistance",
+"assinatura": "focusManualDistance",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Distância de foco em metros usada pelo modo Manual e como reserva quando não há alvo. Mínimo 0. Começa com a Focus Distance da própria câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusRange",
+"assinatura": "focusRange",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Profundidade em metros que fica nítida em volta do ponto de foco. Mínimo 0, padrão 2.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "focusSmooth",
+"assinatura": "focusSmooth",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Segundos que a distância de foco leva para chegar a um novo valor. Faixa 0..10, padrão 0.2.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackMode",
+"assinatura": "trackMode",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Rastreamento da câmera: 0 Off, 1 Look At (a câmera só gira em direção ao alvo, suavizado), 2 Drone (Look At mais flutuação e inclinação nas curvas). Precisa do …",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackSpeed",
+"assinatura": "trackSpeed",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Segundos (constante de tempo) que a rotação leva para seguir o alvo; a mesma velocidade em qualquer taxa de quadros. Faixa 0..10, padrão 0.25.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackLimit",
+"assinatura": "trackLimit",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Ângulo máximo em radianos a partir da orientação própria da câmera. 0 significa sem limite. Faixa 0..3.1416.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackDeadzone",
+"assinatura": "trackDeadzone",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Fração da tela em volta do centro dentro da qual a câmera não gira. Faixa 0..0.5, padrão 0.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackScreenOffset",
+"assinatura": "trackScreenOffset",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Onde o alvo fica na tela, sendo (0, 0) o centro; um Y negativo põe o alvo mais baixo. Cada valor em -0.5..0.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "droneAmplitude",
+"assinatura": "droneAmplitude",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "droneFrequency",
+"assinatura": "droneFrequency",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Frequência do movimento de flutuação no modo Drone. Faixa 0..20, padrão 1.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackBank",
+"assinatura": "trackBank",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Quanto a câmera inclina nas curvas no modo Drone. Faixa 0..5, padrão 0.3.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "trackOrientation",
+"assinatura": "trackOrientation",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "A orientação que é desenhada: a orientação base mais o rastreamento mais o roll do tremor. `worldOrientation` não é alterada pelo rastreamento.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "gazeDirection",
+"assinatura": "gazeDirection",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Direção no mundo para onde a câmera olha, incluindo head tracking e rastreamento. Use com raios no estilo `getScreenRay` para mirar com o olhar.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useDof",
+"assinatura": "useDof",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Liga o efeito Depth of Field (bokeh).",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useSpeedBlur",
+"assinatura": "useSpeedBlur",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Liga o Speed Blur radial, que cresce com a velocidade da câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useDirectionalBlur",
+"assinatura": "useDirectionalBlur",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Liga o desfoque na direção em que a câmera gira.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useBlurProtect",
+"assinatura": "useBlurProtect",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Mantém a faixa de foco (por exemplo o carro) fora do Speed Blur e do Directional Blur.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useCatEye",
+"assinatura": "useCatEye",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Transforma o disco do bokeh em formato de olho de gato perto das bordas da tela (precisa de `useDof`).",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useChromatic",
+"assinatura": "useChromatic",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Liga a aberração cromática (franjas de cor nas bordas).",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useChromaticSpeed",
+"assinatura": "useChromaticSpeed",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Faz a aberração cromática crescer com a velocidade da câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useVignette",
+"assinatura": "useVignette",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Liga a vinheta (cantos escuros) e a distorção olho de peixe.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useShakeRoll",
+"assinatura": "useShakeRoll",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Faz o tremor também inclinar (roll) um pouco a câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "useTrackUpLock",
+"assinatura": "useTrackUpLock",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Keep Horizon: o rastreamento não inclina a câmera.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "dofQuality",
+"assinatura": "dofQuality",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Qualidade do Depth of Field: 0 Low (2 anéis), 1 Medium (3 anéis), 2 High (5 anéis). Limitado a 0..2, padrão 1.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "dofBlur",
+"assinatura": "dofBlur",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Raio máximo do desfoque do Depth of Field em pixels. Faixa 0..32, padrão 6.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "speedBlurStrength",
+"assinatura": "speedBlurStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade do Speed Blur. Faixa 0..2, padrão 0.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "speedBlurMaxSpeed",
+"assinatura": "speedBlurMaxSpeed",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Velocidade da câmera em m/s em que o Speed Blur chega à força total. Faixa 0.1..1000, padrão 40.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "speedOverride",
+"assinatura": "speedOverride",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Um valor de 0 ou mais substitui `cameraSpeed` no Speed Blur e na aberração cromática; -1 volta à velocidade automática.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "cameraSpeed",
+"assinatura": "cameraSpeed",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Velocidade em m/s da câmera desenhada, suavizada.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "directionalBlurStrength",
+"assinatura": "directionalBlurStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade do Directional Blur. Faixa 0..2, padrão 0.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "directionalBlurMax",
+"assinatura": "directionalBlurMax",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Comprimento máximo do Directional Blur. Faixa 0..0.2, padrão 0.05.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "catEyeStrength",
+"assinatura": "catEyeStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade do bokeh de olho de gato. Faixa 0..1, padrão 0.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "chromaticStrength",
+"assinatura": "chromaticStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade da aberração cromática. Faixa 0..5, padrão 0.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "vignetteStrength",
+"assinatura": "vignetteStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Intensidade da vinheta. Faixa 0..1, padrão 0.4.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "vignetteRadius",
+"assinatura": "vignetteRadius",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Raio da vinheta. Faixa 0..2, padrão 0.75.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "fisheyeStrength",
+"assinatura": "fisheyeStrength",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Distorção olho de peixe: positivo é barril, negativo é almofada. Faixa -1..1, padrão 0.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "shakeAmplitude",
+"assinatura": "shakeAmplitude",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Deslocamento do tremor: o deslocamento da lente é trauma ao quadrado vezes esta amplitude. Faixa 0..0.5, padrão 0.02.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "shakeFrequency",
+"assinatura": "shakeFrequency",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Frequência do ruído do tremor. Faixa 0..60, padrão 15.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "shakeDecay",
+"assinatura": "shakeDecay",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Trauma perdido por segundo quando `shake` foi chamado sem duração. Faixa 0..20, padrão 1.5.",
+"arquivo": "paginas/KX_Camera.md"
+},
+{
+"nome": "shakeTrauma",
+"assinatura": "shakeTrauma",
+"pagina": "KX_Camera",
+"tipo": "attribute",
+"resumo": "Trauma atual do tremor, 0..1. Soma com o terremoto do World.",
 "arquivo": "paginas/KX_Camera.md"
 },
 {
@@ -9468,391 +9860,7 @@
 "assinatura": "shake(trauma, duration=0.0)",
 "pagina": "KX_Camera",
 "tipo": "method",
-"resumo": "Treme a câmera. `trauma` vai de 0 a 1 e soma com o terremoto do World. Com `duration`, o tremor some nesse tempo; sem, diminui no ritmo de `shakeDecay` por segu…",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "cameraSpeed",
-"assinatura": "cameraSpeed",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Velocidade atual da câmera (unidades por segundo), usada pelos efeitos ligados à velocidade.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "catEyeStrength",
-"assinatura": "catEyeStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Força do bokeh \"olho de gato\" do desfoque (DOF), de 0.0 a 1.0: os círculos ficam achatados perto das bordas.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "chromaticStrength",
-"assinatura": "chromaticStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Força da aberração cromática, de 0.0 a 5.0.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "directionalBlurMax",
-"assinatura": "directionalBlurMax",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Limite do desfoque direcional (rastro ao girar a câmera), de 0.0 a 0.2.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "directionalBlurStrength",
-"assinatura": "directionalBlurStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Força do desfoque direcional, de 0.0 a 2.0.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "dofBlur",
-"assinatura": "dofBlur",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Tamanho máximo do desfoque de profundidade (DOF), de 0 a 32.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "dofQuality",
-"assinatura": "dofQuality",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Qualidade do DOF: 0 baixa, 1 média, 2 alta.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "droneAmplitude",
-"assinatura": "droneAmplitude",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Amplitude do balanço do modo de rastreio Drone (0 a 20).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "droneFrequency",
-"assinatura": "droneFrequency",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Frequência do balanço do modo Drone (0 a 20).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "fisheyeStrength",
-"assinatura": "fisheyeStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Distorção olho de peixe, de -1.0 (almofada) a 1.0 (barril).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusDistance",
-"assinatura": "focusDistance",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Distância de foco usada neste frame, depois de suavizada.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusManualDistance",
-"assinatura": "focusManualDistance",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Distância de foco quando `focusMode` é 0 (manual).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusMode",
-"assinatura": "focusMode",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Como o foco é escolhido: 0 manual (`focusManualDistance`), 1 objeto (`focusObject`), 2 propriedade (`focusProperty`), 3 automático (raio no ponto da tela).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusObject",
-"assinatura": "focusObject",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Objeto em foco quando `focusMode` é 1. `None` para nenhum.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusPosition",
-"assinatura": "focusPosition",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Posição no mundo do ponto em foco, ou `None`.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusProperty",
-"assinatura": "focusProperty",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Nome da propriedade de jogo usada quando `focusMode` é 2: foca o objeto mais próximo que a tiver verdadeira.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusRange",
-"assinatura": "focusRange",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Faixa de distância, em volta do foco, que continua nítida.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusScreenPosition",
-"assinatura": "focusScreenPosition",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Posição na tela (0 a 1) do ponto em foco.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusSmooth",
-"assinatura": "focusSmooth",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Suavização da troca de foco, de 0 (instantânea) a 10.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusTarget",
-"assinatura": "focusTarget",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Objeto que está em foco agora, ou `None`.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "focusValid",
-"assinatura": "focusValid",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "`True` quando o foco achou um alvo neste frame.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "gazeDirection",
-"assinatura": "gazeDirection",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Direção para onde a câmera está olhando, no mundo.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "shakeAmplitude",
-"assinatura": "shakeAmplitude",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Amplitude máxima do tremor (0 a 0.5).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "shakeDecay",
-"assinatura": "shakeDecay",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Quanto o tremor diminui por segundo (0 a 20).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "shakeFrequency",
-"assinatura": "shakeFrequency",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Frequência do tremor (0 a 60).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "shakeTrauma",
-"assinatura": "shakeTrauma",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Trauma atual do tremor (0 a 1).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "speedBlurMaxSpeed",
-"assinatura": "speedBlurMaxSpeed",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Velocidade em que o desfoque de velocidade chega ao máximo.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "speedBlurStrength",
-"assinatura": "speedBlurStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Força do desfoque de velocidade, de 0.0 a 2.0.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "speedOverride",
-"assinatura": "speedOverride",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Velocidade usada pelos efeitos no lugar da velocidade real. -1 desliga e volta a usar a real.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackBank",
-"assinatura": "trackBank",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Inclinação lateral da câmera nas curvas do rastreio (0 a 5).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackDeadzone",
-"assinatura": "trackDeadzone",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Zona morta do rastreio: o alvo pode se mover nessa margem da tela sem a câmera virar (0 a 0.5).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackLimit",
-"assinatura": "trackLimit",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Ângulo máximo, em radianos, que o rastreio pode girar a câmera.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackMode",
-"assinatura": "trackMode",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Modo de rastreio: 0 desligado, 1 olhar para o alvo, 2 drone.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackOrientation",
-"assinatura": "trackOrientation",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Orientação calculada pelo rastreio neste frame.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackScreenOffset",
-"assinatura": "trackScreenOffset",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Deslocamento `[x, y]` do alvo na tela, de -0.5 a 0.5.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "trackSpeed",
-"assinatura": "trackSpeed",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Velocidade com que a câmera vira para o alvo (0 a 10).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useBlurProtect",
-"assinatura": "useBlurProtect",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Protege o centro da tela dos desfoques.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useCatEye",
-"assinatura": "useCatEye",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga o bokeh olho de gato no DOF.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useChromatic",
-"assinatura": "useChromatic",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga a aberração cromática.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useChromaticSpeed",
-"assinatura": "useChromaticSpeed",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Faz a aberração cromática aumentar com a velocidade.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useDirectionalBlur",
-"assinatura": "useDirectionalBlur",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga o desfoque direcional.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useDof",
-"assinatura": "useDof",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga a profundidade de campo (DOF).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useShakeRoll",
-"assinatura": "useShakeRoll",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "O tremor também gira a câmera em volta do eixo de visão.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useSpeedBlur",
-"assinatura": "useSpeedBlur",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga o desfoque de velocidade.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useTrackUpLock",
-"assinatura": "useTrackUpLock",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Mantém o \"para cima\" da câmera fixo durante o rastreio.",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "useVignette",
-"assinatura": "useVignette",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Liga a vinheta (bordas escuras).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "vignetteRadius",
-"assinatura": "vignetteRadius",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Raio da vinheta (0 a 2).",
-"arquivo": "paginas/KX_Camera.md"
-},
-{
-"nome": "vignetteStrength",
-"assinatura": "vignetteStrength",
-"pagina": "KX_Camera",
-"tipo": "attribute",
-"resumo": "Força da vinheta (0 a 1).",
+"resumo": "Adiciona tremor de câmera, somado ao terremoto do World. Com duração, o tremor some nesse tempo; sem duração, diminui a `shakeDecay` por segundo.",
 "arquivo": "paginas/KX_Camera.md"
 },
 {
@@ -9908,15 +9916,7 @@
 "assinatura": "color",
 "pagina": "KX_ChangeColorActuator",
 "tipo": "attribute",
-"resumo": "Cor `[r, g, b, a]` aplicada pelo atuador.",
-"arquivo": "paginas/KX_ChangeColorActuator.md"
-},
-{
-"nome": "lerp",
-"assinatura": "lerp",
-"pagina": "KX_ChangeColorActuator",
-"tipo": "attribute",
-"resumo": "Velocidade da transição de cor quando `useLerp` está ligado (0.1 a 1.0).",
+"resumo": "A cor aplicada ao objeto (RGBA).",
 "arquivo": "paginas/KX_ChangeColorActuator.md"
 },
 {
@@ -9924,7 +9924,15 @@
 "assinatura": "useLerp",
 "pagina": "KX_ChangeColorActuator",
 "tipo": "attribute",
-"resumo": "Faz a cor mudar aos poucos em vez de trocar de uma vez.",
+"resumo": "Quando True, a cor do objeto vai em direção a `color` por `lerp` a cada execução do atuador, em vez de pular para ela.",
+"arquivo": "paginas/KX_ChangeColorActuator.md"
+},
+{
+"nome": "lerp",
+"assinatura": "lerp",
+"pagina": "KX_ChangeColorActuator",
+"tipo": "attribute",
+"resumo": "Fator de interpolação usado quando `useLerp` é True. Faixa 0.1 a 1.0.",
 "arquivo": "paginas/KX_ChangeColorActuator.md"
 },
 {
@@ -10360,59 +10368,11 @@
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
-"nome": "atlas",
-"assinatura": "atlas",
+"nome": "useShadows",
+"assinatura": "useShadows",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Nome do texto que guarda o Bitmap Atlas usado para desenhar, `\"\"` para o atlas do próprio texto ou `None` para nenhum atlas.",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "characterCount",
-"assinatura": "characterCount",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Número total de caracteres do texto. Só leitura.",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "font",
-"assinatura": "font",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Nome da fonte do texto (a fonte que aparece nas propriedades do Text), ou `None`. Trocar redesenha o texto na hora; nome que não existe no arquivo gera `ValueEr…",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "lines",
-"assinatura": "lines",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Lista com as linhas do texto depois da quebra. Só leitura.",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "page",
-"assinatura": "page",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Página atual da caixa de texto, a partir de 0. Valores fora do intervalo são limitados à última página válida.",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "pageCount",
-"assinatura": "pageCount",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Número de páginas da caixa de texto. Só leitura.",
-"arquivo": "paginas/KX_FontObject.md"
-},
-{
-"nome": "shadowColor",
-"assinatura": "shadowColor",
-"pagina": "KX_FontObject",
-"tipo": "attribute",
-"resumo": "Cor `[r, g, b, a]` da sombra do texto.",
+"resumo": "Desenha uma sombra atrás do texto.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -10420,15 +10380,31 @@
 "assinatura": "shadowOffset",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Deslocamento `[x, y]` da sombra do texto.",
+"resumo": "Deslocamento da sombra.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
-"nome": "textBox",
-"assinatura": "textBox",
+"nome": "shadowColor",
+"assinatura": "shadowColor",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Tamanho `(largura, altura)` da caixa de texto. O texto quebra as linhas e se divide em páginas para caber nela; `(0, 0)` desliga.",
+"resumo": "Cor RGBA da sombra.",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "font",
+"assinatura": "font",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "Nome da fonte no arquivo do jogo. Definir um nome desconhecido gera ValueError.",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "atlas",
+"assinatura": "atlas",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "Nome do dado de texto que guarda um atlas de bitmap. Um nome vazio usa o dado de texto do próprio objeto. Definir um nome desconhecido gera ValueError.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -10436,7 +10412,7 @@
 "assinatura": "translationKey",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Chave da tabela de idiomas (`locale/translations.csv`). Com chave, o texto mostra a tradução do idioma atual de [`Range.locale`](../guias/idiomas.md) e troca so…",
+"resumo": "Chave de tradução; o texto é traduzido de novo no próximo desenho.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -10444,15 +10420,23 @@
 "assinatura": "useLanguageFont",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Quando `True`, o texto usa a fonte e o atlas definidos para o idioma atual no `locale/locale.json` (útil para russo, japonês etc.).",
+"resumo": "Usa a fonte do idioma atual.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
-"nome": "useShadows",
-"assinatura": "useShadows",
+"nome": "textBox",
+"assinatura": "textBox",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Liga a sombra do texto.",
+"resumo": "Tamanho da caixa de texto. Valores negativos contam como 0.",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "page",
+"assinatura": "page",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "Página atual do texto na caixa.",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -10460,7 +10444,31 @@
 "assinatura": "visibleCharacters",
 "pagina": "KX_FontObject",
 "tipo": "attribute",
-"resumo": "Quantos caracteres aparecem, para o efeito de máquina de escrever. `-1` mostra tudo.",
+"resumo": "Número de caracteres mostrados, -1 para todos.",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "lines",
+"assinatura": "lines",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "As linhas do texto depois da quebra (somente leitura).",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "pageCount",
+"assinatura": "pageCount",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "Número de páginas (somente leitura).",
+"arquivo": "paginas/KX_FontObject.md"
+},
+{
+"nome": "characterCount",
+"assinatura": "characterCount",
+"pagina": "KX_FontObject",
+"tipo": "attribute",
+"resumo": "Número de caracteres na página atual (somente leitura).",
 "arquivo": "paginas/KX_FontObject.md"
 },
 {
@@ -10484,7 +10492,7 @@
 "assinatura": "extensionName",
 "pagina": "KX_GameActuator",
 "tipo": "attribute",
-"resumo": "Extensão do arquivo usado pelos modos de salvar/carregar o jogo.",
+"resumo": "Extensão usada pelos modos Save Game e Load Game, no máximo 100 caracteres.",
 "arquivo": "paginas/KX_GameActuator.md"
 },
 {
@@ -10492,7 +10500,7 @@
 "assinatura": "saveLocation",
 "pagina": "KX_GameActuator",
 "tipo": "attribute",
-"resumo": "Pasta onde o atuador salva e carrega o jogo.",
+"resumo": "Local usado pelos modos Save Game e Load Game, no máximo 100 caracteres.",
 "arquivo": "paginas/KX_GameActuator.md"
 },
 {
@@ -10824,6 +10832,238 @@
 "arquivo": "paginas/KX_GameObject--props.md"
 },
 {
+"nome": "linearVelocity",
+"assinatura": "linearVelocity",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Velocidade linear. Nome legado: ler dá a velocidade local (como `localLinearVelocity`), mas definir ajusta a velocidade no mundo (como `worldLinearVelocity`). P…",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "angularVelocity",
+"assinatura": "angularVelocity",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Velocidade angular. Nome legado: ler dá `localAngularVelocity`, mas definir ajusta `worldAngularVelocity`. Prefira os nomes explícitos. Gera AttributeError num …",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "activitycullingdistance",
+"assinatura": "activitycullingdistance",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Distância usada pelo culling de atividade da cena para este objeto (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "animationEventManager",
+"assinatura": "animationEventManager",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O gerenciador de eventos de animação deste objeto, ou None quando não tem (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "anisotropicFriction",
+"assinatura": "anisotropicFriction",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "True quando o atrito anisotrópico está ligado no controlador de física. False quando o objeto não tem controlador de física.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "anisotropicFrictionCoefficients",
+"assinatura": "anisotropicFrictionCoefficients",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Coeficientes de atrito [x, y, z] usados quando `anisotropicFriction` está ligado. Cada valor deve ser zero ou maior.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "hiddenFromCamera",
+"assinatura": "hiddenFromCamera",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "A câmera da qual este objeto fica escondido, ou None.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "parentRecursive",
+"assinatura": "parentRecursive",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O pai, o pai dele e assim por diante até a raiz (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "particles",
+"assinatura": "particles",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O sistema de partículas de GPU deste objeto, ou None quando não tem (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "particlesMix",
+"assinatura": "particlesMix",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O segundo sistema de partículas (mix) deste objeto, ou None (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "passIndex",
+"assinatura": "passIndex",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Índice de passe do objeto, 0..32767, enviado aos shaders de material junto com o objeto.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "isDeformable",
+"assinatura": "isDeformable",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "True se Physics > Deform está ligado neste objeto (somente leitura).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "fragments",
+"assinatura": "fragments",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Nome do grupo de fragmentos criado quando o objeto quebra. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "burstSpeed",
+"assinatura": "burstSpeed",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Velocidade em m/s com que os fragmentos se afastam, 0..1000. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "debrisLifetime",
+"assinatura": "debrisLifetime",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Segundos que os fragmentos permanecem, 0..3600. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useBreakOnCollision",
+"assinatura": "useBreakOnCollision",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O objeto quebra quando é atingido com força suficiente (veja `breakImpulse`). Painel Destruction: definir num objeto que não é destrutível gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useInheritVelocity",
+"assinatura": "useInheritVelocity",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Os fragmentos herdam a velocidade do objeto. Painel Destruction: definir num objeto que não é destrutível gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "impactImpulse",
+"assinatura": "impactImpulse",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Impulso que faz um objeto explosivo explodir no impacto, 0..100000. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useExplodeOnImpact",
+"assinatura": "useExplodeOnImpact",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O objeto explosivo explode quando atingido com `impactImpulse`. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useChainReaction",
+"assinatura": "useChainReaction",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "A explosão detona outros objetos explosivos. Painel Explosive: definir num objeto que não é explosivo gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "dentImpulse",
+"assinatura": "dentImpulse",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Impulso que amassa o objeto, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useDentOnCollision",
+"assinatura": "useDentOnCollision",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O objeto amassa quando atingido com `dentImpulse`. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "bendAxis",
+"assinatura": "bendAxis",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Eixo em torno do qual o objeto dobra: 'X', 'Y' ou 'Z'. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "bendAngle",
+"assinatura": "bendAngle",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "bendMaxAngle",
+"assinatura": "bendMaxAngle",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Maior ângulo de dobra em radianos, 0..pi. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "decal",
+"assinatura": "decal",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Objeto usado como decalque marcado nos amassados. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "decalSize",
+"assinatura": "decalSize",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Tamanho do decalque, 0.001..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "decalLife",
+"assinatura": "decalLife",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Segundos que um decalque permanece, 0..100000. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "maxDecals",
+"assinatura": "maxDecals",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Número máximo de decalques no objeto, 1..1000. Painel Deform: definir num objeto que não é deformável gera AttributeError.",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
 "nome": "localLinearVelocity",
 "assinatura": "localLinearVelocity",
 "pagina": "KX_GameObject",
@@ -10861,6 +11101,14 @@
 "pagina": "KX_GameObject",
 "tipo": "attribute",
 "resumo": "A gravidade do objeto. [x, y, z]",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "net",
+"assinatura": "net",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "O lado de rede deste objeto (somente leitura). Cada leitura devolve um novo invólucro pequeno em volta do objeto, definido em `Range.network`. Ele tem:",
 "arquivo": "paginas/KX_GameObject--props.md"
 },
 {
@@ -11165,6 +11413,30 @@
 "pagina": "KX_GameObject",
 "tipo": "attribute",
 "resumo": "Força com que as partículas são lançadas, relativa ao tamanho (0.2 a 4).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "useLightFlash",
+"assinatura": "useLightFlash",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Uma luz pontual pisca na explosão (uma luz compartilhada por toda a cena).",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "flashStrength",
+"assinatura": "flashStrength",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Intensidade do clarão, como multiplicador do preset de tamanho (0 a 10). 0 significa não definido: o clarão usa então a cor e a intensidade do estilo da explosã…",
+"arquivo": "paginas/KX_GameObject--props.md"
+},
+{
+"nome": "flashDuration",
+"assinatura": "flashDuration",
+"pagina": "KX_GameObject",
+"tipo": "attribute",
+"resumo": "Duração do clarão, como multiplicador do preset de tamanho (0.1 a 10).",
 "arquivo": "paginas/KX_GameObject--props.md"
 },
 {
@@ -11520,6 +11792,14 @@
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
+"nome": "getWaterHeight",
+"assinatura": "getWaterHeight(x, y)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It f…",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
 "nome": "getVectTo",
 "assinatura": "getVectTo(other)",
 "pagina": "KX_GameObject",
@@ -11688,11 +11968,11 @@
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "getCurvePoints",
-"assinatura": "getCurvePoints()",
+"nome": "lookAt",
+"assinatura": "lookAt(vect, axis=2, factor=1.0)",
 "pagina": "KX_GameObject",
 "tipo": "method",
-"resumo": "`getCurvePoints(world=True)`: pontos da primeira spline de um objeto Curve, como lista de `Vector`. Coordenadas do mundo por padrão; `world=False` devolve em co…",
+"resumo": "Alinha um eixo do objeto a uma direção. Um fator de 0 ou menos não faz nada e um fator acima de 1 conta como 1.",
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
@@ -11700,375 +11980,15 @@
 "assinatura": "getTurnTo(other)",
 "pagina": "KX_GameObject",
 "tipo": "method",
-"resumo": "Vetor local deste objeto até outro objeto ou ponto. Útil para saber para que lado virar.",
+"resumo": "Obtém o vetor local deste objeto até outro ponto ou objeto.",
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "getVehicle",
-"assinatura": "getVehicle()",
+"nome": "getCurvePoints",
+"assinatura": "getCurvePoints(world=True)",
 "pagina": "KX_GameObject",
 "tipo": "method",
-"resumo": "O veículo criado pelo painel Vehicle deste objeto, ou `None`.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "getVehicleGearboxType",
-"assinatura": "getVehicleGearboxType()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Tipo de câmbio configurado no painel Vehicle.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "getVehicleGearRatios",
-"assinatura": "getVehicleGearRatios()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Relações das marchas configuradas no painel Vehicle.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "getVehicleMaxRPM",
-"assinatura": "getVehicleMaxRPM()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Rotação máxima do motor configurada no painel Vehicle.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "getVehicleMaxTorque",
-"assinatura": "getVehicleMaxTorque()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Torque máximo do motor configurado no painel Vehicle.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "getVehicleSteeringWheel",
-"assinatura": "getVehicleSteeringWheel()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Objeto do volante configurado no painel Vehicle, ou `None`.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "is_playing_take",
-"assinatura": "is_playing_take()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "`True` enquanto um Take do Rec Play move este objeto.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "lookAt",
-"assinatura": "lookAt(vect, axis=2, factor=1.0)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Vira o objeto para que o eixo `axis` (0=X, 1=Y, 2=Z) aponte na direção `vect`. `factor` abaixo de 1 vira só uma parte (suaviza).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "play_take",
-"assinatura": "play_take(name)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Toca o que um Take do Rec Play gravou deste objeto. `False` se não gravou nada dele.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "resumeAnimations",
-"assinatura": "resumeAnimations()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Retoma as animações pausadas por `suspendAnimations()`.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setActionLayerSpeed",
-"assinatura": "setActionLayerSpeed(layer, speed)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Muda a velocidade da ação que toca na camada `layer`.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setActionLayerWeight",
-"assinatura": "setActionLayerWeight(layer, layerWeight)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Muda o peso (0 a 1) da camada de animação `layer`.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setCcdMotionThreshold",
-"assinatura": "setCcdMotionThreshold(threshold)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Velocidade a partir da qual a detecção contínua de colisão (CCD) entra, evitando que objetos rápidos atravessem paredes.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setCcdSweptSphereRadius",
-"assinatura": "setCcdSweptSphereRadius(radius)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Raio da esfera usada pela detecção contínua de colisão (CCD).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setHalfAnimations",
-"assinatura": "setHalfAnimations(enabled)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Com `True`, atualiza as animações do objeto em frames alternados, para economizar CPU.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftAnchorsHardness",
-"assinatura": "setSoftAnchorsHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez das âncoras.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftAngularStiffness",
-"assinatura": "setSoftAngularStiffness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez angular.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftClusterSolverIterations",
-"assinatura": "setSoftClusterSolverIterations(iterations)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): iterações do solver de clusters.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftContactsHardness",
-"assinatura": "setSoftContactsHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez dos contatos.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftDampingCoefficient",
-"assinatura": "setSoftDampingCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): amortecimento.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftDragCoefficient",
-"assinatura": "setSoftDragCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): arrasto do ar.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftDriftSolverIterations",
-"assinatura": "setSoftDriftSolverIterations(iterations)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): iterações do solver de deriva.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftDynamicFrictionCoefficient",
-"assinatura": "setSoftDynamicFrictionCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): atrito dinâmico.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftKineticContactsHardness",
-"assinatura": "setSoftKineticContactsHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez do contato com objetos cinemáticos.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftLiftCoefficient",
-"assinatura": "setSoftLiftCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): sustentação (lift).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftLinearStiffness",
-"assinatura": "setSoftLinearStiffness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez linear.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftPoseMatching",
-"assinatura": "setSoftPoseMatching(enabled)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): liga a tentativa de voltar à forma original.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftPoseMatchingCoefficient",
-"assinatura": "setSoftPoseMatchingCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): força com que volta à forma original.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftPositionSolverIterations",
-"assinatura": "setSoftPositionSolverIterations(iterations)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): iterações do solver de posição.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftPressureCoefficient",
-"assinatura": "setSoftPressureCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): pressão interna (efeito balão).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftRigidContactsHardness",
-"assinatura": "setSoftRigidContactsHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez do contato com corpos rígidos.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVelocitiesCorrectionFactor",
-"assinatura": "setSoftVelocitiesCorrectionFactor(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): fator de correção das velocidades.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVelocitySolverIterations",
-"assinatura": "setSoftVelocitySolverIterations(iterations)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): iterações do solver de velocidade.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVolume",
-"assinatura": "setSoftVolume(volume)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): volume que o corpo tenta manter.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVolumeConversationCoefficient",
-"assinatura": "setSoftVolumeConversationCoefficient(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): conservação de volume.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsKineticHardness",
-"assinatura": "setSoftVsKineticHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez contra corpos cinemáticos (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsKineticImpulseSplitCluster",
-"assinatura": "setSoftVsKineticImpulseSplitCluster(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): divisão de impulso contra corpos cinemáticos (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsRigidHardness",
-"assinatura": "setSoftVsRigidHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez contra corpos rígidos (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsRigidImpulseSplitCluster",
-"assinatura": "setSoftVsRigidImpulseSplitCluster(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): divisão de impulso contra corpos rígidos (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsSoftHardness",
-"assinatura": "setSoftVsSoftHardness(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): rigidez contra outros corpos moles (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setSoftVsSoftImpulseSplitCluster",
-"assinatura": "setSoftVsSoftImpulseSplitCluster(value)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Física de corpo mole (soft body): divisão de impulso contra outros corpos moles (clusters).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setVehicleGearRatios",
-"assinatura": "setVehicleGearRatios(relacoes)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Troca as relações de marcha do veículo. Recebe uma lista de números, uma por marcha.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setVehicleMaxRPM",
-"assinatura": "setVehicleMaxRPM(valor)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Muda em jogo a rotação máxima (RPM) do motor do veículo (número >= 0).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "setVehicleMaxTorque",
-"assinatura": "setVehicleMaxTorque(valor)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Muda em jogo o torque máximo do motor do veículo deste objeto (número >= 0).",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "stop_take",
-"assinatura": "stop_take()",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "Para o Take deste objeto e o devolve à lógica e à física.",
-"arquivo": "paginas/KX_GameObject--funcs.md"
-},
-{
-"nome": "strikeLightning",
-"assinatura": "strikeLightning(bolt=True)",
-"pagina": "KX_GameObject",
-"tipo": "method",
-"resumo": "um raio cai agora (a chuva precisa estar ligada)",
+"resumo": "Amostra a primeira spline de um objeto curva. Vazio quando o objeto não é uma curva.",
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
@@ -12076,247 +11996,375 @@
 "assinatura": "suspendAnimations()",
 "pagina": "KX_GameObject",
 "tipo": "method",
-"resumo": "Pausa todas as animações do objeto até `resumeAnimations()`.",
+"resumo": "Suspende as ações deste objeto. Não faz nada se ele nunca tocou uma ação.",
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "activitycullingdistance",
-"assinatura": "activitycullingdistance",
+"nome": "resumeAnimations",
+"assinatura": "resumeAnimations()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Distância deste objeto até a câmera calculada pelo Activity Culling.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Retoma as ações suspensas por `suspendAnimations`.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "angularVelocity",
-"assinatura": "angularVelocity",
+"nome": "setHalfAnimations",
+"assinatura": "setHalfAnimations(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Velocidade angular. Lê em coordenadas locais e escreve em coordenadas do mundo.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Atualiza as animações deste objeto só a cada dois quadros.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "animationEventManager",
-"assinatura": "animationEventManager",
+"nome": "setActionLayerSpeed",
+"assinatura": "setActionLayerSpeed(layer, speed=0.0)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Gerenciador dos eventos de animação do objeto (`KX_AnimationEventManager`).",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Muda a velocidade de uma camada de ação.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "anisotropicFriction",
-"assinatura": "anisotropicFriction",
+"nome": "setActionLayerWeight",
+"assinatura": "setActionLayerWeight(layer, layerWeight=0.0)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Liga o atrito diferente por eixo (anisotrópico).",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Muda o peso de uma camada de ação.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "anisotropicFrictionCoefficients",
-"assinatura": "anisotropicFrictionCoefficients",
+"nome": "play_take",
+"assinatura": "play_take(name)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Atrito `[x, y, z]` em cada eixo quando `anisotropicFriction` está ligado.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Toca o que uma gravação do Rec Play registrou deste objeto.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "bendAngle",
-"assinatura": "bendAngle",
+"nome": "is_playing_take",
+"assinatura": "is_playing_take()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Quanto o objeto entorta a cada impacto.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "True enquanto uma gravação do Rec Play move este objeto.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "bendAxis",
-"assinatura": "bendAxis",
+"nome": "stop_take",
+"assinatura": "stop_take()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Eixo em que o objeto entorta: `'X'`, `'Y'` ou `'Z'`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Para a gravação deste objeto e devolve o objeto à lógica e à física.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "bendMaxAngle",
-"assinatura": "bendMaxAngle",
+"nome": "strikeLightning",
+"assinatura": "strikeLightning(bolt=True)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Ângulo máximo que o objeto pode entortar.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Um raio que cai agora dentro da área deste Empty (Object Data > Lightning). Gera TypeError quando o objeto não é um emissor de raios.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "burstSpeed",
-"assinatura": "burstSpeed",
+"nome": "setCcdMotionThreshold",
+"assinatura": "setCcdMotionThreshold(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Velocidade com que os fragmentos saem quando o objeto quebra.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Define o limite de movimento da detecção contínua de colisão.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "debrisLifetime",
-"assinatura": "debrisLifetime",
+"nome": "setCcdSweptSphereRadius",
+"assinatura": "setCcdSweptSphereRadius(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Tempo de vida dos fragmentos depois da quebra.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Define o raio da esfera varrida usada pela detecção contínua de colisão.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "decal",
-"assinatura": "decal",
+"nome": "getVehicle",
+"assinatura": "getVehicle()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Objeto usado como decalque de arranhão nas colisões, ou `None`. Precisa ser um objeto do arquivo da cena.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "A constraint de veículo deste objeto.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "decalLife",
-"assinatura": "decalLife",
+"nome": "setVehicleMaxRPM",
+"assinatura": "setVehicleMaxRPM(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Tempo de vida de cada decalque.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Define o RPM máximo do motor do preset de veículo.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "decalSize",
-"assinatura": "decalSize",
+"nome": "getVehicleMaxRPM",
+"assinatura": "getVehicleMaxRPM()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Tamanho dos decalques.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "RPM máximo do motor.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "dentImpulse",
-"assinatura": "dentImpulse",
+"nome": "setVehicleMaxTorque",
+"assinatura": "setVehicleMaxTorque(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Impulso mínimo de colisão para amassar o objeto.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Define o torque máximo do motor do preset de veículo.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "fragments",
-"assinatura": "fragments",
+"nome": "getVehicleMaxTorque",
+"assinatura": "getVehicleMaxTorque()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Nome do grupo com os fragmentos usados quando o objeto quebra, ou `None`. Só em objetos destrutíveis; senão levanta `AttributeError`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Torque máximo do motor.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "hiddenFromCamera",
-"assinatura": "hiddenFromCamera",
+"nome": "setVehicleGearRatios",
+"assinatura": "setVehicleGearRatios(ratios)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Câmera que não deve mostrar este objeto (ex.: o próprio carro no split screen), ou `None`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Define as relações de marcha.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "impactImpulse",
-"assinatura": "impactImpulse",
+"nome": "getVehicleGearRatios",
+"assinatura": "getVehicleGearRatios()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Impulso mínimo de colisão para um objeto explosivo detonar.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "As relações de marcha.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "isDeformable",
-"assinatura": "isDeformable",
+"nome": "getVehicleGearboxType",
+"assinatura": "getVehicleGearboxType()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "`True` se o objeto tem as configurações de deformação ligadas (amassar, entortar, decalques).",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "O tipo de câmbio do preset de veículo.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "linearVelocity",
-"assinatura": "linearVelocity",
+"nome": "getVehicleSteeringWheel",
+"assinatura": "getVehicleSteeringWheel()",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Velocidade linear. Lê em coordenadas locais e escreve em coordenadas do mundo.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "O objeto do volante, procurado primeiro entre os filhos deste objeto.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "maxDecals",
-"assinatura": "maxDecals",
+"nome": "setSoftVolume",
+"assinatura": "setSoftVolume(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Número máximo de decalques ao mesmo tempo neste objeto.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: volume.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "parentRecursive",
-"assinatura": "parentRecursive",
+"nome": "setSoftLinearStiffness",
+"assinatura": "setSoftLinearStiffness(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Lista de todos os pais acima do objeto, do mais próximo ao mais distante.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: rigidez linear.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "particles",
-"assinatura": "particles",
+"nome": "setSoftAngularStiffness",
+"assinatura": "setSoftAngularStiffness(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Sistema de partículas do objeto (`KX_ParticleSystem`), ou `None`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: rigidez angular.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "particlesMix",
-"assinatura": "particlesMix",
+"nome": "setSoftVsRigidHardness",
+"assinatura": "setSoftVsRigidHardness(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Segundo sistema de partículas (mistura) do objeto, ou `None`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: dureza contra corpos rígidos (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "passIndex",
-"assinatura": "passIndex",
+"nome": "setSoftVsKineticHardness",
+"assinatura": "setSoftVsKineticHardness(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Pass Index do objeto, usado para separar objetos em filtros e efeitos.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: dureza contra corpos cinemáticos (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "useBreakOnCollision",
-"assinatura": "useBreakOnCollision",
+"nome": "setSoftVsSoftHardness",
+"assinatura": "setSoftVsSoftHardness(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Se o objeto quebra ao colidir.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: dureza contra outros soft bodies (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "useChainReaction",
-"assinatura": "useChainReaction",
+"nome": "setSoftVsRigidImpulseSplitCluster",
+"assinatura": "setSoftVsRigidImpulseSplitCluster(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Se a explosão deste objeto detona outros explosivos por perto.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: divisão de impulso contra corpos rígidos (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "useDentOnCollision",
-"assinatura": "useDentOnCollision",
+"nome": "setSoftVsKineticImpulseSplitCluster",
+"assinatura": "setSoftVsKineticImpulseSplitCluster(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Se o objeto amassa ao colidir.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: divisão de impulso contra corpos cinemáticos (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "useExplodeOnImpact",
-"assinatura": "useExplodeOnImpact",
+"nome": "setSoftVsSoftImpulseSplitCluster",
+"assinatura": "setSoftVsSoftImpulseSplitCluster(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Se o objeto explosivo detona ao sofrer um impacto acima de `impactImpulse`.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: divisão de impulso contra soft bodies (só cluster).",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "useInheritVelocity",
-"assinatura": "useInheritVelocity",
+"nome": "setSoftDampingCoefficient",
+"assinatura": "setSoftDampingCoefficient(value)",
 "pagina": "KX_GameObject",
-"tipo": "attribute",
-"resumo": "Se os fragmentos herdam a velocidade do objeto ao quebrar.",
-"arquivo": "paginas/KX_GameObject--props.md"
+"tipo": "method",
+"resumo": "Soft body: coeficiente de amortecimento. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
-"nome": "changeJoystickIndex",
-"assinatura": "changeJoystickIndex(inputMap, inputTable, name, value)",
+"nome": "setSoftDynamicFrictionCoefficient",
+"assinatura": "setSoftDynamicFrictionCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de atrito dinâmico. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftPoseMatchingCoefficient",
+"assinatura": "setSoftPoseMatchingCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de pose matching. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftRigidContactsHardness",
+"assinatura": "setSoftRigidContactsHardness(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: dureza dos contatos rígidos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftKineticContactsHardness",
+"assinatura": "setSoftKineticContactsHardness(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: dureza dos contatos cinéticos. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftContactsHardness",
+"assinatura": "setSoftContactsHardness(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: dureza dos contatos macios. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftAnchorsHardness",
+"assinatura": "setSoftAnchorsHardness(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: dureza das âncoras. Sem checagem de faixa; o Bullet espera 0.0 .. 1.0.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftVelocitiesCorrectionFactor",
+"assinatura": "setSoftVelocitiesCorrectionFactor(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: fator de correção das velocidades (Baumgarte). O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftDragCoefficient",
+"assinatura": "setSoftDragCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de arrasto (0 ou mais). O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftLiftCoefficient",
+"assinatura": "setSoftLiftCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de sustentação (0 ou mais). O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftPressureCoefficient",
+"assinatura": "setSoftPressureCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de pressão. O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftVolumeConversationCoefficient",
+"assinatura": "setSoftVolumeConversationCoefficient(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: coeficiente de conservação de volume (0 ou mais). O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftPoseMatching",
+"assinatura": "setSoftPoseMatching(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: liga o pose (shape) matching.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftVelocitySolverIterations",
+"assinatura": "setSoftVelocitySolverIterations(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: número de iterações do solver de velocidade. O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftPositionSolverIterations",
+"assinatura": "setSoftPositionSolverIterations(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: número de iterações do solver de posição. O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftDriftSolverIterations",
+"assinatura": "setSoftDriftSolverIterations(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: número de iterações do solver de drift. O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "setSoftClusterSolverIterations",
+"assinatura": "setSoftClusterSolverIterations(value)",
+"pagina": "KX_GameObject",
+"tipo": "method",
+"resumo": "Soft body: número de iterações do solver de cluster. O valor não tem checagem de faixa.",
+"arquivo": "paginas/KX_GameObject--funcs.md"
+},
+{
+"nome": "reloadInputMaps",
+"assinatura": "reloadInputMaps()",
 "pagina": "KX_InputSystem",
 "tipo": "method",
-"resumo": "Troca qual controle (índice do joystick) uma ação usa.",
+"resumo": "Carrega de novo os arquivos JSON dos mapas, para que as mudanças feitas com `changeKeyMap`, `changeSensitivity` e `changeJoystickIndex` tenham efeito. É lento (…",
 "arquivo": "paginas/KX_InputSystem.md"
 },
 {
@@ -12324,7 +12372,7 @@
 "assinatura": "changeKeyMap(inputMap, inputTable, name, keyType, value)",
 "pagina": "KX_InputSystem",
 "tipo": "method",
-"resumo": "Troca a tecla ou botão ligado a uma ação. Use para menus de \"redefinir controles\".",
+"resumo": "Muda a tecla de uma ligação **no arquivo JSON** do mapa (o arquivo é reescrito). Registra um erro e devolve False quando o mapa, a tabela, a ligação ou `keyType…",
 "arquivo": "paginas/KX_InputSystem.md"
 },
 {
@@ -12332,15 +12380,15 @@
 "assinatura": "changeSensitivity(inputMap, inputTable, name, value)",
 "pagina": "KX_InputSystem",
 "tipo": "method",
-"resumo": "Troca a sensibilidade de uma ação (ex.: do mouse ou do analógico).",
+"resumo": "Muda a sensibilidade de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.",
 "arquivo": "paginas/KX_InputSystem.md"
 },
 {
-"nome": "reloadInputMaps",
-"assinatura": "reloadInputMaps()",
+"nome": "changeJoystickIndex",
+"assinatura": "changeJoystickIndex(inputMap, inputTable, name, value)",
 "pagina": "KX_InputSystem",
 "tipo": "method",
-"resumo": "Recarrega os mapas de entrada do arquivo. É lento; evite chamar várias vezes.",
+"resumo": "Muda o índice do joystick de uma ligação no arquivo JSON do mapa. Mesmos erros e valor de retorno de `changeKeyMap`.",
 "arquivo": "paginas/KX_InputSystem.md"
 },
 {
@@ -12348,7 +12396,7 @@
 "assinatura": "inputMaps",
 "pagina": "KX_InputSystem",
 "tipo": "attribute",
-"resumo": "Dicionário `{mapa: {tabela: KX_InputTable}}` com todos os mapas de entrada carregados.",
+"resumo": "Os mapas carregados (somente leitura). Um dicionário `{nome do mapa: {nome da tabela: KX_InputTable}}`.",
 "arquivo": "paginas/KX_InputSystem.md"
 },
 {
@@ -12356,7 +12404,7 @@
 "assinatura": "activated",
 "pagina": "KX_InputTable",
 "tipo": "attribute",
-"resumo": "`True` no frame em que a ação acabou de ser acionada.",
+"resumo": "True no quadro em que alguma ligação ficou ativa (somente leitura).",
 "arquivo": "paginas/KX_InputTable.md"
 },
 {
@@ -12364,7 +12412,7 @@
 "assinatura": "active",
 "pagina": "KX_InputTable",
 "tipo": "attribute",
-"resumo": "`True` enquanto a ação está acionada.",
+"resumo": "True enquanto alguma ligação está ativa (somente leitura).",
 "arquivo": "paginas/KX_InputTable.md"
 },
 {
@@ -12372,7 +12420,7 @@
 "assinatura": "released",
 "pagina": "KX_InputTable",
 "tipo": "attribute",
-"resumo": "`True` no frame em que a ação acabou de ser solta.",
+"resumo": "True no quadro em que alguma ligação foi solta (somente leitura).",
 "arquivo": "paginas/KX_InputTable.md"
 },
 {
@@ -12380,7 +12428,7 @@
 "assinatura": "values",
 "pagina": "KX_InputTable",
 "tipo": "attribute",
-"resumo": "Valores atuais da ação: `True`/`False` num botão simples (`VECTOR1D`); tupla com 2 ou 3 números em eixos 2D ou 3D.",
+"resumo": "Valor atual da tabela (somente leitura), depois das ligações e dos processadores (inverter, escala, zona morta...) do mapa. Para uma tabela do tipo valor é uma …",
 "arquivo": "paginas/KX_InputTable.md"
 },
 {
@@ -12428,7 +12476,7 @@
 "assinatura": "bolt",
 "pagina": "KX_LightningActuator",
 "tipo": "attribute",
-"resumo": "Liga o raio visível do relâmpago, além do clarão.",
+"resumo": "Passado à cena quando o raio cai (a opção `bolt` do atuador).",
 "arquivo": "paginas/KX_LightningActuator.md"
 },
 {
@@ -12636,7 +12684,7 @@
 "assinatura": "autoShadowUpdate",
 "pagina": "KX_LightObject",
 "tipo": "attribute",
-"resumo": "Quando `False`, a sombra desta luz para de ser recalculada a cada frame (economiza GPU em cenas paradas).",
+"resumo": "A opção Auto Update das luzes Spot e Point. Quando True, a sombra só é redesenhada quando a luz, ou um objeto dentro da distância dela, mudou, entrou ou saiu; o…",
 "arquivo": "paginas/KX_LightObject.md"
 },
 {
@@ -12716,7 +12764,7 @@
 "assinatura": "updatePhysics",
 "pagina": "KX_LodManager",
 "tipo": "attribute",
-"resumo": "Também troca a malha de física quando o nível de detalhe (LOD) muda.",
+"resumo": "Atualiza também a forma de física quando o nível de detalhe muda. Começa com a opção Update Physics LOD do objeto.",
 "arquivo": "paginas/KX_LodManager.md"
 },
 {
@@ -12836,15 +12884,23 @@
 "assinatura": "destruct()",
 "pagina": "KX_Mesh",
 "tipo": "method",
-"resumo": "Apaga a malha da memória. Use só em malhas criadas por script que nenhum objeto usa mais.",
+"resumo": "Libera a malha: a posse volta ao conversor. Não use a malha depois disso.",
 "arquivo": "paginas/KX_Mesh.md"
+},
+{
+"nome": "__init__",
+"assinatura": "__init__(name, scene, uvs=None, colors=None)",
+"pagina": "KX_MeshBuilder",
+"tipo": "method",
+"resumo": "- tipo: string",
+"arquivo": "paginas/KX_MeshBuilder.md"
 },
 {
 "nome": "addSlot",
 "assinatura": "addSlot(material, primitive=0)",
 "pagina": "KX_MeshBuilder",
 "tipo": "method",
-"resumo": "Cria uma parte da malha com o material dado. `primitive`: 0 triângulos (padrão), 1 pontos, 2 linhas.",
+"resumo": "Adiciona um slot para um material.",
 "arquivo": "paginas/KX_MeshBuilder.md"
 },
 {
@@ -12852,7 +12908,15 @@
 "assinatura": "finish()",
 "pagina": "KX_MeshBuilder",
 "tipo": "method",
-"resumo": "Monta a malha com os slots e a registra na cena. Depois use `obj.replaceMesh()` para colocá-la num objeto.",
+"resumo": "Cria a malha a partir dos slots. Gera `TypeError` quando não há slot ou quando um slot tem número inválido de índices.",
+"arquivo": "paginas/KX_MeshBuilder.md"
+},
+{
+"nome": "slots",
+"assinatura": "slots",
+"pagina": "KX_MeshBuilder",
+"tipo": "attribute",
+"resumo": "Os slots do construtor (somente leitura).",
 "arquivo": "paginas/KX_MeshBuilder.md"
 },
 {
@@ -12864,19 +12928,19 @@
 "arquivo": "paginas/KX_MeshBuilder.md"
 },
 {
-"nome": "slots",
-"assinatura": "slots",
-"pagina": "KX_MeshBuilder",
-"tipo": "attribute",
-"resumo": "Lista dos slots (`KX_MeshBuilderSlot`) da malha.",
-"arquivo": "paginas/KX_MeshBuilder.md"
+"nome": "addVertex",
+"assinatura": "addVertex(position, normal=None, tangent=None, uvs=None, colors=None)",
+"pagina": "KX_MeshBuilderSlot",
+"tipo": "method",
+"resumo": "Adiciona um vértice.",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
 "nome": "addIndex",
 "assinatura": "addIndex(indices)",
 "pagina": "KX_MeshBuilderSlot",
 "tipo": "method",
-"resumo": "Acrescenta índices de vértices (lista de inteiros) aos primitivos e, se for malha de triângulos, aos triângulos.",
+"resumo": "Adiciona índices à lista de primitivas. Num slot de triângulos, eles também vão para a lista de triângulos.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
@@ -12884,7 +12948,7 @@
 "assinatura": "addPrimitiveIndex(indices)",
 "pagina": "KX_MeshBuilderSlot",
 "tipo": "method",
-"resumo": "Acrescenta índices só à lista de primitivos (desenho).",
+"resumo": "Adiciona índices só à lista de primitivas.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
@@ -12892,39 +12956,7 @@
 "assinatura": "addTriangleIndex(indices)",
 "pagina": "KX_MeshBuilderSlot",
 "tipo": "method",
-"resumo": "Acrescenta índices só à lista de triângulos (física e raios).",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "addVertex",
-"assinatura": "addVertex(position, normal=None, tangent=None, uvs=None, colors=None)",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "method",
-"resumo": "Acrescenta um vértice. `uvs` e `colors` são listas, uma entrada por camada.",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "recalculateNormals",
-"assinatura": "recalculateNormals()",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "method",
-"resumo": "Recalcula as normais dos vértices a partir dos triângulos.",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "removePrimitiveIndex",
-"assinatura": "removePrimitiveIndex(start, end=-1)",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "method",
-"resumo": "Remove índices de primitivos de `start` até `end`.",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "removeTriangleIndex",
-"assinatura": "removeTriangleIndex(start, end=-1)",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "method",
-"resumo": "Remove índices de triângulos de `start` até `end`.",
+"resumo": "Adiciona índices só à lista de triângulos.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
@@ -12932,55 +12964,31 @@
 "assinatura": "removeVertex(start, end=-1)",
 "pagina": "KX_MeshBuilderSlot",
 "tipo": "method",
-"resumo": "Remove vértices de `start` até `end`.",
+"resumo": "Remove os vértices de `start` até `end` (exclusive). Com `end` -1, só o vértice `start` é removido. Uma faixa fora da lista de vértices gera `TypeError`.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
-"nome": "colorCount",
-"assinatura": "colorCount",
+"nome": "removePrimitiveIndex",
+"assinatura": "removePrimitiveIndex(start, end=-1)",
 "pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Quantas camadas de cor de vértice o slot tem.",
+"tipo": "method",
+"resumo": "Igual a `removeVertex` para a lista de índices de primitivas.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
-"nome": "indices",
-"assinatura": "indices",
+"nome": "removeTriangleIndex",
+"assinatura": "removeTriangleIndex(start, end=-1)",
 "pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Lista dos índices de primitivos.",
+"tipo": "method",
+"resumo": "Igual a `removeVertex` para a lista de índices de triângulos.",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
-"nome": "material",
-"assinatura": "material",
+"nome": "recalculateNormals",
+"assinatura": "recalculateNormals()",
 "pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Material do slot.",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "primitive",
-"assinatura": "primitive",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Tipo de primitivo do slot (pontos, linhas ou triângulos).",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "triangleIndices",
-"assinatura": "triangleIndices",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Lista dos índices de triângulos.",
-"arquivo": "paginas/KX_MeshBuilderSlot.md"
-},
-{
-"nome": "uvCount",
-"assinatura": "uvCount",
-"pagina": "KX_MeshBuilderSlot",
-"tipo": "attribute",
-"resumo": "Quantas camadas de UV o slot tem.",
+"tipo": "method",
+"resumo": "Recalcula as normais de todos os vértices a partir das faces (suave: as normais das faces que compartilham um vértice são somadas). Gera `TypeError` quando o nú…",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
@@ -12988,47 +12996,63 @@
 "assinatura": "vertices",
 "pagina": "KX_MeshBuilderSlot",
 "tipo": "attribute",
-"resumo": "Lista dos vértices do slot.",
+"resumo": "Os vértices do slot (somente leitura).",
 "arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
-"nome": "hold",
-"assinatura": "hold",
-"pagina": "KX_MicrophoneSensor",
+"nome": "indices",
+"assinatura": "indices",
+"pagina": "KX_MeshBuilderSlot",
 "tipo": "attribute",
-"resumo": "Segundos, de 0 a 60: quanto a fala se mantém positiva, ou quanto silêncio é preciso.",
-"arquivo": "paginas/KX_MicrophoneSensor.md"
+"resumo": "Os índices de primitivas do slot (somente leitura).",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
-"nome": "level",
-"assinatura": "level",
-"pagina": "KX_MicrophoneSensor",
+"nome": "triangleIndices",
+"assinatura": "triangleIndices",
+"pagina": "KX_MeshBuilderSlot",
 "tipo": "attribute",
-"resumo": "Nível da voz agora (só leitura).",
-"arquivo": "paginas/KX_MicrophoneSensor.md"
+"resumo": "Os índices de triângulos do slot (somente leitura).",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
+},
+{
+"nome": "material",
+"assinatura": "material",
+"pagina": "KX_MeshBuilderSlot",
+"tipo": "attribute",
+"resumo": "O material do slot.",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
+},
+{
+"nome": "uvCount",
+"assinatura": "uvCount",
+"pagina": "KX_MeshBuilderSlot",
+"tipo": "attribute",
+"resumo": "Número de camadas de UV de cada vértice (somente leitura).",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
+},
+{
+"nome": "colorCount",
+"assinatura": "colorCount",
+"pagina": "KX_MeshBuilderSlot",
+"tipo": "attribute",
+"resumo": "Número de camadas de cor de cada vértice (somente leitura).",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
+},
+{
+"nome": "primitive",
+"assinatura": "primitive",
+"pagina": "KX_MeshBuilderSlot",
+"tipo": "attribute",
+"resumo": "Tipo de primitiva do slot (somente leitura). Os valores dados a `KX_MeshBuilder.addSlot` são 0 (triângulos), 1 (pontos) e 2 (linhas).",
+"arquivo": "paginas/KX_MeshBuilderSlot.md"
 },
 {
 "nome": "mode",
 "assinatura": "mode",
 "pagina": "KX_MicrophoneSensor",
 "tipo": "attribute",
-"resumo": "Modo: `0` falando (nível acima de `threshold`), `1` pico (um pulso, como palma ou sopro), `2` silêncio (depois de `hold` segundos abaixo de `threshold`).",
-"arquivo": "paginas/KX_MicrophoneSensor.md"
-},
-{
-"nome": "peak",
-"assinatura": "peak",
-"pagina": "KX_MicrophoneSensor",
-"tipo": "attribute",
-"resumo": "Pico da voz (só leitura).",
-"arquivo": "paginas/KX_MicrophoneSensor.md"
-},
-{
-"nome": "propName",
-"assinatura": "propName",
-"pagina": "KX_MicrophoneSensor",
-"tipo": "attribute",
-"resumo": "Nome da propriedade do objeto ligada ao sensor.",
+"resumo": "O que deixa o sensor positivo. Faixa 0 a 2:",
 "arquivo": "paginas/KX_MicrophoneSensor.md"
 },
 {
@@ -13036,7 +13060,39 @@
 "assinatura": "threshold",
 "pagina": "KX_MicrophoneSensor",
 "tipo": "attribute",
-"resumo": "Nível de voz que dispara o sensor, de 0 a 1.",
+"resumo": "Nível que separa som de silêncio. Faixa 0.0 a 1.0.",
+"arquivo": "paginas/KX_MicrophoneSensor.md"
+},
+{
+"nome": "hold",
+"assinatura": "hold",
+"pagina": "KX_MicrophoneSensor",
+"tipo": "attribute",
+"resumo": "Tempo em segundos usado pelos modos falando e silêncio. Faixa 0.0 a 60.0.",
+"arquivo": "paginas/KX_MicrophoneSensor.md"
+},
+{
+"nome": "propName",
+"assinatura": "propName",
+"pagina": "KX_MicrophoneSensor",
+"tipo": "attribute",
+"resumo": "Nome de uma propriedade float do objeto dono que recebe o `level` atual a cada avaliação. Vazio para desligar (até 64 caracteres).",
+"arquivo": "paginas/KX_MicrophoneSensor.md"
+},
+{
+"nome": "level",
+"assinatura": "level",
+"pagina": "KX_MicrophoneSensor",
+"tipo": "attribute",
+"resumo": "Nível atual do microfone, 0.0 a 1.0 (somente leitura).",
+"arquivo": "paginas/KX_MicrophoneSensor.md"
+},
+{
+"nome": "peak",
+"assinatura": "peak",
+"pagina": "KX_MicrophoneSensor",
+"tipo": "attribute",
+"resumo": "Pico atual do microfone, 0.0 a 1.0 (somente leitura).",
 "arquivo": "paginas/KX_MicrophoneSensor.md"
 },
 {
@@ -13248,19 +13304,19 @@
 "arquivo": "paginas/KX_MouseFocusSensor.md"
 },
 {
-"nome": "axis",
-"assinatura": "axis",
-"pagina": "KX_MovementSensor",
-"tipo": "attribute",
-"resumo": "Eixo vigiado: 0 a 2 = +X, +Y, +Z; 3 a 5 = -X, -Y, -Z; 6 = todos.",
-"arquivo": "paginas/KX_MovementSensor.md"
-},
-{
 "nome": "threshold",
 "assinatura": "threshold",
 "pagina": "KX_MovementSensor",
 "tipo": "attribute",
-"resumo": "Quanto o objeto precisa se mover para o sensor disparar.",
+"resumo": "Mudança mínima de posição entre duas avaliações que conta como movimento. Faixa 0.001 a 10000.0.",
+"arquivo": "paginas/KX_MovementSensor.md"
+},
+{
+"nome": "axis",
+"assinatura": "axis",
+"pagina": "KX_MovementSensor",
+"tipo": "attribute",
+"resumo": "Eixo verificado. Faixa 0 a 6:",
 "arquivo": "paginas/KX_MovementSensor.md"
 },
 {
@@ -13588,135 +13644,7 @@
 "assinatura": "burst()",
 "pagina": "KX_ParticleSystem",
 "tipo": "method",
-"resumo": "Solta todas as partículas de uma vez no próximo frame. Só em emissores com `burstMode` ligado.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "billboardMode",
-"assinatura": "billboardMode",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Como as partículas ficam viradas para a câmera: `'FULL'` ou `'VERTICAL'` (gira só no eixo vertical).",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "blendMode",
-"assinatura": "blendMode",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Como as partículas se misturam com a cena: `'ALPHA'` ou `'ADDITIVE'`. Valor desconhecido levanta `ValueError`.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "burstInterval",
-"assinatura": "burstInterval",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Intervalo, em segundos, entre as rajadas automáticas do modo burst.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "burstMode",
-"assinatura": "burstMode",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "`True` emite em rajadas (explosões); `False` emite sem parar.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "collisionBounce",
-"assinatura": "collisionBounce",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Quanto a partícula quica ao bater (0 = não quica).",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "collisionFriction",
-"assinatura": "collisionFriction",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Atrito da partícula ao deslizar depois de bater.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "collisionHeight",
-"assinatura": "collisionHeight",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Altura do plano do chão quando `collisionMode` é 1.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "collisionMode",
-"assinatura": "collisionMode",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Colisão das partículas: 0 nenhuma, 1 plano do chão, 2 com o que aparece na tela (screen-space).",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "color",
-"assinatura": "color",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Cor inicial `[r, g, b, a]` das partículas.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "debugUI",
-"assinatura": "debugUI",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "`True` quando o painel de depuração do sistema de partículas está aberto.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "drag",
-"assinatura": "drag",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Resistência do ar: quanto as partículas perdem velocidade com o tempo.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "emissionAngle",
-"assinatura": "emissionAngle",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Abertura do cone de emissão, em graus.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "emissionDirection",
-"assinatura": "emissionDirection",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Direção `[x, y, z]` em que as partículas saem.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "emissionMode",
-"assinatura": "emissionMode",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Modo de emissão: `'CONTINUOUS'` ou `'BURST'` (todas de uma vez). `burstMode` acompanha este valor.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "emitterPosition",
-"assinatura": "emitterPosition",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Posição `[x, y, z]` do emissor em relação ao objeto.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "emitterRadius",
-"assinatura": "emitterRadius",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Raio da área de onde as partículas nascem.",
+"resumo": "Faz nascer todo o conjunto de partículas de uma vez no próximo quadro. Só tem efeito em emissores no modo burst (`emissionMode` `'BURST'`).",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13724,55 +13652,7 @@
 "assinatura": "enabled",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Liga ou desliga a emissão.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "endColor",
-"assinatura": "endColor",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Cor `[r, g, b, a]` da partícula no fim da vida (a cor vai mudando de `color` até ela).",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "endSize",
-"assinatura": "endSize",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Tamanho da partícula no fim da vida.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "flipbook",
-"assinatura": "flipbook",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Animação por quadros da textura da partícula, como tupla `(colunas, linhas, ciclos, aleatório)`. Ao atribuir, `ciclos` (padrão 1.0) e `aleatório` (padrão `False…",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "fragmentShaderPath",
-"assinatura": "fragmentShaderPath",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Caminho de um `.glsl` próprio para desenhar as partículas. Vazio volta ao visual padrão.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "gravity",
-"assinatura": "gravity",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Gravidade aplicada às partículas.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "lifetime",
-"assinatura": "lifetime",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Tempo de vida de cada partícula, em segundos.",
+"resumo": "Liga ou desliga a simulação e o desenho, independente da visibilidade do objeto dono.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13780,55 +13660,31 @@
 "assinatura": "particleCount",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Quantidade máxima de partículas vivas.",
+"resumo": "Tamanho do conjunto de partículas. Deve ser um inteiro positivo; definir redimensiona o conjunto (`RuntimeError` se falhar).",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
-"nome": "size",
-"assinatura": "size",
+"nome": "lifetime",
+"assinatura": "lifetime",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Tamanho inicial das partículas.",
+"resumo": "Vida de cada partícula, em segundos.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
-"nome": "texture",
-"assinatura": "texture",
+"nome": "gravity",
+"assinatura": "gravity",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Caminho da imagem usada nas partículas. Vazio remove a textura.",
+"resumo": "Aceleração aplicada às partículas.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
-"nome": "useBackfaceCulling",
-"assinatura": "useBackfaceCulling",
+"nome": "drag",
+"assinatura": "drag",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Se as partículas deixam de ser desenhadas quando vistas por trás.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "useDebugUi",
-"assinatura": "useDebugUi",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Mostra o painel de depuração do emissor durante o jogo.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "useObjectRotation",
-"assinatura": "useObjectRotation",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "`True` faz gravidade, velocidade, direção, deslocamento e o eixo do vórtice seguirem a rotação do objeto dono.",
-"arquivo": "paginas/KX_ParticleSystem.md"
-},
-{
-"nome": "useVortex",
-"assinatura": "useVortex",
-"pagina": "KX_ParticleSystem",
-"tipo": "attribute",
-"resumo": "Liga o redemoinho: as partículas sobem girando em volta do emissor.",
+"resumo": "Velocidade perdida por segundo (a velocidade é multiplicada por `exp(-drag * dt)`).",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13836,7 +13692,7 @@
 "assinatura": "velocity",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Velocidade inicial das partículas.",
+"resumo": "Velocidade base de uma nova partícula.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13844,7 +13700,191 @@
 "assinatura": "velocityRandomness",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Variação aleatória da velocidade inicial (0 = todas iguais).",
+"resumo": "Variação aleatória em torno de `velocity`. Usada quando `emissionAngle` é 180 ou mais.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "emitterPosition",
+"assinatura": "emitterPosition",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Deslocamento do ponto de emissão em relação ao objeto dono, no espaço local (não escorrega quando o objeto se move).",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "emitterRadius",
+"assinatura": "emitterRadius",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Raio da área de emissão.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "emissionDirection",
+"assinatura": "emissionDirection",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Eixo do cone de emissão.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "emissionAngle",
+"assinatura": "emissionAngle",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Meio-ângulo do cone de emissão, em graus. 180 ou mais (padrão) mantém a emissão simples em torno de `velocity`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "emissionMode",
+"assinatura": "emissionMode",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "`'CONTINUOUS'` ou `'BURST'`. Mesma chave que `burstMode`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "burstMode",
+"assinatura": "burstMode",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "True para emissão em burst: o conjunto começa morto e nasce todo de uma vez depois de `burst`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "burstInterval",
+"assinatura": "burstInterval",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Segundos entre bursts automáticos. 0 ou menos significa que só `burst` faz um burst.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "size",
+"assinatura": "size",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Tamanho dos billboards no nascimento.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "endSize",
+"assinatura": "endSize",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Tamanho no fim da vida. Igual a `size` até um script mudar, então não há gradiente por padrão.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "color",
+"assinatura": "color",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Cor (RGBA) no nascimento.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "endColor",
+"assinatura": "endColor",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Cor no fim da vida. Igual a `color` até um script mudar.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "texture",
+"assinatura": "texture",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Caminho do arquivo da textura do sprite. String vazia limpa (máscara redonda procedural). Definir carrega a imagem (`ValueError` se não puder ser carregada).",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "flipbook",
+"assinatura": "flipbook",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Sprite sheet como `(columns, rows, cycles, random_start)`. Definir aceita `(columns, rows)` ou a tupla completa. `(1, 1, ...)` é uma textura simples.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "fragmentShaderPath",
+"assinatura": "fragmentShaderPath",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Caminho de um arquivo `.glsl` com o corpo do fragment shader, substituindo o visual padrão. String vazia restaura o padrão. O arquivo é recarregado quando muda …",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "blendMode",
+"assinatura": "blendMode",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "`'ALPHA'` ou `'ADDITIVE'`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "billboardMode",
+"assinatura": "billboardMode",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "`'CAMERA_FACING'`, `'VERTICAL'` ou `'HORIZONTAL'`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "useBackfaceCulling",
+"assinatura": "useBackfaceCulling",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Esconde os quads vistos por trás (útil com billboards `'VERTICAL'` e `'HORIZONTAL'`).",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "useObjectRotation",
+"assinatura": "useObjectRotation",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Gravidade, velocidade, direção de emissão, deslocamento do emissor e o eixo do vórtice seguem a rotação do objeto dono.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "collisionMode",
+"assinatura": "collisionMode",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "0 - nenhuma, 1 - plano do chão, 2 - espaço de tela. Qualquer outro valor gera `ValueError`.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "collisionHeight",
+"assinatura": "collisionHeight",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Altura do plano do chão usado por `collisionMode` 1.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "collisionBounce",
+"assinatura": "collisionBounce",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Quique das partículas quando colidem.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "collisionFriction",
+"assinatura": "collisionFriction",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Atrito das partículas quando colidem.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "useVortex",
+"assinatura": "useVortex",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Gira as partículas em torno do eixo Z do emissor, como um funil.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13852,7 +13892,7 @@
 "assinatura": "vortexHeight",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Altura do redemoinho.",
+"resumo": "Altura do funil do vórtice.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13860,7 +13900,7 @@
 "assinatura": "vortexRadiusTop",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Raio do redemoinho no topo.",
+"resumo": "Raio do funil em `vortexHeight`.",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -13868,7 +13908,23 @@
 "assinatura": "vortexRotationSpeed",
 "pagina": "KX_ParticleSystem",
 "tipo": "attribute",
-"resumo": "Velocidade de rotação do redemoinho.",
+"resumo": "Voltas por segundo em torno do eixo.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "useDebugUi",
+"assinatura": "useDebugUi",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Mostra este emissor na janela de debug de partículas.",
+"arquivo": "paginas/KX_ParticleSystem.md"
+},
+{
+"nome": "debugUI",
+"assinatura": "debugUI",
+"pagina": "KX_ParticleSystem",
+"tipo": "attribute",
+"resumo": "Se \"Live Debug UI\" estava marcado no emissor quando a cena foi convertida (somente leitura).",
 "arquivo": "paginas/KX_ParticleSystem.md"
 },
 {
@@ -14136,6 +14192,14 @@
 "arquivo": "paginas/KX_PythonJoystick.md"
 },
 {
+"nome": "inputs",
+"assinatura": "inputs",
+"pagina": "KX_PythonJoystick",
+"tipo": "attribute",
+"resumo": "Um dicionário com a entrada de cada evento do joystick, indexado pelo código do evento (somente leitura).",
+"arquivo": "paginas/KX_PythonJoystick.md"
+},
+{
 "nome": "startVibration",
 "assinatura": "startVibration()",
 "pagina": "KX_PythonJoystick",
@@ -14189,62 +14253,6 @@
 "pagina": "KX_PythonJoystick",
 "tipo": "attribute",
 "resumo": "Verifica se o joystick suporta vibração",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "stopVibration",
-"assinatura": "stopVibration()",
-"pagina": "KX_PythonJoystick",
-"tipo": "method",
-"resumo": "Para a vibração do controle.",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "duration",
-"assinatura": "duration",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "Duração da vibração, em milissegundos.",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "hasVibration",
-"assinatura": "hasVibration",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "`True` se o controle suporta vibração.",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "inputs",
-"assinatura": "inputs",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "Dicionário `{botão: SCA_InputEvent}` com o estado de cada botão do controle.",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "isVibrating",
-"assinatura": "isVibrating",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "`True` enquanto o controle está vibrando.",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "strengthLeft",
-"assinatura": "strengthLeft",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "Força do motor de vibração esquerdo (0 a 1).",
-"arquivo": "paginas/KX_PythonJoystick.md"
-},
-{
-"nome": "strengthRight",
-"assinatura": "strengthRight",
-"pagina": "KX_PythonJoystick",
-"tipo": "attribute",
-"resumo": "Força do motor de vibração direito (0 a 1).",
 "arquivo": "paginas/KX_PythonJoystick.md"
 },
 {
@@ -14360,27 +14368,11 @@
 "arquivo": "paginas/KX_PythonMotion.md"
 },
 {
-"nome": "recenter",
-"assinatura": "recenter()",
-"pagina": "KX_PythonMotion",
-"tipo": "method",
-"resumo": "Usa a direção atual da cabeça (VR) como \"frente\". `False` se o sensor não está pronto.",
-"arquivo": "paginas/KX_PythonMotion.md"
-},
-{
 "nome": "headOrientation",
 "assinatura": "headOrientation",
 "pagina": "KX_PythonMotion",
 "tipo": "attribute",
-"resumo": "Orientação da cabeça (matriz 3×3), já recentralizada.",
-"arquivo": "paginas/KX_PythonMotion.md"
-},
-{
-"nome": "recenterTime",
-"assinatura": "recenterTime",
-"pagina": "KX_PythonMotion",
-"tipo": "attribute",
-"resumo": "Tempo, em segundos, para recentralizar sozinho quando a cabeça fica parada (0 desliga).",
+"resumo": "Orientação da cabeça lida do sensor de movimento, com o yaw de recentralização aplicado (somente leitura).",
 "arquivo": "paginas/KX_PythonMotion.md"
 },
 {
@@ -14388,7 +14380,23 @@
 "assinatura": "smoothing",
 "pagina": "KX_PythonMotion",
 "tipo": "attribute",
-"resumo": "Suavização do movimento da cabeça (0 a 5).",
+"resumo": "Segundos (constante de tempo) usados para suavizar a orientação da cabeça. Faixa 0.0 .. 5.0.",
+"arquivo": "paginas/KX_PythonMotion.md"
+},
+{
+"nome": "recenterTime",
+"assinatura": "recenterTime",
+"pagina": "KX_PythonMotion",
+"tipo": "attribute",
+"resumo": "Segundos que o jogador deve olhar mais de 60 graus para baixo para o yaw ser recentralizado. 0 desliga. Faixa 0.0 .. 10.0.",
+"arquivo": "paginas/KX_PythonMotion.md"
+},
+{
+"nome": "recenter",
+"assinatura": "recenter()",
+"pagina": "KX_PythonMotion",
+"tipo": "method",
+"resumo": "Toma a direção atual como o yaw neutro.",
 "arquivo": "paginas/KX_PythonMotion.md"
 },
 {
@@ -14440,19 +14448,19 @@
 "arquivo": "paginas/KX_PythonMouse.md"
 },
 {
-"nome": "reCenter",
-"assinatura": "reCenter()",
-"pagina": "KX_PythonMouse",
-"tipo": "method",
-"resumo": "Volta o cursor para o centro da janela (útil em câmera em primeira pessoa).",
-"arquivo": "paginas/KX_PythonMouse.md"
-},
-{
 "nome": "deltaPosition",
 "assinatura": "deltaPosition",
 "pagina": "KX_PythonMouse",
 "tipo": "attribute",
-"resumo": "Quanto o mouse se moveu desde o último frame, `(x, y)`.",
+"resumo": "Quanto o cursor se moveu desde o último quadro, normalizado como `position`. (somente leitura).",
+"arquivo": "paginas/KX_PythonMouse.md"
+},
+{
+"nome": "reCenter",
+"assinatura": "reCenter()",
+"pagina": "KX_PythonMouse",
+"tipo": "method",
+"resumo": "Move o cursor de volta ao centro da janela e redefine a referência de `deltaPosition` para esse centro.",
 "arquivo": "paginas/KX_PythonMouse.md"
 },
 {
@@ -14588,15 +14596,7 @@
 "assinatura": "gazeAngle",
 "pagina": "KX_RaySensor",
 "tipo": "attribute",
-"resumo": "Tolerância do olhar (0 a 1): quanto o alvo pode estar fora do centro do raio.",
-"arquivo": "paginas/KX_RaySensor.md"
-},
-{
-"nome": "gazeProgress",
-"assinatura": "gazeProgress",
-"pagina": "KX_RaySensor",
-"tipo": "attribute",
-"resumo": "Progresso do olhar fixo, de 0 a 1. Chega a 1 depois de `gazeTime` segundos olhando o alvo.",
+"resumo": "Cone do olhar em radianos (0 .. 1). Com um cone acima de 0, quando o raio central erra, o sensor escolhe o objeto visível com o menor ângulo dentro do cone, dep…",
 "arquivo": "paginas/KX_RaySensor.md"
 },
 {
@@ -14604,7 +14604,15 @@
 "assinatura": "gazeTime",
 "pagina": "KX_RaySensor",
 "tipo": "attribute",
-"resumo": "Tempo, em segundos, olhando o alvo para o sensor disparar (0 a 30).",
+"resumo": "Segundos que o olhar deve ficar no objeto para o sensor disparar. Faixa 0 .. 30.",
+"arquivo": "paginas/KX_RaySensor.md"
+},
+{
+"nome": "gazeProgress",
+"assinatura": "gazeProgress",
+"pagina": "KX_RaySensor",
+"tipo": "attribute",
+"resumo": "Quão firme está o olhar, de 0.0 a 1.0 (somente leitura). 1.0 quando `gazeTime` é 0 e um objeto é atingido.",
 "arquivo": "paginas/KX_RaySensor.md"
 },
 {
@@ -14717,6 +14725,54 @@
 "pagina": "KX_Scene",
 "tipo": "attribute",
 "resumo": "O gerenciador de filtros 2D da cena (somente leitura).",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "unconvertedObjects",
+"assinatura": "unconvertedObjects",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "Nomes dos objetos desta cena que ficaram de fora no carregamento pela flag Convert e ainda podem ser criados com `convertObject` (somente leitura).",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "speakers",
+"assinatura": "speakers",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "Lista dos speakers da cena (somente leitura).",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "takes",
+"assinatura": "takes",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "Nomes das gravações do Rec Play feitas nesta cena (somente leitura). Veja `play_take`.",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "worldSun",
+"assinatura": "worldSun",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "A luz que age como o sol do World, ou None quando não há (somente leitura).",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "visible",
+"assinatura": "visible",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "Quando False a cena não é desenhada. Ela continua rodando a lógica, a menos que também esteja suspensa.",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "thread_logic_1",
+"assinatura": "thread_logic_1",
+"pagina": "KX_Scene",
+"tipo": "attribute",
+"resumo": "Lista de callables executados a cada quadro de lógica, depois da atualização da lógica e enquanto a cena não está suspensa. Os callbacks não recebem argumento.",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
@@ -14868,47 +14924,7 @@
 "assinatura": "convertObject(name, children=True)",
 "pagina": "KX_Scene",
 "tipo": "method",
-"resumo": "Cria agora um objeto que ficou de fora no carregamento pela opção **Convert** (e os filhos não convertidos). Vai para `objects` se estiver numa camada ativa, se…",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "getQualityPreset",
-"assinatura": "getQualityPreset()",
-"pagina": "KX_Scene",
-"tipo": "method",
-"resumo": "Nome do preset de qualidade global (`'CUSTOM'`, `'VERY_LOW'`, ..., `'AUTO'`).",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "play_cutscene",
-"assinatura": "play_cutscene(sequence=0)",
-"pagina": "KX_Scene",
-"tipo": "method",
-"resumo": "Começa a Cutscene nativa da cena. Retorna `True` se deu certo.",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "play_take",
-"assinatura": "play_take(name)",
-"pagina": "KX_Scene",
-"tipo": "method",
-"resumo": "Toca um Take do Rec Play em todos os atores. `True` se o Take existe.",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "release_cutscene_trigger",
-"assinatura": "release_cutscene_trigger(name)",
-"pagina": "KX_Scene",
-"tipo": "method",
-"resumo": "Libera um evento **Wait Trigger** da Cutscene esperando por `name`. `True` se ela estava esperando agora; senão o gatilho fica guardado para o próximo Wait Trig…",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "restart_cutscene",
-"assinatura": "restart_cutscene()",
-"pagina": "KX_Scene",
-"tipo": "method",
-"resumo": "Reinicia a Cutscene ativa e remove os objetos que ela criou.",
+"resumo": "Converte um objeto desta cena que ficou de fora no carregamento pela flag Convert, e seus filhos não convertidos. O objeto vai para `objects` quando está numa c…",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
@@ -14916,15 +14932,31 @@
 "assinatura": "setQualityPreset(name)",
 "pagina": "KX_Scene",
 "tipo": "method",
-"resumo": "Define o preset de qualidade global: `'CUSTOM'`, `'VERY_LOW'`, `'LOW'`, `'MEDIUM'`, `'HIGH'`, `'ULTRA'` ou `'AUTO'`. Passos e amostras (SSAO, SSGI, SSR, Light S…",
+"resumo": "Define o preset global de qualidade. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam agora; resoluções, sombras, DOF e céu v…",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
-"nome": "skip_cutscene",
-"assinatura": "skip_cutscene()",
+"nome": "getQualityPreset",
+"assinatura": "getQualityPreset()",
 "pagina": "KX_Scene",
 "tipo": "method",
-"resumo": "Pula para o fim da Cutscene em andamento: falas, esperas, caminhos de câmera e fades são descartados; os outros eventos que faltam rodam (volta da câmera, destr…",
+"resumo": "Devolve o nome do preset global de qualidade ('CUSTOM', 'VERY_LOW', ..., 'AUTO').",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "play_take",
+"assinatura": "play_take(name)",
+"pagina": "KX_Scene",
+"tipo": "method",
+"resumo": "Toca uma gravação do Rec Play em todos os seus atores.",
+"arquivo": "paginas/KX_Scene.md"
+},
+{
+"nome": "play_cutscene",
+"assinatura": "play_cutscene(sequence=0)",
+"pagina": "KX_Scene",
+"tipo": "method",
+"resumo": "Inicia a sequência nativa de Cutscene convertida.",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
@@ -14932,55 +14964,39 @@
 "assinatura": "stop_cutscene()",
 "pagina": "KX_Scene",
 "tipo": "method",
-"resumo": "Para a Cutscene e remove os objetos que ela criou.",
+"resumo": "Para a Cutscene nativa e remove os objetos que ela criou.",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
-"nome": "speakers",
-"assinatura": "speakers",
+"nome": "skip_cutscene",
+"assinatura": "skip_cutscene()",
 "pagina": "KX_Scene",
-"tipo": "attribute",
-"resumo": "Lista dos objetos de som (`KX_Speaker`) da cena.",
+"tipo": "method",
+"resumo": "Pula para o fim da Cutscene em execução: diálogos, esperas, caminhos de câmera e fades são descartados, os outros eventos restantes rodam (restaurar câmera, des…",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
-"nome": "takes",
-"assinatura": "takes",
+"nome": "restart_cutscene",
+"assinatura": "restart_cutscene()",
 "pagina": "KX_Scene",
-"tipo": "attribute",
-"resumo": "Nomes dos Takes do Rec Play da cena (só leitura).",
+"tipo": "method",
+"resumo": "Reinicia a Cutscene nativa ativa e remove os objetos que ela criou.",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
-"nome": "thread_logic_1",
-"assinatura": "thread_logic_1",
+"nome": "release_cutscene_trigger",
+"assinatura": "release_cutscene_trigger(name)",
 "pagina": "KX_Scene",
-"tipo": "attribute",
-"resumo": "Lista de funções chamadas na thread de lógica paralela, a cada frame. Mesmo uso de `pre_draw`.",
+"tipo": "method",
+"resumo": "Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cutscene ainda não espera por ele, o gatilho é guardado e satisfaz o próximo Wait Tri…",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
-"nome": "unconvertedObjects",
-"assinatura": "unconvertedObjects",
+"nome": "shadowWarmup",
+"assinatura": "shadowWarmup",
 "pagina": "KX_Scene",
 "tipo": "attribute",
-"resumo": "Nomes dos objetos que ainda podem ser criados com `convertObject()`.",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "visible",
-"assinatura": "visible",
-"pagina": "KX_Scene",
-"tipo": "attribute",
-"resumo": "`False` esconde a cena: ela deixa de ser desenhada. Útil para uma cena de overlay (HUD) que deve sumir sem ser removida.",
-"arquivo": "paginas/KX_Scene.md"
-},
-{
-"nome": "worldSun",
-"assinatura": "worldSun",
-"pagina": "KX_Scene",
-"tipo": "attribute",
-"resumo": "Luz Sun ligada ao World (posição do sol do céu), ou `None`.",
+"resumo": "",
 "arquivo": "paginas/KX_Scene.md"
 },
 {
@@ -15152,19 +15168,19 @@
 "arquivo": "paginas/KX_SoundActuator.md"
 },
 {
-"nome": "GetActiveEffect",
-"assinatura": "GetActiveEffect()",
+"nome": "Play",
+"assinatura": "Play()",
 "pagina": "KX_Speaker",
 "tipo": "method",
-"resumo": "Efeito de som ativo: 0 nenhum, 1 reverb.",
+"resumo": "Inicia o som. Se está pausado, retoma; se já está tocando, nada acontece.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "GetActiveEffectFilter",
-"assinatura": "GetActiveEffectFilter()",
+"nome": "Restart",
+"assinatura": "Restart()",
 "pagina": "KX_Speaker",
 "tipo": "method",
-"resumo": "Filtro ativo: 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda.",
+"resumo": "Volta à posição inicial quando está tocando; retoma quando pausado; senão inicia o som.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15176,35 +15192,11 @@
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "Play",
-"assinatura": "Play()",
+"nome": "Stop",
+"assinatura": "Stop()",
 "pagina": "KX_Speaker",
 "tipo": "method",
-"resumo": "Toca o som.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "RemoveEffect",
-"assinatura": "RemoveEffect()",
-"pagina": "KX_Speaker",
-"tipo": "method",
-"resumo": "Remove o efeito de som.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "Restart",
-"assinatura": "Restart()",
-"pagina": "KX_Speaker",
-"tipo": "method",
-"resumo": "Toca o som desde o começo.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "SetEffect",
-"assinatura": "SetEffect(effectType, filterType=0)",
-"pagina": "KX_Speaker",
-"tipo": "method",
-"resumo": "Aplica um efeito: `effectType` 1 = reverb; `filterType` 0 nenhum, 1 passa-baixa, 2 passa-alta, 3 passa-banda. Depois disso as áreas de reverb deixam este Speake…",
+"resumo": "Para o som. Um `Play` posterior o inicia de novo.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15212,231 +15204,39 @@
 "assinatura": "SetSound(sound, cache=False)",
 "pagina": "KX_Speaker",
 "tipo": "method",
-"resumo": "Troca o som (um `aud.Sound`). Com `cache=True`, guarda o som decodificado na memória.",
+"resumo": "Muda o som do speaker e para o que estava tocando.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "Stop",
-"assinatura": "Stop()",
+"nome": "SetEffect",
+"assinatura": "SetEffect(effectType, filterType=0)",
 "pagina": "KX_Speaker",
 "tipo": "method",
-"resumo": "Para o som.",
+"resumo": "Aplica um efeito de som (e opcionalmente um filtro) ao som que está tocando. Daí em diante o script é dono do efeito e as áreas de reverb não mudam mais este sp…",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "attenuation",
-"assinatura": "attenuation",
+"nome": "RemoveEffect",
+"assinatura": "RemoveEffect()",
 "pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Quanto o volume cai com a distância (som 3D).",
+"tipo": "method",
+"resumo": "Remove o efeito e o filtro. Não tem efeito antes de o som ter começado.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "catkey",
-"assinatura": "catkey",
+"nome": "GetActiveEffect",
+"assinatura": "GetActiveEffect()",
 "pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Chave da categoria de som no gerenciador de reprodução, ou `None`.",
+"tipo": "method",
+"resumo": "Devolve o tipo do efeito ativo.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "cone_angle_inner",
-"assinatura": "cone_angle_inner",
+"nome": "GetActiveEffectFilter",
+"assinatura": "GetActiveEffectFilter()",
 "pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Ângulo, em graus, do cone em que o som toca no volume cheio.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "cone_angle_outer",
-"assinatura": "cone_angle_outer",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Ângulo, em graus, do cone fora do qual o volume é `cone_volume_outer`.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "cone_volume_outer",
-"assinatura": "cone_volume_outer",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Volume fora do cone externo.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "distance_maximum",
-"assinatura": "distance_maximum",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Distância a partir da qual o volume para de cair.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "distance_reference",
-"assinatura": "distance_reference",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Distância em que o som toca no volume normal.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "filter_gain",
-"assinatura": "filter_gain",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Ganho geral do filtro.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "filter_gainhf",
-"assinatura": "filter_gainhf",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Ganho das frequências altas no filtro.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "filter_gainlf",
-"assinatura": "filter_gainlf",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Ganho das frequências baixas no filtro.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "is3D",
-"assinatura": "is3D",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "`True` se o som é posicional (3D).",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "mode",
-"assinatura": "mode",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Modo de reprodução: 1 toca até o fim, 2 repete, 3 repete indo e voltando.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "pitch",
-"assinatura": "pitch",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Tom (velocidade) do som. 1.0 é normal.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "playbackManager",
-"assinatura": "playbackManager",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Gerenciador de reprodução (`aud.PlaybackManager`) usado pelo Speaker, ou `None`.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_air_absorption_gain_hf",
-"assinatura": "reverb_air_absorption_gain_hf",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: absorção das altas frequências pelo ar.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_decay_hf_ratio",
-"assinatura": "reverb_decay_hf_ratio",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: quanto as altas frequências somem mais rápido que as baixas.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_decay_limit_hf",
-"assinatura": "reverb_decay_limit_hf",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: limita o decaimento das altas frequências.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_decay_time",
-"assinatura": "reverb_decay_time",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: tempo, em segundos, que o eco leva para sumir.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_density",
-"assinatura": "reverb_density",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: densidade dos ecos.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_diffusion",
-"assinatura": "reverb_diffusion",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: espalhamento dos ecos.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_gain",
-"assinatura": "reverb_gain",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: volume geral do efeito.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_gain_hf",
-"assinatura": "reverb_gain_hf",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: volume das altas frequências.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_late_reverb_delay",
-"assinatura": "reverb_late_reverb_delay",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: atraso da cauda do eco.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_late_reverb_gain",
-"assinatura": "reverb_late_reverb_gain",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: volume da cauda do eco.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_reflections_delay",
-"assinatura": "reverb_reflections_delay",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: atraso das primeiras reflexões.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_reflections_gain",
-"assinatura": "reverb_reflections_gain",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: volume das primeiras reflexões.",
-"arquivo": "paginas/KX_Speaker.md"
-},
-{
-"nome": "reverb_room_rolloff_factor",
-"assinatura": "reverb_room_rolloff_factor",
-"pagina": "KX_Speaker",
-"tipo": "attribute",
-"resumo": "Reverb: quanto o efeito cai com a distância.",
+"tipo": "method",
+"resumo": "Devolve o tipo do filtro ativo.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15444,23 +15244,39 @@
 "assinatura": "sound",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "Som atual (`aud.Sound`), ou `None`.",
+"resumo": "O som do speaker, ou None.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "time",
-"assinatura": "time",
+"nome": "playbackManager",
+"assinatura": "playbackManager",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "Posição atual do som, em segundos. Pode ser mudada para pular.",
+"resumo": "O gerenciador de reprodução que toca este speaker, ou None.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
-"nome": "use_reverb_area",
-"assinatura": "use_reverb_area",
+"nome": "catkey",
+"assinatura": "catkey",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "",
+"resumo": "Chave da categoria de reprodução, ou None quando não há.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "is3D",
+"assinatura": "is3D",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "True quando o speaker tem posicionamento 3D (somente leitura).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "mode",
+"assinatura": "mode",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "O que acontece quando o som termina. Faixa 1 a 3: 1 - tocar uma vez, 2 - repetir, 3 - repetir indo e voltando.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15468,7 +15284,23 @@
 "assinatura": "volume",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "Volume do som.",
+"resumo": "Volume do speaker.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "pitch",
+"assinatura": "pitch",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Pitch do speaker.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "time",
+"assinatura": "time",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Posição de reprodução em segundos. 0.0 quando o som não está tocando.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15476,7 +15308,7 @@
 "assinatura": "volume_maximum",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "Volume máximo, mesmo de perto.",
+"resumo": "Volume máximo (som 3D).",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15484,7 +15316,191 @@
 "assinatura": "volume_minimum",
 "pagina": "KX_Speaker",
 "tipo": "attribute",
-"resumo": "Volume mínimo, mesmo de longe.",
+"resumo": "Volume mínimo (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "distance_reference",
+"assinatura": "distance_reference",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Distância em que o volume é o volume cheio (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "distance_maximum",
+"assinatura": "distance_maximum",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Distância a partir da qual o volume não cai mais (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "attenuation",
+"assinatura": "attenuation",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Quão rápido o volume cai com a distância (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "cone_angle_inner",
+"assinatura": "cone_angle_inner",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Ângulo interno do cone de som (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "cone_angle_outer",
+"assinatura": "cone_angle_outer",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Ângulo externo do cone de som (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "cone_volume_outer",
+"assinatura": "cone_volume_outer",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Volume fora do cone externo (som 3D).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "use_reverb_area",
+"assinatura": "use_reverb_area",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Quando True o speaker usa o reverb da área de reverb em que está.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_density",
+"assinatura": "reverb_density",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_diffusion",
+"assinatura": "reverb_diffusion",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_gain",
+"assinatura": "reverb_gain",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_gain_hf",
+"assinatura": "reverb_gain_hf",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_decay_time",
+"assinatura": "reverb_decay_time",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_decay_hf_ratio",
+"assinatura": "reverb_decay_hf_ratio",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_reflections_gain",
+"assinatura": "reverb_reflections_gain",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_reflections_delay",
+"assinatura": "reverb_reflections_delay",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_late_reverb_gain",
+"assinatura": "reverb_late_reverb_gain",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_late_reverb_delay",
+"assinatura": "reverb_late_reverb_delay",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_air_absorption_gain_hf",
+"assinatura": "reverb_air_absorption_gain_hf",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_room_rolloff_factor",
+"assinatura": "reverb_room_rolloff_factor",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "reverb_decay_limit_hf",
+"assinatura": "reverb_decay_limit_hf",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Parâmetro do efeito de reverb do speaker (o parâmetro usual de reverb da biblioteca de áudio).",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "filter_gain",
+"assinatura": "filter_gain",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Ganho geral do filtro do speaker.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "filter_gainlf",
+"assinatura": "filter_gainlf",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Ganho do filtro do speaker para baixas frequências.",
+"arquivo": "paginas/KX_Speaker.md"
+},
+{
+"nome": "filter_gainhf",
+"assinatura": "filter_gainhf",
+"pagina": "KX_Speaker",
+"tipo": "attribute",
+"resumo": "Ganho do filtro do speaker para altas frequências.",
 "arquivo": "paginas/KX_Speaker.md"
 },
 {
@@ -15596,7 +15612,7 @@
 "assinatura": "facingMode",
 "pagina": "KX_SteeringActuator",
 "tipo": "attribute",
-"resumo": "Para onde o objeto vira ao andar: 0 não vira, 1 a 3 = eixo +X, +Y, +Z, 4 a 6 = -X, -Y, -Z.",
+"resumo": "Como o atuador vira o objeto, limitado a 0 .. 6: 0 sem virar (o eixo Y do próprio objeto), 1 track X, 2 track Y, 3 track Z, 4 track -X, 5 track -Y, 6 track -Z (…",
 "arquivo": "paginas/KX_SteeringActuator.md"
 },
 {
@@ -15604,7 +15620,7 @@
 "assinatura": "lockZVelocity",
 "pagina": "KX_SteeringActuator",
 "tipo": "attribute",
-"resumo": "Não mexe na velocidade vertical (Z) do objeto.",
+"resumo": "Mantém a velocidade Z inalterada.",
 "arquivo": "paginas/KX_SteeringActuator.md"
 },
 {
@@ -15612,7 +15628,7 @@
 "assinatura": "steeringVec",
 "pagina": "KX_SteeringActuator",
 "tipo": "attribute",
-"resumo": "Vetor de direção calculado pelo atuador neste frame.",
+"resumo": "O vetor de direção da última atualização (somente leitura).",
 "arquivo": "paginas/KX_SteeringActuator.md"
 },
 {
@@ -15848,14 +15864,6 @@
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
-"nome": "getCoordinateSystem",
-"assinatura": "getCoordinateSystem()",
-"pagina": "KX_VehicleWrapper",
-"tipo": "method",
-"resumo": "Eixos `(direita, cima, frente)` do veículo (0=X, 1=Y, 2=Z).",
-"arquivo": "paginas/KX_VehicleWrapper.md"
-},
-{
 "nome": "getCurrentSpeedKmh",
 "assinatura": "getCurrentSpeedKmh()",
 "pagina": "KX_VehicleWrapper",
@@ -15868,7 +15876,7 @@
 "assinatura": "getCurrentSpeedMps()",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Velocidade atual em metros por segundo.",
+"resumo": "Velocidade atual em m/s.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -15876,39 +15884,23 @@
 "assinatura": "getForwardVector()",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Direção da frente do veículo, no mundo.",
+"resumo": "A direção para a frente do veículo.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
-"nome": "getWheelConfig",
-"assinatura": "getWheelConfig(wheelIndex)",
+"nome": "getCoordinateSystem",
+"assinatura": "getCoordinateSystem()",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Configuração da roda: `connectionPoint`, `downDirection`, `axleDirection`, `suspensionRestLength`, `wheelRadius`, `hasSteering` e `isDriveWheel`.",
+"resumo": "Os índices dos eixos (direita, cima, frente) do chassi.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
-"nome": "getWheelState",
-"assinatura": "getWheelState(wheelIndex)",
+"nome": "setCoordinateSystem",
+"assinatura": "setCoordinateSystem(rightIndex, upIndex, forwardIndex)",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Estado da roda neste tick: posição e orientação no mundo, `rotation`, `isInContact`, ponto e normal do contato, `suspensionForce` e mais.",
-"arquivo": "paginas/KX_VehicleWrapper.md"
-},
-{
-"nome": "loadPreset",
-"assinatura": "loadPreset(path)",
-"pagina": "KX_VehicleWrapper",
-"tipo": "method",
-"resumo": "Carrega um preset de veículo (arquivo) e aplica neste veículo.",
-"arquivo": "paginas/KX_VehicleWrapper.md"
-},
-{
-"nome": "rebuildPreset",
-"assinatura": "rebuildPreset(path, wheelObjects)",
-"pagina": "KX_VehicleWrapper",
-"tipo": "method",
-"resumo": "Recria as rodas a partir do preset, usando os objetos dados (um por roda). Use Empties com física **No Collision** como rodas.",
+"resumo": "Define os eixos do chassi. Os três índices devem ser uma permutação de (0, 1, 2).",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -15916,31 +15908,23 @@
 "assinatura": "resetSuspension()",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Volta a suspensão ao estado de repouso (útil depois de teleportar o carro).",
+"resumo": "Reinicia a suspensão do veículo.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
-"nome": "savePreset",
-"assinatura": "savePreset(path)",
+"nome": "getWheelConfig",
+"assinatura": "getWheelConfig(wheelIndex)",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Salva a configuração atual do veículo num arquivo de preset.",
+"resumo": "A configuração de uma roda.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
-"nome": "setCoordinateSystem",
-"assinatura": "setCoordinateSystem(right, up, forward)",
+"nome": "getWheelState",
+"assinatura": "getWheelState(wheelIndex)",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Define quais eixos (0=X, 1=Y, 2=Z) são direita, cima e frente. Precisa usar os três eixos sem repetir.",
-"arquivo": "paginas/KX_VehicleWrapper.md"
-},
-{
-"nome": "setSuspensionRestLength",
-"assinatura": "setSuspensionRestLength(valor, wheelIndex)",
-"pagina": "KX_VehicleWrapper",
-"tipo": "method",
-"resumo": "Muda o comprimento de repouso da suspensão de uma roda (valor positivo). Aplicado no próximo passo da física.",
+"resumo": "O estado de uma roda no último passo de física.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -15948,15 +15932,47 @@
 "assinatura": "setWheelIsDriveWheel(wheelIndex, isDriveWheel)",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Define se a roda recebe tração do motor.",
+"resumo": "Marca uma roda como roda motriz ou não.",
+"arquivo": "paginas/KX_VehicleWrapper.md"
+},
+{
+"nome": "setSuspensionRestLength",
+"assinatura": "setSuspensionRestLength(value, wheelIndex)",
+"pagina": "KX_VehicleWrapper",
+"tipo": "method",
+"resumo": "Enfileira um novo comprimento de repouso da suspensão para uma roda. O valor deve ser um número positivo.",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
 "nome": "setWheelRadius",
-"assinatura": "setWheelRadius(valor, wheelIndex)",
+"assinatura": "setWheelRadius(value, wheelIndex)",
 "pagina": "KX_VehicleWrapper",
 "tipo": "method",
-"resumo": "Muda o raio de uma roda (valor positivo). Aplicado no próximo passo da física.",
+"resumo": "Enfileira um novo raio para uma roda. O valor deve ser um número positivo.",
+"arquivo": "paginas/KX_VehicleWrapper.md"
+},
+{
+"nome": "savePreset",
+"assinatura": "savePreset(path)",
+"pagina": "KX_VehicleWrapper",
+"tipo": "method",
+"resumo": "Salva as configurações do veículo num arquivo de preset.",
+"arquivo": "paginas/KX_VehicleWrapper.md"
+},
+{
+"nome": "loadPreset",
+"assinatura": "loadPreset(path)",
+"pagina": "KX_VehicleWrapper",
+"tipo": "method",
+"resumo": "Carrega as configurações do veículo de um arquivo de preset.",
+"arquivo": "paginas/KX_VehicleWrapper.md"
+},
+{
+"nome": "rebuildPreset",
+"assinatura": "rebuildPreset(path, wheelObjects)",
+"pagina": "KX_VehicleWrapper",
+"tipo": "method",
+"resumo": "Cria um veículo substituto a partir de um arquivo de preset. O preset e os objetos de roda devem ter o mesmo número de rodas, e os objetos de roda devem ser obj…",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -15964,7 +15980,7 @@
 "assinatura": "constraint_id",
 "pagina": "KX_VehicleWrapper",
 "tipo": "attribute",
-"resumo": "Id da restrição (constraint) física do veículo.",
+"resumo": "Id da constraint do veículo (somente leitura).",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -15972,7 +15988,7 @@
 "assinatura": "constraint_type",
 "pagina": "KX_VehicleWrapper",
 "tipo": "attribute",
-"resumo": "Tipo da restrição física do veículo.",
+"resumo": "Tipo da constraint, sempre a constraint de veículo (somente leitura).",
 "arquivo": "paginas/KX_VehicleWrapper.md"
 },
 {
@@ -16204,15 +16220,7 @@
 "assinatura": "mode",
 "pagina": "KX_VideoActuator",
 "tipo": "attribute",
-"resumo": "Ação sobre o Video Player: `0` Play, `1` Pause, `2` Toggle, `3` Stop, `4` Restart, `5` Seek.",
-"arquivo": "paginas/KX_VideoActuator.md"
-},
-{
-"nome": "object",
-"assinatura": "object",
-"pagina": "KX_VideoActuator",
-"tipo": "attribute",
-"resumo": "Objeto com o Video Player que o actuator controla (`KX_GameObject`, nome ou `None`).",
+"resumo": "Comando enviado ao Video Player num evento positivo. Faixa 0 a 5:",
 "arquivo": "paginas/KX_VideoActuator.md"
 },
 {
@@ -16220,7 +16228,7 @@
 "assinatura": "seconds",
 "pagina": "KX_VideoActuator",
 "tipo": "attribute",
-"resumo": "Posição em segundos usada pelo modo Seek.",
+"resumo": "Tempo usado pelo modo seek, em segundos. Faixa -100000.0 a 100000.0.",
 "arquivo": "paginas/KX_VideoActuator.md"
 },
 {
@@ -16228,7 +16236,15 @@
 "assinatura": "useRelative",
 "pagina": "KX_VideoActuator",
 "tipo": "attribute",
-"resumo": "No modo Seek, se `True`, `seconds` é somado à posição atual em vez de ser absoluto.",
+"resumo": "Quando True, o seek se move a partir da posição atual em vez de ir ao tempo absoluto.",
+"arquivo": "paginas/KX_VideoActuator.md"
+},
+{
+"nome": "object",
+"assinatura": "object",
+"pagina": "KX_VideoActuator",
+"tipo": "attribute",
+"resumo": "Objeto cujo Video Player é controlado. None significa o objeto dono do atuador.",
 "arquivo": "paginas/KX_VideoActuator.md"
 },
 {
@@ -16256,35 +16272,11 @@
 "arquivo": "paginas/KX_VisibilityActuator.md"
 },
 {
-"nome": "amount",
-"assinatura": "amount",
-"pagina": "KX_VoiceActuator",
-"tipo": "attribute",
-"resumo": "Intensidade do efeito, de 0 a 1.",
-"arquivo": "paginas/KX_VoiceActuator.md"
-},
-{
-"nome": "effect",
-"assinatura": "effect",
-"pagina": "KX_VoiceActuator",
-"tipo": "attribute",
-"resumo": "Efeito de voz, como `NONE`, `CHIPMUNK`, `GIANT`, `ROBOT`, `RADIO`, `ECHO` ou `CAVE`.",
-"arquivo": "paginas/KX_VoiceActuator.md"
-},
-{
-"nome": "maxSeconds",
-"assinatura": "maxSeconds",
-"pagina": "KX_VoiceActuator",
-"tipo": "attribute",
-"resumo": "Tempo máximo de gravação em segundos, de 0 a 600.",
-"arquivo": "paginas/KX_VoiceActuator.md"
-},
-{
 "nome": "mode",
 "assinatura": "mode",
 "pagina": "KX_VoiceActuator",
 "tipo": "attribute",
-"resumo": "Ação: `0` gravar, `1` tocar, `2` ao vivo, `3` parar, `4` salvar.",
+"resumo": "O que o atuador faz. Faixa 0 a 4:",
 "arquivo": "paginas/KX_VoiceActuator.md"
 },
 {
@@ -16292,15 +16284,23 @@
 "assinatura": "slot",
 "pagina": "KX_VoiceActuator",
 "tipo": "attribute",
-"resumo": "Nome da gravação usada pelo atuador.",
+"resumo": "Nome da gravação (1 a 64 caracteres).",
 "arquivo": "paginas/KX_VoiceActuator.md"
 },
 {
-"nome": "useReverb",
-"assinatura": "useReverb",
+"nome": "effect",
+"assinatura": "effect",
 "pagina": "KX_VoiceActuator",
 "tipo": "attribute",
-"resumo": "Usa o reverb da área ou do World.",
+"resumo": "Preset de efeito de voz usado ao tocar (1 a 32 caracteres, padrão `NONE`).",
+"arquivo": "paginas/KX_VoiceActuator.md"
+},
+{
+"nome": "amount",
+"assinatura": "amount",
+"pagina": "KX_VoiceActuator",
+"tipo": "attribute",
+"resumo": "Quantidade do efeito. Faixa 0.0 a 1.0.",
 "arquivo": "paginas/KX_VoiceActuator.md"
 },
 {
@@ -16308,39 +16308,39 @@
 "assinatura": "volume",
 "pagina": "KX_VoiceActuator",
 "tipo": "attribute",
-"resumo": "Volume, de 0 a 4.",
+"resumo": "Volume de reprodução. Faixa 0.0 a 4.0.",
 "arquivo": "paginas/KX_VoiceActuator.md"
 },
 {
-"nome": "angle",
-"assinatura": "angle",
-"pagina": "KX_VRHeadSensor",
+"nome": "maxSeconds",
+"assinatura": "maxSeconds",
+"pagina": "KX_VoiceActuator",
 "tipo": "attribute",
-"resumo": "Ângulo, em radianos, que a cabeça precisa girar para o gesto contar (0 a 1.6).",
-"arquivo": "paginas/KX_VRHeadSensor.md"
+"resumo": "Tempo máximo de gravação em segundos. Faixa 0.0 a 600.0; 0 significa sem limite (grava enquanto o sensor está ligado).",
+"arquivo": "paginas/KX_VoiceActuator.md"
+},
+{
+"nome": "useReverb",
+"assinatura": "useReverb",
+"pagina": "KX_VoiceActuator",
+"tipo": "attribute",
+"resumo": "Aplica reverb à voz tocada.",
+"arquivo": "paginas/KX_VoiceActuator.md"
 },
 {
 "nome": "mode",
 "assinatura": "mode",
 "pagina": "KX_VRHeadSensor",
 "tipo": "attribute",
-"resumo": "Gesto detectado: 0 olhar para cima, 1 para baixo, 2 inclinar à esquerda, 3 à direita, 4 acenar \"sim\", 5 balançar \"não\".",
+"resumo": "Gesto que deixa o sensor positivo. Faixa 0 a 5:",
 "arquivo": "paginas/KX_VRHeadSensor.md"
 },
 {
-"nome": "pitch",
-"assinatura": "pitch",
+"nome": "angle",
+"assinatura": "angle",
 "pagina": "KX_VRHeadSensor",
 "tipo": "attribute",
-"resumo": "Inclinação atual da cabeça para cima/baixo.",
-"arquivo": "paginas/KX_VRHeadSensor.md"
-},
-{
-"nome": "roll",
-"assinatura": "roll",
-"pagina": "KX_VRHeadSensor",
-"tipo": "attribute",
-"resumo": "Inclinação atual da cabeça para os lados.",
+"resumo": "Ângulo do gesto, em radianos. Faixa 0.0 a 1.6.",
 "arquivo": "paginas/KX_VRHeadSensor.md"
 },
 {
@@ -16348,7 +16348,15 @@
 "assinatura": "time",
 "pagina": "KX_VRHeadSensor",
 "tipo": "attribute",
-"resumo": "Tempo, em segundos, para completar o gesto (0.05 a 10).",
+"resumo": "Tempo permitido para os gestos de assentir e negar, em segundos. Faixa 0.05 a 10.0.",
+"arquivo": "paginas/KX_VRHeadSensor.md"
+},
+{
+"nome": "pitch",
+"assinatura": "pitch",
+"pagina": "KX_VRHeadSensor",
+"tipo": "attribute",
+"resumo": "Pitch atual da cabeça em radianos; positivo olhando para cima (somente leitura).",
 "arquivo": "paginas/KX_VRHeadSensor.md"
 },
 {
@@ -16356,7 +16364,15 @@
 "assinatura": "yaw",
 "pagina": "KX_VRHeadSensor",
 "tipo": "attribute",
-"resumo": "Giro atual da cabeça para a esquerda/direita.",
+"resumo": "Yaw atual da cabeça em radianos, desenrolado para não pular em +-180 graus (somente leitura).",
+"arquivo": "paginas/KX_VRHeadSensor.md"
+},
+{
+"nome": "roll",
+"assinatura": "roll",
+"pagina": "KX_VRHeadSensor",
+"tipo": "attribute",
+"resumo": "Roll atual da cabeça em radianos; positivo quando inclinada para a esquerda (somente leitura).",
 "arquivo": "paginas/KX_VRHeadSensor.md"
 },
 {
@@ -16520,107 +16536,11 @@
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
-"nome": "getWeather",
-"assinatura": "getWeather(name)",
-"pagina": "KX_WorldInfo",
-"tipo": "method",
-"resumo": "valor atual de uma configuração de clima do World (bool ou float)",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereAltitude",
-"assinatura": "atmosphereAltitude",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Altitude do observador na atmosfera.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereIntensity",
-"assinatura": "atmosphereIntensity",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Intensidade do céu atmosférico.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereMieDensity",
-"assinatura": "atmosphereMieDensity",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Densidade do espalhamento Mie (névoa e halo em volta do sol).",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereMieDirection",
-"assinatura": "atmosphereMieDirection",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Direção do espalhamento Mie: quanto o brilho se concentra perto do sol.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereRayleighColor",
-"assinatura": "atmosphereRayleighColor",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Cor do espalhamento Rayleigh (o azul do céu), como `[r, g, b]`. Valores negativos viram 0.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "atmosphereRayleighDensity",
-"assinatura": "atmosphereRayleighDensity",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Densidade do espalhamento Rayleigh.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "auroraColors",
-"assinatura": "auroraColors",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Paleta de cores da aurora: `'GREEN'`, `'CLASSIC'` ou `'SHIFTING'`.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
 "nome": "backgroundColor",
 "assinatura": "backgroundColor",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Cor de fundo `[r, g, b]` do World.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "moonBrightness",
-"assinatura": "moonBrightness",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Brilho da lua.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "moonSize",
-"assinatura": "moonSize",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Tamanho da lua no céu.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "skyType",
-"assinatura": "skyType",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Tipo de céu do World: `'FLAT'`, `'GRADIENT'`, `'PROCEDURAL'` ou `'ATMOSPHERIC'`. Mudar recompila o shader do world no frame seguinte; materiais de objetos mantê…",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "starStyle",
-"assinatura": "starStyle",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Estilo das estrelas: `'SIMPLE'`, `'REALISTIC'` ou `'CONSTELLATIONS'`.",
+"resumo": "A cor do fundo (horizonte).",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
@@ -16628,23 +16548,15 @@
 "assinatura": "sunSize",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Tamanho do sol no céu (0 a 1).",
+"resumo": "Tamanho do sol, 0.0 .. 1.0.",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
-"nome": "useSkyAurora",
-"assinatura": "useSkyAurora",
+"nome": "skyType",
+"assinatura": "skyType",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Liga ou desliga a aurora no céu.",
-"arquivo": "paginas/KX_WorldInfo.md"
-},
-{
-"nome": "useSkyMoon",
-"assinatura": "useSkyMoon",
-"pagina": "KX_WorldInfo",
-"tipo": "attribute",
-"resumo": "Liga ou desliga a lua no céu. Muda na hora, sem recompilar o shader.",
+"resumo": "Tipo de céu: 'FLAT', 'GRADIENT', 'PROCEDURAL' ou 'ATMOSPHERIC'. Igual ao painel World > Sky.",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
@@ -16652,7 +16564,127 @@
 "assinatura": "useSkyStars",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Liga ou desliga as estrelas no céu.",
+"resumo": "Desenha estrelas no céu atmosférico.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "starStyle",
+"assinatura": "starStyle",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Estilo das estrelas: 'SIMPLE', 'REALISTIC' ou 'CONSTELLATIONS'.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "useSkyMoon",
+"assinatura": "useSkyMoon",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Desenha a lua.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "moonSize",
+"assinatura": "moonSize",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Tamanho da lua, 0.001 .. 0.1.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "moonBrightness",
+"assinatura": "moonBrightness",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Brilho da lua, 0.0 .. 1.0.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "useSkyAurora",
+"assinatura": "useSkyAurora",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Desenha a aurora.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "auroraColors",
+"assinatura": "auroraColors",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "environmentRotation",
+"assinatura": "environmentRotation",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated…",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "environmentStrength",
+"assinatura": "environmentStrength",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereIntensity",
+"assinatura": "atmosphereIntensity",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Intensidade da atmosfera, 0 .. 1000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereRayleighColor",
+"assinatura": "atmosphereRayleighColor",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Cor do espalhamento Rayleigh.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereRayleighDensity",
+"assinatura": "atmosphereRayleighDensity",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Densidade Rayleigh, 0 .. 20. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereMieDensity",
+"assinatura": "atmosphereMieDensity",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Densidade Mie, 0 .. 50. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereMieDirection",
+"assinatura": "atmosphereMieDirection",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Direção do espalhamento Mie, 0 .. 0.99. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "atmosphereAltitude",
+"assinatura": "atmosphereAltitude",
+"pagina": "KX_WorldInfo",
+"tipo": "attribute",
+"resumo": "Altitude da atmosfera em metros, 1 .. 60000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.",
+"arquivo": "paginas/KX_WorldInfo.md"
+},
+{
+"nome": "getWeather",
+"assinatura": "getWeather(name)",
+"pagina": "KX_WorldInfo",
+"tipo": "method",
+"resumo": "Valor atual de uma configuração de clima do World.",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
@@ -16708,7 +16740,7 @@
 "assinatura": "mode",
 "pagina": "SCA_ActuatorSensor",
 "tipo": "attribute",
-"resumo": "`0` Active: verdadeiro enquanto o actuator monitorado está ativo. `1` Finished: dá um pulso quando o actuator termina (ex.: Wait, Action, Video).",
+"resumo": "O que o sensor informa: 0 é positivo enquanto o atuador está ativo, 1 dá um pulso positivo de um tick depois que o atuador terminou o trabalho.",
 "arquivo": "paginas/SCA_ActuatorSensor.md"
 },
 {
@@ -16748,7 +16780,7 @@
 "assinatura": "useDelta",
 "pagina": "SCA_DelaySensor",
 "tipo": "attribute",
-"resumo": "Conta o atraso em segundos (tempo real) em vez de frames lógicos.",
+"resumo": "Conta o atraso em segundos do delta time da engine em vez de quadros de lógica.",
 "arquivo": "paginas/SCA_DelaySensor.md"
 },
 {
@@ -16812,7 +16844,7 @@
 "assinatura": "fireCount",
 "pagina": "SCA_ILogicBrick",
 "tipo": "attribute",
-"resumo": "Quantas vezes este brick disparou: o sensor conta as ativações (subidas) e o actuator conta as partidas; outros bricks devolvem 0. Somente leitura.",
+"resumo": "Quantas vezes este brick disparou (somente leitura).",
 "arquivo": "paginas/SCA_ILogicBrick.md"
 },
 {
@@ -16988,7 +17020,7 @@
 "assinatura": "useDeltaTime",
 "pagina": "SCA_ISensor",
 "tipo": "attribute",
-"resumo": "Usa o tempo real (delta time) para os intervalos do sensor em vez de contar frames.",
+"resumo": "Conta os pulos de pulso (frequência) com o delta time da engine em vez dos ticks de lógica.",
 "arquivo": "paginas/SCA_ISensor.md"
 },
 {
@@ -17212,7 +17244,7 @@
 "assinatura": "holdTime",
 "pagina": "SCA_MouseSensor",
 "tipo": "attribute",
-"resumo": "Tempo, em segundos, segurando o botão para o sensor disparar (0 a 30).",
+"resumo": "Segundos que um botão do mouse deve ficar apertado antes de o sensor disparar. Faixa 0 .. 30.",
 "arquivo": "paginas/SCA_MouseSensor.md"
 },
 {
@@ -17524,15 +17556,7 @@
 "assinatura": "duration",
 "pagina": "SCA_WaitActuator",
 "tipo": "attribute",
-"resumo": "Tempo de espera em segundos (0 a 100000). Ao receber pulso positivo o actuator começa a contar; quando o tempo passa, ele termina e um sensor **Actuator** em mo…",
-"arquivo": "paginas/SCA_WaitActuator.md"
-},
-{
-"nome": "elapsed",
-"assinatura": "elapsed",
-"pagina": "SCA_WaitActuator",
-"tipo": "attribute",
-"resumo": "Segundos já passados desde o início da espera atual.",
+"resumo": "Tempo de espera, em segundos. Faixa 0.0 a 100000.0.",
 "arquivo": "paginas/SCA_WaitActuator.md"
 },
 {
@@ -17540,7 +17564,7 @@
 "assinatura": "useRestart",
 "pagina": "SCA_WaitActuator",
 "tipo": "attribute",
-"resumo": "Se `True`, um novo pulso positivo durante a espera reinicia a contagem do zero.",
+"resumo": "Quando True, um novo evento positivo durante a espera reinicia a contagem.",
 "arquivo": "paginas/SCA_WaitActuator.md"
 },
 {
@@ -17548,7 +17572,15 @@
 "assinatura": "waiting",
 "pagina": "SCA_WaitActuator",
 "tipo": "attribute",
-"resumo": "`True` enquanto o actuator está contando.",
+"resumo": "True enquanto a espera está em andamento (somente leitura).",
+"arquivo": "paginas/SCA_WaitActuator.md"
+},
+{
+"nome": "elapsed",
+"assinatura": "elapsed",
+"pagina": "SCA_WaitActuator",
+"tipo": "attribute",
+"resumo": "Segundos desde que a espera começou; 0.0 quando não está esperando (somente leitura).",
 "arquivo": "paginas/SCA_WaitActuator.md"
 },
 {

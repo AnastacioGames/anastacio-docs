@@ -32,12 +32,8 @@ O nome deste logic brick (somente leitura).
 
 **Tipo:** string
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### fireCount
 
-*(novo na Anastacio)* `atributo · só leitura`
+Quantas vezes este brick disparou (somente leitura).
 
-Quantas vezes este brick disparou: o sensor conta as ativações (subidas) e o actuator conta as partidas; outros bricks devolvem 0. Somente leitura.
+**Tipo:** int (read only)

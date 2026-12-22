@@ -1,9 +1,11 @@
 # KX_ParticleSystem
 
+Classe base: [`EXP_PyObjectPlus`](EXP_PyObjectPlus.md)
+
 > **Veja também:**
 [`KX_GameObject`](KX_GameObject.md), [`KX_Scene`](KX_Scene.md)
 
-Classe `Range.types.KX_ParticleSystem`.
+Emissor de partículas de GPU de um objeto. Obtenha em `KX_GameObject.particles` (ou `KX_GameObject.particlesMix`). Ele segue o objeto: quando o objeto é liberado, ler ou escrever qualquer atributo gera `SystemError`.
 
 ```python
 # Muda o fogo do objeto com o jogo rodando.
@@ -36,222 +38,216 @@ particles = Range.logic.getCurrentController().owner.particles
 particles.enabled = False
 ```
 
-# Sem documentação da Range
+## burst()
 
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
-### burst()
-
- `método`
-
-Solta todas as partículas de uma vez no próximo frame. Só em emissores com `burstMode` ligado.
-
-### billboardMode
-
-*(novo na Anastacio)* `atributo`
-
-Como as partículas ficam viradas para a câmera: `'FULL'` ou `'VERTICAL'` (gira só no eixo vertical).
-
-### blendMode
-
-*(novo na Anastacio)* `atributo`
-
-Como as partículas se misturam com a cena: `'ALPHA'` ou `'ADDITIVE'`. Valor desconhecido levanta `ValueError`.
-
-### burstInterval
-
-*(novo na Anastacio)* `atributo`
-
-Intervalo, em segundos, entre as rajadas automáticas do modo burst.
-
-### burstMode
-
-*(novo na Anastacio)* `atributo`
-
-`True` emite em rajadas (explosões); `False` emite sem parar.
-
-### collisionBounce
-
- `atributo`
-
-Quanto a partícula quica ao bater (0 = não quica).
-
-### collisionFriction
-
- `atributo`
-
-Atrito da partícula ao deslizar depois de bater.
-
-### collisionHeight
-
- `atributo`
-
-Altura do plano do chão quando `collisionMode` é 1.
-
-### collisionMode
-
- `atributo`
-
-Colisão das partículas: 0 nenhuma, 1 plano do chão, 2 com o que aparece na tela (screen-space).
-
-### color
-
- `atributo`
-
-Cor inicial `[r, g, b, a]` das partículas.
-
-### debugUI
-
- `atributo · só leitura`
-
-`True` quando o painel de depuração do sistema de partículas está aberto.
-
-### drag
-
-*(novo na Anastacio)* `atributo`
-
-Resistência do ar: quanto as partículas perdem velocidade com o tempo.
-
-### emissionAngle
-
- `atributo`
-
-Abertura do cone de emissão, em graus.
-
-### emissionDirection
-
- `atributo`
-
-Direção `[x, y, z]` em que as partículas saem.
-
-### emissionMode
-
-*(novo na Anastacio)* `atributo`
-
-Modo de emissão: `'CONTINUOUS'` ou `'BURST'` (todas de uma vez). `burstMode` acompanha este valor.
-
-### emitterPosition
-
- `atributo`
-
-Posição `[x, y, z]` do emissor em relação ao objeto.
-
-### emitterRadius
-
- `atributo`
-
-Raio da área de onde as partículas nascem.
+Faz nascer todo o conjunto de partículas de uma vez no próximo quadro. Só tem efeito em emissores no modo burst (`emissionMode` `'BURST'`).
 
 ### enabled
 
- `atributo`
+Liga ou desliga a simulação e o desenho, independente da visibilidade do objeto dono.
 
-Liga ou desliga a emissão.
-
-### endColor
-
- `atributo`
-
-Cor `[r, g, b, a]` da partícula no fim da vida (a cor vai mudando de `color` até ela).
-
-### endSize
-
- `atributo`
-
-Tamanho da partícula no fim da vida.
-
-### flipbook
-
-*(novo na Anastacio)* `atributo`
-
-Animação por quadros da textura da partícula, como tupla `(colunas, linhas, ciclos, aleatório)`. Ao atribuir, `ciclos` (padrão 1.0) e `aleatório` (padrão `False`) são opcionais: `ps.flipbook = (4, 4)`.
-
-### fragmentShaderPath
-
- `atributo`
-
-Caminho de um `.glsl` próprio para desenhar as partículas. Vazio volta ao visual padrão.
-
-### gravity
-
- `atributo`
-
-Gravidade aplicada às partículas.
-
-### lifetime
-
- `atributo`
-
-Tempo de vida de cada partícula, em segundos.
+**Tipo:** boolean
 
 ### particleCount
 
- `atributo`
+Tamanho do conjunto de partículas. Deve ser um inteiro positivo; definir redimensiona o conjunto (`RuntimeError` se falhar).
 
-Quantidade máxima de partículas vivas.
+**Tipo:** integer
 
-### size
+### lifetime
 
- `atributo`
+Vida de cada partícula, em segundos.
 
-Tamanho inicial das partículas.
+**Tipo:** float
 
-### texture
+### gravity
 
- `atributo`
+Aceleração aplicada às partículas.
 
-Caminho da imagem usada nas partículas. Vazio remove a textura.
+**Tipo:** `mathutils.Vector` (3 values)
 
-### useBackfaceCulling
+### drag
 
-*(novo na Anastacio)* `atributo`
+Velocidade perdida por segundo (a velocidade é multiplicada por `exp(-drag * dt)`).
 
-Se as partículas deixam de ser desenhadas quando vistas por trás.
-
-### useDebugUi
-
-*(novo na Anastacio)* `atributo`
-
-Mostra o painel de depuração do emissor durante o jogo.
-
-### useObjectRotation
-
-*(novo na Anastacio)* `atributo`
-
-`True` faz gravidade, velocidade, direção, deslocamento e o eixo do vórtice seguirem a rotação do objeto dono.
-
-### useVortex
-
-*(novo na Anastacio)* `atributo`
-
-Liga o redemoinho: as partículas sobem girando em volta do emissor.
+**Tipo:** float
 
 ### velocity
 
- `atributo`
+Velocidade base de uma nova partícula.
 
-Velocidade inicial das partículas.
+**Tipo:** `mathutils.Vector` (3 values)
 
 ### velocityRandomness
 
- `atributo`
+Variação aleatória em torno de `velocity`. Usada quando `emissionAngle` é 180 ou mais.
 
-Variação aleatória da velocidade inicial (0 = todas iguais).
+**Tipo:** float
+
+### emitterPosition
+
+Deslocamento do ponto de emissão em relação ao objeto dono, no espaço local (não escorrega quando o objeto se move).
+
+**Tipo:** `mathutils.Vector` (3 values)
+
+### emitterRadius
+
+Raio da área de emissão.
+
+**Tipo:** float
+
+### emissionDirection
+
+Eixo do cone de emissão.
+
+**Tipo:** `mathutils.Vector` (3 values)
+
+### emissionAngle
+
+Meio-ângulo do cone de emissão, em graus. 180 ou mais (padrão) mantém a emissão simples em torno de `velocity`.
+
+**Tipo:** float
+
+### emissionMode
+
+`'CONTINUOUS'` ou `'BURST'`. Mesma chave que `burstMode`.
+
+**Tipo:** string
+
+### burstMode
+
+True para emissão em burst: o conjunto começa morto e nasce todo de uma vez depois de `burst`.
+
+**Tipo:** boolean
+
+### burstInterval
+
+Segundos entre bursts automáticos. 0 ou menos significa que só `burst` faz um burst.
+
+**Tipo:** float
+
+### size
+
+Tamanho dos billboards no nascimento.
+
+**Tipo:** float
+
+### endSize
+
+Tamanho no fim da vida. Igual a `size` até um script mudar, então não há gradiente por padrão.
+
+**Tipo:** float
+
+### color
+
+Cor (RGBA) no nascimento.
+
+**Tipo:** `mathutils.Vector` (4 values)
+
+### endColor
+
+Cor no fim da vida. Igual a `color` até um script mudar.
+
+**Tipo:** `mathutils.Vector` (4 values)
+
+### texture
+
+Caminho do arquivo da textura do sprite. String vazia limpa (máscara redonda procedural). Definir carrega a imagem (`ValueError` se não puder ser carregada).
+
+**Tipo:** string
+
+### flipbook
+
+Sprite sheet como `(columns, rows, cycles, random_start)`. Definir aceita `(columns, rows)` ou a tupla completa. `(1, 1, ...)` é uma textura simples.
+
+**Tipo:** tuple (int, int, float, bool)
+
+### fragmentShaderPath
+
+Caminho de um arquivo `.glsl` com o corpo do fragment shader, substituindo o visual padrão. String vazia restaura o padrão. O arquivo é recarregado quando muda no disco. Um arquivo que não compila gera `ValueError`.
+
+**Tipo:** string
+
+### blendMode
+
+`'ALPHA'` ou `'ADDITIVE'`.
+
+**Tipo:** string
+
+### billboardMode
+
+`'CAMERA_FACING'`, `'VERTICAL'` ou `'HORIZONTAL'`.
+
+**Tipo:** string
+
+### useBackfaceCulling
+
+Esconde os quads vistos por trás (útil com billboards `'VERTICAL'` e `'HORIZONTAL'`).
+
+**Tipo:** boolean
+
+### useObjectRotation
+
+Gravidade, velocidade, direção de emissão, deslocamento do emissor e o eixo do vórtice seguem a rotação do objeto dono.
+
+**Tipo:** boolean
+
+### collisionMode
+
+0 - nenhuma, 1 - plano do chão, 2 - espaço de tela. Qualquer outro valor gera `ValueError`.
+
+**Tipo:** integer
+
+### collisionHeight
+
+Altura do plano do chão usado por `collisionMode` 1.
+
+**Tipo:** float
+
+### collisionBounce
+
+Quique das partículas quando colidem.
+
+**Tipo:** float
+
+### collisionFriction
+
+Atrito das partículas quando colidem.
+
+**Tipo:** float
+
+### useVortex
+
+Gira as partículas em torno do eixo Z do emissor, como um funil.
+
+**Tipo:** boolean
 
 ### vortexHeight
 
-*(novo na Anastacio)* `atributo`
+Altura do funil do vórtice.
 
-Altura do redemoinho.
+**Tipo:** float
 
 ### vortexRadiusTop
 
-*(novo na Anastacio)* `atributo`
+Raio do funil em `vortexHeight`.
 
-Raio do redemoinho no topo.
+**Tipo:** float
 
 ### vortexRotationSpeed
 
-*(novo na Anastacio)* `atributo`
+Voltas por segundo em torno do eixo.
 
-Velocidade de rotação do redemoinho.
+**Tipo:** float
+
+### useDebugUi
+
+Mostra este emissor na janela de debug de partículas.
+
+**Tipo:** boolean
+
+### debugUI
+
+Se "Live Debug UI" estava marcado no emissor quando a cena foi convertida (somente leitura).
+
+**Tipo:** boolean

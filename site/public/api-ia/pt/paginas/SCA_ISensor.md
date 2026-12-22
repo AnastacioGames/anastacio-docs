@@ -117,12 +117,8 @@ Reinicia o estado interno do sensor; o efeito depende do tipo de sensor e das co
 
 O sensor volta ao estado inicial, como se tivesse acabado de ser ativado.
 
-## Sem documentação da Range
-
-Estes itens existem na engine mas não estavam na documentação da Range. Os marcados **novo na Anastacio** foram adicionados pela Anastacio Engine.
-
 ### useDeltaTime
 
- `atributo`
+Conta os pulos de pulso (frequência) com o delta time da engine em vez dos ticks de lógica.
 
-Usa o tempo real (delta time) para os intervalos do sensor em vez de contar frames.
+**Tipo:** boolean

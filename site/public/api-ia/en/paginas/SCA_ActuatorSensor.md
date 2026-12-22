@@ -25,12 +25,8 @@ the name of the actuator that the sensor is monitoring.
 
 **Type:** string
 
-## Not in the Range documentation
-
-These items exist in the engine but were not in the Range documentation. The ones marked **new in Anastacio** were added by Anastacio Engine.
-
 ### mode
 
-*(new in Anastacio)* `attribute`
+What the sensor reports: 0 is positive while the actuator is active, 1 gives a one tick positive pulse after the actuator finished its job.
 
-`0` Active: true while the watched actuator is active. `1` Finished: pulses when the actuator finishes (e.g. Wait, Action, Video).
+**Type:** int

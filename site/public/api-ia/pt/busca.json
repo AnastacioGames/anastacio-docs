@@ -2332,7 +2332,7 @@
 "assinatura": "getMaxLogicFrame()",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Pega o número máximo de frames de lógica por frame de render.",
+"resumo": "Pega o número máximo de passos de lógica e física por frame exibido.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2340,7 +2340,7 @@
 "assinatura": "setMaxLogicFrame(maxlogic)",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Define o número máximo de frames de lógica executados por frame de render. Não afeta a física, que continua rodando no frame rate completo.",
+"resumo": "Define o número máximo de passos de lógica e física que podem rodar para um frame exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou o r…",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {

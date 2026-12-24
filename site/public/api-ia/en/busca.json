@@ -2332,7 +2332,7 @@
 "assinatura": "getMaxLogicFrame()",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Gets the maximum number of logic frames per render frame.",
+"resumo": "Gets the maximum number of logic and physics steps per displayed frame.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2340,7 +2340,7 @@
 "assinatura": "setMaxLogicFrame(maxlogic)",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Sets the maximum number of logic frames that are executed per render frame.",
+"resumo": "Sets the maximum number of logic and physics steps that can run for one displayed frame.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {

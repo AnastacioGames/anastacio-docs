@@ -2333,18 +2333,20 @@ This only works if the fmod sound driver is being used.
 
 #### getMaxLogicFrame()
 
-Gets the maximum number of logic frames per render frame.
+Gets the maximum number of logic and physics steps per displayed frame.
 
-**Returns:** The maximum number of logic frames per render frame
+**Returns:** The maximum number of logic and physics steps per displayed frame
 
 **Return type:** integer
 
 #### setMaxLogicFrame(maxlogic)
 
-Sets the maximum number of logic frames that are executed per render frame.
-This does not affect the physic system that still runs at full frame rate.
+Sets the maximum number of logic and physics steps that can run for one displayed frame.
+Used only with fixed steps (Fixed Timestep, Unlimited Frame Rate or browser pacing):
+below tic rate / maxlogic frames per second the game runs in slow motion.
+Without fixed steps each frame runs one step and this value has no effect.
 
-- **`maxlogic`**: The new maximum number of logic frames per render frame. Valid values: 1..5
+- **`maxlogic`**: The new maximum number of steps per displayed frame. Must be at least 1.
   - type: integer
 
 #### ~~getMaxPhysicsFrame()~~

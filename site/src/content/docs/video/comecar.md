@@ -16,6 +16,20 @@ Estes recursos são posteriores à versão 0.7.4: chegam na próxima versão e, 
 3. Defina o formato e os quadros por segundo na seção **Project**.
 4. Termine com **Export Video**.
 
+## Exportar
+
+**Export Video** abre o seletor de arquivo com estas opções no painel lateral:
+
+- **Quality**: `Standard (8-bit)` toca em qualquer player. `High (10-bit)` evita faixas em cenas escuras; o YouTube aceita, o player padrão do Windows não abre (VLC e mpv abrem).
+- **Film Grain** e **Grain Amount**: somam grão numa segunda passada. Leva cerca do dobro do tempo.
+- **Size %**: porcentagem da resolução.
+
+Durante a exportação o editor mostra quadro, porcentagem, fps e tempo restante.
+
+## Aprender
+
+O botão **?** na coluna do Video Properties abre os tutoriais **Começando um vídeo** e **Cortar e juntar** (português, inglês e espanhol).
+
 ## Fixar a seção
 
 O Video Properties troca de seção sozinho conforme o clipe selecionado: texto abre **Text**, som abre **Audio**. Para manter a mesma seção ao trocar de clipe, clique no **alfinete** (Pin Section) na barra de ícones à esquerda. Clique de novo para voltar ao automático. Útil para ajustar a mesma coisa em vários clipes, como a animação.

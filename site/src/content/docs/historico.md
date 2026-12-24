@@ -200,6 +200,13 @@ sidebar:
 <li>Transições, animações, tela verde, VHS e texto com brilho, fumaça e fogo.</li>
 <li>Velocidade do vídeo e efeitos de áudio: eco, rádio, robô, grave e agudo.</li>
 <li>Uma IA monta e exporta o vídeo pelo MCP.</li>
+<li>Exportação em 8 ou 10 bits, grão de filme e progresso com tempo restante.</li>
+<li>Dois tutoriais: começar um vídeo, cortar e juntar.</li>
+</ul></article>
+<article><h3>Jogo</h3><ul>
+<li>Água nativa: ondas, espuma, mergulho, reflexo e flutuação (<code>getWaterHeight</code>).</li>
+<li>Menu aberto por cima do HUD deixa de repassar o clique.</li>
+<li>Video Player: o Fade Out aparece antes de a cena ser removida.</li>
 </ul></article>
 </div>
 <p class="ae-h-rel">Chega na próxima versão, depois da 0.7.4</p>

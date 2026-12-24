@@ -200,6 +200,13 @@ sidebar:
 <li>Transitions, animations, green screen, VHS and text with glow, smoke and fire.</li>
 <li>Video speed and audio effects: echo, radio, robot, bass and treble.</li>
 <li>An AI can build and export the video through MCP.</li>
+<li>8 or 10-bit export, film grain and progress with time left.</li>
+<li>Two tutorials: starting a video, cutting and joining.</li>
+</ul></article>
+<article><h3>Game</h3><ul>
+<li>Native water: waves, foam, diving, reflection and buoyancy (<code>getWaterHeight</code>).</li>
+<li>A menu open over the HUD no longer passes the click through.</li>
+<li>Video Player: the Fade Out shows before the scene is removed.</li>
 </ul></article>
 </div>
 <p class="ae-h-rel">Ships in the next release, after 0.7.4</p>

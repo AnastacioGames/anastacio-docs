@@ -75,7 +75,7 @@ O APK só pede a permissão `RECORD_AUDIO` quando o pacote Web foi exportado com
 
 ### Vibração
 
-O atuador **Vibration** e `startVibration()` do joystick 0 vibram o próprio celular, sem controle conectado. O celular ignora a força, o jogador precisa ter tocado na tela uma vez e o iPhone não suporta. No modo Silencioso o Android pode não vibrar. Em Python, `joysticks[0]` só existe com controle ou gamepad virtual. Chega na versão seguinte à 0.7.2.
+O atuador **Vibration** e `startVibration()` do joystick 0 vibram o próprio celular, sem controle conectado. O celular ignora a força, o jogador precisa ter tocado na tela uma vez e o iPhone não suporta. No modo Silencioso o Android pode não vibrar. Em Python, `joysticks[0]` só existe com controle ou gamepad virtual. Disponível desde a versão 0.7.3.
 
 ## 4. Build
 

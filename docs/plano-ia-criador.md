@@ -1,8 +1,8 @@
 # Plano: IA para criadores de jogos (partes A e B)
 
-Para seguir no chat do PC (Claude Code aberto no VS Code, com a engine instalada). Estado em 2026-11-22.
+Desenho e roteiro das partes A e B. Estado: parte A validada com a engine (ver [testes-pendentes.md](testes-pendentes.md)); parte B implementada (addon **Controle por IA**), falta o aceite visual. Os passos e prompts abaixo são o registro de como foi feito.
 
-- **Parte A:** o MCP abre o editor com o projeto (janela visível). **Escrita e testada só contra um editor falso.**
+- **Parte A:** o MCP abre o editor com o projeto (janela visível). **Validada com a engine real em 2026-11-22.**
 - **Parte B:** a IA conecta no editor que o usuário já abriu. **Implementada em 2026-11-22 (addon `anastacio_controle_ia`, branch `controle-ia` na engine); decisões: addon opcional, começa só observando, sessão na pasta do usuário, `py` só por variável de ambiente. Falta aceite visual.** Exige mudar a engine, então é seu (decisão de 2026-11-22: mexer na engine fica para depois).
 
 A e B usam as mesmas ferramentas e o mesmo protocolo. A diferença é só quem sobe o servidor dentro do editor.

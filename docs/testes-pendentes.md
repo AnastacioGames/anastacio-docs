@@ -1,6 +1,6 @@
 # Testes pendentes (IA para criadores de jogos)
 
-Estas ferramentas foram escritas e testadas só contra um editor falso, sem a engine instalada. Falta validar com a engine de verdade. Marque cada item quando passar; se falhar, anote a mensagem de erro e o conteúdo de `log_ler`.
+Roteiro de validação com a engine instalada. Os itens marcados já passaram (2026-11-22). Ao mudar as ferramentas, repita o que for afetado; se falhar, anote a mensagem de erro e o conteúdo de `log_ler`.
 
 ## Pré-requisito
 

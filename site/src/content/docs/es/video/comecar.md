@@ -16,6 +16,20 @@ Estas funciones son posteriores a la versión 0.7.4: llegan en la próxima versi
 3. Define el formato y los fotogramas por segundo en la sección **Project**.
 4. Termina con **Export Video**.
 
+## Exportar
+
+**Export Video** abre el selector de archivos con estas opciones en el panel lateral:
+
+- **Quality**: `Standard (8-bit)` se reproduce en cualquier reproductor. `High (10-bit)` evita bandas en escenas oscuras; YouTube lo acepta, el reproductor predeterminado de Windows no lo abre (VLC y mpv sí).
+- **Film Grain** y **Grain Amount**: añaden grano en una segunda pasada. Tarda cerca del doble.
+- **Size %**: porcentaje de la resolución.
+
+Durante la exportación el editor muestra fotograma, porcentaje, fps y tiempo restante.
+
+## Aprender
+
+El botón **?** de la columna de Video Properties abre los tutoriales para empezar un vídeo y para cortar y unir (portugués, inglés y español).
+
 ## Fijar la sección
 
 Video Properties cambia de sección solo según el clip seleccionado: un texto abre **Text**, un sonido abre **Audio**. Para mantener la misma sección al cambiar de clip, haga clic en la **chincheta** (Pin Section) de la barra de iconos de la izquierda. Haga clic de nuevo para volver al modo automático. Útil para ajustar lo mismo en varios clips, como la animación.

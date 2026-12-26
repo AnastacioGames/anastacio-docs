@@ -2310,17 +2310,17 @@ Devolve uma lista de 512 pontos da placa de som. Só funciona com o driver de so
 
 #### getMaxLogicFrame()
 
-Pega o número máximo de frames de lógica por frame de render.
+Pega o número máximo de passos de lógica e física por frame exibido.
 
-**Retorna:** O número máximo de frames de lógica por frame de render
+**Retorna:** O número máximo de passos de lógica e física por frame exibido
 
 **Tipo do retorno:** integer
 
 #### setMaxLogicFrame(maxlogic)
 
-Define o número máximo de frames de lógica executados por frame de render. Não afeta a física, que continua rodando no frame rate completo.
+Define o número máximo de passos de lógica e física que podem rodar para um frame exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou o ritmo do navegador): abaixo de tic rate / maxlogic frames por segundo o jogo fica em câmera lenta. Sem passos fixos cada frame roda um passo e este valor não tem efeito.
 
-- **`maxlogic`**: O novo número máximo de frames de lógica por frame de render. Valores válidos: 1..5
+- **`maxlogic`**: O novo número máximo de passos por frame exibido. Deve ser pelo menos 1.
   - tipo: integer
 
 #### ~~getMaxPhysicsFrame()~~

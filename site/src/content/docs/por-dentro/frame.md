@@ -11,7 +11,7 @@ fontes:
   - source/source/gameengine/Launcher/LA_Launcher.cpp
   - source/source/gameengine/Ketsji/KX_Scene.cpp
   - source/source/gameengine/Ketsji/KX_SceneCutscene.cpp
-conferido: 5457562c
+conferido: a8266c5b
 ---
 
 <div class="ae-x">
@@ -56,7 +56,7 @@ conferido: 5457562c
 <li>Sombras<small>KX_ShadowRenderer</small></li>
 <li>Render-to-texture e probes<small>cube maps e Light Probe Volume; etapa render.probes no relatório</small></li>
 <li>Cada câmera: culling, LOD/HLOD, desenho e céu<small>Static Batch junta malhas; Depth Pre-Pass opcional; o céu vem depois dos sólidos, só onde sobrou buraco, e antes dos transparentes</small></li>
-<li>Chuva e filtros 2D da cena<small>superfícies molhadas, Color Grading, TAA (com upscaling), FXAA, lente, customizados</small></li>
+<li>Chuva e filtros 2D da cena<small>superfícies molhadas, efeito debaixo da água, Volumetric Lighting, Color Grading, TAA (com upscaling), FXAA, lente, customizados</small></li>
 <li class="opt novo">Cenas de HUD por cima da imagem já ampliada<small>só com TAA Upscaling</small></li>
 <li>post_draw do Python, Frame X-ray, ImGui, debug e troca de buffers<small>bgl/blf desenham sem luz; entre dois passos de lógica o ImGui redesenha o último quadro</small></li>
 </ol>
@@ -77,7 +77,8 @@ conferido: 5457562c
 - **TAA com movimento e upscaling.** Os materiais gravam o movimento de cada objeto rígido e opaco num alvo extra, e o TAA usa isso para não deixar rastro. Com **Upscaling** (Off/Quality/Balanced/Performance, ou `filterManager.taaUpscale`) a cena é desenhada menor e o TAA amplia para o tamanho da janela; cenas de HUD por cima são desenhadas já no tamanho da janela. Se uma cena de HUD tiver filtro 2D ativo, o frame volta à ampliação simples.
 - **Aquecimento de shaders ao abrir.** Na primeira entrada, a cena inicial é convertida como o jogo a converte e os shaders que ela compila vão para o cache depois do primeiro frame; o jogo segue sem reiniciar e sem carregar a cena de novo. Uma janela avisa que os shaders estão compilando, para não parecer travado. O caminho antigo (converter tudo e carregar de novo) continua para os arquivos de LibLoad listados em `<jogo>.warmup` e com `RANGE_WARMUP_RESTART=1`.
 - **ESC na Web.** No navegador o ESC sai da tela cheia, então não encerra o jogo; outra tecla de saída escolhida pelo jogo encerra. Qualquer fim do laço avisa a página (antes a tela congelava no último quadro).
-- **Cena rodando sem aparecer.** Com `KX_Scene.visible = False` a cena continua simulando, mas sai do render; o céu passa para a próxima cena.
+- **Cena rodando sem aparecer.** Com `KX_Scene.visible = False` a cena continua simulando, mas sai do render; o céu passa para a próxima cena. Com `KX_Scene.shadowWarmup = True` ela ainda desenha os mapas de sombra: uma tela de loading por cima esconde esse trabalho.
+- **Luz no ar e água.** O Volumetric Lighting escolhe a cada frame as lâmpadas Point e Spot mais fortes para a câmera e o Sol mais forte; o efeito debaixo da água também é atualizado a cada frame. Os dois são filtros 2D da cena e chegam na próxima versão, depois da 0.7.4.
 - **Static Batch automático.** Em cenas novas o Auto Static Batch já vem ligado e junta as malhas estáticas no desenho.
 - **Tela de carregamento.** O player mostra "Please Wait" com barra de progresso enquanto converte a cena inicial.
 - **Cena que entra escondida.** `addScene(..., visible=False)` evita que o céu da cena apareça no primeiro quadro.

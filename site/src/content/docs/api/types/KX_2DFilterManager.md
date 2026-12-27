@@ -147,7 +147,7 @@ Muda o bloom.
 
 ### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
 
-Muda o light scattering.
+Muda a dispersão de luz (light scattering). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -162,7 +162,7 @@ Muda o light scattering.
 
 ### changeSSRValues(enabled, step_max, bias, max_distance)
 
-Muda as reflexões em espaço de tela.
+Muda os reflexos em espaço de tela (SSR). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -205,7 +205,7 @@ Liga ou desliga os bakes de probes Range da cena e o SSGI.
 
 ### changeSSAOValues(enabled, samples, strength, distance, attenuation)
 
-Muda a oclusão de ambiente em espaço de tela.
+Muda a oclusão de ambiente em espaço de tela (SSAO). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -217,6 +217,48 @@ Muda a oclusão de ambiente em espaço de tela.
   - tipo: float
 - **`attenuation`**: valor
   - tipo: float
+
+### isFXAAEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isTAAEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isBloomEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isLightScatterEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isSSREnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isSSAOEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+### isColorGradingEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
 
 ### compositor
 

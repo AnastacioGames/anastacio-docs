@@ -742,6 +742,10 @@
      "tipo": "metodo",
      "status": "documentado"
     },
+    "setTexture3D": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
     "addOffScreen": {
      "tipo": "metodo",
      "status": "documentado"
@@ -844,6 +848,34 @@
      "status": "documentado"
     },
     "changeGlobalIlluminationValues": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isFXAAEnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isTAAEnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isBloomEnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isLightScatterEnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isSSREnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isSSAOEnabled": {
+     "tipo": "metodo",
+     "status": "documentado"
+    },
+    "isColorGradingEnabled": {
      "tipo": "metodo",
      "status": "documentado"
     },

@@ -6,7 +6,7 @@ How to use (for AI):
 3. Large pages have an overview file plus parts: `--props` (attributes), `--funcs` (methods and functions), `--consts` (constants).
 4. Do not invent functions: if a name is not on these pages, it does not exist in the API.
 
-124 pages, 2209 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
+124 pages, 2217 items. Guia: [GUIDE.md](GUIDE.md). Busca: `busca.json`.
 
 ## Modules
 
@@ -38,8 +38,8 @@ How to use (for AI):
 - [EXP_PropValue](paginas/EXP_PropValue.md) - Internal base class of `EXP_ListValue`. It has no Python attributes or methods. In the running engine it is not a Python type of its own: `EXP_ListValue` derives directly from `EXP (0 items)
 - [EXP_PyObjectPlus](paginas/EXP_PyObjectPlus.md) - EXP_PyObjectPlus base class of most other types in the Game Engine. (1 items)
 - [EXP_Value](paginas/EXP_Value.md) - This class is a basis for other classes. (1 items)
-- [KX_2DFilter](paginas/KX_2DFilter.md) - 2D filter shader object. Can be alterated with `BL_Shader`'s functions. (12 items)
-- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - 2D filter manager used to add, remove and find filters in a scene. (24 items)
+- [KX_2DFilter](paginas/KX_2DFilter.md) - 2D filter shader object. Can be alterated with `BL_Shader`'s functions. (13 items)
+- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - 2D filter manager used to add, remove and find filters in a scene. (31 items)
 - [KX_2DFilterOffScreen](paginas/KX_2DFilterOffScreen.md) - 2D filter custom off screen. (4 items)
 - [KX_AddObjectActuator](paginas/KX_AddObjectActuator.md) - Edit Object Actuator (in Add Object Mode) (6 items)
 - [KX_AnimationEvent](paginas/KX_AnimationEvent.md) - An animation event of an object: it fires at trigger frames of an action and can call a Python function (`module.function`). Get it from `KX_AnimationEventManager.events`. (2 items)

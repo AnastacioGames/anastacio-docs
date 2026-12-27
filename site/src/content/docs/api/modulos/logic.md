@@ -166,13 +166,49 @@ Um dicionário que é mantido quando outro arquivo blend é carregado; serve par
 só tipos nativos do Python, como int/string/bool/float/tuplas/listas, podem ser salvos; GameObjects, atuadores etc. não funcionam como esperado.
 :::
 
+```python
+
+import Range
+
+store = Range.logic.globalDict
+store["score"] = store.get("score", 0) + 10  # survives scene and file changes
+```
+
 ### keyboard
 
 O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
 
+Rode a partir de um sensor Always com pulso verdadeiro, para ler as teclas a cada quadro.
+
+```python
+
+import Range
+
+inputs = Range.logic.keyboard.inputs
+obj = Range.logic.getCurrentController().owner
+
+# active: tecla segurada. activated: só no quadro em que a tecla desce.
+if inputs[Range.events.WKEY].active:
+    obj.applyMovement((0.0, 0.1, 0.0), True)
+if inputs[Range.events.SPACEKEY].activated:
+    print("jump")
+```
+
 ### mouse
 
 O mouse atual, dentro de um objeto `KX_PythonMouse`.
+
+```python
+
+import Range
+
+mouse = Range.logic.mouse
+mouse.visible = True
+
+if mouse.inputs[Range.events.LEFTMOUSE].activated:
+    x, y = mouse.position  # De 0.0 a 1.0, a partir do canto superior esquerdo
+    print("click at", x, y)
+```
 
 ### motion
 
@@ -193,6 +229,20 @@ Os mapas de entrada do jogo, um `KX_InputSystem`. Eles são carregados dos arqui
 Pega o controlador Python ligado a este script.
 
 **Tipo do retorno:** `Range.types.SCA_PythonController`
+
+```python
+
+import Range
+
+# O atuador "Motion" precisa estar ligado a este controlador Python.
+cont = Range.logic.getCurrentController()
+obj = cont.owner
+
+if all(sensor.positive for sensor in cont.sensors):
+    cont.activate("Motion")
+else:
+    cont.deactivate("Motion")
+```
 
 ### getCurrentScene()
 
@@ -216,13 +266,30 @@ Pega a lista dos nomes das cenas que não estão carregadas na engine.
 
 **Tipo do retorno:** list of string
 
-### loadGlobalDict()
+### loadGlobalDict([name[, extension]])
 
 Carrega Range.logic.globalDict de um arquivo.
 
-### saveGlobalDict()
+- **`name`**: Nome do arquivo sem extensão, na pasta do jogo (padrão: o nome do arquivo do jogo).
+  - tipo: string
+- **`extension`**: Extensão do arquivo sem o ponto (padrão: `save`).
+  - tipo: string
 
-Salva Range.logic.globalDict num arquivo.
+### saveGlobalDict([name[, extension]])
+
+Salva Range.logic.globalDict num arquivo. Os argumentos opcionais são os mesmos de `loadGlobalDict`.
+
+```python
+
+import Range
+
+Range.logic.globalDict["level"] = 2
+Range.logic.saveGlobalDict()      # <nome do arquivo do jogo>.save, ao lado do jogo
+
+Range.logic.globalDict.clear()
+Range.logic.loadGlobalDict()      # lê o mesmo arquivo de volta
+print(Range.logic.globalDict["level"])  # 2
+```
 
 ### startGame(blend)
 
@@ -349,6 +416,21 @@ Envia uma mensagem para os sensores de qualquer cena ativa.
   - tipo: string
 - **`message_from`**: O nome do objeto de onde a mensagem vem (opcional)
   - tipo: string
+A mensagem chega aos sensores no próximo quadro de lógica.
+
+```python
+
+import Range
+
+# Reage qualquer objeto com um sensor Message cujo assunto seja "damage".
+Range.logic.sendMessage("damage", "25")
+
+# No receptor, no controlador ligado a esse sensor (de nome "Message"):
+sensor = Range.logic.getCurrentController().sensors["Message"]
+if sensor.positive:
+    for body in sensor.bodies:  # o corpo da mensagem é sempre uma string
+        print(int(body))
+```
 
 ### setGravity(gravity)
 
@@ -365,17 +447,17 @@ Devolve uma lista de 512 pontos da placa de som. Só funciona com o driver de so
 
 ### getMaxLogicFrame()
 
-Pega o número máximo de frames de lógica por frame de render.
+Lê o número máximo de passos de lógica e física por quadro exibido.
 
-**Retorna:** O número máximo de frames de lógica por frame de render
+**Retorna:** O número máximo de passos de lógica e física por quadro exibido
 
 **Tipo do retorno:** integer
 
 ### setMaxLogicFrame(maxlogic)
 
-Define o número máximo de frames de lógica executados por frame de render. Não afeta a física, que continua rodando no frame rate completo.
+Define o número máximo de passos de lógica e física que podem rodar em um quadro exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou ritmo do navegador): abaixo de tic rate / maxlogic quadros por segundo, o jogo roda em câmera lenta. Sem passos fixos, cada quadro roda um passo e este valor não tem efeito.
 
-- **`maxlogic`**: O novo número máximo de frames de lógica por frame de render. Valores válidos: 1..5
+- **`maxlogic`**: O novo número máximo de passos por quadro exibido. Precisa ser pelo menos 1.
   - tipo: integer
 
 ### ~~getMaxPhysicsFrame()~~

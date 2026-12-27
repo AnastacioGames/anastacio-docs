@@ -70,6 +70,17 @@ Coloca o bind code de textura cube map `bindCode` no slot `index`. Toda chamada 
 - **`samplerName`**: O nome do sampler do shader ligado a `index`, se `samplerName` for passado à função (opcional).
   - tipo: string
 
+### setTexture3D(index, bindCode, samplerName="")
+
+Liga o bind code de uma textura 3D (`GL_TEXTURE_3D`) à posição de textura `index`, para ser lida como `sampler3D`. A textura pode ser criada com `bgl`.
+
+- **`index`**: O slot da textura.
+  - tipo: integer
+- **`bindCode`**: O bind code/Id da textura 3D.
+  - tipo: integer
+- **`samplerName`**: O nome do sampler no shader. (opcional)
+  - tipo: string
+
 ### addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)
 
 Registra um off screen personalizado para o filtro renderizar.

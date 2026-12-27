@@ -246,13 +246,13 @@ Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
 
 ### environmentRotation
 
-Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.
+Rotação em radianos, em torno de Z, da imagem do World (HDRI) usada como fundo, reflexos e luz ambiente. É a mesma Rotation da aba World, mas pode ser animada com o jogo rodando. Só afeta uma textura Image com coordenadas Equirectangular. Não recompila shaders. `None` quando a cena não tem World.
 
 **Tipo:** float
 
 ### environmentStrength
 
-Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.
+Brilho da imagem do World (HDRI), de 0 a 1000 (1 = sem mudança). Não recompila shaders.
 
 **Tipo:** float
 

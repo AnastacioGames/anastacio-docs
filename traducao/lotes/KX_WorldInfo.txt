@@ -1,19 +1,2 @@
-A cor do fundo (horizonte).
-Tamanho do sol, 0.0 .. 1.0.
-Tipo de céu: 'FLAT', 'GRADIENT', 'PROCEDURAL' ou 'ATMOSPHERIC'. Igual ao painel World > Sky.
-Desenha estrelas no céu atmosférico.
-Estilo das estrelas: 'SIMPLE', 'REALISTIC' ou 'CONSTELLATIONS'.
-Desenha a lua.
-Tamanho da lua, 0.001 .. 0.1.
-Brilho da lua, 0.0 .. 1.0.
-Desenha a aurora.
-Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
-Intensidade da atmosfera, 0 .. 1000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
-Cor do espalhamento Rayleigh.
-Densidade Rayleigh, 0 .. 20. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
-Densidade Mie, 0 .. 50. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
-Direção do espalhamento Mie, 0 .. 0.99. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
-Altitude da atmosfera em metros, 1 .. 60000. Definir reconstrói o shader do mundo, uma compilação no próximo quadro.
-Valor atual de uma configuração de clima do World.
-nome da configuração
-quando a configuração é desconhecida
+Rotação em radianos, em torno de Z, da imagem do World (HDRI) usada como fundo, reflexos e luz ambiente. É a mesma Rotation da aba World, mas pode ser animada com o jogo rodando. Só afeta uma textura Image com coordenadas Equirectangular. Não recompila shaders. `None` quando a cena não tem World.
+Brilho da imagem do World (HDRI), de 0 a 1000 (1 = sem mudança). Não recompila shaders.

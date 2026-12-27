@@ -100,9 +100,32 @@ A velocidade e a direção em que o personagem anda, em coordenadas do mundo. Us
 
 **Tipo:** Vector((x, y, z))
 
+```python
+
+import Range
+from mathutils import Vector
+
+obj = Range.logic.getCurrentController().owner  # tipo de física Character
+character = Range.constraints.getCharacter(obj)
+inputs = Range.logic.keyboard.inputs
+
+# Uma distância por passo de física, não por segundo. Com 60 passos de lógica e 2 subpassos
+# de física (o padrão de arquivos novos), 0.05 dá 6 unidades/s.
+# O valor fica guardado; use zero para parar.
+step = 0.05 if inputs[Range.events.WKEY].active else 0.0
+character.walkDirection = obj.worldOrientation * Vector((0.0, step, 0.0))
+```
+
 ### jump()
 
 O personagem pula com base na sua velocidade de pulo.
+
+```python
+
+character = Range.constraints.getCharacter(obj)
+if Range.logic.keyboard.inputs[Range.events.SPACEKEY].activated:
+    character.jump()  # não faz nada depois que maxJumps se esgota
+```
 
 ### jumpDirection
 

@@ -8,6 +8,14 @@ Apaga este objeto. Pode substituir o atuador End Object.
 
 A remoção de fato do objeto da cena acontece um pouco depois.
 
+```python
+
+# Um item coletável: conta e remove.
+if "Player" in obj.scene.objects and obj.getDistanceTo(obj.scene.objects["Player"]) < 1.0:
+    Range.logic.globalDict["coins"] = Range.logic.globalDict.get("coins", 0) + 1
+    obj.endObject()
+```
+
 ## shatter(origin=None, burst=None)
 
 Quebra este objeto destrutível agora, trocando-o pelos pedaços do grupo Fragments. Se o objeto também for explosivo, ele detona junto.
@@ -112,6 +120,12 @@ Move o objeto.
 - **`local`**: * False: movimento "global", relativo à orientação do mundo. * True: movimento "local", relativo à orientação do objeto. Se não for passado, vale False.
 - **`local`**: boolean
 
+```python
+
+# Anda 0.1 unidade no eixo Y do próprio objeto (a frente dele), uma vez por chamada.
+obj.applyMovement((0.0, 0.1, 0.0), True)
+```
+
 ## applyRotation(rotation[, local])
 
 Gira o objeto.
@@ -120,6 +134,14 @@ Gira o objeto.
   - tipo: 3D Vector
 - **`local`**: * False: rotação "global", relativa à orientação do mundo. * True: rotação "local", relativa à orientação do objeto. Se não for passado, vale False.
 - **`local`**: boolean
+
+```python
+
+import math
+
+# Gira 2 graus em torno do eixo Z do objeto, uma vez por chamada. Os ângulos são em radianos.
+obj.applyRotation((0.0, 0.0, math.radians(2.0)), True)
+```
 
 ## applyForce(force[, local])
 
@@ -168,6 +190,14 @@ Exige um objeto dinâmico.
   - tipo: 3D Vector
 - **`local`**: * False: velocidade "global", relativa à orientação do mundo. * True: velocidade "local", relativa à orientação do objeto. Se não for passado, vale False.
   - tipo: boolean
+
+```python
+
+# Objeto dinâmico ou rigid body: anda para a frente a 5 unidades por segundo
+# e mantém a velocidade vertical, para a gravidade continuar agindo.
+velocity = obj.getLinearVelocity(True)
+obj.setLinearVelocity((0.0, 5.0, velocity.z), True)
+```
 
 ## getAngularVelocity([local])
 
@@ -342,16 +372,23 @@ Compatibilidade com scripts da Range 1.x: retorna `[volume, canto1, ..., canto8]
 
 **Tipo do retorno:** float
 
+```python
+
+player = obj.scene.objects["Player"]
+if obj.getDistanceTo(player) < 2.0:
+    print("close enough")
+```
+
 ## getWaterHeight(x, y)
 
-World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+Altura, no mundo, da superfície da água deste objeto no ponto (x, y) do mundo, com as ondas. Serve para objetos que flutuam. Chame no objeto que tem o material de água. Segue a fórmula das ondas, não as faces da malha (alguns centímetros de diferença numa grade grosseira), e ignora buracos ou contorno irregular.
 
-- **`x`**: world X.
+- **`x`**: X do mundo.
   - tipo: float
-- **`y`**: world Y.
+- **`y`**: Y do mundo.
   - tipo: float
 
-**Retorna:** the height, or None outside the water or when the object has no water material.
+**Retorna:** a altura, ou None fora da água ou quando o objeto não tem material de água.
 
 **Tipo do retorno:** float
 
@@ -365,6 +402,17 @@ Devolve o vetor e a distância até outro objeto ou ponto. O vetor vem normaliza
 **Retorna:** (distância, vetorGlobal(3), vetorLocal(3))
 
 **Tipo do retorno:** 3-tuple (float, 3-tuple (x, y, z), 3-tuple (x, y, z))
+
+```python
+
+target = obj.scene.objects["Player"]
+distance, direction, local_direction = obj.getVectTo(target)
+
+if distance > 1.0:
+    obj.alignAxisToVect(direction, 1, 0.1)       # vira o eixo Y para o alvo
+    obj.alignAxisToVect((0.0, 0.0, 1.0), 2, 1.0)  # e continua em pé
+    obj.applyMovement((0.0, 0.05, 0.0), True)
+```
 
 ## rayCastTo(other, dist=0, prop="")
 
@@ -382,6 +430,14 @@ O raio sempre sai do centro do objeto, ignorando o próprio objeto. Ele vai até
 **Retorna:** O primeiro objeto atingido, ou None se não atingir nada ou se o objeto não tiver a propriedade
 
 **Tipo do retorno:** `KX_GameObject`
+
+```python
+
+# Linha de visão: a primeira coisa atingida até o jogador precisa ser o jogador.
+player = obj.scene.objects["Player"]
+if obj.rayCastTo(player) == player:
+    print("I can see the player")
+```
 
 ## rayCast(objto, objfrom=None, dist=0, prop="", face=False, xray=False, poly=0, mask=0xFFFF)
 
@@ -468,6 +524,12 @@ Envia uma mensagem.
 - **`to`**: O nome do objeto que vai receber a mensagem (opcional)
   - tipo: string
 
+```python
+
+# Só o objeto chamado "Door" recebe, por um sensor Message.
+obj.sendMessage("open", "", "Door")
+```
+
 ## reinstancePhysicsMesh(gameObject, meshObject, dupli)
 
 Atualiza a física com a malha alterada.
@@ -552,6 +614,18 @@ Toca uma ação.
   - tipo: float
 - **`blend_mode`**: Como misturar esta camada com as anteriores
   - tipo: one of `these constants`
+
+```python
+
+import Range
+
+# Repete "Walk" (quadros 1 a 24) enquanto W estiver pressionada. Chamar de novo a cada quadro
+# com os mesmos ajustes não reinicia a action.
+if Range.logic.keyboard.inputs[Range.events.WKEY].active:
+    obj.playAction("Walk", 1, 24, play_mode=Range.logic.KX_ACTION_MODE_LOOP, blendin=4)
+else:
+    obj.stopAction()
+```
 
 ## stopAction([layer])
 

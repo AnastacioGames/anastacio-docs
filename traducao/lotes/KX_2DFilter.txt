@@ -1,10 +1,3 @@
-Mensagens do compilador da última compilação (somente leitura).
-Nome da fonte do shader (somente leitura).
-Caminho do arquivo de shader externo, vazio quando a fonte está embutida (somente leitura).
-Os uniforms que o driver manteve, como tuplas (nome, tipo, tamanho) (somente leitura). O driver remove os uniforms não usados.
-Compila uma nova fonte de fragment. Sem argumento, lê o arquivo de texto externo de novo, ou recompila a fonte atual quando não há arquivo.
-nova fonte GLSL de fragment
-True em caso de sucesso; senão veja `compileLog`
-Define um uniform pelo nome. O tipo vem do shader (float, vec2-4, int, ivec2-4, bool, mat3, mat4 ou arrays deles). O valor é mantido depois de uma recompilação.
-nome do uniform
-quando não há uniform ativo com esse nome
+Liga o bind code de uma textura 3D (`GL_TEXTURE_3D`) à posição de textura `index`, para ser lida como `sampler3D`. A textura pode ser criada com `bgl`.
+O bind code/Id da textura 3D.
+O nome do sampler no shader. (opcional)

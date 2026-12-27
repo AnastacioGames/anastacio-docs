@@ -304,6 +304,19 @@ Adiciona um objeto à cena, como o atuador Add Object faria.
 
 **Tipo do retorno:** `KX_GameObject`
 
+```python
+
+import Range
+
+cont = Range.logic.getCurrentController()
+scene = Range.logic.getCurrentScene()
+
+# "Bullet" é um objeto numa camada escondida (inativa). A cópia aparece na
+# posição e orientação do dono e é removida depois de 100 / 50 = 2 segundos.
+bullet = scene.addObject("Bullet", cont.owner, 100)
+bullet.setLinearVelocity((0.0, 20.0, 0.0), True)  # "Bullet" é um objeto dinâmico
+```
+
 ### end()
 
 Remove a cena do jogo.

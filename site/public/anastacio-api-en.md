@@ -2,7 +2,7 @@
 
 Single-file version of the API reference, for search and local AI (RAG). Each function and property has its own heading. Programming guides are at the end.
 
-124 pages, 2209 entries (functions, properties and constants).
+124 pages, 2217 entries (functions, properties and constants).
 
 ## Contents
 
@@ -2129,13 +2129,49 @@ It can also be written to a file and loaded later on with the game load/save act
 > **Note:**
 only python built in types such as int/string/bool/float/tuples/lists can be saved, GameObjects, Actuators etc will not work as expected.
 
+```python
+
+import Range
+
+store = Range.logic.globalDict
+store["score"] = store.get("score", 0) + 10  # survives scene and file changes
+```
+
 #### keyboard
 
 The current keyboard wrapped in an `KX_PythonKeyboard` object.
 
+Run it from an Always sensor with true pulse, so keys are read every frame.
+
+```python
+
+import Range
+
+inputs = Range.logic.keyboard.inputs
+obj = Range.logic.getCurrentController().owner
+
+# active: held down. activated: only on the frame the key goes down.
+if inputs[Range.events.WKEY].active:
+    obj.applyMovement((0.0, 0.1, 0.0), True)
+if inputs[Range.events.SPACEKEY].activated:
+    print("jump")
+```
+
 #### mouse
 
 The current mouse wrapped in an `KX_PythonMouse` object.
+
+```python
+
+import Range
+
+mouse = Range.logic.mouse
+mouse.visible = True
+
+if mouse.inputs[Range.events.LEFTMOUSE].activated:
+    x, y = mouse.position  # 0.0 to 1.0, from the top left corner
+    print("click at", x, y)
+```
 
 #### motion
 
@@ -2159,6 +2195,20 @@ Gets the Python controller associated with this Python script.
 
 **Return type:** `Range.types.SCA_PythonController`
 
+```python
+
+import Range
+
+# Actuator "Motion" must be connected to this Python controller.
+cont = Range.logic.getCurrentController()
+obj = cont.owner
+
+if all(sensor.positive for sensor in cont.sensors):
+    cont.activate("Motion")
+else:
+    cont.deactivate("Motion")
+```
+
 #### getCurrentScene()
 
 Gets the current Scene.
@@ -2180,13 +2230,30 @@ Gets a list of the scene's names not loaded in the game engine.
 
 **Return type:** list of string
 
-#### loadGlobalDict()
+#### loadGlobalDict([name[, extension]])
 
 Loads Range.logic.globalDict from a file.
 
-#### saveGlobalDict()
+- **`name`**: File name without extension, in the folder of the game (default: the game file name).
+  - type: string
+- **`extension`**: File extension without the dot (default: `save`).
+  - type: string
 
-Saves Range.logic.globalDict to a file.
+#### saveGlobalDict([name[, extension]])
+
+Saves Range.logic.globalDict to a file. The optional arguments are the ones of `loadGlobalDict`.
+
+```python
+
+import Range
+
+Range.logic.globalDict["level"] = 2
+Range.logic.saveGlobalDict()      # <game file name>.save, next to the game
+
+Range.logic.globalDict.clear()
+Range.logic.loadGlobalDict()      # reads the same file back
+print(Range.logic.globalDict["level"])  # 2
+```
 
 #### startGame(blend)
 
@@ -2316,6 +2383,21 @@ Sends a message to sensors in any active scene.
   - type: string
 - **`message_from`**: The name of the object that the message is coming from (optional)
   - type: string
+The message is delivered to the sensors on the next logic frame.
+
+```python
+
+import Range
+
+# Any object with a Message sensor whose subject is "damage" reacts.
+Range.logic.sendMessage("damage", "25")
+
+# In the receiver, on the controller linked to that sensor (named "Message"):
+sensor = Range.logic.getCurrentController().sensors["Message"]
+if sensor.positive:
+    for body in sensor.bodies:  # bodies are always strings
+        print(int(body))
+```
 
 #### setGravity(gravity)
 
@@ -2333,18 +2415,20 @@ This only works if the fmod sound driver is being used.
 
 #### getMaxLogicFrame()
 
-Gets the maximum number of logic frames per render frame.
+Gets the maximum number of logic and physics steps per displayed frame.
 
-**Returns:** The maximum number of logic frames per render frame
+**Returns:** The maximum number of logic and physics steps per displayed frame
 
 **Return type:** integer
 
 #### setMaxLogicFrame(maxlogic)
 
-Sets the maximum number of logic frames that are executed per render frame.
-This does not affect the physic system that still runs at full frame rate.
+Sets the maximum number of logic and physics steps that can run for one displayed frame.
+Used only with fixed steps (Fixed Timestep, Unlimited Frame Rate or browser pacing):
+below tic rate / maxlogic frames per second the game runs in slow motion.
+Without fixed steps each frame runs one step and this value has no effect.
 
-- **`maxlogic`**: The new maximum number of logic frames per render frame. Valid values: 1..5
+- **`maxlogic`**: The new maximum number of steps per displayed frame. Must be at least 1.
   - type: integer
 
 #### ~~getMaxPhysicsFrame()~~
@@ -6318,11 +6402,11 @@ Stops the capture.
 
 ### Texture classes
 
-### Class `Texture(gameObj, materialID=0, textureID=0, textureObj=None)`
+### Class `Texture(gameObj=None, materialID=0, textureID=0, textureObj=None)`
 
 Class that creates the `Texture` object that loads the dynamic texture on the GPU.
 
-- **`gameObj`**: Game object to be created a video texture on.
+- **`gameObj`**: Game object to be created a video texture on. Without it the texture belongs to no material and is only used through `bindId`, in a 2D filter for example. (optional)
   - type: `KX_GameObject`
 - **`materialID`**: Material ID default, 0 is the first material. (optional)
   - type: int
@@ -8585,6 +8669,18 @@ should be followed by a call to `BL_Shader.setSampler` with the same `index` if 
 - **`samplerName`**: The shader sampler name set to `index` if `samplerName` is passed in the function. (optional)
   - type: string
 
+#### setTexture3D(index, bindCode, samplerName="")
+
+Set a 3D texture (`GL_TEXTURE_3D`) bind code in the texture slot `index`, to be sampled as `sampler3D`.
+The texture can be created with `bgl`.
+
+- **`index`**: The texture slot.
+  - type: integer
+- **`bindCode`**: The 3D texture bind code/Id.
+  - type: integer
+- **`samplerName`**: The shader sampler name. (optional)
+  - type: string
+
 #### addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)
 
 Register a custom off screen to render the filter to.
@@ -8801,7 +8897,7 @@ Changes the bloom.
 
 #### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
 
-Changes the light scattering.
+Changes the light scattering. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -8816,7 +8912,7 @@ Changes the light scattering.
 
 #### changeSSRValues(enabled, step_max, bias, max_distance)
 
-Changes the screen space reflections.
+Changes the screen space reflections. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -8859,7 +8955,7 @@ Toggles the scene's Range probe bakes and SSGI.
 
 #### changeSSAOValues(enabled, samples, strength, distance, attenuation)
 
-Changes the screen space ambient occlusion.
+Changes the screen space ambient occlusion. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -8871,6 +8967,48 @@ Changes the screen space ambient occlusion.
   - type: float
 - **`attenuation`**: value
   - type: float
+
+#### isFXAAEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isTAAEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isBloomEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isLightScatterEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isSSREnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isSSAOEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+#### isColorGradingEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
 
 #### compositor
 
@@ -10454,9 +10592,32 @@ The speed and direction the character is traveling in using world coordinates. T
 
 **Type:** Vector((x, y, z))
 
+```python
+
+import Range
+from mathutils import Vector
+
+obj = Range.logic.getCurrentController().owner  # physics type Character
+character = Range.constraints.getCharacter(obj)
+inputs = Range.logic.keyboard.inputs
+
+# A distance per physics step, not per second. With 60 logic steps and 2 physics
+# substeps (the new file default), 0.05 is 6 units/s.
+# It keeps its value, so set it to zero to stop.
+step = 0.05 if inputs[Range.events.WKEY].active else 0.0
+character.walkDirection = obj.worldOrientation * Vector((0.0, step, 0.0))
+```
+
 #### jump()
 
 The character jumps based on it's jump speed.
+
+```python
+
+character = Range.constraints.getCharacter(obj)
+if Range.logic.keyboard.inputs[Range.events.SPACEKEY].activated:
+    character.jump()  # does nothing once maxJumps is used up
+```
 
 #### jumpDirection
 
@@ -12296,6 +12457,14 @@ Delete this object, can be used in place of the EndObject Actuator.
 
 The actual removal of the object from the scene is delayed.
 
+```python
+
+# A collectible: count it and remove it.
+if "Player" in obj.scene.objects and obj.getDistanceTo(obj.scene.objects["Player"]) < 1.0:
+    Range.logic.globalDict["coins"] = Range.logic.globalDict.get("coins", 0) + 1
+    obj.endObject()
+```
+
 #### shatter(origin=None, burst=None)
 
 Break this destructible object now, replacing it by the pieces of its Fragments group.
@@ -12406,6 +12575,12 @@ Sets the game object's movement.
 - **`local`**:  * False: get the "global" movement ie: relative to world orientation. * True: get the "local" movement ie: relative to object orientation. Default to False if not passed.
 - **`local`**: boolean
 
+```python
+
+# Move 0.1 units along the object's own Y axis (its front), once per call.
+obj.applyMovement((0.0, 0.1, 0.0), True)
+```
+
 #### applyRotation(rotation[, local])
 
 Sets the game object's rotation.
@@ -12414,6 +12589,14 @@ Sets the game object's rotation.
   - type: 3D Vector
 - **`local`**:  * False: get the "global" rotation ie: relative to world orientation. * True: get the "local" rotation ie: relative to object orientation. Default to False if not passed.
 - **`local`**: boolean
+
+```python
+
+import math
+
+# Turn 2 degrees around the object's Z axis, once per call. Angles are in radians.
+obj.applyRotation((0.0, 0.0, math.radians(2.0)), True)
+```
 
 #### applyForce(force[, local])
 
@@ -12463,6 +12646,14 @@ This requires a dynamic object.
   - type: 3D Vector
 - **`local`**:  * False: get the "global" velocity ie: relative to world orientation. * True: get the "local" velocity ie: relative to object orientation. Default to False if not passed.
   - type: boolean
+
+```python
+
+# Dynamic or rigid body object: move forward at 5 units per second
+# and keep the vertical velocity, so gravity still acts.
+velocity = obj.getLinearVelocity(True)
+obj.setLinearVelocity((0.0, 5.0, velocity.z), True)
+```
 
 #### getAngularVelocity([local])
 
@@ -12646,6 +12837,13 @@ the world scale and the corners are the `'OFFSET'` ones of `getBoundBoxCorners`,
 
 **Return type:** float
 
+```python
+
+player = obj.scene.objects["Player"]
+if obj.getDistanceTo(player) < 2.0:
+    print("close enough")
+```
+
 #### getWaterHeight(x, y)
 
 World height of this object's water surface at the world point (x, y), waves included. For floating
@@ -12673,6 +12871,17 @@ The vector is normalized unless the distance is 0, in which a zero length vector
 
 **Return type:** 3-tuple (float, 3-tuple (x, y, z), 3-tuple (x, y, z))
 
+```python
+
+target = obj.scene.objects["Player"]
+distance, direction, local_direction = obj.getVectTo(target)
+
+if distance > 1.0:
+    obj.alignAxisToVect(direction, 1, 0.1)       # turn the Y axis towards the target
+    obj.alignAxisToVect((0.0, 0.0, 1.0), 2, 1.0)  # and stay upright
+    obj.applyMovement((0.0, 0.05, 0.0), True)
+```
+
 #### rayCastTo(other, dist=0, prop="")
 
 Look towards another point/object and find first object hit within dist that matches prop.
@@ -12691,6 +12900,14 @@ Use rayCast() if you need to retrieve the hit point
 **Returns:** the first object hit or None if no object or object does not match prop
 
 **Return type:** `KX_GameObject`
+
+```python
+
+# Line of sight: the first thing hit up to the player must be the player.
+player = obj.scene.objects["Player"]
+if obj.rayCastTo(player) == player:
+    print("I can see the player")
+```
 
 #### rayCast(objto, objfrom=None, dist=0, prop="", face=False, xray=False, poly=0, mask=0xFFFF)
 
@@ -12782,6 +12999,12 @@ Sends a message.
 - **`to`**: The name of the object to send the message to (optional)
   - type: string
 
+```python
+
+# Only the object named "Door" receives it, through a Message sensor.
+obj.sendMessage("open", "", "Door")
+```
+
 #### reinstancePhysicsMesh(gameObject, meshObject, dupli)
 
 Updates the physics system with the changed mesh.
@@ -12866,6 +13089,18 @@ Plays an action.
   - type: float
 - **`blend_mode`**: how to blend this layer with previous layers
   - type: one of `these constants`
+
+```python
+
+import Range
+
+# Loop "Walk" (frames 1 to 24) while W is held. Calling it again every frame
+# with the same settings does not restart the action.
+if Range.logic.keyboard.inputs[Range.events.WKEY].active:
+    obj.playAction("Walk", 1, 24, play_mode=Range.logic.KX_ACTION_MODE_LOOP, blendin=4)
+else:
+    obj.stopAction()
+```
 
 #### stopAction([layer])
 
@@ -16828,6 +17063,19 @@ Adds an object to the scene like the Add Object Actuator would.
 **Returns:** The newly added object.
 
 **Return type:** `KX_GameObject`
+
+```python
+
+import Range
+
+cont = Range.logic.getCurrentController()
+scene = Range.logic.getCurrentScene()
+
+# "Bullet" is an object in a hidden (inactive) layer. The copy appears at the
+# position and orientation of the owner and is removed after 100 / 50 = 2 seconds.
+bullet = scene.addObject("Bullet", cont.owner, 100)
+bullet.setLinearVelocity((0.0, 20.0, 0.0), True)  # "Bullet" is a dynamic object
+```
 
 #### end()
 

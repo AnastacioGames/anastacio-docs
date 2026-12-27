@@ -6,7 +6,7 @@ Como usar (para IA):
 3. Páginas grandes têm um arquivo de visão geral e partes: `--props` (atributos), `--funcs` (métodos e funções), `--consts` (constantes).
 4. Não invente funções: se um nome não está nestas páginas, ele não existe na API.
 
-124 páginas, 2209 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
+124 páginas, 2217 itens. Guia: [GUIA.md](GUIA.md). Busca: `busca.json`.
 
 ## Módulos
 
@@ -38,8 +38,8 @@ Como usar (para IA):
 - [EXP_PropValue](paginas/EXP_PropValue.md) - sem descrição (0 itens)
 - [EXP_PyObjectPlus](paginas/EXP_PyObjectPlus.md) - EXP_PyObjectPlus é a classe base da maioria dos outros tipos da Game Engine. (1 itens)
 - [EXP_Value](paginas/EXP_Value.md) - Esta classe é a base de outras classes. (1 itens)
-- [KX_2DFilter](paginas/KX_2DFilter.md) - Objeto de shader de filtro 2D. Pode ser alterado com as funções de `BL_Shader`. (12 itens)
-- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - Gerenciador de filtros 2D, usado para adicionar, remover e achar filtros numa cena. (24 itens)
+- [KX_2DFilter](paginas/KX_2DFilter.md) - Objeto de shader de filtro 2D. Pode ser alterado com as funções de `BL_Shader`. (13 itens)
+- [KX_2DFilterManager](paginas/KX_2DFilterManager.md) - Gerenciador de filtros 2D, usado para adicionar, remover e achar filtros numa cena. (31 itens)
 - [KX_2DFilterOffScreen](paginas/KX_2DFilterOffScreen.md) - Off screen personalizado de filtro 2D. (4 itens)
 - [KX_AddObjectActuator](paginas/KX_AddObjectActuator.md) - Atuador Edit Object (no modo Add Object) (6 itens)
 - [KX_AnimationEvent](paginas/KX_AnimationEvent.md) - Um evento de animação de um objeto: dispara em quadros-gatilho de uma ação e pode chamar uma função Python (`module.function`). Obtenha em `KX_AnimationEventManager.events`. (2 itens)

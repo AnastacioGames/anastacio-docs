@@ -147,7 +147,7 @@ Changes the bloom.
 
 ### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
 
-Changes the light scattering.
+Changes the light scattering. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -162,7 +162,7 @@ Changes the light scattering.
 
 ### changeSSRValues(enabled, step_max, bias, max_distance)
 
-Changes the screen space reflections.
+Changes the screen space reflections. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -205,7 +205,7 @@ Toggles the scene's Range probe bakes and SSGI.
 
 ### changeSSAOValues(enabled, samples, strength, distance, attenuation)
 
-Changes the screen space ambient occlusion.
+Changes the screen space ambient occlusion. Parameters left out, or passed as -1, keep their current value.
 
 - **`enabled`**: value
   - type: boolean
@@ -217,6 +217,48 @@ Changes the screen space ambient occlusion.
   - type: float
 - **`attenuation`**: value
   - type: float
+
+### isFXAAEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isTAAEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isBloomEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isLightScatterEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isSSREnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isSSAOEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
+
+### isColorGradingEnabled()
+
+True when this built-in filter was built and is enabled.
+
+**Return type:** boolean
 
 ### compositor
 

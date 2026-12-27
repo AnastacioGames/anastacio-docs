@@ -1087,6 +1087,14 @@ Delete this object, can be used in place of the EndObject Actuator.
 
 The actual removal of the object from the scene is delayed.
 
+```python
+
+# A collectible: count it and remove it.
+if "Player" in obj.scene.objects and obj.getDistanceTo(obj.scene.objects["Player"]) < 1.0:
+    Range.logic.globalDict["coins"] = Range.logic.globalDict.get("coins", 0) + 1
+    obj.endObject()
+```
+
 ### shatter(origin=None, burst=None)
 
 Break this destructible object now, replacing it by the pieces of its Fragments group.
@@ -1197,6 +1205,12 @@ Sets the game object's movement.
 - **`local`**:  * False: get the "global" movement ie: relative to world orientation. * True: get the "local" movement ie: relative to object orientation. Default to False if not passed.
 - **`local`**: boolean
 
+```python
+
+# Move 0.1 units along the object's own Y axis (its front), once per call.
+obj.applyMovement((0.0, 0.1, 0.0), True)
+```
+
 ### applyRotation(rotation[, local])
 
 Sets the game object's rotation.
@@ -1205,6 +1219,14 @@ Sets the game object's rotation.
   - type: 3D Vector
 - **`local`**:  * False: get the "global" rotation ie: relative to world orientation. * True: get the "local" rotation ie: relative to object orientation. Default to False if not passed.
 - **`local`**: boolean
+
+```python
+
+import math
+
+# Turn 2 degrees around the object's Z axis, once per call. Angles are in radians.
+obj.applyRotation((0.0, 0.0, math.radians(2.0)), True)
+```
 
 ### applyForce(force[, local])
 
@@ -1254,6 +1276,14 @@ This requires a dynamic object.
   - type: 3D Vector
 - **`local`**:  * False: get the "global" velocity ie: relative to world orientation. * True: get the "local" velocity ie: relative to object orientation. Default to False if not passed.
   - type: boolean
+
+```python
+
+# Dynamic or rigid body object: move forward at 5 units per second
+# and keep the vertical velocity, so gravity still acts.
+velocity = obj.getLinearVelocity(True)
+obj.setLinearVelocity((0.0, 5.0, velocity.z), True)
+```
 
 ### getAngularVelocity([local])
 
@@ -1441,6 +1471,13 @@ the world scale and the corners are the `'OFFSET'` ones of `getBoundBoxCorners`,
 
 **Return type:** float
 
+```python
+
+player = obj.scene.objects["Player"]
+if obj.getDistanceTo(player) < 2.0:
+    print("close enough")
+```
+
 ### getWaterHeight(x, y)
 
 World height of this object's water surface at the world point (x, y), waves included. For floating
@@ -1468,6 +1505,17 @@ The vector is normalized unless the distance is 0, in which a zero length vector
 
 **Return type:** 3-tuple (float, 3-tuple (x, y, z), 3-tuple (x, y, z))
 
+```python
+
+target = obj.scene.objects["Player"]
+distance, direction, local_direction = obj.getVectTo(target)
+
+if distance > 1.0:
+    obj.alignAxisToVect(direction, 1, 0.1)       # turn the Y axis towards the target
+    obj.alignAxisToVect((0.0, 0.0, 1.0), 2, 1.0)  # and stay upright
+    obj.applyMovement((0.0, 0.05, 0.0), True)
+```
+
 ### rayCastTo(other, dist=0, prop="")
 
 Look towards another point/object and find first object hit within dist that matches prop.
@@ -1486,6 +1534,14 @@ Use rayCast() if you need to retrieve the hit point
 **Returns:** the first object hit or None if no object or object does not match prop
 
 **Return type:** `KX_GameObject`
+
+```python
+
+# Line of sight: the first thing hit up to the player must be the player.
+player = obj.scene.objects["Player"]
+if obj.rayCastTo(player) == player:
+    print("I can see the player")
+```
 
 ### rayCast(objto, objfrom=None, dist=0, prop="", face=False, xray=False, poly=0, mask=0xFFFF)
 
@@ -1579,6 +1635,12 @@ Sends a message.
 - **`to`**: The name of the object to send the message to (optional)
   - type: string
 
+```python
+
+# Only the object named "Door" receives it, through a Message sensor.
+obj.sendMessage("open", "", "Door")
+```
+
 ### reinstancePhysicsMesh(gameObject, meshObject, dupli)
 
 Updates the physics system with the changed mesh.
@@ -1670,6 +1732,18 @@ Plays an action.
   - type: float
 - **`blend_mode`**: how to blend this layer with previous layers
   - type: one of `these constants`
+
+```python
+
+import Range
+
+# Loop "Walk" (frames 1 to 24) while W is held. Calling it again every frame
+# with the same settings does not restart the action.
+if Range.logic.keyboard.inputs[Range.events.WKEY].active:
+    obj.playAction("Walk", 1, 24, play_mode=Range.logic.KX_ACTION_MODE_LOOP, blendin=4)
+else:
+    obj.stopAction()
+```
 
 ### stopAction([layer])
 

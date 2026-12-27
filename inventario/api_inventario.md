@@ -2,7 +2,7 @@
 
 Gerado por `tools/docs/api_inventario.py`. Módulos expostos como `Range.<módulo>` e `bge.<módulo>`.
 
-**Total:** 109 classes, 10 módulos | documentados 1467 · sem doc 248 · novos 252 · só no rst 113
+**Total:** 109 classes, 10 módulos | documentados 1475 · sem doc 248 · novos 252 · só no rst 113
 
 Legenda: **novo** = existe no C++ e não está no rst (provável função da Anastacio); **sem doc** = está no rst sem descrição; **só no rst** = documentado mas não achado no C++ (removido, herdado de classe base ou definido de outro jeito).
 
@@ -40,8 +40,8 @@ Legenda: **novo** = existe no C++ e não está no rst (provável função da Ana
 | `BL_Texture` | 19 | 19 | 0 | 0 | 0 | sim |
 | `EXP_PyObjectPlus` | 1 | 1 | 0 | 0 | 0 | sim |
 | `EXP_Value` | 1 | 1 | 0 | 0 | 0 | sim |
-| `KX_2DFilter` | 12 | 12 | 0 | 0 | 0 | sim |
-| `KX_2DFilterManager` | 24 | 24 | 0 | 0 | 0 | sim |
+| `KX_2DFilter` | 13 | 13 | 0 | 0 | 0 | sim |
+| `KX_2DFilterManager` | 31 | 31 | 0 | 0 | 0 | sim |
 | `KX_2DFilterOffScreen` | 4 | 4 | 0 | 0 | 0 | sim |
 | `KX_AddObjectActuator` | 6 | 6 | 0 | 0 | 0 | sim |
 | `KX_AnimationEvent` | 2 | 2 | 0 | 0 | 0 | sim |

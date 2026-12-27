@@ -1,30 +1,3 @@
-Nomes dos objetos desta cena que ficaram de fora no carregamento pela flag Convert e ainda podem ser criados com `convertObject` (somente leitura).
-Lista dos speakers da cena (somente leitura).
-Nomes das gravações do Rec Play feitas nesta cena (somente leitura). Veja `play_take`.
-A luz que age como o sol do World, ou None quando não há (somente leitura).
-Quando False a cena não é desenhada. Ela continua rodando a lógica, a menos que também esteja suspensa.
-Lista de callables executados a cada quadro de lógica, depois da atualização da lógica e enquanto a cena não está suspensa. Os callbacks não recebem argumento.
-Converte um objeto desta cena que ficou de fora no carregamento pela flag Convert, e seus filhos não convertidos. O objeto vai para `objects` quando está numa camada ativa; senão vai para `objectsInactive` (pronto para `addObject`). Um objeto já convertido é devolvido como está.
-nome do objeto, veja `unconvertedObjects`
-converte também os filhos não convertidos
-quando o objeto não pode ser convertido
-Define o preset global de qualidade. Passos e amostras (SSAO, SSGI, SSR, Light Scattering, nuvens, Volumetric Fog) mudam agora; resoluções, sombras, DOF e céu valem no próximo `restart` ou carregamento.
-um entre 'CUSTOM', 'VERY_LOW', 'LOW', 'MEDIUM', 'HIGH', 'ULTRA' ou 'AUTO'
-quando o nome não é um preset
-Devolve o nome do preset global de qualidade ('CUSTOM', 'VERY_LOW', ..., 'AUTO').
-Toca uma gravação do Rec Play em todos os seus atores.
-nome da gravação, veja `takes`
-True quando a gravação existe
-Inicia a sequência nativa de Cutscene convertida.
-índice da sequência
-True em caso de sucesso
-quando a cena não tem Cutscene convertida, ou o índice da sequência está fora da faixa
-Para a Cutscene nativa e remove os objetos que ela criou.
-quando a cena não tem Cutscene convertida
-Pula para o fim da Cutscene em execução: diálogos, esperas, caminhos de câmera e fades são descartados, os outros eventos restantes rodam (restaurar câmera, destravar, trocar de cena). Tab ou o botão Start do gamepad fazem o mesmo, a menos que `range.logic.globalDict['cutscene_skip']` seja False.
-False quando nada estava tocando
-Reinicia a Cutscene nativa ativa e remove os objetos que ela criou.
-quando a cena não tem Cutscene convertida ativa
-Libera um evento Cutscene Wait Trigger que está esperando por `name`. Se a Cutscene ainda não espera por ele, o gatilho é guardado e satisfaz o próximo Wait Trigger com o mesmo nome. Uma mensagem cujo assunto é `name` faz o mesmo.
-nome do gatilho
-True se a Cutscene estava esperando por ele agora
+"Bullet" é um objeto numa camada escondida (inativa). A cópia aparece na
+posição e orientação do dono e é removida depois de 100 / 50 = 2 segundos.
+"Bullet" é um objeto dinâmico

@@ -1,5 +1,17 @@
-O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
-O mouse atual, dentro de um objeto `KX_PythonMouse`.
-Lista de `KX_PythonJoystick` conectados. O tamanho da lista é o número máximo de joysticks suportados. Se não houver joystick num slot, o slot fica como None.
-Veja `Range.types.KX_DynamicActuator`
-Veja `Range.types.KX_PythonKeyboard`, `Range.types.KX_PythonMouse`, `Range.types.SCA_MouseSensor`, `Range.types.SCA_KeyboardSensor`
+Rode a partir de um sensor Always com pulso verdadeiro, para ler as teclas a cada quadro.
+active: tecla segurada. activated: só no quadro em que a tecla desce.
+De 0.0 a 1.0, a partir do canto superior esquerdo
+O atuador "Motion" precisa estar ligado a este controlador Python.
+Nome do arquivo sem extensão, na pasta do jogo (padrão: o nome do arquivo do jogo).
+Extensão do arquivo sem o ponto (padrão: `save`).
+Salva Range.logic.globalDict num arquivo. Os argumentos opcionais são os mesmos de `loadGlobalDict`.
+<nome do arquivo do jogo>.save, ao lado do jogo
+lê o mesmo arquivo de volta
+A mensagem chega aos sensores no próximo quadro de lógica.
+Reage qualquer objeto com um sensor Message cujo assunto seja "damage".
+No receptor, no controlador ligado a esse sensor (de nome "Message"):
+o corpo da mensagem é sempre uma string
+Lê o número máximo de passos de lógica e física por quadro exibido.
+O número máximo de passos de lógica e física por quadro exibido
+Define o número máximo de passos de lógica e física que podem rodar em um quadro exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou ritmo do navegador): abaixo de tic rate / maxlogic quadros por segundo, o jogo roda em câmera lenta. Sem passos fixos, cada quadro roda um passo e este valor não tem efeito.
+O novo número máximo de passos por quadro exibido. Precisa ser pelo menos 1.

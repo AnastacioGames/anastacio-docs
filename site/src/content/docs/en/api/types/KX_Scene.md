@@ -313,6 +313,19 @@ Adds an object to the scene like the Add Object Actuator would.
 
 **Return type:** `KX_GameObject`
 
+```python
+
+import Range
+
+cont = Range.logic.getCurrentController()
+scene = Range.logic.getCurrentScene()
+
+# "Bullet" is an object in a hidden (inactive) layer. The copy appears at the
+# position and orientation of the owner and is removed after 100 / 50 = 2 seconds.
+bullet = scene.addObject("Bullet", cont.owner, 100)
+bullet.setLinearVelocity((0.0, 20.0, 0.0), True)  # "Bullet" is a dynamic object
+```
+
 ### end()
 
 Removes the scene from the game.

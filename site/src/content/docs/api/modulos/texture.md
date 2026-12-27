@@ -943,11 +943,11 @@ Para a captura.
 
 ## Classes de textura
 
-## Classe `Texture(gameObj, materialID=0, textureID=0, textureObj=None)`
+## Classe `Texture(gameObj=None, materialID=0, textureID=0, textureObj=None)`
 
 Classe que cria o objeto `Texture`, que carrega a textura dinâmica na GPU.
 
-- **`gameObj`**: Game object em que a textura de vídeo será criada.
+- **`gameObj`**: Objeto do jogo em que a textura de vídeo será criada. Sem ele, a textura não pertence a nenhum material e só é usada pelo `bindId`, por exemplo num filtro 2D. (opcional)
   - tipo: `KX_GameObject`
 - **`materialID`**: ID do material; o padrão 0 é o primeiro material (opcional).
   - tipo: int

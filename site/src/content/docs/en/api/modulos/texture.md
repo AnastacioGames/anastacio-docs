@@ -1024,11 +1024,11 @@ Stops the capture.
 
 ## Texture classes
 
-## Class `Texture(gameObj, materialID=0, textureID=0, textureObj=None)`
+## Class `Texture(gameObj=None, materialID=0, textureID=0, textureObj=None)`
 
 Class that creates the `Texture` object that loads the dynamic texture on the GPU.
 
-- **`gameObj`**: Game object to be created a video texture on.
+- **`gameObj`**: Game object to be created a video texture on. Without it the texture belongs to no material and is only used through `bindId`, in a 2D filter for example. (optional)
   - type: `KX_GameObject`
 - **`materialID`**: Material ID default, 0 is the first material. (optional)
   - type: int

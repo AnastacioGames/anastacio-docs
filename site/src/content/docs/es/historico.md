@@ -193,13 +193,21 @@ sidebar:
 </section>
 
 <section class="ae-h-month">
-<header><span class="ae-h-num">▶</span><div><h2>Vídeo</h2><p>El editor de vídeo</p></div></header>
+<header><span class="ae-h-num">▶</span><div><h2>Próxima versión</h2><p>Editor de vídeo, agua y luz</p></div></header>
 <div class="ae-h-grid">
 <article><h3>Vídeo</h3><ul>
 <li>Editor de vídeo propio (Video Properties), con medios, línea de tiempo sencilla y botones flotantes.</li>
 <li>Transiciones, animaciones, pantalla verde, VHS y texto con brillo, humo y fuego.</li>
 <li>Velocidad del vídeo y efectos de audio: eco, radio, robot, graves y agudos.</li>
 <li>Una IA monta y exporta el vídeo por MCP.</li>
+</ul></article>
+<article><h3>Juego e imagen</h3><ul>
+<li>Agua lista en el material: olas, espuma, reflejo, cáusticas y efecto bajo el agua.</li>
+<li>Volumetric Lighting: el resplandor de las lámparas en el aire, en el juego y en la 3D View.</li>
+<li>La Area Lamp puede proyectar sombra.</li>
+<li>Bake Scene funciona en segundo plano, con progreso y Esc para parar.</li>
+<li>Vídeo 4K en el juego decodificado por la tarjeta gráfica (Windows).</li>
+<li>Un archivo <code>.range</code> dañado muestra un aviso en lugar de cerrar el juego.</li>
 </ul></article>
 </div>
 <p class="ae-h-rel">Llega en la próxima versión, después de la 0.7.4</p>

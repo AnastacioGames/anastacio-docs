@@ -193,13 +193,21 @@ sidebar:
 </section>
 
 <section class="ae-h-month">
-<header><span class="ae-h-num">▶</span><div><h2>Video</h2><p>The video editor</p></div></header>
+<header><span class="ae-h-num">▶</span><div><h2>Next release</h2><p>Video editor, water and light</p></div></header>
 <div class="ae-h-grid">
 <article><h3>Video</h3><ul>
 <li>A dedicated video editor (Video Properties), with media, a simple timeline and floating buttons.</li>
 <li>Transitions, animations, green screen, VHS and text with glow, smoke and fire.</li>
 <li>Video speed and audio effects: echo, radio, robot, bass and treble.</li>
 <li>An AI can build and export the video through MCP.</li>
+</ul></article>
+<article><h3>Game and image</h3><ul>
+<li>Ready-made water in the material: waves, foam, reflection, caustics and an underwater effect.</li>
+<li>Volumetric Lighting: the glow of the lamps in the air, in the game and in the 3D View.</li>
+<li>Area Lamps can cast shadows.</li>
+<li>Bake Scene runs in the background, with progress and Esc to stop.</li>
+<li>4K video in the game decoded by the graphics card (Windows).</li>
+<li>A damaged <code>.range</code> file gives a warning instead of crashing the game.</li>
 </ul></article>
 </div>
 <p class="ae-h-rel">Ships in the next release, after 0.7.4</p>

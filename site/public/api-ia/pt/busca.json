@@ -2209,7 +2209,7 @@
 },
 {
 "nome": "loadGlobalDict",
-"assinatura": "loadGlobalDict()",
+"assinatura": "loadGlobalDict([name[, extension]])",
 "pagina": "Range.logic",
 "tipo": "function",
 "resumo": "Carrega Range.logic.globalDict de um arquivo.",
@@ -2217,10 +2217,10 @@
 },
 {
 "nome": "saveGlobalDict",
-"assinatura": "saveGlobalDict()",
+"assinatura": "saveGlobalDict([name[, extension]])",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Salva Range.logic.globalDict num arquivo.",
+"resumo": "Salva Range.logic.globalDict num arquivo. Os argumentos opcionais são os mesmos de `loadGlobalDict`.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2332,7 +2332,7 @@
 "assinatura": "getMaxLogicFrame()",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Pega o número máximo de frames de lógica por frame de render.",
+"resumo": "Lê o número máximo de passos de lógica e física por quadro exibido.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2340,7 +2340,7 @@
 "assinatura": "setMaxLogicFrame(maxlogic)",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Define o número máximo de frames de lógica executados por frame de render. Não afeta a física, que continua rodando no frame rate completo.",
+"resumo": "Define o número máximo de passos de lógica e física que podem rodar em um quadro exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou ritm…",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -8584,6 +8584,14 @@
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
+"nome": "setTexture3D",
+"assinatura": "setTexture3D(index, bindCode, samplerName=\"\")",
+"pagina": "KX_2DFilter",
+"tipo": "method",
+"resumo": "Liga o bind code de uma textura 3D (`GL_TEXTURE_3D`) à posição de textura `index`, para ser lida como `sampler3D`. A textura pode ser criada com `bgl`.",
+"arquivo": "paginas/KX_2DFilter.md"
+},
+{
 "nome": "addOffScreen",
 "assinatura": "addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)",
 "pagina": "KX_2DFilter",
@@ -8716,7 +8724,7 @@
 "assinatura": "changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Muda o light scattering.",
+"resumo": "Muda a dispersão de luz (light scattering). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8724,7 +8732,7 @@
 "assinatura": "changeSSRValues(enabled, step_max, bias, max_distance)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Muda as reflexões em espaço de tela.",
+"resumo": "Muda os reflexos em espaço de tela (SSR). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8748,7 +8756,63 @@
 "assinatura": "changeSSAOValues(enabled, samples, strength, distance, attenuation)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Muda a oclusão de ambiente em espaço de tela.",
+"resumo": "Muda a oclusão de ambiente em espaço de tela (SSAO). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isFXAAEnabled",
+"assinatura": "isFXAAEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isTAAEnabled",
+"assinatura": "isTAAEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isBloomEnabled",
+"assinatura": "isBloomEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isLightScatterEnabled",
+"assinatura": "isLightScatterEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isSSREnabled",
+"assinatura": "isSSREnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isSSAOEnabled",
+"assinatura": "isSSAOEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isColorGradingEnabled",
+"assinatura": "isColorGradingEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "Verdadeiro quando este filtro interno foi criado e está ligado.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -11796,7 +11860,7 @@
 "assinatura": "getWaterHeight(x, y)",
 "pagina": "KX_GameObject",
 "tipo": "method",
-"resumo": "World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It f…",
+"resumo": "Altura, no mundo, da superfície da água deste objeto no ponto (x, y) do mundo, com as ondas. Serve para objetos que flutuam. Chame no objeto que tem o material …",
 "arquivo": "paginas/KX_GameObject--funcs.md"
 },
 {
@@ -16620,7 +16684,7 @@
 "assinatura": "environmentRotation",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated…",
+"resumo": "Rotação em radianos, em torno de Z, da imagem do World (HDRI) usada como fundo, reflexos e luz ambiente. É a mesma Rotation da aba World, mas pode ser animada c…",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {
@@ -16628,7 +16692,7 @@
 "assinatura": "environmentStrength",
 "pagina": "KX_WorldInfo",
 "tipo": "attribute",
-"resumo": "Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.",
+"resumo": "Brilho da imagem do World (HDRI), de 0 a 1000 (1 = sem mudança). Não recompila shaders.",
 "arquivo": "paginas/KX_WorldInfo.md"
 },
 {

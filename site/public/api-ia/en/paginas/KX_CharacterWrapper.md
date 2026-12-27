@@ -101,9 +101,32 @@ The speed and direction the character is traveling in using world coordinates. T
 
 **Type:** Vector((x, y, z))
 
+```python
+
+import Range
+from mathutils import Vector
+
+obj = Range.logic.getCurrentController().owner  # physics type Character
+character = Range.constraints.getCharacter(obj)
+inputs = Range.logic.keyboard.inputs
+
+# A distance per physics step, not per second. With 60 logic steps and 2 physics
+# substeps (the new file default), 0.05 is 6 units/s.
+# It keeps its value, so set it to zero to stop.
+step = 0.05 if inputs[Range.events.WKEY].active else 0.0
+character.walkDirection = obj.worldOrientation * Vector((0.0, step, 0.0))
+```
+
 ### jump()
 
 The character jumps based on it's jump speed.
+
+```python
+
+character = Range.constraints.getCharacter(obj)
+if Range.logic.keyboard.inputs[Range.events.SPACEKEY].activated:
+    character.jump()  # does nothing once maxJumps is used up
+```
 
 ### jumpDirection
 

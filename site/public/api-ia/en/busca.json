@@ -2209,7 +2209,7 @@
 },
 {
 "nome": "loadGlobalDict",
-"assinatura": "loadGlobalDict()",
+"assinatura": "loadGlobalDict([name[, extension]])",
 "pagina": "Range.logic",
 "tipo": "function",
 "resumo": "Loads Range.logic.globalDict from a file.",
@@ -2217,10 +2217,10 @@
 },
 {
 "nome": "saveGlobalDict",
-"assinatura": "saveGlobalDict()",
+"assinatura": "saveGlobalDict([name[, extension]])",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Saves Range.logic.globalDict to a file.",
+"resumo": "Saves Range.logic.globalDict to a file. The optional arguments are the ones of `loadGlobalDict`.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2332,7 +2332,7 @@
 "assinatura": "getMaxLogicFrame()",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Gets the maximum number of logic frames per render frame.",
+"resumo": "Gets the maximum number of logic and physics steps per displayed frame.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -2340,7 +2340,7 @@
 "assinatura": "setMaxLogicFrame(maxlogic)",
 "pagina": "Range.logic",
 "tipo": "function",
-"resumo": "Sets the maximum number of logic frames that are executed per render frame.",
+"resumo": "Sets the maximum number of logic and physics steps that can run for one displayed frame.",
 "arquivo": "paginas/Range.logic--funcs.md"
 },
 {
@@ -8584,6 +8584,14 @@
 "arquivo": "paginas/KX_2DFilter.md"
 },
 {
+"nome": "setTexture3D",
+"assinatura": "setTexture3D(index, bindCode, samplerName=\"\")",
+"pagina": "KX_2DFilter",
+"tipo": "method",
+"resumo": "Set a 3D texture (`GL_TEXTURE_3D`) bind code in the texture slot `index`, to be sampled as `sampler3D`.",
+"arquivo": "paginas/KX_2DFilter.md"
+},
+{
 "nome": "addOffScreen",
 "assinatura": "addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)",
 "pagina": "KX_2DFilter",
@@ -8716,7 +8724,7 @@
 "assinatura": "changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Changes the light scattering.",
+"resumo": "Changes the light scattering. Parameters left out, or passed as -1, keep their current value.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8724,7 +8732,7 @@
 "assinatura": "changeSSRValues(enabled, step_max, bias, max_distance)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Changes the screen space reflections.",
+"resumo": "Changes the screen space reflections. Parameters left out, or passed as -1, keep their current value.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {
@@ -8748,7 +8756,63 @@
 "assinatura": "changeSSAOValues(enabled, samples, strength, distance, attenuation)",
 "pagina": "KX_2DFilterManager",
 "tipo": "method",
-"resumo": "Changes the screen space ambient occlusion.",
+"resumo": "Changes the screen space ambient occlusion. Parameters left out, or passed as -1, keep their current value.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isFXAAEnabled",
+"assinatura": "isFXAAEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isTAAEnabled",
+"assinatura": "isTAAEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isBloomEnabled",
+"assinatura": "isBloomEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isLightScatterEnabled",
+"assinatura": "isLightScatterEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isSSREnabled",
+"assinatura": "isSSREnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isSSAOEnabled",
+"assinatura": "isSSAOEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
+"arquivo": "paginas/KX_2DFilterManager.md"
+},
+{
+"nome": "isColorGradingEnabled",
+"assinatura": "isColorGradingEnabled()",
+"pagina": "KX_2DFilterManager",
+"tipo": "method",
+"resumo": "True when this built-in filter was built and is enabled.",
 "arquivo": "paginas/KX_2DFilterManager.md"
 },
 {

@@ -8,7 +8,7 @@ fontes:
   - source/CMakePresets.json
   - source/release/scripts/modules/range_web/android.py
   - source/release/scripts/modules/range_web/__init__.py
-conferido: 24bb16de
+conferido: a8266c5b
 ---
 
 <div class="ae-x">
@@ -31,6 +31,8 @@ conferido: 24bb16de
 </div>
 <p class="ae-x-cap">Windows e Linux compilam editor e player nativos. A Web compila só o player; o jogo é exportado pelo editor e empacotado com ele. O Android aproveita esse pacote Web dentro de um app com WebView, então não existe build C++ próprio para celular.</p>
 </div>
+
+No Linux, o vídeo (Video Player e exportação de vídeo) usa o FFmpeg, ligado depois da 0.7.4; os pacotes até essa versão saem sem ele.
 
 O microfone na Web usa `getUserMedia` + AudioWorklet. No Android, o APK só pede `RECORD_AUDIO` quando o pacote Web foi exportado com microfone.
 

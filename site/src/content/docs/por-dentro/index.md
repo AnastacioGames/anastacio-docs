@@ -7,7 +7,7 @@ sidebar:
 fontes:
   - docs/diagramas-arquitetura.md
   - docs/architecture.md
-conferido: 1cf8de73
+conferido: a8266c5b
 ---
 
 <div class="ae-x">

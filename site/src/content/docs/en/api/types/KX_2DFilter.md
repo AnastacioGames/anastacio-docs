@@ -72,6 +72,18 @@ should be followed by a call to `BL_Shader.setSampler` with the same `index` if 
 - **`samplerName`**: The shader sampler name set to `index` if `samplerName` is passed in the function. (optional)
   - type: string
 
+### setTexture3D(index, bindCode, samplerName="")
+
+Set a 3D texture (`GL_TEXTURE_3D`) bind code in the texture slot `index`, to be sampled as `sampler3D`.
+The texture can be created with `bgl`.
+
+- **`index`**: The texture slot.
+  - type: integer
+- **`bindCode`**: The 3D texture bind code/Id.
+  - type: integer
+- **`samplerName`**: The shader sampler name. (optional)
+  - type: string
+
 ### addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)
 
 Register a custom off screen to render the filter to.

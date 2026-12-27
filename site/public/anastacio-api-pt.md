@@ -2,7 +2,7 @@
 
 Versão em arquivo único da referência da API, para busca e IA local (RAG). Cada função e propriedade tem um título próprio. Os guias de programação estão no fim.
 
-124 páginas, 2209 itens (funções, propriedades e constantes).
+124 páginas, 2217 itens (funções, propriedades e constantes).
 
 ## Índice
 
@@ -2115,13 +2115,49 @@ Um dicionário que é mantido quando outro arquivo blend é carregado; serve par
 > **Note:**
 só tipos nativos do Python, como int/string/bool/float/tuplas/listas, podem ser salvos; GameObjects, atuadores etc. não funcionam como esperado.
 
+```python
+
+import Range
+
+store = Range.logic.globalDict
+store["score"] = store.get("score", 0) + 10  # survives scene and file changes
+```
+
 #### keyboard
 
 O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
 
+Rode a partir de um sensor Always com pulso verdadeiro, para ler as teclas a cada quadro.
+
+```python
+
+import Range
+
+inputs = Range.logic.keyboard.inputs
+obj = Range.logic.getCurrentController().owner
+
+# active: tecla segurada. activated: só no quadro em que a tecla desce.
+if inputs[Range.events.WKEY].active:
+    obj.applyMovement((0.0, 0.1, 0.0), True)
+if inputs[Range.events.SPACEKEY].activated:
+    print("jump")
+```
+
 #### mouse
 
 O mouse atual, dentro de um objeto `KX_PythonMouse`.
+
+```python
+
+import Range
+
+mouse = Range.logic.mouse
+mouse.visible = True
+
+if mouse.inputs[Range.events.LEFTMOUSE].activated:
+    x, y = mouse.position  # De 0.0 a 1.0, a partir do canto superior esquerdo
+    print("click at", x, y)
+```
 
 #### motion
 
@@ -2142,6 +2178,20 @@ Os mapas de entrada do jogo, um `KX_InputSystem`. Eles são carregados dos arqui
 Pega o controlador Python ligado a este script.
 
 **Tipo do retorno:** `Range.types.SCA_PythonController`
+
+```python
+
+import Range
+
+# O atuador "Motion" precisa estar ligado a este controlador Python.
+cont = Range.logic.getCurrentController()
+obj = cont.owner
+
+if all(sensor.positive for sensor in cont.sensors):
+    cont.activate("Motion")
+else:
+    cont.deactivate("Motion")
+```
 
 #### getCurrentScene()
 
@@ -2164,13 +2214,30 @@ Pega a lista dos nomes das cenas que não estão carregadas na engine.
 
 **Tipo do retorno:** list of string
 
-#### loadGlobalDict()
+#### loadGlobalDict([name[, extension]])
 
 Carrega Range.logic.globalDict de um arquivo.
 
-#### saveGlobalDict()
+- **`name`**: Nome do arquivo sem extensão, na pasta do jogo (padrão: o nome do arquivo do jogo).
+  - tipo: string
+- **`extension`**: Extensão do arquivo sem o ponto (padrão: `save`).
+  - tipo: string
 
-Salva Range.logic.globalDict num arquivo.
+#### saveGlobalDict([name[, extension]])
+
+Salva Range.logic.globalDict num arquivo. Os argumentos opcionais são os mesmos de `loadGlobalDict`.
+
+```python
+
+import Range
+
+Range.logic.globalDict["level"] = 2
+Range.logic.saveGlobalDict()      # <nome do arquivo do jogo>.save, ao lado do jogo
+
+Range.logic.globalDict.clear()
+Range.logic.loadGlobalDict()      # lê o mesmo arquivo de volta
+print(Range.logic.globalDict["level"])  # 2
+```
 
 #### startGame(blend)
 
@@ -2294,6 +2361,21 @@ Envia uma mensagem para os sensores de qualquer cena ativa.
   - tipo: string
 - **`message_from`**: O nome do objeto de onde a mensagem vem (opcional)
   - tipo: string
+A mensagem chega aos sensores no próximo quadro de lógica.
+
+```python
+
+import Range
+
+# Reage qualquer objeto com um sensor Message cujo assunto seja "damage".
+Range.logic.sendMessage("damage", "25")
+
+# No receptor, no controlador ligado a esse sensor (de nome "Message"):
+sensor = Range.logic.getCurrentController().sensors["Message"]
+if sensor.positive:
+    for body in sensor.bodies:  # o corpo da mensagem é sempre uma string
+        print(int(body))
+```
 
 #### setGravity(gravity)
 
@@ -2310,17 +2392,17 @@ Devolve uma lista de 512 pontos da placa de som. Só funciona com o driver de so
 
 #### getMaxLogicFrame()
 
-Pega o número máximo de frames de lógica por frame de render.
+Lê o número máximo de passos de lógica e física por quadro exibido.
 
-**Retorna:** O número máximo de frames de lógica por frame de render
+**Retorna:** O número máximo de passos de lógica e física por quadro exibido
 
 **Tipo do retorno:** integer
 
 #### setMaxLogicFrame(maxlogic)
 
-Define o número máximo de frames de lógica executados por frame de render. Não afeta a física, que continua rodando no frame rate completo.
+Define o número máximo de passos de lógica e física que podem rodar em um quadro exibido. Só vale com passos fixos (Fixed Timestep, Unlimited Frame Rate ou ritmo do navegador): abaixo de tic rate / maxlogic quadros por segundo, o jogo roda em câmera lenta. Sem passos fixos, cada quadro roda um passo e este valor não tem efeito.
 
-- **`maxlogic`**: O novo número máximo de frames de lógica por frame de render. Valores válidos: 1..5
+- **`maxlogic`**: O novo número máximo de passos por quadro exibido. Precisa ser pelo menos 1.
   - tipo: integer
 
 #### ~~getMaxPhysicsFrame()~~
@@ -6148,11 +6230,11 @@ Para a captura.
 
 ### Classes de textura
 
-### Classe `Texture(gameObj, materialID=0, textureID=0, textureObj=None)`
+### Classe `Texture(gameObj=None, materialID=0, textureID=0, textureObj=None)`
 
 Classe que cria o objeto `Texture`, que carrega a textura dinâmica na GPU.
 
-- **`gameObj`**: Game object em que a textura de vídeo será criada.
+- **`gameObj`**: Objeto do jogo em que a textura de vídeo será criada. Sem ele, a textura não pertence a nenhum material e só é usada pelo `bindId`, por exemplo num filtro 2D. (opcional)
   - tipo: `KX_GameObject`
 - **`materialID`**: ID do material; o padrão 0 é o primeiro material (opcional).
   - tipo: int
@@ -8330,6 +8412,17 @@ Coloca o bind code de textura cube map `bindCode` no slot `index`. Toda chamada 
 - **`samplerName`**: O nome do sampler do shader ligado a `index`, se `samplerName` for passado à função (opcional).
   - tipo: string
 
+#### setTexture3D(index, bindCode, samplerName="")
+
+Liga o bind code de uma textura 3D (`GL_TEXTURE_3D`) à posição de textura `index`, para ser lida como `sampler3D`. A textura pode ser criada com `bgl`.
+
+- **`index`**: O slot da textura.
+  - tipo: integer
+- **`bindCode`**: O bind code/Id da textura 3D.
+  - tipo: integer
+- **`samplerName`**: O nome do sampler no shader. (opcional)
+  - tipo: string
+
 #### addOffScreen(slots, depth=False, width=-1, height=-1, hdr=bge.render.HDR_NONE, mipmap=False)
 
 Registra um off screen personalizado para o filtro renderizar.
@@ -8545,7 +8638,7 @@ Muda o bloom.
 
 #### changeLightScatterValues(enabled, step_max, step_size, threshold, intensity)
 
-Muda o light scattering.
+Muda a dispersão de luz (light scattering). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -8560,7 +8653,7 @@ Muda o light scattering.
 
 #### changeSSRValues(enabled, step_max, bias, max_distance)
 
-Muda as reflexões em espaço de tela.
+Muda os reflexos em espaço de tela (SSR). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -8603,7 +8696,7 @@ Liga ou desliga os bakes de probes Range da cena e o SSGI.
 
 #### changeSSAOValues(enabled, samples, strength, distance, attenuation)
 
-Muda a oclusão de ambiente em espaço de tela.
+Muda a oclusão de ambiente em espaço de tela (SSAO). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
 
 - **`enabled`**: valor
   - tipo: boolean
@@ -8615,6 +8708,48 @@ Muda a oclusão de ambiente em espaço de tela.
   - tipo: float
 - **`attenuation`**: valor
   - tipo: float
+
+#### isFXAAEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isTAAEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isBloomEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isLightScatterEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isSSREnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isSSAOEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
+
+#### isColorGradingEnabled()
+
+Verdadeiro quando este filtro interno foi criado e está ligado.
+
+**Tipo do retorno:** boolean
 
 #### compositor
 
@@ -10176,9 +10311,32 @@ A velocidade e a direção em que o personagem anda, em coordenadas do mundo. Us
 
 **Tipo:** Vector((x, y, z))
 
+```python
+
+import Range
+from mathutils import Vector
+
+obj = Range.logic.getCurrentController().owner  # tipo de física Character
+character = Range.constraints.getCharacter(obj)
+inputs = Range.logic.keyboard.inputs
+
+# Uma distância por passo de física, não por segundo. Com 60 passos de lógica e 2 subpassos
+# de física (o padrão de arquivos novos), 0.05 dá 6 unidades/s.
+# O valor fica guardado; use zero para parar.
+step = 0.05 if inputs[Range.events.WKEY].active else 0.0
+character.walkDirection = obj.worldOrientation * Vector((0.0, step, 0.0))
+```
+
 #### jump()
 
 O personagem pula com base na sua velocidade de pulo.
+
+```python
+
+character = Range.constraints.getCharacter(obj)
+if Range.logic.keyboard.inputs[Range.events.SPACEKEY].activated:
+    character.jump()  # não faz nada depois que maxJumps se esgota
+```
 
 #### jumpDirection
 
@@ -11982,6 +12140,14 @@ Apaga este objeto. Pode substituir o atuador End Object.
 
 A remoção de fato do objeto da cena acontece um pouco depois.
 
+```python
+
+# Um item coletável: conta e remove.
+if "Player" in obj.scene.objects and obj.getDistanceTo(obj.scene.objects["Player"]) < 1.0:
+    Range.logic.globalDict["coins"] = Range.logic.globalDict.get("coins", 0) + 1
+    obj.endObject()
+```
+
 #### shatter(origin=None, burst=None)
 
 Quebra este objeto destrutível agora, trocando-o pelos pedaços do grupo Fragments. Se o objeto também for explosivo, ele detona junto.
@@ -12086,6 +12252,12 @@ Move o objeto.
 - **`local`**: * False: movimento "global", relativo à orientação do mundo. * True: movimento "local", relativo à orientação do objeto. Se não for passado, vale False.
 - **`local`**: boolean
 
+```python
+
+# Anda 0.1 unidade no eixo Y do próprio objeto (a frente dele), uma vez por chamada.
+obj.applyMovement((0.0, 0.1, 0.0), True)
+```
+
 #### applyRotation(rotation[, local])
 
 Gira o objeto.
@@ -12094,6 +12266,14 @@ Gira o objeto.
   - tipo: 3D Vector
 - **`local`**: * False: rotação "global", relativa à orientação do mundo. * True: rotação "local", relativa à orientação do objeto. Se não for passado, vale False.
 - **`local`**: boolean
+
+```python
+
+import math
+
+# Gira 2 graus em torno do eixo Z do objeto, uma vez por chamada. Os ângulos são em radianos.
+obj.applyRotation((0.0, 0.0, math.radians(2.0)), True)
+```
 
 #### applyForce(force[, local])
 
@@ -12142,6 +12322,14 @@ Exige um objeto dinâmico.
   - tipo: 3D Vector
 - **`local`**: * False: velocidade "global", relativa à orientação do mundo. * True: velocidade "local", relativa à orientação do objeto. Se não for passado, vale False.
   - tipo: boolean
+
+```python
+
+# Objeto dinâmico ou rigid body: anda para a frente a 5 unidades por segundo
+# e mantém a velocidade vertical, para a gravidade continuar agindo.
+velocity = obj.getLinearVelocity(True)
+obj.setLinearVelocity((0.0, 5.0, velocity.z), True)
+```
 
 #### getAngularVelocity([local])
 
@@ -12316,16 +12504,23 @@ Compatibilidade com scripts da Range 1.x: retorna `[volume, canto1, ..., canto8]
 
 **Tipo do retorno:** float
 
+```python
+
+player = obj.scene.objects["Player"]
+if obj.getDistanceTo(player) < 2.0:
+    print("close enough")
+```
+
 #### getWaterHeight(x, y)
 
-World height of this object's water surface at the world point (x, y), waves included. For floating objects. Call it on the object with the water material. It follows the wave formula, not the mesh faces (a few centimeters apart on a coarse grid), and ignores holes or an irregular outline.
+Altura, no mundo, da superfície da água deste objeto no ponto (x, y) do mundo, com as ondas. Serve para objetos que flutuam. Chame no objeto que tem o material de água. Segue a fórmula das ondas, não as faces da malha (alguns centímetros de diferença numa grade grosseira), e ignora buracos ou contorno irregular.
 
-- **`x`**: world X.
+- **`x`**: X do mundo.
   - tipo: float
-- **`y`**: world Y.
+- **`y`**: Y do mundo.
   - tipo: float
 
-**Retorna:** the height, or None outside the water or when the object has no water material.
+**Retorna:** a altura, ou None fora da água ou quando o objeto não tem material de água.
 
 **Tipo do retorno:** float
 
@@ -12339,6 +12534,17 @@ Devolve o vetor e a distância até outro objeto ou ponto. O vetor vem normaliza
 **Retorna:** (distância, vetorGlobal(3), vetorLocal(3))
 
 **Tipo do retorno:** 3-tuple (float, 3-tuple (x, y, z), 3-tuple (x, y, z))
+
+```python
+
+target = obj.scene.objects["Player"]
+distance, direction, local_direction = obj.getVectTo(target)
+
+if distance > 1.0:
+    obj.alignAxisToVect(direction, 1, 0.1)       # vira o eixo Y para o alvo
+    obj.alignAxisToVect((0.0, 0.0, 1.0), 2, 1.0)  # e continua em pé
+    obj.applyMovement((0.0, 0.05, 0.0), True)
+```
 
 #### rayCastTo(other, dist=0, prop="")
 
@@ -12356,6 +12562,14 @@ O raio sempre sai do centro do objeto, ignorando o próprio objeto. Ele vai até
 **Retorna:** O primeiro objeto atingido, ou None se não atingir nada ou se o objeto não tiver a propriedade
 
 **Tipo do retorno:** `KX_GameObject`
+
+```python
+
+# Linha de visão: a primeira coisa atingida até o jogador precisa ser o jogador.
+player = obj.scene.objects["Player"]
+if obj.rayCastTo(player) == player:
+    print("I can see the player")
+```
 
 #### rayCast(objto, objfrom=None, dist=0, prop="", face=False, xray=False, poly=0, mask=0xFFFF)
 
@@ -12442,6 +12656,12 @@ Envia uma mensagem.
 - **`to`**: O nome do objeto que vai receber a mensagem (opcional)
   - tipo: string
 
+```python
+
+# Só o objeto chamado "Door" recebe, por um sensor Message.
+obj.sendMessage("open", "", "Door")
+```
+
 #### reinstancePhysicsMesh(gameObject, meshObject, dupli)
 
 Atualiza a física com a malha alterada.
@@ -12526,6 +12746,18 @@ Toca uma ação.
   - tipo: float
 - **`blend_mode`**: Como misturar esta camada com as anteriores
   - tipo: one of `these constants`
+
+```python
+
+import Range
+
+# Repete "Walk" (quadros 1 a 24) enquanto W estiver pressionada. Chamar de novo a cada quadro
+# com os mesmos ajustes não reinicia a action.
+if Range.logic.keyboard.inputs[Range.events.WKEY].active:
+    obj.playAction("Walk", 1, 24, play_mode=Range.logic.KX_ACTION_MODE_LOOP, blendin=4)
+else:
+    obj.stopAction()
+```
 
 #### stopAction([layer])
 
@@ -16424,6 +16656,19 @@ Adiciona um objeto à cena, como o atuador Add Object faria.
 
 **Tipo do retorno:** `KX_GameObject`
 
+```python
+
+import Range
+
+cont = Range.logic.getCurrentController()
+scene = Range.logic.getCurrentScene()
+
+# "Bullet" é um objeto numa camada escondida (inativa). A cópia aparece na
+# posição e orientação do dono e é removida depois de 100 / 50 = 2 segundos.
+bullet = scene.addObject("Bullet", cont.owner, 100)
+bullet.setLinearVelocity((0.0, 20.0, 0.0), True)  # "Bullet" é um objeto dinâmico
+```
+
 #### end()
 
 Remove a cena do jogo.
@@ -17921,7 +18166,7 @@ Classe base: [`SCA_IActuator`](#sca_iactuator)
 
 Controla o Video Player de um objeto (play, pause, stop, seek). O objeto precisa de um Video Player (painel Video Player da aba Object); sem ele o atuador avisa uma vez e termina como falho.
 
-The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.
+Os comandos Play e Restart mantêm o atuador ativo até o vídeo acabar. Com Fade Out, o fim vem depois que o fade termina: um sensor Actuator no modo Finished (por exemplo, para remover a cena do vídeo) só dispara quando o vídeo já sumiu.
 
 ```python
 # Pausa o vídeo de outro objeto.
@@ -18400,13 +18645,13 @@ Cores da aurora: 'GREEN', 'CLASSIC' ou 'SHIFTING'.
 
 #### environmentRotation
 
-Rotation in radians around Z of the World image (HDRI) used as background, reflections and ambient light. Same as the World tab Rotation, but it can be animated while the game runs. Only affects an Image texture with Equirectangular coordinates. No shader rebuild. `None` when the scene has no World.
+Rotação em radianos, em torno de Z, da imagem do World (HDRI) usada como fundo, reflexos e luz ambiente. É a mesma Rotation da aba World, mas pode ser animada com o jogo rodando. Só afeta uma textura Image com coordenadas Equirectangular. Não recompila shaders. `None` quando a cena não tem World.
 
 **Tipo:** float
 
 #### environmentStrength
 
-Brightness of the World image (HDRI), 0 .. 1000 (1 = unchanged). No shader rebuild.
+Brilho da imagem do World (HDRI), de 0 a 1000 (1 = sem mudança). Não recompila shaders.
 
 **Tipo:** float
 

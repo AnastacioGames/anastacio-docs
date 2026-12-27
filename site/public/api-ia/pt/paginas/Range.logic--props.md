@@ -9,13 +9,49 @@ Um dicionário que é mantido quando outro arquivo blend é carregado; serve par
 > **Note:**
 só tipos nativos do Python, como int/string/bool/float/tuplas/listas, podem ser salvos; GameObjects, atuadores etc. não funcionam como esperado.
 
+```python
+
+import Range
+
+store = Range.logic.globalDict
+store["score"] = store.get("score", 0) + 10  # survives scene and file changes
+```
+
 ## keyboard
 
 O teclado atual, dentro de um objeto `KX_PythonKeyboard`.
 
+Rode a partir de um sensor Always com pulso verdadeiro, para ler as teclas a cada quadro.
+
+```python
+
+import Range
+
+inputs = Range.logic.keyboard.inputs
+obj = Range.logic.getCurrentController().owner
+
+# active: tecla segurada. activated: só no quadro em que a tecla desce.
+if inputs[Range.events.WKEY].active:
+    obj.applyMovement((0.0, 0.1, 0.0), True)
+if inputs[Range.events.SPACEKEY].activated:
+    print("jump")
+```
+
 ## mouse
 
 O mouse atual, dentro de um objeto `KX_PythonMouse`.
+
+```python
+
+import Range
+
+mouse = Range.logic.mouse
+mouse.visible = True
+
+if mouse.inputs[Range.events.LEFTMOUSE].activated:
+    x, y = mouse.position  # De 0.0 a 1.0, a partir do canto superior esquerdo
+    print("click at", x, y)
+```
 
 ## motion
 

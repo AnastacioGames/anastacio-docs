@@ -1,22 +1,4 @@
-Liga ou desliga o FXAA.
-valor
-Muda o tonemap.
-opcional
-Muda o film grain.
-Muda o bloom.
-Muda o light scattering.
-Muda as reflexões em espaço de tela.
-Muda a iluminação global em espaço de tela. Um divisor de 1, 2 ou 4 muda a resolução do trace; 0 mantém. O SSGI precisa estar ligado na Scene antes do Play.
-Liga ou desliga os bakes de probes Range da cena e o SSGI.
-Muda a oclusão de ambiente em espaço de tela.
-O passe de filtro do compositor, ou None quando não há (somente leitura).
-FXAA ligado ou desligado (Scene > Post-process).
-Limite de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
-Limite mínimo de borda do FXAA. Limitado a 0.0 .. 1.0, a faixa do painel.
-Qualidade de subpixel do FXAA. Limitada a 0.0 .. 1.0, a faixa do painel.
-Intensidade do film grain. Limitada a 0.0 .. 1.0, a faixa do painel.
-Nitidez do TAA. Limitada a 0.0 .. 1.0, a faixa do painel.
-Número de passos de busca do FXAA, de 2 até o máximo do painel.
-Film grain ligado ou desligado.
-Anti-aliasing temporal ligado ou desligado.
-Modo de upscale do TAA: 0 Off, 1 Quality, 2 Balanced, 3 Performance.
+Muda a dispersão de luz (light scattering). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
+Muda os reflexos em espaço de tela (SSR). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
+Muda a oclusão de ambiente em espaço de tela (SSAO). Parâmetros omitidos, ou passados como -1, mantêm o valor atual.
+Verdadeiro quando este filtro interno foi criado e está ligado.

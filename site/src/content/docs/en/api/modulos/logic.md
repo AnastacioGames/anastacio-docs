@@ -169,13 +169,49 @@ It can also be written to a file and loaded later on with the game load/save act
 only python built in types such as int/string/bool/float/tuples/lists can be saved, GameObjects, Actuators etc will not work as expected.
 :::
 
+```python
+
+import Range
+
+store = Range.logic.globalDict
+store["score"] = store.get("score", 0) + 10  # survives scene and file changes
+```
+
 ### keyboard
 
 The current keyboard wrapped in an `KX_PythonKeyboard` object.
 
+Run it from an Always sensor with true pulse, so keys are read every frame.
+
+```python
+
+import Range
+
+inputs = Range.logic.keyboard.inputs
+obj = Range.logic.getCurrentController().owner
+
+# active: held down. activated: only on the frame the key goes down.
+if inputs[Range.events.WKEY].active:
+    obj.applyMovement((0.0, 0.1, 0.0), True)
+if inputs[Range.events.SPACEKEY].activated:
+    print("jump")
+```
+
 ### mouse
 
 The current mouse wrapped in an `KX_PythonMouse` object.
+
+```python
+
+import Range
+
+mouse = Range.logic.mouse
+mouse.visible = True
+
+if mouse.inputs[Range.events.LEFTMOUSE].activated:
+    x, y = mouse.position  # 0.0 to 1.0, from the top left corner
+    print("click at", x, y)
+```
 
 ### motion
 
@@ -199,6 +235,20 @@ Gets the Python controller associated with this Python script.
 
 **Return type:** `Range.types.SCA_PythonController`
 
+```python
+
+import Range
+
+# Actuator "Motion" must be connected to this Python controller.
+cont = Range.logic.getCurrentController()
+obj = cont.owner
+
+if all(sensor.positive for sensor in cont.sensors):
+    cont.activate("Motion")
+else:
+    cont.deactivate("Motion")
+```
+
 ### getCurrentScene()
 
 Gets the current Scene.
@@ -221,13 +271,30 @@ Gets a list of the scene's names not loaded in the game engine.
 
 **Return type:** list of string
 
-### loadGlobalDict()
+### loadGlobalDict([name[, extension]])
 
 Loads Range.logic.globalDict from a file.
 
-### saveGlobalDict()
+- **`name`**: File name without extension, in the folder of the game (default: the game file name).
+  - type: string
+- **`extension`**: File extension without the dot (default: `save`).
+  - type: string
 
-Saves Range.logic.globalDict to a file.
+### saveGlobalDict([name[, extension]])
+
+Saves Range.logic.globalDict to a file. The optional arguments are the ones of `loadGlobalDict`.
+
+```python
+
+import Range
+
+Range.logic.globalDict["level"] = 2
+Range.logic.saveGlobalDict()      # <game file name>.save, next to the game
+
+Range.logic.globalDict.clear()
+Range.logic.loadGlobalDict()      # reads the same file back
+print(Range.logic.globalDict["level"])  # 2
+```
 
 ### startGame(blend)
 
@@ -360,6 +427,21 @@ Sends a message to sensors in any active scene.
   - type: string
 - **`message_from`**: The name of the object that the message is coming from (optional)
   - type: string
+The message is delivered to the sensors on the next logic frame.
+
+```python
+
+import Range
+
+# Any object with a Message sensor whose subject is "damage" reacts.
+Range.logic.sendMessage("damage", "25")
+
+# In the receiver, on the controller linked to that sensor (named "Message"):
+sensor = Range.logic.getCurrentController().sensors["Message"]
+if sensor.positive:
+    for body in sensor.bodies:  # bodies are always strings
+        print(int(body))
+```
 
 ### setGravity(gravity)
 
@@ -377,18 +459,20 @@ This only works if the fmod sound driver is being used.
 
 ### getMaxLogicFrame()
 
-Gets the maximum number of logic frames per render frame.
+Gets the maximum number of logic and physics steps per displayed frame.
 
-**Returns:** The maximum number of logic frames per render frame
+**Returns:** The maximum number of logic and physics steps per displayed frame
 
 **Return type:** integer
 
 ### setMaxLogicFrame(maxlogic)
 
-Sets the maximum number of logic frames that are executed per render frame.
-This does not affect the physic system that still runs at full frame rate.
+Sets the maximum number of logic and physics steps that can run for one displayed frame.
+Used only with fixed steps (Fixed Timestep, Unlimited Frame Rate or browser pacing):
+below tic rate / maxlogic frames per second the game runs in slow motion.
+Without fixed steps each frame runs one step and this value has no effect.
 
-- **`maxlogic`**: The new maximum number of logic frames per render frame. Valid values: 1..5
+- **`maxlogic`**: The new maximum number of steps per displayed frame. Must be at least 1.
   - type: integer
 
 ### ~~getMaxPhysicsFrame()~~

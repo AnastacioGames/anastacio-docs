@@ -9,7 +9,7 @@ Classe base: [`SCA_IActuator`](../sca_iactuator/)
 
 Controla o Video Player de um objeto (play, pause, stop, seek). O objeto precisa de um Video Player (painel Video Player da aba Object); sem ele o atuador avisa uma vez e termina como falho.
 
-The Play and Restart commands keep the actuator active until the video ends. With a Fade Out, the end comes after the fade out finishes: an Actuator sensor in Finished mode (for example to remove the scene with the video) fires only when the video has faded away.
+Os comandos Play e Restart mantêm o atuador ativo até o vídeo acabar. Com Fade Out, o fim vem depois que o fade termina: um sensor Actuator no modo Finished (por exemplo, para remover a cena do vídeo) só dispara quando o vídeo já sumiu.
 
 ```python
 # Pausa o vídeo de outro objeto.

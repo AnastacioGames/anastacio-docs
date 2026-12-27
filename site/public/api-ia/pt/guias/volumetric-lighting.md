@@ -70,5 +70,5 @@ Os ajustes do painel são escolhidos no editor. Eles não têm acesso por Python
 
 ## Limites
 
-- Testado no Windows. Na Web e no Android ainda não foi testado.
+- Testado no Windows e na Web (Chrome). No Android ainda não foi testado.
 - O brilho é somado sobre a imagem pronta: ele não ilumina os objetos e não escurece o fundo como uma fumaça densa.

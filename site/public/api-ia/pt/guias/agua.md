@@ -89,6 +89,7 @@ O componente põe o objeto direto na altura da onda. Use com a física do objeto
 
 ## Limites
 
-- Testado no Windows. Na Web, no Android, com tela dividida e com câmera ortográfica ainda não foi testado.
+- Testado no Windows e na Web (Chrome). No Android, com tela dividida e com câmera ortográfica ainda não foi testado.
+- Na Web, a primeira abertura pode demorar: no Chrome do Windows, preparar a cena de teste com água levou cerca de 25 segundos.
 - A água é só visual: não empurra objetos nem freia quem nada. Isso fica por conta do seu script.
 - `getWaterHeight` segue a fórmula da onda. Numa malha com poucas divisões, a altura pode diferir alguns centímetros do que aparece, e buracos na malha são ignorados.

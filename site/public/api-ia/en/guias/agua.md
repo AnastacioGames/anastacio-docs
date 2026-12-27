@@ -89,6 +89,7 @@ The component places the object right at the wave height. Use it with the object
 
 ## Limits
 
-- Tested on Windows. Not yet tested on the Web, on Android, with split screen or with an orthographic camera.
+- Tested on Windows and on the Web (Chrome). Not yet tested on Android, with split screen or with an orthographic camera.
+- On the Web, the first load can be slow: in Chrome on Windows, preparing the test scene with water took about 25 seconds.
 - The water is visual only: it does not push objects or slow down swimmers. That is up to your script.
 - `getWaterHeight` follows the wave formula. On a mesh with few divisions the height can differ by a few centimeters from what you see, and holes in the mesh are ignored.

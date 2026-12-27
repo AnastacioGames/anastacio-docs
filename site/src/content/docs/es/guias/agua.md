@@ -27,6 +27,7 @@ Todo está en **Propiedades > Material > Water Shader**.
 
 | Opción | Qué hace |
 |---|---|
+| **Quality** (arriba) | **Auto** (por defecto) usa el agua simple en móviles y tabletas y la completa en el ordenador. **Full** y **Simple** fijan una de ellas. |
 | **Shallow Color** / **Deep Color** | Color en la parte poco profunda y en la profunda. |
 | **Depth Height** | Profundidad a la que el agua llega al color profundo. Un valor bajo la hace más turbia. |
 | **Light Roughness** | Bajo: brillo del sol fino. Alto: brillo extendido. |
@@ -37,7 +38,7 @@ Todo está en **Propiedades > Material > Water Shader**.
 | **Wave Width** | Frecuencia de las olas: cuanto **mayor**, más olas y más cortas. |
 | **Wave Steepness** | Lo puntiagudas que son las crestas. |
 | **Edges** / **Crests** | Espuma donde el agua toca objetos y en lo alto de las olas. |
-| **Foam Amount** / **Quality** | Cantidad y detalle de la espuma. **Low** es la más barata. |
+| **Foam Amount** / **Quality** (Foam) | Cantidad y detalle de la espuma. **Low** es la más barata. |
 | **Caustics** | Dibujos de luz en el fondo. Empieza en 0 (desactivado). |
 
 **Texturas opcionales:** en un material de agua, una imagen en la **primera** ranura de textura es el mapa de normales de las ondulaciones, y una en la **segunda** es el dibujo de las cáusticas.
@@ -94,13 +95,13 @@ El componente coloca el objeto justo a la altura de la ola. Úsalo con la físic
 ## Rendimiento
 
 - **Reflection: Planar** dibuja la escena una segunda vez. Deja **Sky Only** si no necesitas los objetos en el reflejo.
-- En una GPU débil, baja la **Quality** de la espuma a **Low** y usa menos **Segments**.
+- En una GPU débil, cambia la **Quality** de la parte superior del panel a **Simple**: la espuma es más simple, sin el anillo alrededor de los objetos, y **Chromatic Aberration** deja de tener efecto. Usa también menos **Segments**.
 - El agua fuera de la pantalla no paga el reflejo planar.
 
 ## Límites
 
 - Probado en Windows, en la Web (Chrome) y en Android. Aún no se ha probado con pantalla dividida ni con cámara ortográfica.
-- En el móvil el agua es pesada: en un dispositivo con GPU Adreno 660, la escena de prueba quedó en unos 24 FPS con la superficie en pantalla. Bajar la **Quality** de la espuma a **Low** la subió a unos 32 FPS.
+- En el móvil el agua sigue siendo pesada: en un dispositivo con GPU Adreno 660, la escena de prueba quedó en unos 41 FPS con la superficie en pantalla en **Simple**, frente a unos 24 FPS en **Full**.
 - En la Web, la primera carga puede tardar: en Chrome para Windows, preparar la escena de prueba con agua llevó unos 25 segundos.
 - El agua es solo visual: no empuja objetos ni frena a quien nada. Eso queda para tu script.
 - `getWaterHeight` sigue la fórmula de la ola. En una malla con pocas divisiones, la altura puede diferir unos centímetros de lo que se ve, y los agujeros de la malla se ignoran.

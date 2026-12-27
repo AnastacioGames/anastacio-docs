@@ -99,7 +99,8 @@ El componente coloca el objeto justo a la altura de la ola. Úsalo con la físic
 
 ## Límites
 
-- Probado en Windows y en la Web (Chrome). Aún no se ha probado en Android, con pantalla dividida ni con cámara ortográfica.
+- Probado en Windows, en la Web (Chrome) y en Android. Aún no se ha probado con pantalla dividida ni con cámara ortográfica.
+- En el móvil el agua es pesada: en un dispositivo con GPU Adreno 660, la escena de prueba quedó en unos 24 FPS con la superficie en pantalla. Bajar la **Quality** de la espuma a **Low** la subió a unos 32 FPS.
 - En la Web, la primera carga puede tardar: en Chrome para Windows, preparar la escena de prueba con agua llevó unos 25 segundos.
 - El agua es solo visual: no empuja objetos ni frena a quien nada. Eso queda para tu script.
 - `getWaterHeight` sigue la fórmula de la ola. En una malla con pocas divisiones, la altura puede diferir unos centímetros de lo que se ve, y los agujeros de la malla se ignoran.

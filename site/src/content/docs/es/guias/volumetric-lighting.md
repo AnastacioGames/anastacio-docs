@@ -77,5 +77,5 @@ Los ajustes del panel se eligen en el editor. No se pueden cambiar con Python en
 
 ## Límites
 
-- Probado en Windows y en la Web (Chrome). Aún no se ha probado en Android.
+- Probado en Windows, en la Web (Chrome) y en Android.
 - El brillo se suma sobre la imagen terminada: no ilumina los objetos ni oscurece el fondo como un humo denso.

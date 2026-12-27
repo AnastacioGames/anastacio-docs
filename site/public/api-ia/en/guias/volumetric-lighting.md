@@ -70,5 +70,5 @@ The panel settings are chosen in the editor. They cannot be reached from Python 
 
 ## Limits
 
-- Tested on Windows and on the Web (Chrome). Not yet tested on Android.
+- Tested on Windows, on the Web (Chrome) and on Android.
 - The glow is added over the finished image: it does not light the objects and does not darken the background like dense smoke.

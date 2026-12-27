@@ -21,6 +21,7 @@ Everything is in **Properties > Material > Water Shader**.
 
 | Option | What it does |
 |---|---|
+| **Quality** (at the top) | **Auto** (default) uses the simple water on phones and tablets and the full one on a computer. **Full** and **Simple** force one of them. |
 | **Shallow Color** / **Deep Color** | Color in shallow and in deep water. |
 | **Depth Height** | Depth at which the water reaches the deep color. A low value makes the water murkier. |
 | **Light Roughness** | Low: tight sun highlight. High: spread highlight. |
@@ -31,7 +32,7 @@ Everything is in **Properties > Material > Water Shader**.
 | **Wave Width** | Frequency of the waves: the **higher** it is, the more and shorter the waves. |
 | **Wave Steepness** | How pointed the crests are. |
 | **Edges** / **Crests** | Foam where the water touches objects and on top of the waves. |
-| **Foam Amount** / **Quality** | Amount and detail of the foam. **Low** is the cheapest. |
+| **Foam Amount** / **Quality** (Foam) | Amount and detail of the foam. **Low** is the cheapest. |
 | **Caustics** | Light patterns on the bottom. Starts at 0 (off). |
 
 **Optional textures:** in a water material, an image in the **first** texture slot becomes the normal map of the ripples, and one in the **second** slot becomes the caustics pattern.
@@ -84,13 +85,13 @@ The component places the object right at the wave height. Use it with the object
 ## Performance
 
 - **Reflection: Planar** draws the scene a second time. Keep **Sky Only** if you do not need objects in the reflection.
-- On a weak GPU, lower the foam **Quality** to **Low** and use fewer **Segments**.
+- On a weak GPU, set the **Quality** at the top of the panel to **Simple**: the foam is simpler, without the ring around objects, and **Chromatic Aberration** has no effect. Use fewer **Segments** too.
 - Water outside the screen does not pay for the planar reflection.
 
 ## Limits
 
 - Tested on Windows, on the Web (Chrome) and on Android. Not yet tested with split screen or with an orthographic camera.
-- Water is heavy on phones: on a device with an Adreno 660 GPU, the test scene ran at about 24 FPS with the surface on screen. Setting the foam **Quality** to **Low** raised it to about 32 FPS.
+- Water is still heavy on phones: on a device with an Adreno 660 GPU, the test scene ran at about 41 FPS with the surface on screen in **Simple**, against about 24 FPS in **Full**.
 - On the Web, the first load can be slow: in Chrome on Windows, preparing the test scene with water took about 25 seconds.
 - The water is visual only: it does not push objects or slow down swimmers. That is up to your script.
 - `getWaterHeight` follows the wave formula. On a mesh with few divisions the height can differ by a few centimeters from what you see, and holes in the mesh are ignored.

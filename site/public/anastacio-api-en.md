@@ -146,6 +146,8 @@ Single-file version of the API reference, for search and local AI (RAG). Each fu
 - [Scene transitions](#scene-transitions)
 - [Game camera (focus, effects and shake)](#game-camera-focus-effects-and-shake)
 - [Weather (rain, lightning, clouds and fog)](#weather-rain-lightning-clouds-and-fog)
+- [Water: waves, foam and diving](#water-waves-foam-and-diving)
+- [Volumetric Lighting: light you can see in the air](#volumetric-lighting-light-you-can-see-in-the-air)
 - [Vehicles](#vehicles)
 - [Multiplayer](#multiplayer)
 - [UI Tree (menus and HUD in the Node Editor)](#ui-tree-menus-and-hud-in-the-node-editor)
@@ -21422,6 +21424,180 @@ The full list is in [`KX_WorldInfo.setWeather`](#kx_worldinfo). A wrong name rai
 ### Without a script: Logic Bricks
 
 The **Weather Effects** actuator makes the same changes without Python. Connect a sensor (Keyboard, Delay, Property) to it and choose what to change.
+
+---
+
+## Water: waves, foam and diving
+
+The **Water Shader** turns a plane into water: waves that move the mesh, transparency that darkens with depth, sky reflection, sun highlights and foam. It needs no textures and no nodes.
+
+> **Note:**
+This feature arrives in the next version, after 0.7.4.
+
+### Create the water
+
+1. In the 3D View, in Object mode, use **Add > Water**. A plane with the material ready appears at the 3D cursor.
+2. In the operator panel, set **Width** (size, default 16) and **Segments** (divisions, default 64).
+3. Press **P** to see it in the game.
+
+The waves move the vertices. On a large plane, raise **Segments** (up to 250), or the waves will look blocky.
+
+To use a plane of your own, turn on **Material > Water Shader** in its material and subdivide the mesh.
+
+### Adjust the look
+
+Everything is in **Properties > Material > Water Shader**.
+
+| Option | What it does |
+|---|---|
+| **Shallow Color** / **Deep Color** | Color in shallow and in deep water. |
+| **Depth Height** | Depth at which the water reaches the deep color. A low value makes the water murkier. |
+| **Light Roughness** | Low: tight sun highlight. High: spread highlight. |
+| **Chromatic Aberration** | Color separation in the refraction. |
+| **Reflection** | **Sky Only** (default) reflects only the sky. **Planar 256/512/1024** also reflects the objects. |
+| **Normal Scale** / **Normal Strength** | Size and strength of the small ripples. |
+| **Wave Height** / **Wave Speed** | Height and speed of the waves. |
+| **Wave Width** | Frequency of the waves: the **higher** it is, the more and shorter the waves. |
+| **Wave Steepness** | How pointed the crests are. |
+| **Edges** / **Crests** | Foam where the water touches objects and on top of the waves. |
+| **Foam Amount** / **Quality** | Amount and detail of the foam. **Low** is the cheapest. |
+| **Caustics** | Light patterns on the bottom. Starts at 0 (off). |
+
+**Optional textures:** in a water material, an image in the **first** texture slot becomes the normal map of the ripples, and one in the **second** slot becomes the caustics pattern.
+
+### Diving: the underwater effect
+
+Turn on **Enable Underwater** in the same panel. The water gets a volume below the plane, drawn as a wireframe in the 3D View. With the camera inside it, the image changes:
+
+| Option | What it does |
+|---|---|
+| **Volume Depth** | How deep the volume goes. It belongs to the object, so each water can have its own. Default 5. |
+| **Visibility Distance** | Distance at which almost everything fades into the water. Default 12. |
+| **Water Effect** | Swaying of the image. |
+| **Water Dust** | Particles drifting in the water. |
+| **Lens Drops** | Water running down the screen when the camera comes out. Game only. |
+| **Custom Fog** | Uses another fog color instead of Deep Color. |
+
+> **Tip:**
+**Volume Depth** must reach the bottom. If the camera goes below it, the effect turns off.
+
+### Make an object float
+
+`getWaterHeight(x, y)` returns the height of the surface at that point, waves included. Outside the area of the plane it returns `None`. Call it on the **water object**.
+
+Create `boia.py`, register `boia.Boia` as a component on the object that will float (see [First script](#first-script)) and choose the name of the water:
+
+```python
+import Range
+from collections import OrderedDict
+
+class Boia(Range.types.KX_PythonComponent):
+    args = OrderedDict([
+        ("Water object", "Water"),
+        ("Extra height", 0.0),
+    ])
+
+    def start(self, args):
+        self.agua = self.object.scene.objects[args["Water object"]]
+        self.extra = args["Extra height"]
+
+    def update(self):
+        pos = self.object.worldPosition
+        altura = self.agua.getWaterHeight(pos.x, pos.y)
+        if altura is not None:
+            self.object.worldPosition.z = altura + self.extra
+```
+
+The component places the object right at the wave height. Use it with the object physics set to **No Collision** or **Static**: on a **Dynamic** object, gravity fights the script. The function is in [`KX_GameObject`](#kx_gameobject).
+
+### Performance
+
+- **Reflection: Planar** draws the scene a second time. Keep **Sky Only** if you do not need objects in the reflection.
+- On a weak GPU, lower the foam **Quality** to **Low** and use fewer **Segments**.
+- Water outside the screen does not pay for the planar reflection.
+
+### Limits
+
+- Tested on Windows. Not yet tested on the Web, on Android, with split screen or with an orthographic camera.
+- The water is visual only: it does not push objects or slow down swimmers. That is up to your script.
+- `getWaterHeight` follows the wave formula. On a mesh with few divisions the height can differ by a few centimeters from what you see, and holes in the mesh are ignored.
+
+---
+
+## Volumetric Lighting: light you can see in the air
+
+**Volumetric Lighting** makes the light of the lamps show in the air, like a stage with smoke or a street lamp on a damp night. It is a screen effect: turn it on once in the scene and it works for all the lamps.
+
+At the top, with the effect; at the bottom, the same scene without it. On the middle lamp, the board **cuts the light cone**.
+
+> **Note:**
+This feature arrives in the next version, after 0.7.4.
+
+### How to turn it on
+
+1. Open **Properties > Render** and the **Post Processing** panel.
+2. Tick the box on the **Volumetric Lighting** row.
+3. The camera icon on the same row shows or hides the effect in the 3D View. In the game it always shows.
+
+### What each lamp does
+
+| Lamp | Effect |
+|---|---|
+| **Point** | A halo around the lamp. Its size is fixed; the color and **Energy** change the strength. |
+| **Spot** | The light cone. It follows the **Distance**, angle and edge softness of the lamp. |
+| **Sun** | Brightness in the air and sun shafts between objects. Only the strongest Sun in the scene counts. |
+| **Area** and **Hemi** | They do not have this effect. |
+
+For an object to cut the Spot cone or make shafts with the Sun, turn on the lamp's **shadow**. On a Spot, the **Variance** shadow type does not cut the cone; use another one. The Point halo has no shadow.
+
+### Settings
+
+| Option | Default | What it does |
+|---|---|---|
+| **Volumetric Steps** | 16 | Samples per ray for the Spots and the Sun. More is smoother and costs more. |
+| **Max Point Lights** | 8 | How many Point lamps glow at once (up to 16). |
+| **Point Light Intensity** | 2 | Strength of the halo. |
+| **Max Spot Lights** | 8 | How many Spot lamps glow at once (up to 8). |
+| **Spot Light Intensity** | 2 | Strength of the cone. |
+| **Sun Intensity** | 1 | Strength of the Sun. **0 turns off** the Sun only. |
+| **Sun Distance** | 100 | How far from the camera the air is lit by the Sun. |
+
+If there are more lamps than the maximum, the strongest and closest to the camera win.
+
+> **Tip:**
+Does the cone look grainy? Raise **Volumetric Steps** above **32**: from there on the random noise is turned off and the cone is much smoother, at a higher cost. Faint bands may show inside the shadows; more steps reduce them.
+
+### Changing it during the game
+
+The effect follows the lamp every frame: switching it off, changing its color or moving it changes the glow too.
+
+```python
+import Range
+
+scene = Range.logic.getCurrentScene()
+lamp = scene.objects["Spot"]
+
+lamp.energy = 0.0   # light and cone off
+lamp.energy = 2.5   # back on
+```
+
+The panel settings are chosen in the editor. They cannot be reached from Python in the game.
+
+### Volumetric Lighting or Fog - Volumetric?
+
+- **Volumetric Lighting** (Render > Post Processing): only the glow of the lamps. Good for street lamps, headlights and lanterns.
+- **Fog - Volumetric** (World): real fog in the scene, which also hides what is far away. See [Weather](#weather-rain-lightning-clouds-and-fog).
+
+### Performance
+
+- **Volumetric Steps** weighs the most, together with the number of Spots. Start at 16.
+- Lower **Max Spot Lights** if the scene has many street lamps.
+- The Point halo is the cheapest: it does not use the steps.
+
+### Limits
+
+- Tested on Windows. Not yet tested on the Web or Android.
+- The glow is added over the finished image: it does not light the objects and does not darken the background like dense smoke.
 
 ---
 

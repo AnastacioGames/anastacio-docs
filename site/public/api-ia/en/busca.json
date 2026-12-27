@@ -17800,6 +17800,22 @@
 "arquivo": "guias/clima.md"
 },
 {
+"nome": "agua",
+"assinatura": "Water: waves, foam and diving",
+"pagina": "agua",
+"tipo": "guide",
+"resumo": "Water: waves, foam and diving. Make a sea, lake or pool with the Water Shader, make objects float and turn on the underwater effect.",
+"arquivo": "guias/agua.md"
+},
+{
+"nome": "volumetric-lighting",
+"assinatura": "Volumetric Lighting: light you can see in the air",
+"pagina": "volumetric-lighting",
+"tipo": "guide",
+"resumo": "Volumetric Lighting: light you can see in the air. Light cones on street lamps, halos on lanterns and sun shafts, as if the air had dust.",
+"arquivo": "guias/volumetric-lighting.md"
+},
+{
 "nome": "veiculos",
 "assinatura": "Vehicles",
 "pagina": "veiculos",

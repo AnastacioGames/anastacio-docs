@@ -16,7 +16,7 @@ PUBLICO = AQUI / "site" / "public"
 # Guias de programação anexados ao fim do arquivo: cobrem o que é Python puro
 # (Range.locale, Range.args...) e não aparece na referência gerada do C++.
 GUIAS = ["primeiro-script", "range-e-bge", "receitas", "smart-components", "idiomas",
-         "transicoes", "camera-fx", "clima", "veiculos", "multiplayer", "ui-tree",
+         "transicoes", "camera-fx", "clima", "agua", "volumetric-lighting", "veiculos", "multiplayer", "ui-tree",
          "minimap", "load-mode", "game-library", "microfone", "rec-play"]
 ROTULO_GUIAS = {"en": "Programming guides", "pt": "Guias de programação"}
 

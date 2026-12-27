@@ -146,6 +146,8 @@ Versão em arquivo único da referência da API, para busca e IA local (RAG). Ca
 - [Transições de cena](#transições-de-cena)
 - [Câmera do jogo (foco, efeitos e tremor)](#câmera-do-jogo-foco-efeitos-e-tremor)
 - [Clima (chuva, raios, nuvens e neblina)](#clima-chuva-raios-nuvens-e-neblina)
+- [Água: ondas, espuma e mergulho](#água-ondas-espuma-e-mergulho)
+- [Volumetric Lighting: luz visível no ar](#volumetric-lighting-luz-visível-no-ar)
 - [Veículos](#veículos)
 - [Multiplayer](#multiplayer)
 - [UI Tree (menus e HUD no Node Editor)](#ui-tree-menus-e-hud-no-node-editor)
@@ -20922,6 +20924,180 @@ A lista completa está em [`KX_WorldInfo.setWeather`](#kx_worldinfo). Um nome er
 ### Sem script: Logic Bricks
 
 O atuador **Weather Effects** faz as mesmas mudanças sem Python. Ligue um sensor (Keyboard, Delay, Property) a ele e escolha o que mudar.
+
+---
+
+## Água: ondas, espuma e mergulho
+
+O **Water Shader** transforma um plano em água: ondas que movem a malha, transparência que escurece com a profundidade, reflexo do céu, brilho do sol e espuma. Não precisa de textura nem de nós.
+
+> **Note:**
+Este recurso chega na próxima versão, depois da 0.7.4.
+
+### Criar a água
+
+1. Na 3D View, em modo Object, use **Add > Water**. Aparece um plano já com o material pronto, no cursor 3D.
+2. No painel do operador, ajuste **Width** (tamanho, padrão 16) e **Segments** (divisões, padrão 64).
+3. Aperte **P** para ver no jogo.
+
+As ondas movem os vértices. Num plano grande, aumente **Segments** (até 250), senão as ondas ficam quadradas.
+
+Para usar um plano seu, ligue **Material > Water Shader** no material dele e subdivida a malha.
+
+### Ajustar a aparência
+
+Tudo fica em **Propriedades > Material > Water Shader**.
+
+| Opção | O que faz |
+|---|---|
+| **Shallow Color** / **Deep Color** | Cor no raso e no fundo. |
+| **Depth Height** | Profundidade em que a água chega à cor do fundo. Valor baixo deixa a água mais fechada. |
+| **Light Roughness** | Baixo: brilho do sol fino. Alto: brilho espalhado. |
+| **Chromatic Aberration** | Separação de cores na refração. |
+| **Reflection** | **Sky Only** (padrão) reflete só o céu. **Planar 256/512/1024** reflete também os objetos. |
+| **Normal Scale** / **Normal Strength** | Tamanho e força das ondulações pequenas. |
+| **Wave Height** / **Wave Speed** | Altura e velocidade das ondas. |
+| **Wave Width** | Frequência das ondas: quanto **maior**, mais ondas e mais curtas. |
+| **Wave Steepness** | Quanto a crista fica pontuda. |
+| **Edges** / **Crests** | Espuma onde a água toca objetos e no topo das ondas. |
+| **Foam Amount** / **Quality** | Quantidade e detalhe da espuma. **Low** é a mais barata. |
+| **Caustics** | Desenhos de luz no fundo. Começa em 0 (desligado). |
+
+**Texturas opcionais:** no material de água, uma imagem no **primeiro** slot de textura vira o mapa de normais das ondulações, e uma no **segundo** slot vira o desenho das cáusticas.
+
+### Mergulhar: efeito debaixo da água
+
+Ligue **Enable Underwater** no mesmo painel. A água ganha um volume abaixo do plano, mostrado em arame na 3D View. Com a câmera dentro dele, a imagem muda:
+
+| Opção | O que faz |
+|---|---|
+| **Volume Depth** | Fundura do volume. Fica no objeto, então cada água pode ter a sua. Padrão 5. |
+| **Visibility Distance** | Distância em que quase tudo some na água. Padrão 12. |
+| **Water Effect** | Balanço da imagem. |
+| **Water Dust** | Partículas flutuando na água. |
+| **Lens Drops** | Água escorrendo na tela quando a câmera sai. Só no jogo. |
+| **Custom Fog** | Usa outra cor de neblina no lugar da Deep Color. |
+
+> **Tip:**
+**Volume Depth** precisa chegar até o fundo. Se a câmera descer abaixo dele, o efeito desliga.
+
+### Fazer um objeto boiar
+
+`getWaterHeight(x, y)` devolve a altura da superfície naquele ponto, já com as ondas. Fora da área do plano devolve `None`. Chame no **objeto da água**.
+
+Crie `boia.py`, registre `boia.Boia` como componente no objeto que vai boiar (veja [Primeiro script](#primeiro-script)) e escolha o nome da água:
+
+```python
+import Range
+from collections import OrderedDict
+
+class Boia(Range.types.KX_PythonComponent):
+    args = OrderedDict([
+        ("Objeto da agua", "Water"),
+        ("Altura extra", 0.0),
+    ])
+
+    def start(self, args):
+        self.agua = self.object.scene.objects[args["Objeto da agua"]]
+        self.extra = args["Altura extra"]
+
+    def update(self):
+        pos = self.object.worldPosition
+        altura = self.agua.getWaterHeight(pos.x, pos.y)
+        if altura is not None:
+            self.object.worldPosition.z = altura + self.extra
+```
+
+O componente põe o objeto direto na altura da onda. Use com a física do objeto em **No Collision** ou **Static**: num **Dynamic**, a gravidade briga com o script. A função está em [`KX_GameObject`](#kx_gameobject).
+
+### Desempenho
+
+- **Reflection: Planar** desenha a cena uma segunda vez. Deixe em **Sky Only** se o reflexo dos objetos não fizer falta.
+- Em placa fraca, baixe a **Quality** da espuma para **Low** e use menos **Segments**.
+- Água fora da tela não paga o reflexo planar.
+
+### Limites
+
+- Testado no Windows. Na Web, no Android, com tela dividida e com câmera ortográfica ainda não foi testado.
+- A água é só visual: não empurra objetos nem freia quem nada. Isso fica por conta do seu script.
+- `getWaterHeight` segue a fórmula da onda. Numa malha com poucas divisões, a altura pode diferir alguns centímetros do que aparece, e buracos na malha são ignorados.
+
+---
+
+## Volumetric Lighting: luz visível no ar
+
+O **Volumetric Lighting** faz a luz das lâmpadas aparecer no ar, como num palco com fumaça ou num poste em noite úmida. É um efeito de tela: você liga uma vez na cena e ele vale para todas as lâmpadas.
+
+Em cima, com o efeito; embaixo, a mesma cena sem ele. No poste do meio, a tábua **corta o cone de luz**.
+
+> **Note:**
+Este recurso chega na próxima versão, depois da 0.7.4.
+
+### Como ligar
+
+1. Abra **Propriedades > Render** e o painel **Post Processing**.
+2. Marque a caixa na linha **Volumetric Lighting**.
+3. O ícone de câmera na mesma linha mostra ou esconde o efeito na 3D View. No jogo ele aparece de qualquer jeito.
+
+### O que cada lâmpada faz
+
+| Lâmpada | Efeito |
+|---|---|
+| **Point** | Um halo em volta da lâmpada. O tamanho é fixo; a cor e a **Energy** mudam a força. |
+| **Spot** | O cone de luz. Segue **Distance**, o ângulo e a suavidade da borda da lâmpada. |
+| **Sun** | Claridade no ar e raios de sol entre os objetos. Só o Sun mais forte da cena conta. |
+| **Area** e **Hemi** | Não têm este efeito. |
+
+Para um objeto cortar o cone do Spot ou formar raios com o Sun, ligue a **sombra** da lâmpada. No Spot, o tipo de sombra **Variance** não corta o cone; use outro. O halo do Point não tem sombra.
+
+### Ajustes
+
+| Opção | Padrão | O que faz |
+|---|---|---|
+| **Volumetric Steps** | 16 | Amostras por raio nos Spot e no Sun. Mais fica liso e custa mais. |
+| **Max Point Lights** | 8 | Quantos Point brilham ao mesmo tempo (até 16). |
+| **Point Light Intensity** | 2 | Força do halo. |
+| **Max Spot Lights** | 8 | Quantos Spot brilham ao mesmo tempo (até 8). |
+| **Spot Light Intensity** | 2 | Força do cone. |
+| **Sun Intensity** | 1 | Força do Sun. **0 desliga** só ele. |
+| **Sun Distance** | 100 | Até que distância da câmera o ar é iluminado pelo Sun. |
+
+Se houver mais lâmpadas que o máximo, ganham as mais fortes e mais próximas da câmera.
+
+> **Tip:**
+O cone aparece granulado? Suba **Volumetric Steps** acima de **32**: a partir daí o ruído aleatório é desligado e o cone fica bem mais liso, com custo maior. Dentro das sombras podem aparecer faixas leves; subir mais os passos diminui.
+
+### Mudar durante o jogo
+
+O efeito acompanha a lâmpada a cada quadro: apagar, mudar a cor ou mover a lâmpada muda o brilho junto.
+
+```python
+import Range
+
+scene = Range.logic.getCurrentScene()
+poste = scene.objects["Spot"]
+
+poste.energy = 0.0   # apaga a luz e o cone
+poste.energy = 2.5   # acende de novo
+```
+
+Os ajustes do painel são escolhidos no editor. Eles não têm acesso por Python no jogo.
+
+### Volumetric Lighting ou Fog - Volumetric?
+
+- **Volumetric Lighting** (Render > Post Processing): só o brilho das lâmpadas. Bom para postes, faróis e lanternas.
+- **Fog - Volumetric** (World): neblina de verdade no cenário, que também esconde o que está longe. Veja [Clima](#clima-chuva-raios-nuvens-e-neblina).
+
+### Desempenho
+
+- **Volumetric Steps** é o que mais pesa, junto com o número de Spots. Comece em 16.
+- Baixe **Max Spot Lights** se a cena tem muitos postes.
+- O halo do Point é o mais barato: não usa os passos.
+
+### Limites
+
+- Testado no Windows. Na Web e no Android ainda não foi testado.
+- O brilho é somado sobre a imagem pronta: ele não ilumina os objetos e não escurece o fundo como uma fumaça densa.
 
 ---
 

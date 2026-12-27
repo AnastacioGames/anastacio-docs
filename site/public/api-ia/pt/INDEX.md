@@ -148,6 +148,8 @@ Como usar (para IA):
 - [Transições de cena](guias/transicoes.md) - Troque de cena com efeito de tela, por logic brick ou Python.
 - [Câmera do jogo (foco, efeitos e tremor)](guias/camera-fx.md) - Foco automático, câmera que segue o alvo, desfoque de velocidade, DOF e tremor, sem filtros em Python.
 - [Clima (chuva, raios, nuvens e neblina)](guias/clima.md) - Ligar e mudar o clima do World durante o jogo com setWeather e strikeLightning.
+- [Água: ondas, espuma e mergulho](guias/agua.md) - Criar mar, lago ou piscina com o Water Shader, fazer objetos boiarem e ligar o efeito debaixo da água.
+- [Volumetric Lighting: luz visível no ar](guias/volumetric-lighting.md) - Cone de luz nos postes, halo nas lanternas e raios de sol, como se o ar tivesse poeira.
 - [Veículos](guias/veiculos.md) - Montar um carro com o painel Vehicle e dirigir com o componente pronto ou pelo Python.
 - [Multiplayer](guias/multiplayer.md) - Criar e entrar numa sala com o menu pronto, sincronizar objetos e criar um jogador para cada pessoa.
 - [UI Tree (menus e HUD no Node Editor)](guias/ui-tree.md) - Monte menus e HUD 2D do jogo com nós, sem escrever código. Funciona no desktop, na Web e no Android.

@@ -17800,6 +17800,22 @@
 "arquivo": "guias/clima.md"
 },
 {
+"nome": "agua",
+"assinatura": "Água: ondas, espuma e mergulho",
+"pagina": "agua",
+"tipo": "guide",
+"resumo": "Água: ondas, espuma e mergulho. Criar mar, lago ou piscina com o Water Shader, fazer objetos boiarem e ligar o efeito debaixo da água.",
+"arquivo": "guias/agua.md"
+},
+{
+"nome": "volumetric-lighting",
+"assinatura": "Volumetric Lighting: luz visível no ar",
+"pagina": "volumetric-lighting",
+"tipo": "guide",
+"resumo": "Volumetric Lighting: luz visível no ar. Cone de luz nos postes, halo nas lanternas e raios de sol, como se o ar tivesse poeira.",
+"arquivo": "guias/volumetric-lighting.md"
+},
+{
 "nome": "veiculos",
 "assinatura": "Veículos",
 "pagina": "veiculos",

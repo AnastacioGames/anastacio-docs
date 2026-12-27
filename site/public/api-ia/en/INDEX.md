@@ -148,6 +148,8 @@ How to use (for AI):
 - [Scene transitions](guias/transicoes.md) - Change scenes with a screen effect, from a logic brick or Python.
 - [Game camera (focus, effects and shake)](guias/camera-fx.md) - Automatic focus, a camera that follows the target, speed blur, DOF and shake, without Python filters.
 - [Weather (rain, lightning, clouds and fog)](guias/clima.md) - Turn on and change the World weather during the game with setWeather and strikeLightning.
+- [Water: waves, foam and diving](guias/agua.md) - Make a sea, lake or pool with the Water Shader, make objects float and turn on the underwater effect.
+- [Volumetric Lighting: light you can see in the air](guias/volumetric-lighting.md) - Light cones on street lamps, halos on lanterns and sun shafts, as if the air had dust.
 - [Vehicles](guias/veiculos.md) - Build a car with the Vehicle panel and drive it with the ready-made component or from Python.
 - [Multiplayer](guias/multiplayer.md) - Create and join a room with the ready-made menu, replicate objects and spawn a player for each person.
 - [UI Tree (menus and HUD in the Node Editor)](guias/ui-tree.md) - Build 2D game menus and HUD with nodes, no code required. Works on desktop, Web and Android.

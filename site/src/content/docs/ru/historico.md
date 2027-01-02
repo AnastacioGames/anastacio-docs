@@ -209,7 +209,7 @@ sidebar:
 <li>Повреждённый файл <code>.range</code> даёт предупреждение, а не роняет игру.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Вышло в версии 0.8.0 (01.01.2027). Пакет для Windows доступен, пакет для Linux готовится</p>
+<p class="ae-h-rel">Вышло в версии 0.8.0 (01.01.2027). Windows и Linux</p>
 </section>
 
 <p class="ae-h-foot">Нужны подробности? Полный журнал лежит в репозитории движка: <code>docs/changelog.md</code>. Что ещё впереди — в <code>docs/roadmap.md</code>.</p>

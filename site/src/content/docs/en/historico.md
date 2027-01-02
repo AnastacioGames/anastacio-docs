@@ -209,7 +209,7 @@ sidebar:
 <li>A damaged <code>.range</code> file gives a warning instead of crashing the game.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Published in version 0.8.0 (Jan 1, 2027). Windows package available; the Linux one is on the way</p>
+<p class="ae-h-rel">Published in version 0.8.0 (Jan 1, 2027). Windows and Linux</p>
 </section>
 
 <p class="ae-h-foot">Want the detail on something? The full log lives in the engine repository, in <code>docs/changelog.md</code>. What is still missing is in <code>docs/roadmap.md</code>.</p>

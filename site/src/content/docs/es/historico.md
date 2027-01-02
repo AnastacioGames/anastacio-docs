@@ -209,7 +209,7 @@ sidebar:
 <li>Un archivo <code>.range</code> dañado muestra un aviso en lugar de cerrar el juego.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Publicado en la versión 0.8.0 (01/01/2027). Paquete de Windows disponible; el de Linux está en preparación</p>
+<p class="ae-h-rel">Publicado en la versión 0.8.0 (01/01/2027). Windows y Linux</p>
 </section>
 
 <p class="ae-h-foot">¿Quieres el detalle de algo? El diario completo está en el repositorio del motor, en <code>docs/changelog.md</code>. Lo que aún falta está en <code>docs/roadmap.md</code>.</p>

@@ -6,7 +6,7 @@ description: Edit videos inside the engine, with the Video Properties editor, te
 The engine edits videos in the **Video Sequencer**: cuts, text, transitions, effects, sound and MP4 export.
 
 :::note
-These features arrived in version 0.8.0. Its Linux package is on the way.
+These features arrived in version 0.8.0.
 :::
 
 ## Getting started

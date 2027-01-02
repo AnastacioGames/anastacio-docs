@@ -209,7 +209,7 @@ sidebar:
 <li>Arquivo <code>.range</code> estragado dá aviso em vez de derrubar o jogo.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Publicado na versão 0.8.0 (01/01/2027). Pacote Windows disponível; o de Linux está em preparação</p>
+<p class="ae-h-rel">Publicado na versão 0.8.0 (01/01/2027). Windows e Linux</p>
 </section>
 
 <p class="ae-h-foot">Quer o detalhe de alguma coisa? O diário completo fica no repositório da engine, em <code>docs/changelog.md</code>. O que ainda falta está no <code>docs/roadmap.md</code>.</p>

@@ -11,7 +11,7 @@ fontes:
   - source/source/gameengine/Launcher/LA_Launcher.cpp
   - source/source/gameengine/Ketsji/KX_Scene.cpp
   - source/source/gameengine/Ketsji/KX_SceneCutscene.cpp
-conferido: a8266c5b
+conferido: 336af196
 ---
 
 <div class="ae-x">
@@ -72,13 +72,14 @@ conferido: a8266c5b
 - **Passo fixo com desenho interpolado.** Com **Fixed Timestep** ligado na cena (padrão em cenas novas desde a 0.6.1), a lógica avança em passos fixos e o desenho é interpolado entre o passo anterior e o atual, então o movimento fica liso mesmo quando o PC desenha em outro ritmo. Objetos teleportados não são suavizados. As caixas do Occlusion Culling acompanham a posição desenhada, então um objeto rápido não some na borda da tela. Com uma sessão de rede aberta o passo fixo liga sozinho, e cada passo vira um tick de rede.
 - **Espera entre quadros spin/sleep.** Parte da espera dorme e só o final gira; a engine mede a precisão do sleep do sistema ao abrir, então o ritmo fica certo também no Wine. Na Web não há espera: o navegador já marca o ritmo, e a engine pula os frames dele que chegam antes da hora (60 FPS continuam 60 numa tela de 120 Hz).
 - **Um relógio só, com escala.** Frame, lógica, animação, física e cutscene avançam pelo mesmo passo escalado: `setTimeScale` deixa tudo em câmera lenta junto, e escala 0 pausa a lógica. A cutscene tem relógio próprio, que para com a cena suspensa. O relógio externo foi descontinuado. Se preciso, as animações podem ignorar a escala com `Range.logic.setAnimationsUseTimeScale(False)`.
+- **Modo foto com a cena suspensa.** Com a cena em `suspend()`, o Python ainda pode mover a câmera. Se o Depth of Field estiver ligado, a distância do foco da câmera ativa continua acompanhando; rastreio e tremor ficam parados.
 - **TAA treme a câmera de propósito.** Com Render > TAA ligado, a projeção da câmera do jogo anda um pouco a cada frame e o filtro mistura o quadro novo com o histórico. Culling, picking e as matrizes da câmera no Python não veem esse tremor. Em tela dividida e em estéreo o TAA fica sem tremor e sem histórico, só com a nitidez.
 - **Animações depois da lógica.** Como na BGE/UPBGE: uma action em `delta_location` ainda move um objeto cujo script define `worldPosition` a cada frame (o delta entra por cima). Logo depois a hierarquia é atualizada, para corpos cinemáticos e pais de osso chegarem certos na física.
 - **TAA com movimento e upscaling.** Os materiais gravam o movimento de cada objeto rígido e opaco num alvo extra, e o TAA usa isso para não deixar rastro. Com **Upscaling** (Off/Quality/Balanced/Performance, ou `filterManager.taaUpscale`) a cena é desenhada menor e o TAA amplia para o tamanho da janela; cenas de HUD por cima são desenhadas já no tamanho da janela. Se uma cena de HUD tiver filtro 2D ativo, o frame volta à ampliação simples.
 - **Aquecimento de shaders ao abrir.** Na primeira entrada, a cena inicial é convertida como o jogo a converte e os shaders que ela compila vão para o cache depois do primeiro frame; o jogo segue sem reiniciar e sem carregar a cena de novo. Uma janela avisa que os shaders estão compilando, para não parecer travado. O caminho antigo (converter tudo e carregar de novo) continua para os arquivos de LibLoad listados em `<jogo>.warmup` e com `RANGE_WARMUP_RESTART=1`.
 - **ESC na Web.** No navegador o ESC sai da tela cheia, então não encerra o jogo; outra tecla de saída escolhida pelo jogo encerra. Qualquer fim do laço avisa a página (antes a tela congelava no último quadro).
 - **Cena rodando sem aparecer.** Com `KX_Scene.visible = False` a cena continua simulando, mas sai do render; o céu passa para a próxima cena. Com `KX_Scene.shadowWarmup = True` ela ainda desenha os mapas de sombra: uma tela de loading por cima esconde esse trabalho.
-- **Luz no ar e água.** O Volumetric Lighting escolhe a cada frame as lâmpadas Point e Spot mais fortes para a câmera e o Sol mais forte; o efeito debaixo da água também é atualizado a cada frame. Os dois são filtros 2D da cena e chegam na próxima versão, depois da 0.7.4.
+- **Luz no ar e água.** O Volumetric Lighting escolhe a cada frame as lâmpadas Point e Spot mais fortes para a câmera e o Sol mais forte; o efeito debaixo da água também é atualizado a cada frame. Os dois são filtros 2D da cena e chegaram na 0.8.0.
 - **Static Batch automático.** Em cenas novas o Auto Static Batch já vem ligado e junta as malhas estáticas no desenho.
 - **Tela de carregamento.** O player mostra "Please Wait" com barra de progresso enquanto converte a cena inicial.
 - **Cena que entra escondida.** `addScene(..., visible=False)` evita que o céu da cena apareça no primeiro quadro.

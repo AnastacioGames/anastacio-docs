@@ -20932,7 +20932,7 @@ O atuador **Weather Effects** faz as mesmas mudanças sem Python. Ligue um senso
 O **Water Shader** transforma um plano em água: ondas que movem a malha, transparência que escurece com a profundidade, reflexo do céu, brilho do sol e espuma. Não precisa de textura nem de nós.
 
 > **Note:**
-Este recurso chega na próxima versão, depois da 0.7.4.
+Este recurso chegou na versão 0.8.0.
 
 ### Criar a água
 
@@ -21034,7 +21034,7 @@ O **Volumetric Lighting** faz a luz das lâmpadas aparecer no ar, como num palco
 Em cima, com o efeito; embaixo, a mesma cena sem ele. No poste do meio, a tábua **corta o cone de luz**.
 
 > **Note:**
-Este recurso chega na próxima versão, depois da 0.7.4.
+Este recurso chegou na versão 0.8.0.
 
 ### Como ligar
 

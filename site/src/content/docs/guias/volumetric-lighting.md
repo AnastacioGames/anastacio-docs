@@ -10,7 +10,7 @@ O **Volumetric Lighting** faz a luz das lâmpadas aparecer no ar, como num palco
 Em cima, com o efeito; embaixo, a mesma cena sem ele. No poste do meio, a tábua **corta o cone de luz**.
 
 :::note
-Este recurso chega na próxima versão, depois da 0.7.4.
+Este recurso chegou na versão 0.8.0.
 :::
 
 ## Como ligar

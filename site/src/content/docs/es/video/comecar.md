@@ -6,7 +6,7 @@ description: Monta vídeos dentro del motor, con el editor Video Properties, efe
 El motor monta vídeos en el **Video Sequencer**: cortes, textos, transiciones, efectos, sonido y exportación en MP4.
 
 :::note
-Estas funciones son posteriores a la versión 0.7.4: llegan en la próxima versión y, por ahora, están en el código del repositorio.
+Estas funciones llegaron en la versión 0.8.0. Su paquete de Linux está en preparación.
 :::
 
 ## Primeros pasos

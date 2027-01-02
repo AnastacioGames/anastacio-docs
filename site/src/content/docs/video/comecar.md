@@ -6,7 +6,7 @@ description: Monte vídeos dentro da engine, com o editor Video Properties, efei
 A engine monta vídeos no **Video Sequencer**: cortes, textos, transições, efeitos, som e exportação em MP4.
 
 :::note
-Estes recursos são posteriores à versão 0.7.4: chegam na próxima versão e, por enquanto, estão no código do repositório.
+Estes recursos chegaram na versão 0.8.0. O pacote Linux dela está em preparação.
 :::
 
 ## Começar

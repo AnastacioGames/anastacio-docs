@@ -8,7 +8,7 @@ El **Water Shader** convierte un plano en agua: olas que mueven la malla, transp
 ![Mar al atardecer, con boyas, un muelle y espuma a su alrededor](../../../../assets/guias/agua_superficie.png)
 
 :::note
-Esta función llega en la próxima versión, después de la 0.7.4.
+Esta función llegó en la versión 0.8.0.
 :::
 
 ## Crear el agua

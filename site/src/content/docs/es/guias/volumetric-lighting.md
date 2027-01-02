@@ -10,7 +10,7 @@ description: "Conos de luz en las farolas, halos en las linternas y rayos de sol
 Arriba, con el efecto; abajo, la misma escena sin él. En la farola del medio, la tabla **corta el cono de luz**.
 
 :::note
-Esta función llega en la próxima versión, después de la 0.7.4.
+Esta función llegó en la versión 0.8.0.
 :::
 
 ## Cómo activarlo

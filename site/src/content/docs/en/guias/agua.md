@@ -8,7 +8,7 @@ The **Water Shader** turns a plane into water: waves that move the mesh, transpa
 ![Sea at sunset, with buoys, a pier and foam around them](../../../../assets/guias/agua_superficie.png)
 
 :::note
-This feature arrives in the next version, after 0.7.4.
+This feature arrived in version 0.8.0.
 :::
 
 ## Create the water

@@ -10,7 +10,7 @@ description: "Light cones on street lamps, halos on lanterns and sun shafts, as 
 At the top, with the effect; at the bottom, the same scene without it. On the middle lamp, the board **cuts the light cone**.
 
 :::note
-This feature arrives in the next version, after 0.7.4.
+This feature arrived in version 0.8.0.
 :::
 
 ## How to turn it on

@@ -21432,7 +21432,7 @@ The **Weather Effects** actuator makes the same changes without Python. Connect 
 The **Water Shader** turns a plane into water: waves that move the mesh, transparency that darkens with depth, sky reflection, sun highlights and foam. It needs no textures and no nodes.
 
 > **Note:**
-This feature arrives in the next version, after 0.7.4.
+This feature arrived in version 0.8.0.
 
 ### Create the water
 
@@ -21534,7 +21534,7 @@ The component places the object right at the wave height. Use it with the object
 At the top, with the effect; at the bottom, the same scene without it. On the middle lamp, the board **cuts the light cone**.
 
 > **Note:**
-This feature arrives in the next version, after 0.7.4.
+This feature arrived in version 0.8.0.
 
 ### How to turn it on
 

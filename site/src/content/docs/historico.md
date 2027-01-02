@@ -10,7 +10,7 @@ sidebar:
 <p class="ae-h-lead">Cada linha abaixo saiu do diário técnico da engine. Aqui está a versão curta: o que mudou para quem faz jogos.</p>
 <dl class="ae-h-odo">
 <div><dt>entradas no diário</dt><dd>984</dd></div>
-<div><dt>versões publicadas</dt><dd>15</dd></div>
+<div><dt>versões publicadas</dt><dd>16</dd></div>
 <div><dt>plataformas</dt><dd>4</dd></div>
 </dl>
 </div>
@@ -193,13 +193,12 @@ sidebar:
 </section>
 
 <section class="ae-h-month">
-<header><span class="ae-h-num">▶</span><div><h2>Próxima versão</h2><p>Editor de vídeo, água e luz</p></div></header>
+<header><span class="ae-h-num">▶</span><div><h2>Versão 0.8.0</h2><p>Editor de vídeo, água e luz</p></div></header>
 <div class="ae-h-grid">
 <article><h3>Vídeo</h3><ul>
 <li>Editor de vídeo próprio (Video Properties), com mídia, linha do tempo simples e botões flutuantes.</li>
 <li>Transições, animações, tela verde, VHS e texto com brilho, fumaça e fogo.</li>
 <li>Velocidade do vídeo e efeitos de áudio: eco, rádio, robô, grave e agudo.</li>
-<li>Uma IA monta e exporta o vídeo pelo MCP.</li>
 </ul></article>
 <article><h3>Jogo e imagem</h3><ul>
 <li>Água pronta no material: ondas, espuma, reflexo, cáusticas e efeito debaixo da água.</li>
@@ -210,7 +209,7 @@ sidebar:
 <li>Arquivo <code>.range</code> estragado dá aviso em vez de derrubar o jogo.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Chega na próxima versão, depois da 0.7.4</p>
+<p class="ae-h-rel">Publicado na versão 0.8.0 (01/01/2027). Pacote Windows disponível; o de Linux está em preparação</p>
 </section>
 
 <p class="ae-h-foot">Quer o detalhe de alguma coisa? O diário completo fica no repositório da engine, em <code>docs/changelog.md</code>. O que ainda falta está no <code>docs/roadmap.md</code>.</p>

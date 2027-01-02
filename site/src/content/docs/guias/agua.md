@@ -8,7 +8,7 @@ O **Water Shader** transforma um plano em água: ondas que movem a malha, transp
 ![Mar ao pôr do sol, com boias, um píer e espuma em volta deles](../../../assets/guias/agua_superficie.png)
 
 :::note
-Este recurso chega na próxima versão, depois da 0.7.4.
+Este recurso chegou na versão 0.8.0.
 :::
 
 ## Criar a água

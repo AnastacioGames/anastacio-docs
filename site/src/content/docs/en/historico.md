@@ -10,7 +10,7 @@ sidebar:
 <p class="ae-h-lead">Every line below comes from the engine's technical log. Here is the short version: what changed for people who make games.</p>
 <dl class="ae-h-odo">
 <div><dt>log entries</dt><dd>984</dd></div>
-<div><dt>releases published</dt><dd>15</dd></div>
+<div><dt>releases published</dt><dd>16</dd></div>
 <div><dt>platforms</dt><dd>4</dd></div>
 </dl>
 </div>
@@ -193,13 +193,12 @@ sidebar:
 </section>
 
 <section class="ae-h-month">
-<header><span class="ae-h-num">▶</span><div><h2>Next release</h2><p>Video editor, water and light</p></div></header>
+<header><span class="ae-h-num">▶</span><div><h2>Version 0.8.0</h2><p>Video editor, water and light</p></div></header>
 <div class="ae-h-grid">
 <article><h3>Video</h3><ul>
 <li>A dedicated video editor (Video Properties), with media, a simple timeline and floating buttons.</li>
 <li>Transitions, animations, green screen, VHS and text with glow, smoke and fire.</li>
 <li>Video speed and audio effects: echo, radio, robot, bass and treble.</li>
-<li>An AI can build and export the video through MCP.</li>
 </ul></article>
 <article><h3>Game and image</h3><ul>
 <li>Ready-made water in the material: waves, foam, reflection, caustics and an underwater effect.</li>
@@ -210,7 +209,7 @@ sidebar:
 <li>A damaged <code>.range</code> file gives a warning instead of crashing the game.</li>
 </ul></article>
 </div>
-<p class="ae-h-rel">Ships in the next release, after 0.7.4</p>
+<p class="ae-h-rel">Published in version 0.8.0 (Jan 1, 2027). Windows package available; the Linux one is on the way</p>
 </section>
 
 <p class="ae-h-foot">Want the detail on something? The full log lives in the engine repository, in <code>docs/changelog.md</code>. What is still missing is in <code>docs/roadmap.md</code>.</p>
